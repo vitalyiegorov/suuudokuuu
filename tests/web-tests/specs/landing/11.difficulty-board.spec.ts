@@ -33,7 +33,7 @@ test("accepts a digit on the first keyboard-focused cell without activation", as
 
   const firstCell = page.getByRole("gridcell", { name: /^r1c1,/u });
   await expect(firstCell).toHaveAccessibleName("r1c1, empty");
-  await firstCell.focus();
+  await expect(firstCell).toBeFocused();
   await expect(firstCell).toHaveAttribute("aria-selected", "true");
   await page.keyboard.press(firstValue);
   await expect(firstCell.locator(".field-cell__value")).toHaveText(firstValue);
@@ -73,6 +73,14 @@ test("plays the Hard board in place after the reader asks for it", async ({ page
   await rejectedDigitButton.click();
   await expect(blankCell).toHaveAttribute("data-wrong", "true");
   await expect(blankCell.locator(".field-cell__value")).toHaveText(rejectedDigit);
+  await page.getByRole("button", { name: "Erase" }).click();
+  await expect(blankCell).toHaveAttribute("data-wrong", "false");
+  await rejectedDigitButton.click();
+  await expect(blankCell).toHaveAttribute("data-wrong", "true");
+  await liveBoard.locator("[data-given='true']").first().click();
+  await page.getByRole("button", { name: "Erase" }).press("Enter");
+  await expect(blankCell).toHaveAttribute("data-wrong", "true");
+  await blankCell.click();
   const notesButton = page.getByRole("button", { name: "Notes" });
   await notesButton.click();
   await entryButton.click();

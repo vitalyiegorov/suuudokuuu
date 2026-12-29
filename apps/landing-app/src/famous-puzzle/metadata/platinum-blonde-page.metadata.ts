@@ -8,7 +8,7 @@ export const platinumBlondePageMetadata: GuidePageMetadataInterface = {
   metaDescription:
     "Play the Platinum Blonde sudoku online: the 21-clue record grid rated around SE 10.9, a printable PDF and an engine walkthrough of every step to the solution.",
   publishedAt: "2026-10-15T00:00:00.000Z",
-  updatedAt: "2026-12-28T00:00:00.000Z",
+  updatedAt: "2026-12-29T00:00:00.000Z",
   changeFrequency: "monthly",
   priority: 0.6,
   translations: {

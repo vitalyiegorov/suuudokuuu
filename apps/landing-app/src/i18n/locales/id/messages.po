@@ -12,6 +12,10 @@ msgstr ""
 msgid "{0, plural, one {# clue} other {# clues}}"
 msgstr "{0, plural, other {# angka awal}}"
 
+#: src/difficulty/screen/easy-sudoku-page.screen.tsx
+msgid "{clueCount} clues and one new idea: the hidden single. You never have to guess."
+msgstr "{clueCount} angka awal dan satu ide baru: tunggal tersembunyi. Tidak perlu menebak."
+
 #: src/difficulty/screen/hard-sudoku-page.screen.tsx
 msgid "{clueCount} clues out of 81 cells — only one fewer than Medium, which is exactly why the tier is defined by the techniques it requires rather than by its clue count."
 msgstr "{clueCount} angka awal dari 81 sel — hanya satu lebih sedikit daripada Sedang, itulah sebabnya tingkat ini ditentukan oleh teknik yang dibutuhkan, bukan oleh jumlah angka awalnya."
@@ -52,80 +56,61 @@ msgstr "{clueCount} angka awal dari 81 sel, diselesaikan dari awal sampai akhir 
 msgid "{clueCount} clues out of 81 cells, well under a third of the grid."
 msgstr "{clueCount} angka awal dari 81 sel, jauh di bawah sepertiga grid."
 
-#: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "{easyClueCount} clues, and every puzzle needs at least one hidden single, never more. See the <0>Easy sudoku lander</0> to play it digitally."
-msgstr "{easyClueCount} angka awal, dan setiap sudoku membutuhkan paling tidak satu tunggal tersembunyi, tidak lebih. Lihat <0>halaman sudoku mudah</0> untuk memainkannya secara digital."
+#: src/difficulty/screen/nightmare-sudoku-page.screen.tsx
+msgid "{clueCount} clues. You need long chains of logic, such as the X-Chain or the XY-Chain."
+msgstr "{clueCount} angka awal. Anda perlu rantai logika yang panjang, seperti X-Chain atau XY-Chain."
 
-#: src/printable/component/printable-download-card.component.tsx
-msgid "{fileSizeKilobytes} KB PDF, US Letter"
-msgstr "{fileSizeKilobytes} KB PDF, US Letter"
+#: src/difficulty/screen/hard-sudoku-page.screen.tsx
+msgid "{clueCount} clues. You need notes and patterns such as the X-Wing or the XY-Wing."
+msgstr "{clueCount} angka awal. Anda perlu catatan dan pola seperti X-Wing atau XY-Wing."
+
+#: src/difficulty/screen/medium-sudoku-page.screen.tsx
+msgid "{clueCount} clues. You need notes and techniques such as pointing pairs and naked pairs."
+msgstr "{clueCount} angka awal. Perlu catatan dan teknik seperti pasangan penunjuk dan pasangan telanjang."
+
+#: src/difficulty/screen/newbie-sudoku-page.screen.tsx
+msgid "{clueCount} of the 81 cells are already filled in. You need no notes and you never have to guess."
+msgstr "{clueCount} dari 81 sel sudah terisi. Tak perlu mencatat atau menebak."
 
 #: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "{hardClueCount} clues, guaranteed to stall on subsets and to yield to fish and wing patterns. See the <0>Hard sudoku lander</0> to play it digitally."
-msgstr "{hardClueCount} angka awal, dijamin buntu di subset dan baru terpecahkan dengan pola fish dan wing. Lihat <0>halaman sudoku sulit</0> untuk memainkannya secara digital."
+msgid "{easyClueCount} clues, and every puzzle needs at least one hidden single, never more."
+msgstr "{easyClueCount} angka awal, dan setiap sudoku membutuhkan minimal satu tunggal tersembunyi, tidak lebih sulit dari itu."
+
+#: src/printable/screen/printable-sudoku-page.screen.tsx
+msgid "{hardClueCount} clues, guaranteed to stall on subsets and to yield to fish and wing patterns."
+msgstr "{hardClueCount} angka awal, dijamin buntu di subset dan baru terpecahkan dengan pola fish dan wing."
 
 #: src/difficulty/screen/hell-sudoku-page.screen.tsx
 msgid "{hellCorpusSize} verified puzzles with {HELL_CORPUS_MINIMUM_GIVEN_COUNT} to {HELL_CORPUS_MAXIMUM_GIVEN_COUNT} clues, drawn from the tdoku 17-clue catalog and the magictour top1465 list rather than generated fresh."
 msgstr "{hellCorpusSize} sudoku terverifikasi dengan {HELL_CORPUS_MINIMUM_GIVEN_COUNT} sampai {HELL_CORPUS_MAXIMUM_GIVEN_COUNT} angka awal, diambil dari katalog 17 angka awal tdoku dan daftar top1465 magictour, bukan dibuat baru."
-
-#: src/difficulty/screen/infinity-sudoku-page.screen.tsx
-msgid "{infinityCorpusSize} record puzzles with {INFINITY_MINIMUM_GIVEN_COUNT} to {INFINITY_MAXIMUM_GIVEN_COUNT} clues, published at SE {lowestRatingLabel} to {highestRatingLabel}."
-msgstr "{infinityCorpusSize} sudoku rekor dengan {INFINITY_MINIMUM_GIVEN_COUNT} sampai {INFINITY_MAXIMUM_GIVEN_COUNT} angka awal, dipublikasikan dengan peringkat SE {lowestRatingLabel} sampai {highestRatingLabel}."
 
 #: src/rating/util/format-se-rating-range.util.ts
 msgid "{lowestLabel} to {highestLabel}{ceilingSuffix}"
 msgstr "{lowestLabel} hingga {highestLabel}{ceilingSuffix}"
 
 #: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "{mediumClueCount} clues, guaranteed to stall on singles and to yield to intersections and subsets. See the <0>Medium sudoku lander</0> to play it digitally."
-msgstr "{mediumClueCount} angka awal, dijamin buntu di teknik tunggal dan baru terpecahkan dengan irisan dan subset. Lihat <0>halaman sudoku sedang</0> untuk memainkannya secara digital."
+msgid "{mediumClueCount} clues, guaranteed to stall on singles and to yield to intersections and subsets."
+msgstr "{mediumClueCount} angka awal, dijamin buntu di teknik tunggal dan baru terpecahkan dengan irisan dan subset."
 
 #: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "{newbieClueCount} clues, solved with full houses and naked singles alone. See the <0>Newbie sudoku lander</0> to play it digitally."
-msgstr "{newbieClueCount} angka awal, diselesaikan hanya dengan sel kosong terakhir dan tunggal telanjang. Lihat <0>halaman sudoku pemula</0> untuk memainkannya secara digital."
+msgid "{newbieClueCount} clues, solved with full houses and naked singles alone."
+msgstr "{newbieClueCount} angka awal, diselesaikan hanya dengan sel kosong terakhir dan tunggal telanjang."
 
 #: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "{nightmareClueCount} clues, guaranteed to stall on wings and to yield to chains and coloring. See the <0>Nightmare sudoku lander</0> to play it digitally."
-msgstr "{nightmareClueCount} angka awal, dijamin buntu di wing dan baru terpecahkan dengan rantai dan pewarnaan. Lihat <0>halaman sudoku mimpi buruk</0> untuk memainkannya secara digital."
+msgid "{nightmareClueCount} clues, guaranteed to stall on wings and to yield to chains and coloring."
+msgstr "{nightmareClueCount} angka awal, dijamin buntu di wing dan baru terpecahkan dengan rantai dan pewarnaan."
+
+#: src/printable/component/printable-book-builder.component.tsx
+msgid "{pageCount, plural, one {# page} other {# pages}}"
+msgstr "{pageCount, plural, other {# halaman}}"
 
 #: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "{PRINTABLE_BLANK_GRID_PAGE_COUNT} pages"
-msgstr "{PRINTABLE_BLANK_GRID_PAGE_COUNT} halaman"
+msgid "{PRINTABLE_BLANK_GRID_PAGE_COUNT, plural, one {# page} other {# pages}}"
+msgstr "{PRINTABLE_BLANK_GRID_PAGE_COUNT, plural, other {# halaman}}"
 
-#: src/printable/component/printable-tier-card.component.tsx
-#: src/printable/screen/printable-easy-sudoku-page.screen.tsx
-#: src/printable/screen/printable-hard-sudoku-page.screen.tsx
-#: src/printable/screen/printable-hell-sudoku-page.screen.tsx
-#: src/printable/screen/printable-infinity-sudoku-page.screen.tsx
-#: src/printable/screen/printable-medium-sudoku-page.screen.tsx
-#: src/printable/screen/printable-newbie-sudoku-page.screen.tsx
-#: src/printable/screen/printable-nightmare-sudoku-page.screen.tsx
-msgid "{PRINTABLE_BOOKLET_PAGE_COUNT} pages"
-msgstr "{PRINTABLE_BOOKLET_PAGE_COUNT} halaman"
-
-#: src/printable/component/printable-tier-card.component.tsx
-#: src/printable/screen/printable-easy-sudoku-page.screen.tsx
-#: src/printable/screen/printable-hard-sudoku-page.screen.tsx
-#: src/printable/screen/printable-hell-sudoku-page.screen.tsx
-#: src/printable/screen/printable-infinity-sudoku-page.screen.tsx
-#: src/printable/screen/printable-medium-sudoku-page.screen.tsx
-#: src/printable/screen/printable-newbie-sudoku-page.screen.tsx
-#: src/printable/screen/printable-nightmare-sudoku-page.screen.tsx
-msgid "{PRINTABLE_BOOKLET_SIZE} puzzles"
-msgstr "{PRINTABLE_BOOKLET_SIZE} sudoku"
-
-#: src/printable/screen/printable-easy-sudoku-page.screen.tsx
-#: src/printable/screen/printable-hard-sudoku-page.screen.tsx
-#: src/printable/screen/printable-hell-sudoku-page.screen.tsx
-#: src/printable/screen/printable-infinity-sudoku-page.screen.tsx
-#: src/printable/screen/printable-medium-sudoku-page.screen.tsx
-#: src/printable/screen/printable-nightmare-sudoku-page.screen.tsx
-msgid "{PRINTABLE_BOOKLET_SIZE} puzzles across {PRINTABLE_BOOKLET_PAGE_COUNT} pages, {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page, with the solved grids at the back."
-msgstr "{PRINTABLE_BOOKLET_SIZE} sudoku di {PRINTABLE_BOOKLET_PAGE_COUNT} halaman, {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} sudoku per halaman, dengan kunci jawaban di bagian belakang."
-
-#: src/printable/screen/printable-newbie-sudoku-page.screen.tsx
-msgid "{PRINTABLE_BOOKLET_SIZE} puzzles across {PRINTABLE_BOOKLET_PAGE_COUNT} pages, printed {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page with the solved grids at the back."
-msgstr "{PRINTABLE_BOOKLET_SIZE} sudoku di {PRINTABLE_BOOKLET_PAGE_COUNT} halaman, dicetak {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} per halaman dengan kunci jawaban di bagian belakang."
+#: src/printable/component/printable-book-builder.component.tsx
+msgid "{PRINTABLE_BOOKLET_SIZE, plural, one {# puzzle} other {# puzzles}}"
+msgstr "{PRINTABLE_BOOKLET_SIZE, plural, other {# sudoku}}"
 
 #: src/printable/screen/printable-easy-sudoku-page.screen.tsx
 #: src/printable/screen/printable-hard-sudoku-page.screen.tsx
@@ -133,20 +118,22 @@ msgstr "{PRINTABLE_BOOKLET_SIZE} sudoku di {PRINTABLE_BOOKLET_PAGE_COUNT} halama
 #: src/printable/screen/printable-medium-sudoku-page.screen.tsx
 #: src/printable/screen/printable-newbie-sudoku-page.screen.tsx
 #: src/printable/screen/printable-nightmare-sudoku-page.screen.tsx
-msgid "{PRINTABLE_BOOKLET_SIZE} puzzles, printed {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page, with a full solution key."
-msgstr "{PRINTABLE_BOOKLET_SIZE} sudoku, dicetak {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} per halaman, lengkap dengan kunci jawaban."
+msgid "{PRINTABLE_BOOKLET_SIZE} puzzles, printed 1, 2, 4 or 6 to a page, with a full solution key."
+msgstr "{PRINTABLE_BOOKLET_SIZE} sudoku, dicetak 1, 2, 4, atau 6 per halaman, dengan kunci jawaban lengkap."
+
+#: src/printable/screen/printable-easy-sudoku-page.screen.tsx
+#: src/printable/screen/printable-hard-sudoku-page.screen.tsx
+#: src/printable/screen/printable-hell-sudoku-page.screen.tsx
+#: src/printable/screen/printable-infinity-sudoku-page.screen.tsx
+#: src/printable/screen/printable-medium-sudoku-page.screen.tsx
+#: src/printable/screen/printable-newbie-sudoku-page.screen.tsx
+#: src/printable/screen/printable-nightmare-sudoku-page.screen.tsx
+msgid "{PRINTABLE_BOOKLET_SIZE} puzzles. Printed {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page, the book has {PRINTABLE_BOOKLET_PAGE_COUNT} pages, with the solved grids at the back."
+msgstr "{PRINTABLE_BOOKLET_SIZE} sudoku. Dengan {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} sudoku per halaman, buku ini berisi {PRINTABLE_BOOKLET_PAGE_COUNT} halaman, dengan kunci jawaban di bagian belakang."
 
 #: src/printable/screen/printable-infinity-sudoku-page.screen.tsx
-msgid "{PRINTABLE_BOOKLET_SIZE} record puzzles, printed {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page, with a full solution key."
-msgstr "{PRINTABLE_BOOKLET_SIZE} sudoku rekor, dicetak {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} per halaman, lengkap dengan kunci jawaban."
-
-#: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "{PRINTABLE_LARGE_PRINT_PAGE_COUNT} pages"
-msgstr "{PRINTABLE_LARGE_PRINT_PAGE_COUNT} halaman"
-
-#: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "{PRINTABLE_LARGE_PRINT_SIZE} puzzles"
-msgstr "{PRINTABLE_LARGE_PRINT_SIZE} sudoku"
+msgid "{PRINTABLE_BOOKLET_SIZE} record puzzles, printed 1, 2, 4 or 6 to a page, with a full solution key."
+msgstr "{PRINTABLE_BOOKLET_SIZE} sudoku rekor, dicetak 1, 2, 4, atau 6 per halaman, dengan kunci jawaban lengkap."
 
 #: src/lesson/screen/how-to-play-page.screen.tsx
 msgid "<0>Box rule.</0> Each of the nine 3×3 boxes must contain the digits 1 to 9 exactly once each."
@@ -285,8 +272,8 @@ msgid "A clue, or given, is a digit printed on the board before you start. A can
 msgstr "Angka awal adalah angka yang sudah tercetak di papan sebelum Anda mulai. Kandidat adalah angka yang masih Anda pertimbangkan untuk sebuah sel kosong, berdasarkan apa yang saat ini tidak mungkin menurut baris, kolom, dan kotaknya."
 
 #: src/printable/screen/printable-easy-sudoku-page.screen.tsx
-msgid "A cover page states the puzzle and page counts up front, then {PRINTABLE_BOOKLET_SIZE} puzzles print {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page so a single sheet holds {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} complete grids. The last pages hold every solved grid at the same layout, so checking an answer never means hunting through a different page format. The whole file is vector graphics and a standard PDF font, so it prints cleanly at any size a printer supports. Our published sample of {sampleSize} Easy boards measures SE {seRatingRange} — numbers the <0>sudoku difficulty rating guide</0> measures directly rather than assumes."
-msgstr "Halaman sampul menyebutkan jumlah sudoku dan halaman di awal, lalu {PRINTABLE_BOOKLET_SIZE} sudoku dicetak {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} per halaman sehingga satu lembar memuat {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} grid lengkap. Halaman terakhir memuat setiap grid yang sudah terselesaikan dengan tata letak yang sama, jadi memeriksa jawaban tidak berarti mencari-cari di format halaman yang berbeda. Seluruh berkas ini berupa grafik vektor dan font PDF standar, sehingga tercetak jernih di ukuran apa pun yang didukung printer. Sampel terpublikasi kami berisi {sampleSize} sudoku Mudah dengan SE {seRatingRange} — angka yang diukur langsung oleh <0>panduan peringkat kesulitan sudoku</0>, bukan sekadar diasumsikan."
+msgid "A cover page states the number of puzzles and how many share a page, then {PRINTABLE_BOOKLET_SIZE} puzzles print {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page by default, so a single sheet holds {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} complete grids. The last pages hold every solved grid with the number of its puzzle, so an answer is quick to find. The whole file is vector graphics and a standard PDF font, so it prints cleanly at any size a printer supports. Our published sample of {sampleSize} Easy boards measures SE {seRatingRange} — numbers the <0>sudoku difficulty rating guide</0> measures directly rather than assumes."
+msgstr "Halaman sampul mencantumkan jumlah seluruh sudoku dan jumlah sudoku per halaman, lalu {PRINTABLE_BOOKLET_SIZE} sudoku dicetak {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} per halaman secara default, sehingga satu lembar memuat {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} grid lengkap. Halaman-halaman terakhir memuat semua grid yang sudah diisi beserta nomor sudokunya, jadi jawaban cepat ditemukan. Seluruh berkas berupa grafik vektor dengan font PDF standar, sehingga tercetak bersih pada ukuran apa pun yang didukung printer. Dalam sampel yang kami terbitkan, {sampleSize} sudoku tingkat Mudah mendapat nilai SE {seRatingRange}. Angka dalam <0>panduan peringkat kesulitan sudoku</0> kami berasal dari pengukuran langsung, bukan perkiraan."
 
 #: src/difficulty/screen/medium-sudoku-page.screen.tsx
 msgid "A digit confined to two cells of one box that also share a row or column. It can then be erased from the rest of that row or column, since one of those two cells must hold it."
@@ -312,26 +299,6 @@ msgstr "Fish membentang di seluruh baris atau kolom sekaligus, yang lebih mudah 
 msgid "A forcing chain, on every board, layered on top of the chains, coloring, fish, wings and subsets the earlier tiers already require. X-Chain, XY-Chain, Simple Coloring and AIC will carry you far, but never all the way through; a <0>Nishio forcing chain</0> is the usual way to break the deadlock."
 msgstr "Rantai paksa di setiap sudoku, di atas rantai, pewarnaan, fish, wing, dan subset yang sudah dibutuhkan tingkat-tingkat sebelumnya. X-Chain, XY-Chain, Pewarnaan Sederhana, dan AIC akan membawa Anda jauh, tetapi tidak pernah sampai akhir; <0>rantai paksa Nishio</0> biasanya jalan untuk memecahkan kebuntuan."
 
-#: src/difficulty/screen/hard-sudoku-page.screen.tsx
-msgid "A Hard board from the same generator the app uses. Play it right here."
-msgstr "Sebuah sudoku Sulit dari generator yang sama dengan yang dipakai aplikasi. Mainkan langsung di sini."
-
-#: src/difficulty/screen/hell-sudoku-page.screen.tsx
-msgid "A Hell board from the same verified corpus the app uses. Play it right here."
-msgstr "Sebuah sudoku Neraka dari korpus terverifikasi yang sama dengan yang dipakai aplikasi. Mainkan langsung di sini."
-
-#: src/difficulty/screen/medium-sudoku-page.screen.tsx
-msgid "A Medium board from the same generator the app uses. Play it right here."
-msgstr "Sebuah sudoku Sedang dari generator yang sama dengan yang dipakai aplikasi. Mainkan langsung di sini."
-
-#: src/difficulty/screen/newbie-sudoku-page.screen.tsx
-msgid "A Newbie board from the same generator the app uses. Play it right here."
-msgstr "Sebuah sudoku Pemula dari generator yang sama dengan yang dipakai aplikasi. Mainkan langsung di sini."
-
-#: src/difficulty/screen/nightmare-sudoku-page.screen.tsx
-msgid "A Nightmare board from the same generator the app uses. Play it right here."
-msgstr "Sebuah sudoku Mimpi buruk dari generator yang sama dengan yang dipakai aplikasi. Mainkan langsung di sini."
-
 #: src/lesson/screen/how-to-play-page.screen.tsx
 msgid "A well-formed puzzle always has exactly one solution and never requires a guess."
 msgstr "Sudoku yang tersusun baik selalu memiliki tepat satu solusi dan tidak pernah membutuhkan tebakan."
@@ -339,6 +306,11 @@ msgstr "Sudoku yang tersusun baik selalu memiliki tepat satu solusi dan tidak pe
 #: src/lesson/component/how-to-play-faq.component.tsx
 msgid "A well-formed Sudoku never does. If a puzzle has more than one valid completion it is considered broken, because logic alone can no longer point to a single answer."
 msgstr "Sudoku yang tersusun baik tidak pernah begitu. Jika sebuah sudoku punya lebih dari satu penyelesaian yang valid, sudoku itu dianggap rusak, karena logika saja tidak lagi bisa menunjuk satu jawaban."
+
+#: src/printable/component/printable-book-builder.component.tsx
+#: src/printable/component/printable-download-card.component.tsx
+msgid "A4 or US Letter"
+msgstr "A4 atau US Letter"
 
 #: src/chrome/component/site-footer-nav.component.tsx
 msgid "About"
@@ -352,21 +324,9 @@ msgstr "Tambahkan plugin dulu"
 msgid "After that, look at a single blank cell and cross off every digit that already appears in its row, its column and its box. If only one digit survives, that is a <0>naked single</0>, and it can be placed immediately. If a cell still has several candidates left, check whether one of those candidates cannot go anywhere else in the same unit — that is a <1>hidden single</1>, and it is just as safe to place. Together these two patterns solve most of an easy puzzle without any deeper reasoning."
 msgstr "Setelah itu, perhatikan satu sel kosong dan coret setiap angka yang sudah muncul di baris, kolom, dan kotaknya. Jika hanya satu angka yang tersisa, itulah <0>tunggal telanjang</0>, dan bisa langsung ditempatkan. Jika sebuah sel masih punya beberapa kandidat, periksa apakah salah satu kandidat itu tidak bisa ditempatkan di tempat lain dalam unit yang sama — itulah <1>tunggal tersembunyi</1>, yang sama amannya untuk ditempatkan. Kedua pola ini bersama-sama menyelesaikan sebagian besar sudoku mudah tanpa penalaran yang lebih dalam."
 
-#: src/printable/screen/printable-easy-sudoku-page.screen.tsx
-msgid "Also the source tier for the large-print PDF, sampled at {PRINTABLE_LARGE_PRINT_SIZE} puzzles."
-msgstr "Juga merupakan tingkat sumber untuk PDF cetak besar, dengan sampel {PRINTABLE_LARGE_PRINT_SIZE} sudoku."
-
 #: src/difficulty/screen/hard-sudoku-page.screen.tsx
 msgid "An almost-fish: the rows or columns line up as an X-Wing or <0>swordfish</0> except for one or two extra candidates, the fin. The elimination still holds, but only in the cells that both the fish and the fin can see."
 msgstr "Fish yang hampir lengkap: baris atau kolomnya membentuk X-Wing atau <0>swordfish</0> kecuali untuk satu atau dua kandidat tambahan, yaitu fin. Eliminasinya tetap berlaku, tetapi hanya di sel yang terlihat oleh fish sekaligus fin."
-
-#: src/difficulty/screen/easy-sudoku-page.screen.tsx
-msgid "An Easy board from the same generator the app uses. Play it right here."
-msgstr "Sebuah sudoku Mudah dari generator yang sama dengan yang dipakai aplikasi. Mainkan langsung di sini."
-
-#: src/difficulty/screen/infinity-sudoku-page.screen.tsx
-msgid "An Infinity record puzzle from the same curated set the app uses, reshuffled. Play it right here."
-msgstr "Sebuah sudoku rekor Tak Terhingga dari kumpulan pilihan yang sama dengan yang dipakai aplikasi, dengan susunan yang diacak ulang. Mainkan langsung di sini."
 
 #: src/printable/screen/printable-medium-sudoku-page.screen.tsx
 msgid "An intersection or a pair only becomes visible once you can see every remaining candidate in a row, column or box at a glance, which is why paper genuinely helps here more than a screen does: write small digits in the corner of each blank cell, then scan a line for a digit trapped inside one box, or two cells sharing exactly two candidates between them. Neither pattern places a digit by itself — each one only removes candidates — so expect to mark a few eliminations before a fresh naked single actually appears. Working in pencil rather than pen means a wrong mark costs nothing to erase."
@@ -393,24 +353,24 @@ msgid "Arto Inkala’s Everest (2012), 21 givens, published at SE 11.9."
 msgstr "Everest karya Arto Inkala (2012), 21 angka awal, dipublikasikan dengan SE 11,9."
 
 #: src/printable/screen/printable-medium-sudoku-page.screen.tsx
-msgid "At {clueCount} clues out of 81 cells, this booklet is the first one worth solving with a pencil. Singles carry a Medium grid part of the way, but every puzzle in it provably stalls on them — that is the test each board had to fail to be printed here — until you spot a <0>pointing pair</0> or a <1>box-line reduction</1>, an intersection between a box and a line that only eliminates candidates, never places a digit outright. Nothing in the booklet needs a fish, a wing or a chain."
-msgstr "Dengan {clueCount} angka awal dari 81 sel, buklet ini adalah yang pertama yang layak dikerjakan dengan pensil. Teknik tunggal membawa grid Sedang sampai setengah jalan, tetapi setiap sudoku di dalamnya terbukti buntu di teknik itu — itulah ujian yang harus gagal dilewati setiap sudoku agar bisa dicetak di sini — sampai Anda menemukan <0>pasangan penunjuk</0> atau <1>reduksi kotak-baris</1>, irisan antara kotak dan garis yang hanya menghapus kandidat, tidak pernah langsung menempatkan angka. Tidak ada sudoku di buklet ini yang membutuhkan fish, wing, atau rantai."
+msgid "At {clueCount} clues out of 81 cells, this booklet is the first one worth solving with a pencil. Singles carry a Medium grid part of the way, but every puzzle in it provably stalls on them — that is the test each board had to fail to be printed here — until you spot a <0>pointing pair</0> or a <1>box-line reduction</1>, an intersection between a box and a line that only eliminates candidates, never places a digit outright. Some grids need a naked or hidden subset instead. Nothing in the booklet needs a fish, a wing or a chain."
+msgstr "Dengan {clueCount} angka awal dari 81 sel, buklet ini adalah yang pertama yang layak dikerjakan dengan pensil. Teknik tunggal membawa grid Sedang sampai setengah jalan, tetapi setiap sudoku di dalamnya terbukti buntu di teknik itu — itulah ujian yang harus gagal dilewati setiap sudoku agar bisa dicetak di sini — sampai Anda menemukan <0>pasangan penunjuk</0> atau <1>reduksi kotak-baris</1>, irisan antara kotak dan garis yang hanya menghapus kandidat, tidak pernah langsung menempatkan angka. Sebagian sudoku membutuhkan subset telanjang atau tersembunyi sebagai gantinya. Tidak ada sudoku di buklet ini yang membutuhkan fish, wing, atau rantai."
 
 #: src/printable/screen/printable-easy-sudoku-page.screen.tsx
 msgid "At least one <0>hidden single</0> per puzzle, on top of the full houses and naked singles Newbie already uses, and nothing harder."
 msgstr "Minimal satu <0>tunggal tersembunyi</0> per sudoku, di atas sel kosong terakhir dan tunggal telanjang yang sudah dipakai Pemula, dan tidak ada yang lebih sulit."
 
 #: src/printable/screen/printable-medium-sudoku-page.screen.tsx
-msgid "At least one <0>pointing pair</0>, <1>box-line reduction</1>, or a naked or hidden pair, on top of the singles the easier booklets already use. Nothing needs a fish, a wing or a chain."
-msgstr "Minimal satu <0>pasangan penunjuk</0>, <1>reduksi kotak-baris</1>, atau pasangan telanjang atau tersembunyi, di atas teknik tunggal yang sudah dipakai buklet yang lebih mudah. Tidak ada yang membutuhkan fish, wing, atau rantai."
+msgid "At least one <0>pointing pair</0> or triple, <1>box-line reduction</1>, or a naked or hidden pair, triple or quad, on top of the singles the easier booklets already use. Nothing needs a fish, a wing or a chain."
+msgstr "Minimal satu <0>pasangan penunjuk</0> atau tripel penunjuk, <1>reduksi kotak-baris</1>, atau pasangan, tripel, atau kuad telanjang atau tersembunyi, di atas teknik tunggal yang sudah dipakai buklet yang lebih mudah. Tidak ada yang membutuhkan fish, wing, atau rantai."
 
 #: src/printable/screen/printable-nightmare-sudoku-page.screen.tsx
 msgid "At least one chain or coloring technique — <0>swordfish</0>-level fish and <1>XY-Wing</1>-level wings are not enough on their own — on top of every fish and wing the Hard tier already needs."
 msgstr "Minimal satu teknik rantai atau pewarnaan — fish setingkat <0>swordfish</0> dan wing setingkat <1>XY-Wing</1> saja tidak cukup — di atas semua fish dan wing yang sudah dibutuhkan tingkat Sulit."
 
 #: src/printable/screen/printable-hard-sudoku-page.screen.tsx
-msgid "At least one fish (<0>X-Wing</0> and its larger and finned relatives) or one bivalue wing pattern, on top of every intersection and subset the easier booklets already need."
-msgstr "Minimal satu fish (<0>X-Wing</0> beserta kerabatnya yang lebih besar dan finned) atau satu pola wing bivalue, di atas semua irisan dan subset yang sudah dibutuhkan buklet yang lebih mudah."
+msgid "At least one fish (<0>X-Wing</0> and its larger and finned relatives) or one wing pattern, on top of every intersection and subset the easier booklets already need."
+msgstr "Minimal satu fish (<0>X-Wing</0> beserta kerabatnya yang lebih besar dan finned) atau satu pola wing, di atas semua irisan dan subset yang sudah dibutuhkan buklet yang lebih mudah."
 
 #: src/printable/screen/printable-sudoku-page.screen.tsx
 msgid "Blank sudoku grid"
@@ -444,21 +404,21 @@ msgstr "Bisakah buklet Pemula ini dicetak dengan ukuran besar?"
 msgid "Can I use them in a classroom?"
 msgstr "Bisakah dipakai di kelas?"
 
-#: src/difficulty/screen/nightmare-sudoku-page.screen.tsx
-msgid "Chain and coloring techniques: X-Chain, XY-Chain, simple coloring and AIC."
-msgstr "Teknik rantai dan pewarnaan: X-Chain, XY-Chain, pewarnaan sederhana, dan AIC."
-
 #: src/printable/screen/printable-nightmare-sudoku-page.screen.tsx
-msgid "Chains falling into place? The <0>printable Hell sudoku booklet</0> is the last tier, where every puzzle needs a forcing chain. Step back to <1>printable Hard sudoku</1> for fish and wings only, or play Nightmare on a screen at the <2>Nightmare sudoku lander</2>."
-msgstr "Rantai sudah mulai terasa? <0>Buklet sudoku Neraka cetak</0> adalah tingkat terakhir, tempat setiap sudoku membutuhkan rantai paksa. Mundurlah ke <1>sudoku sulit cetak</1> untuk fish dan wing saja, atau mainkan Mimpi buruk di layar pada <2>halaman sudoku mimpi buruk</2>."
+msgid "Chains falling into place? The <0>printable Hell sudoku booklet</0> is the next tier, where every puzzle needs a forcing chain. Step back to <1>printable Hard sudoku</1> for fish and wings only, or play Nightmare on a screen at the <2>Nightmare sudoku lander</2>."
+msgstr "Rantai sudah mulai terasa? <0>Buklet sudoku Neraka cetak</0> adalah tingkat berikutnya, tempat setiap sudoku membutuhkan rantai paksa. Mundurlah ke <1>sudoku sulit cetak</1> untuk fish dan wing saja, atau mainkan Mimpi buruk di layar pada <2>halaman sudoku mimpi buruk</2>."
 
 #: src/lesson/screen/how-to-play-page.screen.tsx
 msgid "Check every row, column and box for one that already has eight of its nine cells filled, and place the missing digit in the empty one."
 msgstr "Periksa setiap baris, kolom, dan kotak yang sembilan selnya sudah terisi delapan, lalu tempatkan angka yang hilang di sel kosongnya."
 
+#: src/printable/screen/printable-sudoku-page.screen.tsx
+msgid "Choose {PRINTABLE_LARGE_PRINT_PUZZLES_PER_PAGE} puzzles per page above, and every cell and digit prints bigger than in the book with {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} per page. The <0>large print sudoku page</0> has printing tips, and the <1>sudoku for seniors</1> guide shows how to make the digits bigger on a screen."
+msgstr "Pilih {PRINTABLE_LARGE_PRINT_PUZZLES_PER_PAGE} sudoku per halaman di atas, maka setiap sel dan angka tercetak lebih besar daripada di buku dengan {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} sudoku per halaman. <0>Halaman sudoku cetak besar</0> berisi tips mencetak, dan panduan <1>sudoku untuk lansia</1> menunjukkan cara memperbesar angka di layar."
+
 #: src/difficulty/screen/nightmare-sudoku-page.screen.tsx
-msgid "Cleared a few Nightmare boards? <0>Hell Sudoku</0> is the last tier, where every board needs a forcing chain. Step back to <1>Hard Sudoku</1> if fish and wings still feel unreliable. Prefer paper? Download the <2>printable Nightmare sudoku booklet</2>. Browse the <3>technique index</3>, the <4>how to play guide</4>, every tier on the <5>Sudoku difficulty levels</5> hub, or head <6>home</6>."
-msgstr "Sudah mencoba beberapa sudoku Mimpi buruk? <0>Sudoku Neraka</0> adalah tingkat terakhir, tempat setiap sudoku membutuhkan rantai paksa. Mundurlah ke <1>Sudoku Sulit</1> jika fish dan wing masih belum meyakinkan. Lebih suka kertas? Unduh <2>buklet sudoku Mimpi buruk cetak</2>. Telusuri <3>indeks teknik</3>, <4>panduan cara bermain</4>, setiap tingkat di hub <5>Tingkat kesulitan sudoku</5>, atau kembali ke <6>beranda</6>."
+msgid "Cleared a few Nightmare boards? <0>Hell Sudoku</0> is the next tier, where every board needs a forcing chain. Step back to <1>Hard Sudoku</1> if fish and wings still feel unreliable. Prefer paper? Download the <2>printable Nightmare sudoku booklet</2>. Browse the <3>technique index</3>, the <4>how to play guide</4>, every tier on the <5>Sudoku difficulty levels</5> hub, or head <6>home</6>."
+msgstr "Sudah mencoba beberapa sudoku Mimpi buruk? <0>Sudoku Neraka</0> adalah tingkat berikutnya, tempat setiap sudoku membutuhkan rantai paksa. Mundurlah ke <1>Sudoku Sulit</1> jika fish dan wing masih belum meyakinkan. Lebih suka kertas? Unduh <2>buklet sudoku Mimpi buruk cetak</2>. Telusuri <3>indeks teknik</3>, <4>panduan cara bermain</4>, setiap tingkat di hub <5>Tingkat kesulitan sudoku</5>, atau kembali ke <6>beranda</6>."
 
 #: src/difficulty/screen/sudoku-difficulties-page.screen.tsx
 msgid "Clue count is not the difficulty. It is only the input: fewer starting digits mean fewer immediate placements, which forces the solver — human or machine — to reach for a wider set of named techniques before the grid moves again. Suuudokuuu strips digits from a solved grid down to a per-tier target, verifies the result still has exactly one solution, and then does the part that actually defines the tier: it solves the candidate twice, once with the technique ladder of the tier below and once with its own, and keeps the board only if the first solve fails and the second succeeds. Boards that miss are discarded and a fresh one is generated. That is why each tier above is stated as a guarantee rather than a hope. The <0>full technique index</0> lists every pattern that ladder contains, in the order a solver tries them. Within a band two boards can still differ a lot — <1>clues versus difficulty</1> measures exactly how much."
@@ -556,17 +516,21 @@ msgstr "Unduh {title} (PDF)"
 msgid "Download on the App Store"
 msgstr "Unduh di App Store"
 
+#: src/printable/component/printable-book-builder.component.tsx
+msgid "Download the PDF"
+msgstr "Unduh PDF"
+
 #: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "Download the PDF and open it in any PDF reader, then print at 100% scale on US Letter paper. Every grid is drawn with vector lines and standard PDF fonts, so there is nothing to rasterize and no quality loss at any print size."
-msgstr "Unduh PDF dan buka di aplikasi pembaca PDF mana pun, lalu cetak dengan skala 100% di kertas US Letter. Setiap grid digambar dengan garis vektor dan font PDF standar, jadi tidak ada yang perlu dirasterisasi dan tidak ada penurunan kualitas di ukuran cetak apa pun."
+msgid "Download the PDF or open it, then print it on A4 or US Letter paper. Lines and digits are drawn as vectors, so they stay sharp at any size."
+msgstr "Unduh atau buka PDF-nya, lalu cetak di kertas A4 atau US Letter. Garis dan angka digambar sebagai vektor, sehingga tetap tajam pada ukuran apa pun."
 
 #: src/story/component/home-story.component.tsx
 msgid "Drag to spin"
 msgstr "Geser untuk memutar"
 
-#: src/difficulty/screen/infinity-sudoku-page.screen.tsx
-msgid "Each game reshuffles the grid, so a familiar record puzzle never looks the same twice."
-msgstr "Setiap permainan mengacak ulang grid, sehingga sudoku rekor yang sudah Anda kenal tidak pernah terlihat sama dua kali."
+#: src/printable/screen/printable-sudoku-page.screen.tsx
+msgid "Each level has its own page with the facts about its puzzles. Our <0>sudoku difficulty rating guide</0> shows how the levels are measured."
+msgstr "Setiap tingkat punya halaman sendiri berisi fakta tentang sudokunya. <0>Panduan peringkat kesulitan sudoku</0> kami menjelaskan cara tingkat-tingkat itu diukur."
 
 #: src/story/component/home-story.component.tsx
 msgid "Each row, column and box holds every digit exactly once. So the glowing {digit}s leave this box only one place for its own."
@@ -575,10 +539,6 @@ msgstr "Setiap baris, kolom, dan kotak memuat tiap angka tepat satu kali. Jadi a
 #: src/story/component/story-hint.component.tsx
 msgid "Each small {hintDigit} marks a cell where an {hintDigit} could still go. Two rows have only two of them, in the same columns."
 msgstr "Setiap angka {hintDigit} kecil menandai sel yang masih bisa diisi {hintDigit}. Dua baris masing-masing hanya punya dua, di kolom yang sama."
-
-#: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "Each tier links to a full page with a live puzzle preview and the honest difficulty facts from our <0>sudoku difficulty rating guide</0>. The PDF itself only ever needs a printer."
-msgstr "Setiap tingkat menaut ke halaman lengkap dengan pratinjau sudoku langsung dan fakta kesulitan yang jujur dari <0>panduan peringkat kesulitan sudoku</0> kami. PDF-nya sendiri hanya membutuhkan printer."
 
 #: src/difficulty/component/difficulty-navigation.component.tsx
 msgid "Easier difficulty"
@@ -590,10 +550,6 @@ msgstr "Kesulitan lebih mudah"
 #: src/story/component/story-levels.component.tsx
 msgid "Easy"
 msgstr "Mudah"
-
-#: src/difficulty/screen/easy-sudoku-page.screen.tsx
-msgid "Easy boards carry {clueCount} clues and are guaranteed to need at least one hidden single and nothing harder."
-msgstr "Sudoku Mudah memiliki {clueCount} angka awal dan dijamin membutuhkan minimal satu tunggal tersembunyi dan tidak lebih sulit dari itu."
 
 #: src/printable/screen/printable-easy-sudoku-page.screen.tsx
 msgid "Easy is the booklet people reach for when they want to finish a puzzle without stopping to think hard about it — on a train, over a coffee break, or as a wind-down before bed. Every deduction still reads off the board rather than off a candidate grid, so there is rarely a reason to write a candidate in the margin; the hidden single asks you to scan a whole unit rather than one cell, which is a change of habit and not of difficulty. That makes it a natural size for printing several at once and working through a small stack over a week, since no single puzzle demands the concentration a Medium or Hard grid does."
@@ -608,17 +564,12 @@ msgid "Easy sits at the bottom of the SE (Sudoku Explainer) scale alongside Newb
 msgstr "Mudah berada di dasar skala SE (Sudoku Explainer) bersama Pemula: sampel kami berisi {sampleSize} sudoku dengan SE {seRatingRange}. Kedua tingkat berbagi rentang yang sama karena SE memberi nilai 1,5 untuk tunggal tersembunyi, lebih rendah daripada 2,3 untuk tunggal telanjang — jadi teknik yang menentukan Mudah, menurut skala itu, lebih murah daripada yang menentukan Pemula. Yang benar-benar berubah adalah tempat Anda harus melihat: tunggal telanjang dibaca dari satu sel, tunggal tersembunyi dari seluruh unit. Cocok untuk pemain yang sudah menyelesaikan beberapa sudoku Pemula dan ingin sudoku yang jelas lebih lama diselesaikan."
 
 #: src/printable/screen/printable-easy-sudoku-page.screen.tsx
-msgid "Easy starts at {clueCount} clues, six below Newbie, and adds exactly one technique: every puzzle in this booklet needs at least one <0>hidden single</0>, and none of them needs anything harder. That single extra pattern is what makes this the booklet people print for a relaxed coffee-break solve rather than a teaching aid. It is also the source tier for our large-print PDF, sampled at {PRINTABLE_LARGE_PRINT_SIZE} puzzles for readers who want bigger cells."
-msgstr "Mudah dimulai dari {clueCount} angka awal, enam lebih sedikit daripada Pemula, dan menambahkan tepat satu teknik: setiap sudoku di buklet ini membutuhkan minimal satu <0>tunggal tersembunyi</0>, dan tidak ada yang membutuhkan yang lebih sulit. Satu pola tambahan itulah yang menjadikannya buklet yang dicetak untuk penyelesaian santai saat istirahat kopi, bukan alat bantu belajar. Ini juga tingkat sumber untuk PDF cetak besar kami, dengan sampel {PRINTABLE_LARGE_PRINT_SIZE} sudoku untuk pembaca yang menginginkan sel lebih besar."
+msgid "Easy starts at {clueCount} clues, six below Newbie, and adds exactly one technique: every puzzle in this booklet needs at least one <0>hidden single</0>, and none of them needs anything harder. That single extra pattern is what makes this the booklet people print for a relaxed coffee-break solve rather than a teaching aid."
+msgstr "Mudah dimulai dari {clueCount} angka awal, enam lebih sedikit daripada Pemula, dan menambahkan tepat satu teknik: setiap sudoku di buklet ini membutuhkan minimal satu <0>tunggal tersembunyi</0>, dan tidak ada yang membutuhkan teknik lebih sulit. Satu pola tambahan itulah yang membuat buklet ini dicetak orang untuk diselesaikan santai saat rehat kopi, bukan sebagai bahan ajar."
 
 #: src/difficulty/screen/easy-sudoku-page.screen.tsx
 msgid "Easy stays within singles-only logic, so it is still beginner-friendly. The only added skill over Newbie is spotting a digit that fits nowhere else in a unit."
 msgstr "Mudah tetap berada dalam logika teknik tunggal saja, jadi masih ramah pemula. Satu-satunya keterampilan tambahan dibanding Pemula adalah menemukan angka yang tidak muat di tempat lain dalam sebuah unit."
-
-#: src/printable/screen/printable-easy-sudoku-page.screen.tsx
-#: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "Easy Sudoku"
-msgstr "Sudoku Mudah"
 
 #: src/difficulty/screen/easy-sudoku-page.screen.tsx
 msgid "Easy Sudoku FAQ"
@@ -628,17 +579,9 @@ msgstr "FAQ Sudoku Mudah"
 msgid "Every board is checked for exactly one solution by two independent solving algorithms."
 msgstr "Setiap sudoku diperiksa memiliki tepat satu solusi oleh dua algoritma penyelesaian yang independen."
 
-#: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "Every booklet below is a free printable sudoku PDF built from the same puzzle sources the app plays — its generator and technique detectors, and for Hell and Infinity its bundled, verified corpora. Pick a difficulty for a {PRINTABLE_BOOKLET_SIZE}-puzzle booklet with solutions on the last pages, or grab the large-print set or a blank sudoku grid below. No sign-up, no ads, no watermark."
-msgstr "Setiap buklet di bawah ini adalah PDF sudoku cetak gratis yang dibuat dari sumber sudoku yang sama dengan yang dimainkan aplikasi — generator dan pendeteksi tekniknya, dan untuk Neraka dan Tak Terhingga, korpus bawaannya yang terverifikasi. Pilih tingkat kesulitan untuk mendapatkan buklet berisi {PRINTABLE_BOOKLET_SIZE} sudoku dengan kunci jawaban di halaman terakhir, atau ambil set cetak besar atau grid sudoku kosong di bawah. Tanpa pendaftaran, tanpa iklan, tanpa tanda air."
-
 #: src/difficulty/screen/sudoku-difficulties-page.screen.tsx
 msgid "Every candidate board is solved twice: once with the tier below’s technique ladder, which must fail, and once with its own ladder, which must succeed. Boards that miss either test are discarded and regenerated."
 msgstr "Setiap sudoku kandidat diselesaikan dua kali: sekali dengan tangga teknik tingkat di bawahnya, yang harus gagal, dan sekali dengan tangganya sendiri, yang harus berhasil. Sudoku yang gagal di salah satu ujian dibuang dan dibuat ulang."
-
-#: src/difficulty/screen/hell-sudoku-page.screen.tsx
-msgid "Every Hell board needs a forcing chain: none can be solved with the techniques Nightmare allows, up to AIC."
-msgstr "Setiap sudoku Neraka membutuhkan rantai paksa: tidak ada yang bisa diselesaikan dengan teknik yang diizinkan Mimpi buruk, sampai AIC."
 
 #: src/lesson/screen/how-to-play-page.screen.tsx
 msgid "Every level is free to play, with no ads and no sign-up. <0>Play a puzzle now</0> at any of the seven levels, or read the full breakdown of clue counts and required techniques on the <1>Sudoku difficulty levels</1> hub. Learning on paper? Start with the <2>printable Newbie sudoku PDF</2>."
@@ -657,8 +600,8 @@ msgid "Every other {hintDigit} in those columns can go."
 msgstr "Semua angka {hintDigit} lain di kolom itu bisa dicoret."
 
 #: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "Every PDF is set to US Letter and drawn with vector lines and text, so it prints crisply at any size. Open the file, print at 100% scale (not “fit to page”, which can distort the grid on some printers), and print single-sided if you want to keep the solutions on separate sheets from the puzzles."
-msgstr "Setiap PDF diatur ke US Letter dan digambar dengan garis dan teks vektor, jadi tercetak tajam di ukuran apa pun. Buka berkasnya, cetak dengan skala 100% (bukan “fit to page”, yang bisa mendistorsi grid di beberapa printer), dan cetak satu sisi jika Anda ingin kunci jawaban berada di lembar terpisah dari sudokunya."
+msgid "Every page fits both A4 and US Letter paper. Print one-sided if you want to keep the solutions on separate sheets from the puzzles."
+msgstr "Setiap halaman pas di kertas A4 maupun US Letter. Cetak satu sisi jika ingin kunci jawaban berada di lembar terpisah dari sudokunya."
 
 #: src/printable/screen/printable-hell-sudoku-page.screen.tsx
 msgid "Every puzzle in this booklet comes from a bundled corpus that Suuudokuuu checks with two independent solving algorithms — a Dancing Links exact-cover solver and a typed-array bitmask solver — before it ships, so each grid is confirmed to have exactly one solution. The corpus draws from the tdoku project’s 17-clue catalog and the magictour top1465 hard-puzzle list, and each puzzle is also solved logically and rated on the SE scale as the corpus is packed. Only boards whose hardest step is a forcing chain survive; anything that falls to a chain, coloring or AIC is dropped, because neither the clue count nor the source list alone would be enough to promise a Hell puzzle. Every survivor still solves on our technique ladder without guessing, so every puzzle here is guaranteed solvable by logic before you ever pick up a pencil."
@@ -673,8 +616,12 @@ msgid "Every puzzle needs a forcing chain, drawn from a bundled and independentl
 msgstr "Setiap sudoku membutuhkan rantai paksa, diambil dari korpus bawaan yang terverifikasi secara independen dengan {HELL_CORPUS_MINIMUM_GIVEN_COUNT} sampai {HELL_CORPUS_MAXIMUM_GIVEN_COUNT} angka awal."
 
 #: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "Every puzzle needs a forcing chain, drawn from our bundled, verified Hell corpus. See the <0>Hell sudoku lander</0> to play it digitally."
-msgstr "Setiap sudoku membutuhkan rantai paksa, diambil dari korpus Neraka kami yang bawaan dan terverifikasi. Lihat <0>halaman sudoku neraka</0> untuk memainkannya secara digital."
+msgid "Every puzzle needs a forcing chain, drawn from our bundled, verified Hell corpus."
+msgstr "Setiap sudoku berasal dari koleksi Neraka yang sudah kami verifikasi dan sertakan dalam aplikasi. Semuanya memerlukan teknik rantai paksa."
+
+#: src/difficulty/screen/hell-sudoku-page.screen.tsx
+msgid "Every puzzle needs a forcing chain. You can still solve it without guessing."
+msgstr "Setiap sudoku membutuhkan rantai paksa, tetapi Anda tidak perlu menebak."
 
 #: src/story/component/home-story.component.tsx
 msgid "Every slice of this cube is a solved sudoku. Every puzzle has exactly one solution."
@@ -707,10 +654,6 @@ msgstr "Isi setiap sel kosong dengan angka 1 sampai 9 sehingga tidak ada angka y
 #: src/difficulty/screen/hell-sudoku-page.screen.tsx
 msgid "Finished a Hell board and want more? <0>Infinity Sudoku</0> serves the record puzzles — Everest, Platinum Blonde, AI Escargot — that sit past even our forcing chains. Not ready for chains yet? Step back to <1>Nightmare Sudoku</1>, which asks for the same reasoning with more of the grid already filled in. Prefer paper? Download the <2>printable Hell sudoku PDF</2>. Browse the <3>technique index</3>, especially X-Chain, XY-Chain, Simple Coloring and AIC, the <4>how to play guide</4>, the <5>17-clue sudoku guide</5>, every tier on the <6>Sudoku difficulty levels</6> hub, or head <7>home</7>."
 msgstr "Sudah menyelesaikan sudoku Neraka dan ingin lagi? <0>Sudoku Tak Terhingga</0> menyajikan sudoku rekor — Everest, Platinum Blonde, AI Escargot — yang berada di luar jangkauan rantai paksa kami. Belum siap dengan rantai? Mundurlah ke <1>Sudoku Mimpi Buruk</1>, yang meminta penalaran yang sama dengan lebih banyak bagian grid yang sudah terisi. Lebih suka kertas? Unduh <2>PDF sudoku Neraka cetak</2>. Telusuri <3>indeks teknik</3>, terutama X-Chain, XY-Chain, Pewarnaan Sederhana, dan AIC, <4>panduan cara bermain</4>, <5>panduan sudoku 17 angka awal</5>, setiap tingkat di hub <6>Tingkat kesulitan sudoku</6>, atau kembali ke <7>beranda</7>."
-
-#: src/difficulty/screen/hard-sudoku-page.screen.tsx
-msgid "Fish patterns: X-Wing, swordfish, jellyfish and their finned and sashimi variants. Wing patterns: XY-Wing, XYZ-Wing and W-Wing."
-msgstr "Pola fish: X-Wing, swordfish, jellyfish, dan varian finned serta sashimi-nya. Pola wing: XY-Wing, XYZ-Wing, dan W-Wing."
 
 #: src/chrome/component/site-footer-nav.component.tsx
 msgid "Footer"
@@ -752,10 +695,6 @@ msgstr "Pertanyaan yang sering diajukan"
 msgid "Full House and Naked Single are the first two strategies Suuudokuuu’s solving engine tries on every board at every difficulty, because they are the cheapest deductions to verify. What sets Newbie apart is that the tier is defined as the boards that never need anything else. Strip more digits and a solver eventually stalls without hidden singles, intersections or subsets, and the generator throws those boards back rather than labelling them Newbie. If you can read a row and name the one digit missing from it, you already have every skill a Newbie puzzle asks for."
 msgstr "Sel Kosong Terakhir dan Tunggal Telanjang adalah dua strategi pertama yang dicoba mesin penyelesaian Suuudokuuu di setiap sudoku pada setiap tingkat kesulitan, karena keduanya adalah deduksi yang paling murah diverifikasi. Yang membuat Pemula berbeda adalah tingkat ini didefinisikan sebagai sudoku yang tidak pernah membutuhkan hal lain. Hapus lebih banyak angka dan solver pada akhirnya akan buntu tanpa tunggal tersembunyi, irisan, atau subset, dan generator membuang sudoku semacam itu alih-alih memberinya label Pemula. Jika Anda bisa membaca satu baris dan menyebut satu angka yang hilang darinya, Anda sudah punya semua keterampilan yang diminta sudoku Pemula."
 
-#: src/difficulty/screen/easy-sudoku-page.screen.tsx
-msgid "Full houses and naked singles still clear most of the grid; the hidden single is the one addition over Newbie."
-msgstr "Sel kosong terakhir dan tunggal telanjang masih menyelesaikan sebagian besar grid; tunggal tersembunyi adalah satu-satunya tambahan dibanding Pemula."
-
 #: src/difficulty/screen/medium-sudoku-page.screen.tsx
 msgid "Full houses and singles as a baseline, plus pointing pairs, pointing triples, box line reduction and the naked or hidden subsets up to quads whenever singles run dry. At least one of those is always required, and nothing harder ever is."
 msgstr "Sel kosong terakhir dan teknik tunggal sebagai dasar, ditambah pasangan penunjuk, tripel penunjuk, reduksi kotak-baris, dan subset telanjang atau tersembunyi sampai kuad setiap kali teknik tunggal habis. Minimal satu dari semua itu selalu diperlukan, dan tidak pernah ada yang lebih sulit."
@@ -783,22 +722,13 @@ msgstr "Cocok untuk penyelesaian santai"
 msgid "Hard"
 msgstr "Sulit"
 
-#: src/difficulty/screen/hard-sudoku-page.screen.tsx
-msgid "Hard boards carry {clueCount} clues and are guaranteed to need at least one fish or wing pattern beyond every subset."
-msgstr "Sudoku Sulit memiliki {clueCount} angka awal dan dijamin membutuhkan minimal satu pola fish atau wing di atas semua subset."
-
 #: src/printable/screen/printable-hard-sudoku-page.screen.tsx
-msgid "Hard drops to {clueCount} clues, and this is the first printable booklet on the site where subsets alone will not carry you to the end. Every puzzle in it was tested against a solver that already knows every intersection and every subset, and kept only because that solver stalled. What finishes them is a fish or a wing: the <0>X-Wing</0> and its larger and finned relatives, or one of the bivalue wing patterns."
-msgstr "Sulit turun ke {clueCount} angka awal, dan ini adalah buklet cetak pertama di situs ini yang tidak bisa diselesaikan sampai akhir hanya dengan subset. Setiap sudoku di dalamnya diuji dengan solver yang sudah menguasai setiap irisan dan setiap subset, dan hanya disimpan karena solver itu buntu. Yang menyelesaikannya adalah fish atau wing: <0>X-Wing</0> beserta kerabatnya yang lebih besar dan finned, atau salah satu pola wing bivalue."
+msgid "Hard drops to {clueCount} clues, and this is the first printable booklet on the site where subsets alone will not carry you to the end. Every puzzle in it was tested against a solver that already knows every intersection and every subset, and kept only because that solver stalled. What finishes them is a fish or a wing: the <0>X-Wing</0> and its larger and finned relatives, or one of the wing patterns."
+msgstr "Sulit turun ke {clueCount} angka awal, dan ini adalah buklet cetak pertama di situs ini yang tidak bisa diselesaikan sampai akhir hanya dengan subset. Setiap sudoku di dalamnya diuji dengan solver yang sudah menguasai setiap irisan dan setiap subset, dan hanya disimpan karena solver itu buntu. Yang menyelesaikannya adalah fish atau wing: <0>X-Wing</0> beserta kerabatnya yang lebih besar dan finned, atau salah satu pola wing."
 
 #: src/difficulty/screen/hard-sudoku-page.screen.tsx
 msgid "Hard is capped at the W-Wing — a board that resists every fish and wing is graded Nightmare instead."
 msgstr "Sulit dibatasi sampai W-Wing — sudoku yang bertahan melawan semua fish dan wing dinilai Mimpi buruk."
-
-#: src/printable/screen/printable-hard-sudoku-page.screen.tsx
-#: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "Hard Sudoku"
-msgstr "Sudoku Sulit"
 
 #: src/difficulty/screen/hard-sudoku-page.screen.tsx
 msgid "Hard Sudoku FAQ"
@@ -816,7 +746,6 @@ msgstr "Kesulitan lebih tinggi"
 msgid "Harder than anything else in the app, by a wide margin. Our sample of {sampleSize} <0>Hell</0> boards measures SE {hellSeRatingRange}; Infinity starts at {lowestRatingLabel}. The Infinity ratings are not our own measurements. Suuudokuuu’s rater prices the SE ladder only as far as forcing chains and nets and reports {SE_RATING_CEILING} with a ceiling flag above that, so for these puzzles we quote the figures independent raters publish, as the <1>difficulty rating guide</1> explains."
 msgstr "Lebih sulit daripada apa pun di aplikasi, dengan selisih yang jauh. Sampel kami berisi {sampleSize} sudoku <0>Neraka</0> dengan SE {hellSeRatingRange}; Tak Terhingga dimulai dari {lowestRatingLabel}. Peringkat Tak Terhingga bukan hasil pengukuran kami. Penilai Suuudokuuu hanya menilai tangga SE sampai rantai paksa dan jaring paksa, dan melaporkan {SE_RATING_CEILING} dengan tanda batas atas di atas itu, jadi untuk sudoku ini kami mengutip angka yang dipublikasikan penilai independen, seperti yang dijelaskan <1>panduan peringkat kesulitan</1>."
 
-#: src/difficulty/screen/hell-sudoku-page.screen.tsx
 #: src/printable/screen/printable-hell-sudoku-page.screen.tsx
 msgid "Hardness here comes from the technique each board requires, not from the clue count."
 msgstr "Tingkat kesulitan di sini berasal dari teknik yang dibutuhkan setiap sudoku, bukan dari jumlah angka awal."
@@ -831,11 +760,6 @@ msgstr "Neraka"
 #: src/difficulty/screen/hell-sudoku-page.screen.tsx
 msgid "Hell is Suuudokuuu’s hardest technique-graded tier — what most competitors call evil or extreme. A Hell board is defined by the reasoning it demands, not by how few clues it starts with: no Hell board can be finished with any technique Nightmare allows, so every one needs a forcing chain. Unlike the generated tiers, Hell is drawn from a bundled corpus of published hard puzzles, verified by two independent solvers before it ships, and every board still solves on our technique ladder without guessing. Expect to use every chain and coloring pattern first — <0>X-Chain</0>, <1>XY-Chain</1>, <2>simple coloring</2> and <3>AIC</3> — before a forcing chain breaks the deadlock."
 msgstr "Neraka adalah tingkat berbasis teknik tersulit di Suuudokuuu — yang oleh kebanyakan pesaing disebut evil atau extreme. Sudoku Neraka ditentukan oleh penalaran yang dituntutnya, bukan oleh seberapa sedikit angka awalnya: tidak ada sudoku Neraka yang bisa diselesaikan dengan teknik apa pun yang diizinkan Mimpi buruk, jadi setiap sudoku membutuhkan rantai paksa. Berbeda dengan tingkat yang dibuat otomatis, Neraka diambil dari korpus bawaan berisi sudoku sulit yang pernah dipublikasikan, diverifikasi oleh dua solver independen sebelum dirilis, dan setiap sudoku tetap bisa diselesaikan pada tangga teknik kami tanpa menebak. Bersiaplah memakai setiap pola rantai dan pewarnaan lebih dulu — <0>X-Chain</0>, <1>XY-Chain</1>, <2>pewarnaan sederhana</2>, dan <3>AIC</3> — sebelum rantai paksa memecahkan kebuntuan."
-
-#: src/printable/screen/printable-hell-sudoku-page.screen.tsx
-#: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "Hell Sudoku"
-msgstr "Sudoku Neraka"
 
 #: src/difficulty/screen/hell-sudoku-page.screen.tsx
 msgid "Hell Sudoku FAQ"
@@ -985,6 +909,10 @@ msgstr "Cara mencetak sudoku ini"
 msgid "How to start solving a Sudoku puzzle"
 msgstr "Cara mulai menyelesaikan sudoku"
 
+#: src/technique/component/technique-summary.component.tsx
+msgid "In short"
+msgstr "Ringkasan singkat"
+
 #: src/difficulty/screen/infinity-sudoku-page.screen.tsx
 msgid "Includes Everest (SE 11.9), Platinum Blonde (SE 10.9) and <0>AI Escargot</0> (SE 10.6)."
 msgstr "Termasuk Everest (SE 11,9), Platinum Blonde (SE 10,9), dan <0>AI Escargot</0> (SE 10,6)."
@@ -1008,11 +936,6 @@ msgstr "Tak Terhingga adalah tingkat Suuudokuuu di atas Neraka: kumpulan pilihan
 msgid "Infinity puzzles carry {INFINITY_MINIMUM_GIVEN_COUNT} to {INFINITY_MAXIMUM_GIVEN_COUNT} clues and are checked for a single solution by two independent solving algorithms."
 msgstr "Sudoku Tak Terhingga memiliki {INFINITY_MINIMUM_GIVEN_COUNT} sampai {INFINITY_MAXIMUM_GIVEN_COUNT} angka awal dan diperiksa memiliki solusi tunggal oleh dua algoritma penyelesaian independen."
 
-#: src/printable/screen/printable-infinity-sudoku-page.screen.tsx
-#: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "Infinity Sudoku"
-msgstr "Sudoku Tak Terhingga"
-
 #: src/difficulty/screen/infinity-sudoku-page.screen.tsx
 msgid "Infinity Sudoku FAQ"
 msgstr "FAQ Sudoku Tak Terhingga"
@@ -1020,10 +943,6 @@ msgstr "FAQ Sudoku Tak Terhingga"
 #: src/printable/screen/printable-medium-sudoku-page.screen.tsx
 msgid "Intersections and pairs are found by marking every remaining candidate in a unit, so the layout leaves space in each cell specifically for those pencil marks."
 msgstr "Irisan dan pasangan ditemukan dengan menandai setiap kandidat yang tersisa dalam sebuah unit, jadi tata letaknya menyisakan ruang di setiap sel khusus untuk catatan pensil itu."
-
-#: src/difficulty/screen/medium-sudoku-page.screen.tsx
-msgid "Intersections: pointing pair, pointing triple, box line reduction. Subsets: naked pair, hidden pair."
-msgstr "Irisan: pasangan penunjuk, tripel penunjuk, reduksi kotak-baris. Subset: pasangan telanjang, pasangan tersembunyi."
 
 #: src/home/screen/home-page.screen.tsx
 msgid "Is {SITE_NAME} free?"
@@ -1102,12 +1021,12 @@ msgid "Large print sudoku"
 msgstr "Sudoku cetak besar"
 
 #: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "Large Print Sudoku"
-msgstr "Sudoku Cetak Besar"
-
-#: src/printable/screen/printable-sudoku-page.screen.tsx
 msgid "Large print sudoku, printable"
 msgstr "Sudoku cetak besar, siap cetak"
+
+#: src/printable/component/printable-book-builder.component.tsx
+msgid "Large print: 1 or 2 per page"
+msgstr "Cetak besar: 1 atau 2 per halaman"
 
 #: src/chrome/component/site-header.component.tsx
 msgid "Large text size"
@@ -1133,6 +1052,10 @@ msgstr "Pelajari teknik berdasarkan urutan kesulitan, bukan dengan menghafal sem
 msgid "Learn to solve"
 msgstr "Belajar menyelesaikan"
 
+#: src/printable/component/printable-book-builder.component.tsx
+msgid "Level"
+msgstr "Tingkat"
+
 #: src/difficulty/component/playable-puzzle-board.component.tsx
 msgid "Loading the board…"
 msgstr "Memuat papan…"
@@ -1140,6 +1063,10 @@ msgstr "Memuat papan…"
 #: src/lesson/screen/how-to-play-page.screen.tsx
 msgid "Look for hidden singles"
 msgstr "Cari tunggal tersembunyi"
+
+#: src/printable/screen/printable-sudoku-page.screen.tsx
+msgid "Make a free sudoku book as a PDF: {PRINTABLE_BOOKLET_SIZE} puzzles with the solutions at the back. Choose a level and how many puzzles go on a page, then download the book or open it to print. No sign-up, no ads, no watermark."
+msgstr "Buat buku sudoku gratis dalam PDF: {PRINTABLE_BOOKLET_SIZE} sudoku dengan kunci jawaban di bagian belakang. Pilih tingkat dan jumlah sudoku per halaman, lalu unduh bukunya atau buka untuk dicetak. Tanpa perlu mendaftar, tanpa iklan, tanpa tanda air."
 
 #: src/difficulty/screen/medium-sudoku-page.screen.tsx
 #: src/printable/screen/printable-medium-sudoku-page.screen.tsx
@@ -1149,21 +1076,20 @@ msgid "Medium"
 msgstr "Sedang"
 
 #: src/difficulty/screen/medium-sudoku-page.screen.tsx
-msgid "Medium boards carry {clueCount} clues and are guaranteed to stall on singles and yield to an intersection or a subset."
-msgstr "Sudoku Sedang memiliki {clueCount} angka awal dan dijamin buntu di teknik tunggal serta baru terpecahkan dengan irisan atau subset."
-
-#: src/difficulty/screen/medium-sudoku-page.screen.tsx
 msgid "Medium is where Suuudokuuu starts asking for pencil marks. A Medium board carries {clueCount} clues out of 81 cells, and singles alone provably never finish it: every board in the tier has been checked against a singles-only solver and rejected if that solver got through. Once full houses and singles run out, the puzzle stalls until you spot an intersection — a digit confined to where a box and a line overlap — or a pair locked together. <0>Pointing pairs</0>, <1>pointing triples</1> and <2>box line reduction</2> cover the intersections; <3>naked pairs</3> and <4>hidden pairs</4> cover the smallest subset pattern."
 msgstr "Sedang adalah tingkat pertama tempat Suuudokuuu mulai meminta catatan pensil. Sudoku Sedang memiliki {clueCount} angka awal dari 81 sel, dan teknik tunggal saja terbukti tidak pernah menyelesaikannya: setiap sudoku di tingkat ini diperiksa dengan solver yang hanya memakai teknik tunggal dan ditolak jika solver itu berhasil menyelesaikannya. Setelah sel kosong terakhir dan teknik tunggal habis, sudoku akan buntu sampai Anda menemukan irisan — angka yang terbatas pada tempat kotak dan garis bertumpang tindih — atau pasangan yang saling terkunci. <0>Pasangan penunjuk</0>, <1>tripel penunjuk</1>, dan <2>reduksi kotak-baris</2> mencakup irisan; <3>pasangan telanjang</3> dan <4>pasangan tersembunyi</4> mencakup pola subset terkecil."
-
-#: src/printable/screen/printable-medium-sudoku-page.screen.tsx
-#: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "Medium Sudoku"
-msgstr "Sudoku Sedang"
 
 #: src/difficulty/screen/medium-sudoku-page.screen.tsx
 msgid "Medium Sudoku FAQ"
 msgstr "FAQ Sudoku Sedang"
+
+#: src/chrome/component/site-header.component.tsx
+msgid "Menu"
+msgstr "Menu"
+
+#: src/printable/component/printable-book-builder.component.tsx
+msgid "Mixed, {firstLevel} to {lastLevel}"
+msgstr "Campuran, {firstLevel} sampai {lastLevel}"
 
 #: src/difficulty/screen/sudoku-difficulties-page.screen.tsx
 msgid "New solvers should start at Newbie and move up one tier at a time; each step adds exactly one new technique over the tier before it, all the way up to Hard. See the <0>how to play guide</0> first if the three core rules are still unfamiliar."
@@ -1185,21 +1111,12 @@ msgid "Newbie"
 msgstr "Pemula"
 
 #: src/difficulty/screen/newbie-sudoku-page.screen.tsx
-msgid "Newbie boards carry {clueCount} clues and are guaranteed to finish with full houses and naked singles alone."
-msgstr "Sudoku Pemula memiliki {clueCount} angka awal dan dijamin selesai hanya dengan sel kosong terakhir dan tunggal telanjang."
-
-#: src/difficulty/screen/newbie-sudoku-page.screen.tsx
 msgid "Newbie is Suuudokuuu’s beginner tier, the gentlest possible introduction to the grid. A Newbie board starts with {clueCount} of the 81 cells already filled. Every remaining cell can be found with the two simplest deductions in the game: a <0>full house</0>, where a unit is down to its last empty cell, and a <1>naked single</1>, where a cell’s row, column and box between them already account for eight of the nine digits. That is not a description of a typical Newbie board — it is the rule the generator enforces: a candidate board is only accepted as Newbie once a solver restricted to full houses and naked singles has finished it. No pencil marks, no elimination logic and no guessing are ever required."
 msgstr "Pemula adalah tingkat pemula Suuudokuuu, pengenalan paling lembut ke grid. Sudoku Pemula dimulai dengan {clueCount} dari 81 sel sudah terisi. Setiap sel yang tersisa bisa ditemukan dengan dua deduksi paling sederhana dalam game: <0>sel kosong terakhir</0>, ketika sebuah unit tinggal menyisakan satu sel kosong, dan <1>tunggal telanjang</1>, ketika baris, kolom, dan kotak sebuah sel sudah mencakup delapan dari sembilan angka. Ini bukan gambaran sudoku Pemula yang umum — ini aturan yang ditegakkan generator: sudoku kandidat hanya diterima sebagai Pemula setelah solver yang dibatasi pada sel kosong terakhir dan tunggal telanjang berhasil menyelesaikannya. Tidak pernah dibutuhkan catatan pensil, logika eliminasi, ataupun tebakan."
 
 #: src/difficulty/screen/newbie-sudoku-page.screen.tsx
 msgid "Newbie is the easiest of Suuudokuuu’s seven tiers, followed by Easy, Medium, Hard, Nightmare, Hell and Infinity in increasing order of difficulty."
 msgstr "Pemula adalah yang termudah dari tujuh tingkat Suuudokuuu, diikuti Mudah, Sedang, Sulit, Mimpi buruk, Neraka, dan Tak Terhingga dengan kesulitan yang meningkat."
-
-#: src/printable/screen/printable-newbie-sudoku-page.screen.tsx
-#: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "Newbie Sudoku"
-msgstr "Sudoku Pemula"
 
 #: src/difficulty/screen/newbie-sudoku-page.screen.tsx
 msgid "Newbie Sudoku FAQ"
@@ -1212,10 +1129,6 @@ msgstr "FAQ Sudoku Pemula"
 msgid "Nightmare"
 msgstr "Mimpi buruk"
 
-#: src/difficulty/screen/nightmare-sudoku-page.screen.tsx
-msgid "Nightmare boards carry {clueCount} clues and are guaranteed to need at least one chain or coloring technique beyond every fish and wing."
-msgstr "Sudoku Mimpi buruk memiliki {clueCount} angka awal dan dijamin membutuhkan minimal satu teknik rantai atau pewarnaan di atas semua fish dan wing."
-
 #: src/printable/screen/printable-nightmare-sudoku-page.screen.tsx
 msgid "Nightmare holds just {clueCount} clues, and it is the booklet where the printed page genuinely earns its keep. Every puzzle in it was tested against a solver that already knows every fish and wing — including the <0>swordfish</0> and the <1>XY-Wing</1> — and kept only because that solver stalled. What finishes them is chain reasoning, and a chain is far easier to build on paper, where you can pencil the links in and follow them, than on a cramped screen. Our sample of {sampleSize} boards measures the tier at SE {seRatingRange}."
 msgstr "Mimpi buruk hanya menyisakan {clueCount} angka awal, dan inilah buklet yang membuat halaman cetak benar-benar berguna. Setiap sudoku di dalamnya diuji dengan solver yang sudah menguasai setiap fish dan wing — termasuk <0>swordfish</0> dan <1>XY-Wing</1> — dan hanya disimpan karena solver itu buntu. Yang menyelesaikannya adalah penalaran rantai, dan rantai jauh lebih mudah dibangun di kertas, tempat Anda bisa menuliskan tautannya dengan pensil dan mengikutinya, daripada di layar yang sempit. Sampel kami berisi {sampleSize} sudoku dengan tingkat SE {seRatingRange}."
@@ -1227,11 +1140,6 @@ msgstr "Mimpi buruk dibatasi sampai AIC — sudoku yang bertahan melawannya bera
 #: src/difficulty/screen/nightmare-sudoku-page.screen.tsx
 msgid "Nightmare is Suuudokuuu’s expert tier — what most other apps would call very hard or expert. A Nightmare board carries just {clueCount} clues out of 81 cells, and it is the tier where bounded patterns stop being enough: every board here has been checked against a solver that already knows every fish and every wing up to the <0>W-Wing</0>, and is only labelled Nightmare because that solver stalled. Finishing one needs chain reasoning — <1>X-Chain</1>, <2>XY-Chain</2>, <3>simple coloring</3> and <4>AIC</4>, the alternating inference chain that generalises the other three."
 msgstr "Mimpi buruk adalah tingkat ahli Suuudokuuu — yang di aplikasi lain disebut very hard atau expert. Sudoku Mimpi buruk hanya memiliki {clueCount} angka awal dari 81 sel, dan inilah tingkat ketika pola terbatas tidak lagi cukup: setiap sudoku di sini sudah diperiksa dengan solver yang menguasai setiap fish dan setiap wing sampai <0>W-Wing</0>, dan hanya diberi label Mimpi buruk karena solver itu buntu. Menyelesaikannya membutuhkan penalaran rantai — <1>X-Chain</1>, <2>XY-Chain</2>, <3>pewarnaan sederhana</3>, dan <4>AIC</4>, rantai inferensi berselang-seling yang menggeneralisasi ketiga teknik lainnya."
-
-#: src/printable/screen/printable-nightmare-sudoku-page.screen.tsx
-#: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "Nightmare Sudoku"
-msgstr "Sudoku Mimpi buruk"
 
 #: src/difficulty/screen/nightmare-sudoku-page.screen.tsx
 msgid "Nightmare Sudoku FAQ"
@@ -1249,17 +1157,13 @@ msgstr "Sembilan angka. Satu aturan."
 msgid "No ads. No account. No tracking."
 msgstr "Tanpa iklan. Tanpa akun. Tanpa pelacakan."
 
-#: src/difficulty/screen/newbie-sudoku-page.screen.tsx
-msgid "No pencil marks, no elimination logic and no guessing are ever required."
-msgstr "Tidak pernah dibutuhkan catatan pensil, logika eliminasi, ataupun tebakan."
-
 #: src/printable/screen/printable-newbie-sudoku-page.screen.tsx
 msgid "No pencil marks, no elimination logic and no guessing required for any puzzle in the booklet."
 msgstr "Tidak perlu catatan pensil, logika eliminasi, ataupun tebakan untuk sudoku mana pun di buklet ini."
 
 #: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "No puzzle, just the grid: one full-page 9×9 grid for copying out a puzzle from a book or newspaper, plus a second page of four smaller grids for quick practice sheets. Useful for teachers building their own worksheets or for anyone transcribing a puzzle they found somewhere without a printer-friendly version."
-msgstr "Tanpa sudoku, hanya grid: satu grid 9×9 satu halaman penuh untuk menyalin sudoku dari buku atau koran, ditambah halaman kedua berisi empat grid yang lebih kecil untuk lembar latihan cepat. Berguna bagi guru yang membuat lembar kerja sendiri atau siapa pun yang menyalin sudoku yang ditemukan di suatu tempat tanpa versi yang siap cetak."
+msgid "No puzzle, just the grid: one page each with 1, 2, 4 and 6 empty 9×9 grids. Use them to copy a puzzle from a book or newspaper, or to make your own worksheets."
+msgstr "Tanpa soal, hanya grid: masing-masing satu halaman berisi 1, 2, 4, dan 6 grid 9×9 kosong. Gunakan untuk menyalin sudoku dari buku atau koran, atau untuk membuat lembar kerja sendiri."
 
 #: src/difficulty/screen/newbie-sudoku-page.screen.tsx
 msgid "No. Both techniques a Newbie puzzle requires can be read straight off the board, which is exactly why they are the fastest deductions in the game."
@@ -1324,6 +1228,10 @@ msgstr "Setelah sel kosong terakhir dan tunggal telanjang terasa otomatis, naikl
 #: src/lesson/screen/how-to-play-page.screen.tsx
 msgid "Once the easy placements run out, tracking candidates by hand becomes essential. A candidate, sometimes called a pencil mark, is a digit that a cell could still legally hold based on what its row, column and box already contain. Writing every candidate into a cell — on paper as small numbers in the corner, or with the notes mode in an app — turns a puzzle that looks stuck into one where patterns become visible: pairs, triples and quads of candidates that repeat across a unit are exactly what techniques like naked pairs and hidden pairs are built to spot. The full method for every pattern lives in the <0>sudoku techniques index</0>, and every term used across these guides is defined in the <1>sudoku glossary</1>."
 msgstr "Setelah penempatan mudah habis, melacak kandidat secara manual menjadi penting. Kandidat, kadang disebut tanda pensil, adalah angka yang masih sah untuk sebuah sel berdasarkan apa yang sudah ada di baris, kolom, dan kotaknya. Menuliskan setiap kandidat di sel — di kertas sebagai angka kecil di sudut, atau dengan mode catatan di aplikasi — mengubah sudoku yang tampak buntu menjadi sudoku yang polanya terlihat: pasangan, tripel, dan kuad kandidat yang berulang di sebuah unit persis yang dirancang untuk ditemukan teknik seperti pasangan telanjang dan pasangan tersembunyi. Metode lengkap untuk setiap pola ada di <0>indeks teknik sudoku</0>, dan setiap istilah yang dipakai dalam panduan ini didefinisikan di <1>glosarium sudoku</1>."
+
+#: src/printable/component/printable-book-builder.component.tsx
+msgid "Open to print"
+msgstr "Buka untuk mencetak"
 
 #: src/printable/screen/printable-hard-sudoku-page.screen.tsx
 msgid "Our published sample of {sampleSize} Hard boards measures the tier at SE {seRatingRange}, with the <0/> as the most common hardest step — numbers the <1>sudoku difficulty rating guide</1> measures directly rather than assumes. The {PRINTABLE_BOOKLET_SIZE} puzzles here print {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page with room to mark candidates, and the solved grids on the closing pages let you confirm a fish elimination actually held."
@@ -1441,13 +1349,13 @@ msgstr "Mainkan Sudoku Mimpi buruk sekarang"
 msgid "Play now"
 msgstr "Main sekarang"
 
+#: src/printable/component/printable-tier-card.component.tsx
+msgid "Play online"
+msgstr "Main online"
+
 #: src/difficulty/component/playable-puzzle-board.component.tsx
 msgid "Play this puzzle here"
 msgstr "Mainkan sudoku ini di sini"
-
-#: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "Prefer a screen? Play Suuudokuuu now"
-msgstr "Lebih suka layar? Mainkan Suuudokuuu sekarang"
 
 #: src/chrome/component/site-header.component.tsx
 msgid "Primary"
@@ -1521,33 +1429,9 @@ msgstr "Kebijakan privasi"
 msgid "Project"
 msgstr "Proyek"
 
-#: src/printable/screen/printable-easy-sudoku-page.screen.tsx
-msgid "Puzzle 1 from the Easy booklet, one of {PRINTABLE_BOOKLET_SIZE} in the PDF."
-msgstr "Sudoku 1 dari buklet Mudah, satu dari {PRINTABLE_BOOKLET_SIZE} sudoku dalam PDF."
-
-#: src/printable/screen/printable-hard-sudoku-page.screen.tsx
-msgid "Puzzle 1 from the Hard booklet, one of {PRINTABLE_BOOKLET_SIZE} in the PDF."
-msgstr "Sudoku 1 dari buklet Sulit, satu dari {PRINTABLE_BOOKLET_SIZE} sudoku dalam PDF."
-
-#: src/printable/screen/printable-hell-sudoku-page.screen.tsx
-msgid "Puzzle 1 from the Hell booklet, one of {PRINTABLE_BOOKLET_SIZE} in the PDF."
-msgstr "Sudoku 1 dari buklet Neraka, satu dari {PRINTABLE_BOOKLET_SIZE} sudoku dalam PDF."
-
-#: src/printable/screen/printable-infinity-sudoku-page.screen.tsx
-msgid "Puzzle 1 from the Infinity booklet, one of {PRINTABLE_BOOKLET_SIZE} in the PDF."
-msgstr "Sudoku 1 dari buklet Tak Terhingga, satu dari {PRINTABLE_BOOKLET_SIZE} sudoku dalam PDF."
-
-#: src/printable/screen/printable-medium-sudoku-page.screen.tsx
-msgid "Puzzle 1 from the Medium booklet, one of {PRINTABLE_BOOKLET_SIZE} in the PDF."
-msgstr "Sudoku 1 dari buklet Sedang, satu dari {PRINTABLE_BOOKLET_SIZE} sudoku dalam PDF."
-
-#: src/printable/screen/printable-newbie-sudoku-page.screen.tsx
-msgid "Puzzle 1 from the Newbie booklet, one of {PRINTABLE_BOOKLET_SIZE} in the PDF."
-msgstr "Sudoku 1 dari buklet Pemula, satu dari {PRINTABLE_BOOKLET_SIZE} sudoku dalam PDF."
-
-#: src/printable/screen/printable-nightmare-sudoku-page.screen.tsx
-msgid "Puzzle 1 from the Nightmare booklet, one of {PRINTABLE_BOOKLET_SIZE} in the PDF."
-msgstr "Sudoku 1 dari buklet Mimpi buruk, satu dari {PRINTABLE_BOOKLET_SIZE} sudoku dalam PDF."
+#: src/printable/component/printable-book-builder.component.tsx
+msgid "Puzzles per page"
+msgstr "Sudoku per halaman"
 
 #: src/difficulty/screen/easy-sudoku-page.screen.tsx
 msgid "Rarely. Most players can track the handful of candidates a hidden single needs in their head, but writing them down never hurts on a busier row."
@@ -1570,8 +1454,8 @@ msgid "Ready to chain eliminations together instead of spotting shapes? Move up 
 msgstr "Siap merangkai eliminasi alih-alih mengenali bentuk? Naiklah ke <0>Sudoku Mimpi buruk</0>, atau mundur ke <1>Sudoku Sedang</1> untuk sudoku irisan dan subset. Lebih suka kertas? Unduh <2>PDF sudoku Sulit cetak</2>. Lihat <3>indeks teknik</3>, <4>panduan cara bermain</4>, setiap tingkat di hub <5>Tingkat kesulitan sudoku</5>, atau kembali ke <6>beranda</6>."
 
 #: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "Record puzzles such as Everest and AI Escargot, printed as originally published. See the <0>Infinity sudoku lander</0> to play them digitally."
-msgstr "Sudoku rekor seperti Everest dan AI Escargot, dicetak sebagaimana dipublikasikan aslinya. Lihat <0>halaman sudoku tak terhingga</0> untuk memainkannya secara digital."
+msgid "Record puzzles such as Everest and AI Escargot, printed as originally published."
+msgstr "Sudoku rekor seperti Everest dan AI Escargot, dicetak sesuai publikasi aslinya."
 
 #: src/story/component/home-story.component.tsx
 msgid "Resume motion"
@@ -1605,17 +1489,9 @@ msgstr "Ukuran dan bentuk. Wing adalah pola tetap tiga atau empat sel yang bisa 
 msgid "So those four corners hold both {hintDigit}s. That is an <0>X-Wing</0>."
 msgstr "Jadi keempat sudut itu menampung kedua angka {hintDigit}. Itulah <0>X-Wing</0>."
 
-#: src/printable/component/printable-tier-card.component.tsx
-#: src/printable/screen/printable-easy-sudoku-page.screen.tsx
-#: src/printable/screen/printable-hard-sudoku-page.screen.tsx
-#: src/printable/screen/printable-hell-sudoku-page.screen.tsx
-#: src/printable/screen/printable-infinity-sudoku-page.screen.tsx
-#: src/printable/screen/printable-medium-sudoku-page.screen.tsx
-#: src/printable/screen/printable-newbie-sudoku-page.screen.tsx
-#: src/printable/screen/printable-nightmare-sudoku-page.screen.tsx
-#: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "Solutions included on the last pages"
-msgstr "Kunci jawaban ada di halaman terakhir"
+#: src/printable/component/printable-book-builder.component.tsx
+msgid "Solutions at the back"
+msgstr "Kunci jawaban di bagian belakang"
 
 #: src/lesson/screen/how-to-play-page.screen.tsx
 msgid "Solve the cheapest placements first: full houses, then naked singles, then hidden singles."
@@ -1688,6 +1564,10 @@ msgstr "Glosarium sudoku"
 msgid "Sudoku is a logic puzzle played on a 9×9 grid, divided into nine 3×3 boxes. The goal is to fill every empty cell with a digit from 1 to 9 so that no digit repeats in any row, column or box. A well-formed Sudoku always starts with some cells already filled in — the givens, or clues — and always has exactly one valid solution reachable by logic alone, with no guessing."
 msgstr "Sudoku adalah teka-teki logika yang dimainkan di grid 9×9, terbagi menjadi sembilan kotak 3×3. Tujuannya mengisi setiap sel kosong dengan angka 1 sampai 9 sehingga tidak ada angka yang berulang di baris, kolom, atau kotak mana pun. Sudoku yang tersusun baik selalu dimulai dengan beberapa sel yang sudah terisi — angka awal — dan selalu memiliki tepat satu solusi valid yang bisa dicapai hanya dengan logika, tanpa menebak."
 
+#: src/difficulty/component/playable-puzzle-board.component.tsx
+msgid "Sudoku puzzle"
+msgstr "Teka-teki sudoku"
+
 #: src/chrome/component/site-footer-nav.component.tsx
 msgid "Sudoku solver"
 msgstr "Pemecah sudoku"
@@ -1733,8 +1613,8 @@ msgid "That move is a Hidden Single"
 msgstr "Langkah itu adalah Tunggal Tersembunyi"
 
 #: src/printable/screen/printable-nightmare-sudoku-page.screen.tsx
-msgid "The {PRINTABLE_BOOKLET_SIZE} puzzles print {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page, sized so a chain crossing the whole grid still fits comfortably on one sheet. Full solved grids close the booklet, which matters more here than at the easier tiers — a single missed elimination partway along a chain compounds quickly, and a printed answer key catches it. The measured spread behind these claims lives in the <0>sudoku difficulty rating guide</0>."
-msgstr "{PRINTABLE_BOOKLET_SIZE} sudoku dicetak {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} per halaman, berukuran sedemikian rupa sehingga rantai yang melintasi seluruh grid tetap muat nyaman di satu lembar. Grid terselesaikan lengkap menutup buklet, yang lebih penting di sini daripada di tingkat yang lebih mudah — satu eliminasi yang terlewat di tengah rantai berdampak berantai dengan cepat, dan kunci jawaban cetak akan menangkapnya. Sebaran terukur di balik klaim ini ada di <0>panduan peringkat kesulitan sudoku</0>."
+msgid "The {PRINTABLE_BOOKLET_SIZE} puzzles print {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page by default, sized so a chain crossing the whole grid still fits comfortably on one sheet. Full solved grids close the booklet, which matters more here than at the easier tiers — a single missed elimination partway along a chain compounds quickly, and a printed answer key catches it. The measured spread behind these claims lives in the <0>sudoku difficulty rating guide</0>."
+msgstr "{PRINTABLE_BOOKLET_SIZE} sudoku dicetak {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} per halaman secara default, berukuran sedemikian rupa sehingga rantai yang melintasi seluruh grid tetap muat nyaman di satu lembar. Grid terselesaikan lengkap menutup buklet, yang lebih penting di sini daripada di tingkat yang lebih mudah — satu eliminasi yang terlewat di tengah rantai berdampak berantai dengan cepat, dan kunci jawaban cetak akan menangkapnya. Sebaran terukur di balik klaim ini ada di <0>panduan peringkat kesulitan sudoku</0>."
 
 #: src/difficulty/screen/infinity-sudoku-page.screen.tsx
 msgid "The best-known Infinity grids have pages of their own, each playable, printable and solved step by step by the engine: <0>AI Escargot</0>, <1>Golden Nugget</1>, <2>Platinum Blonde</2>, <3>Everest</3>, <4>Kolk</4> and <5>Silver Plate</5>."
@@ -1744,25 +1624,29 @@ msgstr "Grid Infinity paling terkenal punya halamannya sendiri, masing-masing bi
 msgid "The grid itself never changes: nine rows, nine columns and nine boxes, eighty-one cells in total. What changes from puzzle to puzzle is only which cells start filled and which digits they hold, and it is that starting layout of givens that determines how much logic is needed to reach the one valid solution."
 msgstr "Grid itu sendiri tidak pernah berubah: sembilan baris, sembilan kolom, dan sembilan kotak, total delapan puluh satu sel. Yang berubah dari satu sudoku ke sudoku lain hanyalah sel mana yang terisi di awal dan angka apa yang dikandungnya, dan tata letak awal angka-angka awal itulah yang menentukan seberapa banyak logika yang dibutuhkan untuk mencapai satu solusi yang valid."
 
-#: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "The large-print set uses the same Easy-tier logic as the booklet above, but at {PRINTABLE_LARGE_PRINT_PUZZLES_PER_PAGE} puzzles per page instead of {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE}, so every cell and digit prints noticeably bigger. It suits low-vision solvers, classroom handouts read from a distance, and anyone who finds the standard grid cramped on paper. See the <0>large print sudoku page</0> for printing tips and the on-screen alternative, or the <1>sudoku for seniors</1> guide for the full comfort-focused rundown."
-msgstr "Set cetak besar memakai logika tingkat Mudah yang sama dengan buklet di atas, tetapi dengan {PRINTABLE_LARGE_PRINT_PUZZLES_PER_PAGE} sudoku per halaman, bukan {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE}, sehingga setiap sel dan angka tercetak jauh lebih besar. Cocok untuk penyelesai dengan penglihatan lemah, handout kelas yang dibaca dari kejauhan, dan siapa pun yang merasa grid standar terlalu sempit di kertas. Lihat <0>halaman sudoku cetak besar</0> untuk tips mencetak dan alternatif di layar, atau panduan <1>sudoku untuk lansia</1> untuk uraian lengkap yang berfokus pada kenyamanan."
+#: src/difficulty/screen/infinity-sudoku-page.screen.tsx
+msgid "The hardest sudoku puzzles ever published, rated SE {lowestRatingLabel} to {highestRatingLabel}."
+msgstr "Sudoku tersulit yang pernah dipublikasikan, dengan peringkat SE {lowestRatingLabel} sampai {highestRatingLabel}."
 
 #: src/difficulty/screen/infinity-sudoku-page.screen.tsx
 msgid "The other tiers are defined by the techniques they require. Infinity is defined by reputation, measured: a puzzle qualifies only if independent raters have published an SE rating of {minimumRatingLabel} or higher for it. Most of the {infinityCorpusSize} come from a 2011 snapshot of the hardest-puzzle database the sudoku-solving community maintains; the rest are the named classics, taken from the forum threads and publications where they first appeared. Before the set is packed into the app, a Dancing Links exact-cover solver and a bitmask solver both confirm that every grid has exactly one solution."
 msgstr "Tingkat lain ditentukan oleh teknik yang dibutuhkan. Tak Terhingga ditentukan oleh reputasi yang terukur: sebuah sudoku hanya memenuhi syarat jika penilai independen telah mempublikasikan peringkat SE {minimumRatingLabel} atau lebih tinggi untuknya. Sebagian besar dari {infinityCorpusSize} sudoku berasal dari snapshot tahun 2011 dari database sudoku tersulit yang dikelola komunitas penyelesai sudoku; sisanya adalah klasik bernama, diambil dari utas forum dan publikasi tempat sudoku itu pertama kali muncul. Sebelum kumpulan ini dikemas ke dalam aplikasi, solver exact-cover Dancing Links dan solver bitmask sama-sama memastikan bahwa setiap grid memiliki tepat satu solusi."
 
 #: src/printable/screen/printable-newbie-sudoku-page.screen.tsx
-msgid "The PDF opens with a cover page stating the puzzle and page counts, moves into {PRINTABLE_BOOKLET_SIZE} puzzles printed {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page, and closes with every solved grid on the final pages so answers never sit next to an unsolved puzzle. Every grid is drawn with vector lines and the standard PDF Helvetica font, so it stays sharp at any print size and never depends on a scanned image. Our published sample of {sampleSize} Newbie boards measures SE {seRatingRange} — numbers the <0>sudoku difficulty rating guide</0> measures directly rather than assumes."
-msgstr "PDF dibuka dengan halaman sampul yang menyebutkan jumlah sudoku dan halaman, dilanjutkan dengan {PRINTABLE_BOOKLET_SIZE} sudoku yang dicetak {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} per halaman, dan ditutup dengan setiap grid terselesaikan di halaman terakhir agar jawaban tidak pernah berada di sebelah sudoku yang belum terselesaikan. Setiap grid digambar dengan garis vektor dan font PDF standar Helvetica, sehingga tetap tajam di ukuran cetak apa pun dan tidak pernah bergantung pada gambar hasil pindai. Sampel terpublikasi kami berisi {sampleSize} sudoku Pemula dengan SE {seRatingRange} — angka yang diukur langsung oleh <0>panduan peringkat kesulitan sudoku</0>, bukan sekadar diasumsikan."
+msgid "The PDF opens with a cover page stating the number of puzzles and how many share a page, moves into {PRINTABLE_BOOKLET_SIZE} puzzles printed {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page, and closes with every solved grid on the final pages so answers never sit next to an unsolved puzzle. Every grid is drawn with vector lines and the standard PDF Helvetica font, so it stays sharp at any print size and never depends on a scanned image. Our published sample of {sampleSize} Newbie boards measures SE {seRatingRange} — numbers the <0>sudoku difficulty rating guide</0> measures directly rather than assumes."
+msgstr "PDF dibuka dengan halaman sampul yang menyebutkan jumlah sudoku dan jumlahnya per halaman, dilanjutkan dengan {PRINTABLE_BOOKLET_SIZE} sudoku yang dicetak {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} per halaman, dan ditutup dengan semua grid yang sudah diisi di halaman-halaman terakhir agar jawaban tidak pernah berada di sebelah sudoku yang belum terselesaikan. Setiap grid digambar dengan garis vektor dan font PDF standar Helvetica, sehingga tetap tajam di ukuran cetak apa pun dan tidak pernah bergantung pada gambar hasil pindai. Sampel terpublikasi kami berisi {sampleSize} sudoku Pemula dengan SE {seRatingRange} — angka yang diukur langsung oleh <0>panduan peringkat kesulitan sudoku</0>, bukan sekadar diasumsikan."
 
 #: src/printable/screen/printable-newbie-sudoku-page.screen.tsx
 msgid "The printable Newbie Sudoku booklet is a free PDF of {clueCount}-clue puzzles where every blank is reachable with a full house or a naked single — a property each puzzle was checked for before it went into the PDF. It is the booklet to hand a first-time solver, a classroom just learning the rules, or anyone who wants a puzzle that never demands a second guess."
 msgstr "Buklet Sudoku Pemula cetak adalah PDF gratis berisi sudoku {clueCount} angka awal yang setiap sel kosongnya bisa dijangkau dengan sel kosong terakhir atau tunggal telanjang — properti yang diperiksa untuk setiap sudoku sebelum masuk ke PDF. Inilah buklet untuk diberikan kepada pemain pertama kali, kelas yang baru belajar aturan, atau siapa pun yang menginginkan sudoku yang tidak pernah menuntut tebakan kedua."
 
 #: src/printable/screen/printable-infinity-sudoku-page.screen.tsx
-msgid "The puzzles are printed exactly as they were published, with no reshuffling, so you can compare your grid with the originals discussed on the <0>hardest sudoku puzzles</0> page. They print {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page with room for a full set of pencil marks, which you will need: at this level most solvers keep every candidate written in and test chains on a separate sheet. The final pages hold the completed grids, so you can check a long line of reasoning without having to finish it first."
-msgstr "Sudoku dicetak persis seperti saat dipublikasikan, tanpa diacak ulang, sehingga Anda bisa membandingkan grid Anda dengan aslinya yang dibahas di halaman <0>sudoku tersulit</0>. Sudoku dicetak {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} per halaman dengan ruang untuk satu set lengkap tanda pensil, yang akan Anda butuhkan: di tingkat ini kebanyakan penyelesai menuliskan setiap kandidat dan menguji rantai di lembar terpisah. Halaman terakhir memuat grid yang sudah terselesaikan, sehingga Anda bisa memeriksa rangkaian penalaran yang panjang tanpa harus menyelesaikannya dulu."
+msgid "The puzzles are printed exactly as they were published, with no reshuffling, so you can compare your grid with the originals discussed on the <0>hardest sudoku puzzles</0> page. By default they print {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page, with room for a full set of pencil marks, which you will need: at this level most solvers keep every candidate written in and test chains on a separate sheet. The final pages hold the completed grids, so you can check a long line of reasoning without having to finish it first."
+msgstr "Sudoku dicetak persis seperti saat dipublikasikan, tanpa diacak ulang, sehingga Anda bisa membandingkan grid Anda dengan aslinya yang dibahas di halaman <0>sudoku tersulit</0>. Sudoku dicetak {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} per halaman secara default dengan ruang untuk satu set lengkap tanda pensil, yang akan Anda butuhkan: di tingkat ini kebanyakan penyelesai menuliskan setiap kandidat dan menguji rantai di lembar terpisah. Halaman terakhir memuat grid yang sudah terselesaikan, sehingga Anda bisa memeriksa rangkaian penalaran yang panjang tanpa harus menyelesaikannya dulu."
+
+#: src/printable/screen/printable-sudoku-page.screen.tsx
+msgid "The puzzles come from the same sources as the ones in the app, and each has exactly one solution."
+msgstr "Sudokunya berasal dari sumber yang sama dengan yang ada di aplikasi, dan masing-masing hanya punya satu solusi."
 
 #: src/printable/screen/printable-infinity-sudoku-page.screen.tsx
 msgid "The ratings are the values independent raters publish, not our own measurements."
@@ -1771,10 +1655,6 @@ msgstr "Peringkat ini adalah nilai yang dipublikasikan penilai independen, bukan
 #: src/printable/screen/printable-infinity-sudoku-page.screen.tsx
 msgid "The SE ratings are the values independent raters and the sudoku-solving community publish. Suuudokuuu’s own rater reports {SE_RATING_CEILING} with a ceiling flag for anything harder than that, so it does not produce its own figure for these puzzles."
 msgstr "Peringkat SE adalah nilai yang dipublikasikan penilai independen dan komunitas penyelesai sudoku. Penilai Suuudokuuu sendiri melaporkan {SE_RATING_CEILING} dengan tanda batas atas untuk apa pun yang lebih sulit dari itu, jadi tidak menghasilkan angka sendiri untuk sudoku ini."
-
-#: src/printable/screen/printable-newbie-sudoku-page.screen.tsx
-msgid "The standard PDF already uses a generous {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE}-puzzles-per-page layout. For bigger cells specifically, see the <0>printable Easy sudoku booklet</0>, which is also the source tier for our large-print PDF."
-msgstr "PDF standar sudah memakai tata letak {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} sudoku per halaman yang lega. Untuk sel yang lebih besar, lihat <0>buklet sudoku Mudah cetak</0>, yang juga merupakan tingkat sumber PDF cetak besar kami."
 
 #: src/chrome/component/site-footer.component.tsx
 msgid "The Suuudokuuu plugin is available in ChatGPT"
@@ -1803,10 +1683,6 @@ msgstr "Sel kosong tambahan dibanding Pemula itu cukup membuat grid berhenti ter
 #: src/printable/screen/printable-medium-sudoku-page.screen.tsx
 msgid "Tips for pencil-mark solving"
 msgstr "Tips menyelesaikan dengan tanda pensil"
-
-#: src/technique/component/technique-summary.component.tsx
-msgid "TL;DR"
-msgstr "Ringkasan singkat"
 
 #: src/home/screen/home-page.screen.tsx
 msgid "Type or paste the grid into the <0>step-by-step sudoku solver</0> and it will name every move — Hidden Single, Naked Pair, X-Wing — instead of just filling the board in. It checks that your puzzle has exactly one solution first, and it runs entirely in your browser."
@@ -2033,12 +1909,13 @@ msgid "Yes. Both are in the Infinity set, along with Platinum Blonde and Golden 
 msgstr "Ya. Keduanya ada di kumpulan Tak Terhingga, bersama Platinum Blonde dan Golden Nugget. Setiap permainan mengacak angka, baris, dan kolom, jadi grid terlihat berbeda setiap kali sementara sudokunya tetap sama."
 
 #: src/printable/screen/printable-easy-sudoku-page.screen.tsx
-msgid "Yes. Easy is the source tier for the large-print PDF, sampled at {PRINTABLE_LARGE_PRINT_SIZE} puzzles with bigger cells for readers who want more room to write."
-msgstr "Ya. Mudah adalah tingkat sumber untuk PDF cetak besar, dengan sampel {PRINTABLE_LARGE_PRINT_SIZE} sudoku dengan sel lebih besar bagi pembaca yang menginginkan ruang menulis lebih lega."
+#: src/printable/screen/printable-newbie-sudoku-page.screen.tsx
+msgid "Yes. Choose 2 puzzles per page above and every cell and digit prints bigger, or choose 1 for a single puzzle on each sheet."
+msgstr "Ya. Pilih 2 sudoku per halaman di atas agar setiap sel dan angka tercetak lebih besar, atau pilih 1 untuk satu sudoku per lembar."
 
 #: src/printable/screen/printable-sudoku-page.screen.tsx
-msgid "Yes. Every difficulty booklet and the large-print set carry the full solved grids on the last pages, generated by the same solver that verifies every puzzle has exactly one solution before it ships."
-msgstr "Ya. Setiap buklet tingkat kesulitan dan set cetak besar memuat grid terselesaikan lengkap di halaman terakhir, dibuat oleh solver yang sama yang memverifikasi bahwa setiap sudoku memiliki tepat satu solusi sebelum dirilis."
+msgid "Yes. Every book has all the solved grids on its last pages, each with the number of its puzzle. Every puzzle is checked to have exactly one solution."
+msgstr "Ya. Setiap buku memuat semua grid yang sudah diisi di halaman-halaman terakhir, masing-masing dengan nomor sudokunya. Setiap sudoku diperiksa agar hanya punya satu solusi."
 
 #: src/difficulty/screen/infinity-sudoku-page.screen.tsx
 msgid "Yes. Every grid is checked by a Dancing Links exact-cover solver and a bitmask solver before it ships, and each has exactly one solution."

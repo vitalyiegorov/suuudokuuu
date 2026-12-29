@@ -1,4 +1,4 @@
-import { isDefined, isString } from "@rnw-community/shared";
+import { isDefined, isPositiveNumber, isString } from "@rnw-community/shared";
 
 import { BING_SITE_URL } from "./bing-webmaster.util.ts";
 import { toIsoDay } from "./report-date.util.ts";
@@ -6,7 +6,11 @@ import { TOP_ROW_LIMIT } from "./search-console.util.ts";
 
 import type { BingReportInterface } from "./bing-webmaster.util.ts";
 import type { CoreWebVitalsReportInterface } from "./core-web-vitals.util.ts";
-import type { SearchConsoleReportInterface, SearchRowInterface } from "./search-console.util.ts";
+import type {
+  ProtectedPageRowInterface,
+  SearchConsoleReportInterface,
+  SearchRowInterface,
+} from "./search-console.interface.ts";
 
 const PERCENT_SCALE = 100;
 
@@ -69,6 +73,21 @@ const buildRowsTable = (label: string, rows: SearchRowInterface[]): string =>
     ]),
   );
 
+const buildProtectedPagesTable = (rows: ProtectedPageRowInterface[]): string =>
+  buildTable(
+    ["Page", "Clicks", "Change", "Position", "Change", "Check"],
+    rows.map(({ current, needsAttention, path, previous }) => [
+      path,
+      formatCount(current.clicks),
+      formatChange(current.clicks, previous.clicks, formatCount),
+      isPositiveNumber(current.position) ? formatPosition(current.position) : "no data",
+      isPositiveNumber(current.position) && isPositiveNumber(previous.position)
+        ? formatChange(current.position, previous.position, formatPosition)
+        : "",
+      needsAttention ? "look at this page" : "",
+    ]),
+  );
+
 const buildSearchConsoleMarkdown = (report: SearchConsoleReportInterface): string => {
   const { current, previous } = report;
   const totalsTable = buildComparisonTable([
@@ -93,6 +112,8 @@ const buildSearchConsoleMarkdown = (report: SearchConsoleReportInterface): strin
     `### Search Console — ${report.property}`,
     `${current.range.start} → ${current.range.end} against ${previous.range.start} → ${previous.range.end}`,
     totalsTable,
+    "### Protected pages",
+    buildProtectedPagesTable(report.protectedPages),
     `### Top ${TOP_ROW_LIMIT} queries`,
     buildRowsTable("Query", report.topQueries),
     `### Top ${TOP_ROW_LIMIT} pages`,

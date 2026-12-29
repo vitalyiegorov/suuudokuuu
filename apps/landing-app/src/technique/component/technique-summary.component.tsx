@@ -11,7 +11,7 @@ export const TechniqueSummary = ({ children }: Props) => {
 
   return (
     <aside aria-label={t`Summary`} className="technique-summary">
-      <p className="technique-summary__label">{t`TL;DR`}</p>
+      <p className="technique-summary__label">{t`In short`}</p>
       {children}
     </aside>
   );

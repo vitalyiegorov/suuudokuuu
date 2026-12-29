@@ -205,15 +205,17 @@ Most of that list is answered automatically by the weekly SEO report below; the 
 
 Run it locally with `bun run --cwd apps/landing-app seo:report`. Without the secrets it prints which sections it is skipping, writes nothing and exits `0`, exactly like `submit:indexnow`. With secrets present it prints the same markdown to stdout when `GITHUB_STEP_SUMMARY` is unset. When `GITHUB_OUTPUT` is set it also writes `regressed` (28-day clicks or impressions below 70% of the prior window, with at least 20 prior clicks) and `report_path`; the workflow then opens one `SEO weekly report: regression detected` issue, or comments on the open one.
 
+The report also has a table of protected pages, the ones in `src/seo/constant/protected-pages.constant.ts` that earn most of the clicks. A page is marked when it loses more than 30% of its clicks, or 30% more than the other pages when those lose clicks too (each from at least 20 clicks), or its average position gets 3 or more places worse (from at least 50 impressions). `check:protected-pages` compares the title and `<h1>` of the same pages with the export after every build, so changing one of them needs a deliberate edit of that list in the same pull request.
+
 ### 9.1 `GCP_SA_KEY` — Search Console access
 
 1. In Google Cloud, create (or reuse) a project and enable the **Google Search Console API**.
 2. Create a service account with no project roles; Search Console permissions are granted on the property, not in IAM.
 3. Create a JSON key for it and download the file.
-4. In Search Console → Settings → Users and permissions, add the service account's `client_email` as a **Restricted** user of the `https://www.suuudokuuu.com/` property. Restricted is enough for read-only reporting.
+4. In Search Console → Settings → Users and permissions, add the service account's `client_email` as a **Restricted** user of the `suuudokuuu.com` Domain property. Restricted is enough for read-only reporting.
 5. Store the whole JSON key file as the `GCP_SA_KEY` repository secret. The script signs an RS256 JWT with `node:crypto` and exchanges it at `https://oauth2.googleapis.com/token` for a `webmasters.readonly` token, so there is no client library and no refresh token to rotate.
 
-The property string the script queries is `SITE_ORIGIN` plus a trailing slash. A Domain property (`sc-domain:suuudokuuu.com`) is a different key and will answer `403`; grant access on the URL-prefix property that §7.1 sets up.
+The script queries the Domain property, `sc-domain:suuudokuuu.com`. The URL-prefix property is a different key, so access on that one alone answers `403`.
 
 ### 9.2 `CRUX_API_KEY` — field Core Web Vitals
 

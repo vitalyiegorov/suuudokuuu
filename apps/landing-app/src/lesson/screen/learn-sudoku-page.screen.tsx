@@ -1,7 +1,9 @@
+import { DifficultyEnum } from "@suuudokuuu/generator";
 import Link from "next/link";
 
 import { SITE_NAME } from "../../@generic/constant/site-name.constant.ts";
 import { SITE_PLAY_URL } from "../../@generic/constant/site-play-url.constant.ts";
+import { PlayablePuzzleBoard } from "../../difficulty/component/playable-puzzle-board.component.tsx";
 import { easySudokuPageMetadata } from "../../difficulty/metadata/easy-sudoku-page.metadata.ts";
 import { newbieSudokuPageMetadata } from "../../difficulty/metadata/newbie-sudoku-page.metadata.ts";
 import { homePageMetadata } from "../../home/metadata/home-page.metadata.ts";
@@ -10,6 +12,7 @@ import { trackYourProgressPageMetadata } from "../../product/metadata/track-your
 import { techniqueFrequencyByDifficultyPageMetadata } from "../../rating/metadata/technique-frequency-by-difficulty-page.metadata.ts";
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
 import { PageHeader } from "../../seo/component/page-header.component.tsx";
+import { PageHero } from "../../seo/component/page-hero.component.tsx";
 import { solverPageMetadata } from "../../solver/metadata/solver-page.metadata.ts";
 import { techniquesPageMetadata } from "../../technique/metadata/techniques-page.metadata.ts";
 import { glossaryPageMetadata } from "../metadata/glossary-page.metadata.ts";
@@ -18,6 +21,14 @@ import { learnSudokuPageMetadata } from "../metadata/learn-sudoku-page.metadata.
 import { sudokuHintsDemoPageMetadata } from "../metadata/sudoku-hints-demo-page.metadata.ts";
 import { sudokuReplayPageMetadata } from "../metadata/sudoku-replay-page.metadata.ts";
 import { sudokuTipsPageMetadata } from "../metadata/sudoku-tips-page.metadata.ts";
+
+const FIRST_PUZZLE = {
+  sudokuString: ".1.7694.88...2..6..6981..5.6.5.4..7.3..5...89..1396....4..8..9..37.54.1.15....7..",
+  solutionString:
+    "512769438873425961469813257695248173324571689781396524246187395937654812158932746",
+};
+
+const MIDDLE_CELL_INDEX = 40;
 
 const BREADCRUMBS = [{ label: "Home", path: homePageMetadata.path }, { label: "Learn sudoku" }];
 
@@ -46,16 +57,28 @@ const FAQ_ENTRIES = [
 
 export const LearnSudokuPage = () => (
   <main>
-    <PageHeader metadata={learnSudokuPageMetadata} breadcrumbs={BREADCRUMBS} />
-    <p>
-      New to sudoku? This guide shows you how to start: learn one rule, solve an easy puzzle without
-      guessing, and pick up a new technique only when you get stuck.
-    </p>
-    <p>
-      The fastest way to improve is a short loop: attempt a puzzle, get a hint that explains the
-      move, then review what you did. The five steps below put that loop in order. The worked
-      examples, hints and replay labels all come from the technique engine that powers {SITE_NAME}.
-    </p>
+    <PageHero>
+      <PageHeader metadata={learnSudokuPageMetadata} breadcrumbs={BREADCRUMBS} />
+      <p className="page-hero__lead">
+        Fill every row, column and box with 1 to 9. In the first puzzle here, the middle cell must
+        be 7. Can you see why?
+      </p>
+      <PlayablePuzzleBoard
+        difficulty={DifficultyEnum.Newbie}
+        focusCellIndex={MIDDLE_CELL_INDEX}
+        puzzle={FIRST_PUZZLE}
+      />
+      <div className="page-hero__details">
+        <p>
+          Row 5 of the first puzzle already has 3, 5, 8 and 9. Column 5 adds 1, 2, 4 and 6. Only 7
+          is left for the cell where they cross.
+        </p>
+        <p>
+          Most of sudoku is that one move. The five steps below start with the rules and add a new
+          technique only when you get stuck.
+        </p>
+      </div>
+    </PageHero>
     <h2>Step 1: Learn the rules</h2>
     <p>
       Fill every row, column and 3×3 box with the digits 1 to 9, each exactly once. The{" "}

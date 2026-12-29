@@ -36,7 +36,8 @@ export const LanguageSwitcher = ({ label, locale, translatedPageGroups }: Props)
             <circle cx="12" cy="12" r="9" />
             <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9s1.3-6.4 3.8-9Z" />
           </svg>
-          {locale.toUpperCase()}
+          <span className="language-switcher__code">{locale.toUpperCase()}</span>
+          <span className="language-switcher__name">{LOCALE_NAMES[locale]}</span>
         </summary>
         <ul className="language-switcher__list">
           {SUPPORTED_LOCALES.map((linkLocale) => (

@@ -9,6 +9,9 @@ const solverPagePath = "/solver";
 
 const entryCellCount = 81;
 const liveBoardGridCellCount = 81;
+const maxStepAdvanceAttempts = 20;
+const everestPuzzleEntry =
+  "800000000003600000070090200050007000000045700000100030001000068008500010090000400";
 const emptyPuzzleEntry = ".".repeat(entryCellCount);
 const contradictoryPuzzleEntry = `11${".".repeat(entryCellCount - 2)}`;
 const pastedPuzzle =
@@ -105,6 +108,18 @@ test("narrates a unique puzzle step by step and replays a step on a live board",
   ).toHaveCount(liveBoardGridCellCount);
   await expect(steps.first().locator(".field-step-player__narration")).toHaveText(/.+/u);
 
+  const forwardButton = steps.first().locator(".field-step-player [data-primary='true']");
+  for (
+    let attempt = 0;
+    attempt < maxStepAdvanceAttempts && (await forwardButton.isVisible());
+    attempt += 1
+  ) {
+    await forwardButton.press("Enter");
+  }
+
+  await expect(forwardButton).toHaveCount(0);
+  await expect(steps.first().locator(".field-cell[tabindex='0']")).toBeFocused();
+
   expect(consoleErrors).toEqual([]);
 });
 
@@ -179,6 +194,24 @@ test("imports a puzzle from a Suuudokuuu share link", async ({ page }) => {
   await page.locator(".solver-entry__input").fill(sharedPuzzleLink);
 
   await expect(page.locator(".solver-entry__input")).toHaveValue(sharedPuzzleEntry);
+});
+
+test("applies a digit that comes from the solution", async ({ page }) => {
+  await page.goto(solverPagePath);
+  await page.locator(".solver-entry__input").fill(everestPuzzleEntry);
+  await page.getByRole("button", { name: "Solve step by step" }).click();
+
+  const revealedStep = page
+    .locator(".solver-steps__item")
+    .filter({ hasText: "Filled from the solution" })
+    .first();
+  await revealedStep.locator(".solver-steps__toggle").click();
+  await revealedStep.getByRole("button", { name: "Apply to the board" }).click();
+
+  await expect(revealedStep.locator(".field-step-player__controls")).toHaveCount(0);
+  await expect(
+    revealedStep.getByRole("gridcell", { name: "r8c7" }).locator(".field-cell__value"),
+  ).toHaveText("9");
 });
 
 test("refuses to narrate an empty grid because it has more than one solution", async ({ page }) => {

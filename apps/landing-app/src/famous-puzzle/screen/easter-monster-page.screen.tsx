@@ -2,10 +2,12 @@ import { Trans } from "@lingui/react/macro";
 import Link from "next/link";
 
 import { activateLocale } from "../../i18n/util/activate-locale.util.ts";
+import { PageHero } from "../../seo/component/page-hero.component.tsx";
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
 import { buildLocalizedPagePath } from "../../seo/util/build-localized-page-path.util.ts";
 import { solverPageMetadata } from "../../solver/metadata/solver-page.metadata.ts";
 import { FamousPuzzleBoard } from "../component/famous-puzzle-board.component.tsx";
+import { FamousPuzzleFacts } from "../component/famous-puzzle-facts.component.tsx";
 import { FamousPuzzlePageHeader } from "../component/famous-puzzle-page-header.component.tsx";
 import { FamousPuzzleWalkthrough } from "../component/famous-puzzle-walkthrough.component.tsx";
 import { FAMOUS_PUZZLES } from "../constant/famous-puzzles.constant.ts";
@@ -44,18 +46,23 @@ export const EasterMonsterPage = ({ locale }: Props) => {
 
   return (
     <main>
-      <FamousPuzzlePageHeader metadata={easterMonsterPageMetadata} />
-      <p>
-        <Trans>
-          Easter Monster is a 21-clue sudoku from the solving community’s lists of the hardest known
-          puzzles, famous less for a number than for a result: Bob Hanson and Dave Marans published
-          a complete logical solution for it in 2008. Play the grid below, print it, or compare
-          their human solution with the engine’s walkthrough further down.
-        </Trans>
-      </p>
-      <FamousPuzzleBoard puzzle={FAMOUS_PUZZLES.EASTER_MONSTER}>
-        <Trans>Easter Monster as published by Hanson and Marans (2008), 21 givens.</Trans>
-      </FamousPuzzleBoard>
+      <PageHero>
+        <FamousPuzzlePageHeader metadata={easterMonsterPageMetadata} />
+        <FamousPuzzleBoard puzzle={FAMOUS_PUZZLES.EASTER_MONSTER}>
+          <Trans>Easter Monster as published by Hanson and Marans (2008), 21 givens.</Trans>
+        </FamousPuzzleBoard>
+        <FamousPuzzleFacts puzzle={FAMOUS_PUZZLES.EASTER_MONSTER} />
+        <div className="page-hero__details">
+          <p>
+            <Trans>
+              Easter Monster is a 21-clue sudoku from the solving community’s lists of the hardest
+              known puzzles, famous less for a number than for a result: Bob Hanson and Dave Marans
+              published a complete logical solution for it in 2008. Play the grid here, print it, or
+              compare their human solution with the engine’s walkthrough further down.
+            </Trans>
+          </p>
+        </div>
+      </PageHero>
       <h2>
         <Trans>Where Easter Monster comes from</Trans>
       </h2>
@@ -83,7 +90,7 @@ export const EasterMonsterPage = ({ locale }: Props) => {
           page.
         </Trans>
       </p>
-      <h2>
+      <h2 id="solution">
         <Trans>The Easter Monster solution, step by step</Trans>
       </h2>
       <FamousPuzzleWalkthrough puzzle={FAMOUS_PUZZLES.EASTER_MONSTER} />

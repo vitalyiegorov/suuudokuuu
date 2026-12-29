@@ -2,10 +2,10 @@ import { SolutionTechniqueEnum } from "@suuudokuuu/techniques";
 
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
 import { HowTo } from "../../seo/component/how-to.component.tsx";
+import { PageHero } from "../../seo/component/page-hero.component.tsx";
 import { TechniqueLink } from "../component/technique-link.component.tsx";
 import { TechniqueNavigation } from "../component/technique-navigation.component.tsx";
 import { TechniquePageHeader } from "../component/technique-page-header.component.tsx";
-import { TechniqueSummary } from "../component/technique-summary.component.tsx";
 import { TechniqueWorkedExample } from "../component/technique-worked-example.component.tsx";
 import { boxLineReductionPageMetadata } from "../metadata/box-line-reduction-page.metadata.ts";
 
@@ -56,19 +56,36 @@ const FAQ_ENTRIES = [
 
 export const BoxLineReductionPage = () => (
   <main>
-    <TechniquePageHeader metadata={boxLineReductionPageMetadata} />
+    <PageHero>
+      <TechniquePageHeader metadata={boxLineReductionPageMetadata} />
+      <p className="page-hero__lead">
+        If a line holds a digit only inside one box, erase it from the rest of that box.
+      </p>
+      <TechniqueWorkedExample
+        board={EXAMPLE_BOARD}
+        technique={SolutionTechniqueEnum.BoxLineReduction}
+      >
+        In column 1 the digit 5 survives only in r1c1 and r2c1, and both belong to the top-left box,
+        so 5 is removed from r3c2.
+      </TechniqueWorkedExample>
+    </PageHero>
     <p>
       Box line reduction happens when a digit can only go in cells of one row or column that all
       belong to the same box, which forces the digit into that box segment and removes it from the
       rest of the box. It is also called claiming, or locked candidates type 2.
     </p>
-    <TechniqueSummary>
-      <p>
-        Start from a line rather than a box. If every remaining home for a digit on that row or
-        column falls inside one 3×3 box, the box will get its copy of the digit from the line, so
-        the box cells that are off the line lose the candidate.
-      </p>
-    </TechniqueSummary>
+    <h2>Worked example</h2>
+    <p>
+      Column 1 still has three empty cells: r1c1, r2c1 and r5c1. The digit 5 is possible in r1c1 and
+      r2c1 but not in r5c1, whose row already carries a 5. Both surviving cells sit in the top-left
+      box, so that box receives its 5 from column 1.
+    </p>
+    <p>
+      The top-left box has one further blank away from column 1, namely r3c2, and it still listed 5
+      among its candidates. That is now impossible and the mark comes off, leaving r3c2 with 7 and
+      9. As always with an intersection, no digit is placed; the value of the move is the smaller
+      candidate list it leaves behind.
+    </p>
     <h2>When box line reduction applies</h2>
     <p>
       A row and a box overlap in exactly three cells. Box line reduction is the deduction that runs
@@ -86,25 +103,6 @@ export const BoxLineReductionPage = () => (
       Box line reduction is the harder of the two to see by eye, because you have to notice an
       absence along a whole line rather than a cluster inside a box. Solvers who keep full pencil
       marks find it easily; solvers who cross-hatch tend to miss it.
-    </p>
-    <h2>Worked example</h2>
-    <TechniqueWorkedExample
-      board={EXAMPLE_BOARD}
-      technique={SolutionTechniqueEnum.BoxLineReduction}
-    >
-      In column 1 the digit 5 survives only in r1c1 and r2c1, and both belong to the top-left box,
-      so 5 is removed from r3c2.
-    </TechniqueWorkedExample>
-    <p>
-      Column 1 still has three empty cells: r1c1, r2c1 and r5c1. The digit 5 is possible in r1c1 and
-      r2c1 but not in r5c1, whose row already carries a 5. Both surviving cells sit in the top-left
-      box, so that box receives its 5 from column 1.
-    </p>
-    <p>
-      The top-left box has one further blank away from column 1, namely r3c2, and it still listed 5
-      among its candidates. That is now impossible and the mark comes off, leaving r3c2 with 7 and
-      9. As always with an intersection, no digit is placed; the value of the move is the smaller
-      candidate list it leaves behind.
     </p>
     <h2>How to spot box line reduction</h2>
     <HowTo name="How to spot a box line reduction in Sudoku" steps={HOW_TO_STEPS} />

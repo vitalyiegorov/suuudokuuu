@@ -3,8 +3,8 @@ import Link from "next/link";
 
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
 import { HowTo } from "../../seo/component/how-to.component.tsx";
+import { PageHero } from "../../seo/component/page-hero.component.tsx";
 import { TechniquePageHeader } from "../component/technique-page-header.component.tsx";
-import { TechniqueSummary } from "../component/technique-summary.component.tsx";
 import { TechniqueWorkedExample } from "../component/technique-worked-example.component.tsx";
 import { skyscraperPageMetadata } from "../metadata/skyscraper-page.metadata.ts";
 import { techniquesPageMetadata } from "../metadata/techniques-page.metadata.ts";
@@ -49,19 +49,29 @@ const FAQ_ENTRIES = [
 
 export const TwoStringKitePage = () => (
   <main>
-    <TechniquePageHeader metadata={twoStringKitePageMetadata} />
+    <PageHero>
+      <TechniquePageHeader metadata={twoStringKitePageMetadata} />
+      <p className="page-hero__lead">
+        A row link and a column link meet in a box. Erase the digit from cells that see both ends.
+      </p>
+      <TechniqueWorkedExample board={EXAMPLE_BOARD} technique={SolutionTechniqueEnum.XChain}>
+        A position from a Hard puzzle in the rated sample. On 9, row 1 holds only r1c3 and r1c8 and
+        column 1 holds only r2c1 and r8c1, and r1c3 and r2c1 share box 1. One of the free ends r1c8
+        and r8c1 is 9, so r8c8 cannot be.
+      </TechniqueWorkedExample>
+    </PageHero>
     <p>
       A 2-String Kite is a single-digit pattern made of one strong link in a row and one strong link
       in a column, with an end of each sitting in the same box: one of the two free ends must hold
       the digit, so the cell where the free ends’ column and row cross cannot.
     </p>
-    <TechniqueSummary>
-      <p>
-        Find a digit with exactly two candidates in a row and exactly two in a column, where one
-        candidate of each lies in the same box. The other two candidates are the kite’s free ends.
-        Erase the digit from the cell that sees both free ends.
-      </p>
-    </TechniqueSummary>
+    <h2>Worked example</h2>
+    <p>
+      The row string runs from r1c8 to r1c3, the column string from r2c1 to r8c1, and r1c3 and r2c1
+      are the two ends that meet in box 1. They cannot both be 9, so at least one of the free ends,
+      r1c8 or r8c1, is 9. r8c8 shares column 8 with r1c8 and row 8 with r8c1, so it sees both free
+      ends; it was carrying 2, 6, 7 and 9, and the 9 goes.
+    </p>
     <h2>How Suuudokuuu finds a 2-String Kite</h2>
     <p>
       There is no dedicated 2-String Kite detector in Suuudokuuu’s engine. The kite is a four-cell{" "}
@@ -76,18 +86,6 @@ export const TwoStringKitePage = () => (
       link that ties the strings together. Follow it from either free end: if one free end is not
       the digit, its partner is, which rules out the box partner, which forces the other free end.
       Either way a free end holds the digit.
-    </p>
-    <h2>Worked example</h2>
-    <TechniqueWorkedExample board={EXAMPLE_BOARD} technique={SolutionTechniqueEnum.XChain}>
-      A position from a Hard puzzle in the rated sample. On 9, row 1 holds only r1c3 and r1c8 and
-      column 1 holds only r2c1 and r8c1, and r1c3 and r2c1 share box 1. One of the free ends r1c8
-      and r8c1 is 9, so r8c8 cannot be.
-    </TechniqueWorkedExample>
-    <p>
-      The row string runs from r1c8 to r1c3, the column string from r2c1 to r8c1, and r1c3 and r2c1
-      are the two ends that meet in box 1. They cannot both be 9, so at least one of the free ends,
-      r1c8 or r8c1, is 9. r8c8 shares column 8 with r1c8 and row 8 with r8c1, so it sees both free
-      ends; it was carrying 2, 6, 7 and 9, and the 9 goes.
     </p>
     <h2>How to spot a 2-String Kite</h2>
     <HowTo name="How to spot a 2-String Kite in Sudoku" steps={HOW_TO_STEPS} />

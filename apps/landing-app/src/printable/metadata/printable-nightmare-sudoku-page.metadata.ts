@@ -9,7 +9,7 @@ export const printableNightmareSudokuPageMetadata: PageMetadataInterface = {
   metaTitle: "Printable Nightmare Sudoku PDF — Free Puzzles & Solutions",
   metaDescription: `Download a free printable Nightmare sudoku PDF booklet: ${PRINTABLE_BOOKLET_SIZE} puzzles that each need chain or coloring logic past every fish and wing, with solutions.`,
   publishedAt: "2026-08-11T00:00:00.000Z",
-  updatedAt: "2026-09-29T00:00:00.000Z",
+  updatedAt: "2026-12-29T00:00:00.000Z",
   changeFrequency: "monthly",
   priority: 0.7,
   translations: {
@@ -17,7 +17,7 @@ export const printableNightmareSudokuPageMetadata: PageMetadataInterface = {
       title: "سودوكو كابوس للطباعة",
       headline: "سودوكو كابوس للطباعة (PDF)",
       metaTitle: "سودوكو كابوس للطباعة PDF — ألغاز مجانية بالحلول",
-      metaDescription: `نزّل كتيّب سودوكو كابوس للطباعة مجانا بصيغة PDF: ${PRINTABLE_BOOKLET_SIZE} لغزًا يحتاج كل منها إلى منطق السلاسل أو التلوين بعد كل سمكة وجناح، مع الحلول.`,
+      metaDescription: `نزّل كتيّب سودوكو كابوس للطباعة مجانا بصيغة PDF: ${PRINTABLE_BOOKLET_SIZE} لغز لا تكفي لحلّها أنماط السمكة والجناح، بل تتطلب السلاسل أو التلوين، مع الحلول.`,
     },
     bn: {
       title: "প্রিন্ট করার দুঃস্বপ্ন সুডোকু",

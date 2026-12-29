@@ -18,25 +18,42 @@ const isSameCell = (
   otherCell: Pick<CellInterface, "x" | "y">,
 ): boolean => cell.x === otherCell.x && cell.y === otherCell.y;
 
+const findPatternCandidates = (
+  result: TechniqueResultInterface,
+  cell: CellInterface,
+  candidates: readonly number[],
+): readonly number[] => {
+  const namedCandidates = result.patternCandidates ?? result.chain;
+  const digits = isDefined(namedCandidates)
+    ? namedCandidates.filter((named) => isSameCell(named.cell, cell)).map(({ value }) => value)
+    : result.eliminations.map(({ value }) => value);
+  const patternCandidates = candidates.filter((candidate) => digits.includes(candidate));
+
+  return patternCandidates.length > 0 ? patternCandidates : candidates;
+};
+
 const buildExampleCell = (
   sudoku: Sudoku,
   result: TechniqueResultInterface,
   cell: CellInterface,
 ): TechniqueExampleCellInterface => {
-  const isTargetCell = isSameCell(cell, result.cell);
   const isBlankCell = cell.value === BLANK_CELL_VALUE;
-  const isPlacedCell = isTargetCell && result.kind === "placement";
+  const isPlacedCell = result.kind === "placement" && isSameCell(cell, result.cell);
+  const isPatternCell = result.reasonCells.some((reasonCell) => isSameCell(reasonCell, cell));
+  const eliminatedCandidates = result.eliminations
+    .filter((elimination) => isSameCell(elimination.cell, cell))
+    .map((elimination) => elimination.value);
+  const candidates = isBlankCell && !isPlacedCell ? sudoku.getCellCandidates(cell) : [];
 
   return {
     label: formatCellLabel(cell),
     value: cell.value,
     placedValue: isPlacedCell ? result.value : BLANK_CELL_VALUE,
-    candidates: isBlankCell && !isPlacedCell ? sudoku.getCellCandidates(cell) : [],
-    eliminatedCandidates: result.eliminations
-      .filter((elimination) => isSameCell(elimination.cell, cell))
-      .map((elimination) => elimination.value),
-    isPatternCell: result.reasonCells.some((reasonCell) => isSameCell(reasonCell, cell)),
-    isTargetCell,
+    candidates,
+    eliminatedCandidates,
+    patternCandidates: isPatternCell ? findPatternCandidates(result, cell, candidates) : [],
+    isPatternCell,
+    isTargetCell: eliminatedCandidates.length > 0 && !isPatternCell,
   };
 };
 

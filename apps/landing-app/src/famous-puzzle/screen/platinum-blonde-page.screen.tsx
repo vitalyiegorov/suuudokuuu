@@ -3,9 +3,11 @@ import Link from "next/link";
 
 import { infinitySudokuPageMetadata } from "../../difficulty/metadata/infinity-sudoku-page.metadata.ts";
 import { activateLocale } from "../../i18n/util/activate-locale.util.ts";
+import { PageHero } from "../../seo/component/page-hero.component.tsx";
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
 import { buildLocalizedPagePath } from "../../seo/util/build-localized-page-path.util.ts";
 import { FamousPuzzleBoard } from "../component/famous-puzzle-board.component.tsx";
+import { FamousPuzzleFacts } from "../component/famous-puzzle-facts.component.tsx";
 import { FamousPuzzlePageHeader } from "../component/famous-puzzle-page-header.component.tsx";
 import { FamousPuzzleWalkthrough } from "../component/famous-puzzle-walkthrough.component.tsx";
 import { FAMOUS_PUZZLES } from "../constant/famous-puzzles.constant.ts";
@@ -45,18 +47,24 @@ export const PlatinumBlondePage = ({ locale }: Props) => {
 
   return (
     <main>
-      <FamousPuzzlePageHeader metadata={platinumBlondePageMetadata} />
-      <p>
-        <Trans>
-          Platinum Blonde is a 21-clue sudoku built specifically to push the Sudoku Explainer scale,
-          and it is commonly rated around SE 10.9 — above AI Escargot, below Everest and Golden
-          Nugget. Its givens run in a band from the top-right corner to the bottom-left, so the
-          opening looks deceptively open. Play it below, print it, or read the engine’s solution.
-        </Trans>
-      </p>
-      <FamousPuzzleBoard puzzle={FAMOUS_PUZZLES.PLATINUM_BLONDE}>
-        <Trans>Platinum Blonde, 21 givens, as published.</Trans>
-      </FamousPuzzleBoard>
+      <PageHero>
+        <FamousPuzzlePageHeader metadata={platinumBlondePageMetadata} />
+        <FamousPuzzleBoard puzzle={FAMOUS_PUZZLES.PLATINUM_BLONDE}>
+          <Trans>Platinum Blonde, 21 givens, as published.</Trans>
+        </FamousPuzzleBoard>
+        <FamousPuzzleFacts puzzle={FAMOUS_PUZZLES.PLATINUM_BLONDE} />
+        <div className="page-hero__details">
+          <p>
+            <Trans>
+              Platinum Blonde is a 21-clue sudoku built specifically to push the Sudoku Explainer
+              scale, and it is commonly rated around SE 10.9 — above AI Escargot, below Everest and
+              Golden Nugget. Its givens run in a band from the top-right corner to the bottom-left,
+              so the opening looks deceptively open. Play it here, print it, or read the engine’s
+              solution.
+            </Trans>
+          </p>
+        </div>
+      </PageHero>
       <h2>
         <Trans>Where Platinum Blonde comes from</Trans>
       </h2>
@@ -83,7 +91,7 @@ export const PlatinumBlondePage = ({ locale }: Props) => {
           page.
         </Trans>
       </p>
-      <h2>
+      <h2 id="solution">
         <Trans>The Platinum Blonde solution, step by step</Trans>
       </h2>
       <FamousPuzzleWalkthrough puzzle={FAMOUS_PUZZLES.PLATINUM_BLONDE} />

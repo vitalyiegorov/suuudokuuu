@@ -1,4 +1,4 @@
-import { Trans, useLingui } from "@lingui/react/macro";
+import { Trans } from "@lingui/react/macro";
 import { DifficultyEnum } from "@suuudokuuu/generator";
 import Link from "next/link";
 
@@ -7,20 +7,19 @@ import { newbieSudokuPageMetadata } from "../../difficulty/metadata/newbie-sudok
 import { getDifficultyClueCount } from "../../difficulty/util/get-difficulty-clue-count.util.ts";
 import { homePageMetadata } from "../../home/metadata/home-page.metadata.ts";
 import { activateLocale } from "../../i18n/util/activate-locale.util.ts";
-import { PuzzleBoard } from "../../puzzle/component/puzzle-board.component.tsx";
 import { sudokuDifficultyRatingPageMetadata } from "../../rating/metadata/sudoku-difficulty-rating-page.metadata.ts";
 import { formatSeRatingRange } from "../../rating/util/format-se-rating-range.util.ts";
 import { getTierTechniqueReport } from "../../rating/util/get-tier-technique-report.util.ts";
 import { ArticleSchema } from "../../seo/component/article-schema.component.tsx";
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
 import { PageHeader } from "../../seo/component/page-header.component.tsx";
+import { PageHero } from "../../seo/component/page-hero.component.tsx";
 import { buildLocalizedPagePath } from "../../seo/util/build-localized-page-path.util.ts";
 import { TechniqueSummary } from "../../technique/component/technique-summary.component.tsx";
 import { techniquesPageMetadata } from "../../technique/metadata/techniques-page.metadata.ts";
-import { PrintableDownloadCard } from "../component/printable-download-card.component.tsx";
+import { PrintableBookBuilder } from "../component/printable-book-builder.component.tsx";
 import { PRINTABLE_BOOKLET_PAGE_COUNT } from "../constant/printable-booklet-page-count.constant.ts";
 import { PRINTABLE_BOOKLET_PUZZLES_PER_PAGE } from "../constant/printable-booklet-puzzles-per-page.constant.ts";
-import { PRINTABLE_BOOKLET_PUZZLES } from "../constant/printable-booklet-puzzles.constant.ts";
 import { PRINTABLE_BOOKLET_SIZE } from "../constant/printable-booklet-size.constant.ts";
 import { printableEasySudokuPageMetadata } from "../metadata/printable-easy-sudoku-page.metadata.ts";
 import { printableNewbieSudokuPageMetadata } from "../metadata/printable-newbie-sudoku-page.metadata.ts";
@@ -32,12 +31,10 @@ interface Props {
   locale: LocaleType;
 }
 
-const [PREVIEW_PUZZLE] = PRINTABLE_BOOKLET_PUZZLES[DifficultyEnum.Newbie];
 const newbieReport = getTierTechniqueReport(DifficultyEnum.Newbie);
 
 export const PrintableNewbieSudokuPage = ({ locale }: Props) => {
   activateLocale(locale);
-  const { t } = useLingui();
   const clueCount = getDifficultyClueCount(DifficultyEnum.Newbie);
   const { sampleSize } = newbieReport;
   const seRatingRange = formatSeRatingRange(newbieReport);
@@ -65,8 +62,8 @@ export const PrintableNewbieSudokuPage = ({ locale }: Props) => {
       question: <Trans>How many puzzles are in the printable Newbie sudoku PDF?</Trans>,
       answer: (
         <Trans>
-          {PRINTABLE_BOOKLET_SIZE} puzzles across {PRINTABLE_BOOKLET_PAGE_COUNT} pages, printed{" "}
-          {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page with the solved grids at the back.
+          {PRINTABLE_BOOKLET_SIZE} puzzles. Printed {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page,
+          the book has {PRINTABLE_BOOKLET_PAGE_COUNT} pages, with the solved grids at the back.
         </Trans>
       ),
     },
@@ -83,12 +80,8 @@ export const PrintableNewbieSudokuPage = ({ locale }: Props) => {
       question: <Trans>Can I print this Newbie booklet in large print?</Trans>,
       answer: (
         <Trans>
-          The standard PDF already uses a generous {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE}
-          -puzzles-per-page layout. For bigger cells specifically, see the{" "}
-          <Link href={buildLocalizedPagePath(printableEasySudokuPageMetadata)}>
-            printable Easy sudoku booklet
-          </Link>
-          , which is also the source tier for our large-print PDF.
+          Yes. Choose 2 puzzles per page above and every cell and digit prints bigger, or choose 1
+          for a single puzzle on each sheet.
         </Trans>
       ),
     },
@@ -97,16 +90,21 @@ export const PrintableNewbieSudokuPage = ({ locale }: Props) => {
   return (
     <main>
       <ArticleSchema metadata={printableNewbieSudokuPageMetadata} />
-      <PageHeader metadata={printableNewbieSudokuPageMetadata} breadcrumbs={breadcrumbs} />
-      <p>
-        <Trans>
-          The printable Newbie Sudoku booklet is a free PDF of {clueCount}-clue puzzles where every
-          blank is reachable with a full house or a naked single — a property each puzzle was
-          checked for before it went into the PDF. It is the booklet to hand a first-time solver, a
-          classroom just learning the rules, or anyone who wants a puzzle that never demands a
-          second guess.
-        </Trans>
-      </p>
+      <PageHero>
+        <PageHeader metadata={printableNewbieSudokuPageMetadata} breadcrumbs={breadcrumbs} />
+        <PrintableBookBuilder difficulty={DifficultyEnum.Newbie} />
+        <div className="page-hero__details">
+          <p>
+            <Trans>
+              The printable Newbie Sudoku booklet is a free PDF of {clueCount}-clue puzzles where
+              every blank is reachable with a full house or a naked single — a property each puzzle
+              was checked for before it went into the PDF. It is the booklet to hand a first-time
+              solver, a classroom just learning the rules, or anyone who wants a puzzle that never
+              demands a second guess.
+            </Trans>
+          </p>
+        </div>
+      </PageHero>
       <TechniqueSummary>
         <ul>
           <li>
@@ -116,8 +114,8 @@ export const PrintableNewbieSudokuPage = ({ locale }: Props) => {
           </li>
           <li>
             <Trans>
-              {PRINTABLE_BOOKLET_SIZE} puzzles, printed {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a
-              page, with a full solution key.
+              {PRINTABLE_BOOKLET_SIZE} puzzles, printed 1, 2, 4 or 6 to a page, with a full solution
+              key.
             </Trans>
           </li>
           <li>
@@ -133,31 +131,18 @@ export const PrintableNewbieSudokuPage = ({ locale }: Props) => {
           </li>
         </ul>
       </TechniqueSummary>
-      <PuzzleBoard givens={PREVIEW_PUZZLE}>
-        <Trans>Puzzle 1 from the Newbie booklet, one of {PRINTABLE_BOOKLET_SIZE} in the PDF.</Trans>
-      </PuzzleBoard>
-      <PrintableDownloadCard fileName="newbie.pdf" title={t`Newbie Sudoku`}>
-        <li>
-          <Trans>{PRINTABLE_BOOKLET_SIZE} puzzles</Trans>
-        </li>
-        <li>
-          <Trans>{PRINTABLE_BOOKLET_PAGE_COUNT} pages</Trans>
-        </li>
-        <li>
-          <Trans>Solutions included on the last pages</Trans>
-        </li>
-      </PrintableDownloadCard>
       <h2>
         <Trans>What is inside the booklet</Trans>
       </h2>
       <p>
         <Trans>
-          The PDF opens with a cover page stating the puzzle and page counts, moves into{" "}
-          {PRINTABLE_BOOKLET_SIZE} puzzles printed {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page,
-          and closes with every solved grid on the final pages so answers never sit next to an
-          unsolved puzzle. Every grid is drawn with vector lines and the standard PDF Helvetica
-          font, so it stays sharp at any print size and never depends on a scanned image. Our
-          published sample of {sampleSize} Newbie boards measures SE {seRatingRange} — numbers the{" "}
+          The PDF opens with a cover page stating the number of puzzles and how many share a page,
+          moves into {PRINTABLE_BOOKLET_SIZE} puzzles printed {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE}{" "}
+          to a page, and closes with every solved grid on the final pages so answers never sit next
+          to an unsolved puzzle. Every grid is drawn with vector lines and the standard PDF
+          Helvetica font, so it stays sharp at any print size and never depends on a scanned image.
+          Our published sample of {sampleSize} Newbie boards measures SE {seRatingRange} — numbers
+          the{" "}
           <Link href={buildLocalizedPagePath(sudokuDifficultyRatingPageMetadata)}>
             sudoku difficulty rating guide
           </Link>{" "}

@@ -2,10 +2,10 @@ import { SolutionTechniqueEnum } from "@suuudokuuu/techniques";
 
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
 import { HowTo } from "../../seo/component/how-to.component.tsx";
+import { PageHero } from "../../seo/component/page-hero.component.tsx";
 import { TechniqueLink } from "../component/technique-link.component.tsx";
 import { TechniqueNavigation } from "../component/technique-navigation.component.tsx";
 import { TechniquePageHeader } from "../component/technique-page-header.component.tsx";
-import { TechniqueSummary } from "../component/technique-summary.component.tsx";
 import { TechniqueWorkedExample } from "../component/technique-worked-example.component.tsx";
 import { hiddenTriplePageMetadata } from "../metadata/hidden-triple-page.metadata.ts";
 
@@ -56,18 +56,32 @@ const FAQ_ENTRIES = [
 
 export const HiddenTriplePage = () => (
   <main>
-    <TechniquePageHeader metadata={hiddenTriplePageMetadata} />
+    <PageHero>
+      <TechniquePageHeader metadata={hiddenTriplePageMetadata} />
+      <p className="page-hero__lead">
+        Three digits fit only the same three cells of a line or box. Erase all others there.
+      </p>
+      <TechniqueWorkedExample board={EXAMPLE_BOARD} technique={SolutionTechniqueEnum.HiddenTriple}>
+        The middle-right box confines 3, 4 and 8 to r5c9, r6c8 and r6c9. Those three cells are
+        cleaned out, which the solver reports as five eliminations.
+      </TechniqueWorkedExample>
+    </PageHero>
     <p>
       A hidden triple is three digits that between them can only go in the same three cells of a
       unit, which reserves those cells for the triple and removes every other candidate from them.
     </p>
-    <TechniqueSummary>
-      <p>
-        Three digits, three cells. Each digit may fit in two or three of the cells, but none of them
-        fits anywhere else in the unit, so the three cells are committed and their remaining
-        candidates are impossible.
-      </p>
-    </TechniqueSummary>
+    <h2>Worked example</h2>
+    <p>
+      The middle-right box has eight empty cells, so nothing about it looks tidy. Trace the three
+      digits anyway. 3 fits only in r6c8 and r6c9. 4 fits only in r5c9, r6c8 and r6c9. 8 fits only
+      in r5c9 and r6c9. Together those digits reach exactly three cells.
+    </p>
+    <p>
+      Those cells must therefore hold 3, 4 and 8 in some order. r5c9 was carrying 4, 5, 8 and 9 and
+      gives up the 5 and the 9. r6c8 was carrying 3, 4 and 5 and gives up the 5. r6c9 was carrying
+      3, 4, 5, 8 and 9 and gives up the 5 and the 9. In this box 5 now fits only in r4c8 and r4c9,
+      which locks it in row 4 and sets up the next deduction.
+    </p>
     <h2>When a hidden triple applies</h2>
     <p>
       The rule is about coverage, not about individual cells. Pick three digits a unit still needs
@@ -83,22 +97,6 @@ export const HiddenTriplePage = () => (
       Hidden triples are worth hunting on hard puzzles because the cells involved are often very
       wide. Stripping a five-candidate cell down to three in a single move is the sort of progress
       that restarts a stalled grid.
-    </p>
-    <h2>Worked example</h2>
-    <TechniqueWorkedExample board={EXAMPLE_BOARD} technique={SolutionTechniqueEnum.HiddenTriple}>
-      The bottom-right box confines 3, 4 and 8 to r5c9, r6c8 and r6c9. Those three cells are cleaned
-      out, which the solver reports as five eliminations.
-    </TechniqueWorkedExample>
-    <p>
-      The bottom-right box has eight empty cells, so nothing about it looks tidy. Trace the three
-      digits anyway. 3 fits only in r6c8 and r6c9. 4 fits only in r5c9, r6c8 and r6c9. 8 fits only
-      in r5c9 and r6c9. Together those digits reach exactly three cells.
-    </p>
-    <p>
-      Those cells must therefore hold 3, 4 and 8 in some order. r5c9 was carrying 4, 5, 8 and 9 and
-      gives up the 5 and the 9. r6c8 was carrying 3, 4 and 5 and gives up the 5. r6c9 was carrying
-      3, 4, 5, 8 and 9 and gives up the 5 and the 9. The box has lost its only homes for 5 outside
-      the triple, which sets up the next deduction.
     </p>
     <h2>How to spot a hidden triple</h2>
     <HowTo name="How to spot a hidden triple in Sudoku" steps={HOW_TO_STEPS} />

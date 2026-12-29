@@ -2,28 +2,28 @@ import { SolutionTechniqueEnum } from "@suuudokuuu/techniques";
 
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
 import { HowTo } from "../../seo/component/how-to.component.tsx";
+import { PageHero } from "../../seo/component/page-hero.component.tsx";
 import { TechniqueLink } from "../component/technique-link.component.tsx";
 import { TechniqueNavigation } from "../component/technique-navigation.component.tsx";
 import { TechniquePageHeader } from "../component/technique-page-header.component.tsx";
-import { TechniqueSummary } from "../component/technique-summary.component.tsx";
 import { TechniqueWorkedExample } from "../component/technique-worked-example.component.tsx";
 import { xyzWingPageMetadata } from "../metadata/xyz-wing-page.metadata.ts";
 
 const EXAMPLE_BOARD =
-  "953168742862734951417..28367.6..3.2528164..973.527..68.38.2.674.7438.2.96294.7..3";
+  ".3.8..1422.14..38.84.13295.324789561...321478718654293973248615482516739165973824";
 
 const HOW_TO_STEPS = [
   {
     name: "Find a tri-value pivot",
-    text: "Look for a cell with exactly three candidates, X, Y and Z, sitting inside a box with room for two pincers nearby.",
+    text: "Look for a cell with exactly three candidates, X, Y and Z.",
   },
   {
     name: "Find two pincers that each see the pivot",
-    text: "Each pincer must share a unit with the pivot, hold exactly two candidates, include Z, and include one of X or Y.",
+    text: "Each pincer must share a unit with the pivot and hold exactly two candidates. One pincer holds X and Z, the other holds Y and Z.",
   },
   {
     name: "Confirm all three cells share a unit with the target",
-    text: "The elimination only applies to cells that see the pivot and both pincers, which usually means all four cells share a box.",
+    text: "The elimination only applies to cells that see the pivot and both pincers, usually a cell in the pivot’s box that is also on the row or column of the far pincer.",
   },
   {
     name: "Erase Z from that shared cell",
@@ -40,7 +40,7 @@ const FAQ_ENTRIES = [
   {
     question: "Can an XYZ-Wing’s pincers see each other directly?",
     answer:
-      "They can, but they do not need to. What matters is that each pincer sees the pivot, and that the target cell sees the pivot and both pincers.",
+      "They do not need to. What matters is that each pincer sees the pivot, and that the target cell sees the pivot and both pincers. If all three cells share one row, column or box, they are a naked triple, which erases more.",
   },
   {
     question: "Does an XYZ-Wing eliminate more than an XY-Wing?",
@@ -56,18 +56,34 @@ const FAQ_ENTRIES = [
 
 export const XyzWingPage = () => (
   <main>
-    <TechniquePageHeader metadata={xyzWingPageMetadata} />
+    <PageHero>
+      <TechniquePageHeader metadata={xyzWingPageMetadata} />
+      <p className="page-hero__lead">
+        An XY-Wing with a three-digit pivot. Erase the shared digit from cells that see all three.
+      </p>
+      <TechniqueWorkedExample board={EXAMPLE_BOARD} technique={SolutionTechniqueEnum.XYZWing}>
+        The pivot r1c3 holds 6, 7 and 9. Pincer r1c5 holds 6 and 9 in the same row; pincer r3c3
+        holds 6 and 7 in the same box. r1c1 sees all three, so the solver eliminates 6 there.
+      </TechniqueWorkedExample>
+    </PageHero>
     <p>
       An XYZ-Wing tightens the XY-Wing by giving the pivot cell all three candidates involved, X, Y
       and Z, so the elimination only reaches cells that all three cells of the wing see at once.
     </p>
-    <TechniqueSummary>
-      <p>
-        Find a pivot with three candidates, X, Y and Z, and two pincers that each share two of those
-        candidates with the pivot, including Z. Any other cell that sees the pivot and both pincers
-        cannot hold Z.
-      </p>
-    </TechniqueSummary>
+    <h2>Worked example</h2>
+    <p>
+      r1c3 is the pivot, carrying 6, 7 and 9. r1c5 shares the pivot’s row and holds 6 and 9. r3c3
+      shares the pivot’s box and holds 6 and 7. Both pincers agree with the pivot on 6, so every one
+      of the pivot’s three possible values leads to 6 landing somewhere in the wing. If the pivot
+      itself is 6, that is immediate. If the pivot is 9 instead, r1c5 cannot also be 9, so r1c5 must
+      be 6. If the pivot is 7 instead, r3c3 cannot also be 7, so r3c3 must be 6.
+    </p>
+    <p>
+      r1c1 shares row 1 with the pivot and r1c5, and the top-left box with the pivot and r3c3, so it
+      sees all three wing cells. It was carrying 5 and 6 before the deduction. Since 6 lands
+      somewhere in the wing no matter which value the pivot takes, r1c1 cannot hold 6, and the
+      solver removes it, leaving 5 behind as a naked single.
+    </p>
     <h2>When an XYZ-Wing applies</h2>
     <p>
       An XY-Wing’s pivot has only two candidates, so it never itself carries the value being
@@ -79,32 +95,14 @@ export const XyzWingPage = () => (
     </p>
     <p>
       Because the pivot itself is one of the three cells that might hold Z, any target cell has to
-      see all three — the pivot and both pincers — for the elimination to be safe. That usually
-      means the wing sits inside a single box, with the pivot and pincers close enough together that
-      a target cell shares a unit with all of them.
+      see all three — the pivot and both pincers — for the elimination to be safe. Usually one
+      pincer shares the pivot’s box and the other shares its row or column. The target cell is then
+      in the pivot’s box, on that same row or column.
     </p>
     <p>
       This is stricter than an XY-Wing, which only needs a target cell to see the two pincers. The
       payoff is that an XYZ-Wing can fire in positions where the pivot’s extra candidate rules out a
       plain XY-Wing but the three-way agreement on Z still holds.
-    </p>
-    <h2>Worked example</h2>
-    <TechniqueWorkedExample board={EXAMPLE_BOARD} technique={SolutionTechniqueEnum.XYZWing}>
-      The pivot r7c6 holds 1, 5 and 9. Pincer r7c4 holds 5 and 9; pincer r9c5 holds 1 and 5. All
-      three cells and the target r8c6 share the same box, so the solver eliminates 5 there.
-    </TechniqueWorkedExample>
-    <p>
-      r7c6 is the pivot, carrying 1, 5 and 9. r7c4 shares the pivot’s row and holds 5 and 9. r9c5
-      shares the pivot’s box and holds 1 and 5. Both pincers agree with the pivot on 5, so every one
-      of the pivot’s three possible values leads to 5 landing somewhere in the wing. If the pivot
-      itself is 5, that is immediate. If the pivot is 9 instead, r7c4 cannot also be 9, so r7c4 must
-      be 5. If the pivot is 1 instead, r9c5 cannot also be 1, so r9c5 must be 5.
-    </p>
-    <p>
-      r8c6 sits in the same bottom-middle box as all three wing cells, so it sees the pivot and both
-      pincers at once. It was carrying 1, 5 and 6 before the deduction. Since 5 lands somewhere in
-      the wing no matter which value the pivot takes, r8c6 cannot hold 5, and the solver removes it,
-      leaving 1 and 6 behind.
     </p>
     <h2>How to spot an XYZ-Wing</h2>
     <HowTo name="How to spot an XYZ-Wing in Sudoku" steps={HOW_TO_STEPS} />
@@ -123,8 +121,8 @@ export const XyzWingPage = () => (
         or Y in common with the pivot, plus the shared Z.
       </li>
       <li>
-        Assuming the wing always fits in a single row or column. It is most often confined to a
-        single box because that is usually the only unit all three cells share.
+        Looking for all three wing cells in one box. That is a naked triple. In an XYZ-Wing one
+        pincer sits outside the pivot’s box.
       </li>
     </ul>
     <h2>Related techniques</h2>

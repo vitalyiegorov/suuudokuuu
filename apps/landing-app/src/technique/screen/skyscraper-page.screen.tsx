@@ -3,8 +3,8 @@ import Link from "next/link";
 
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
 import { HowTo } from "../../seo/component/how-to.component.tsx";
+import { PageHero } from "../../seo/component/page-hero.component.tsx";
 import { TechniquePageHeader } from "../component/technique-page-header.component.tsx";
-import { TechniqueSummary } from "../component/technique-summary.component.tsx";
 import { TechniqueWorkedExample } from "../component/technique-worked-example.component.tsx";
 import { skyscraperPageMetadata } from "../metadata/skyscraper-page.metadata.ts";
 import { techniquesPageMetadata } from "../metadata/techniques-page.metadata.ts";
@@ -50,19 +50,29 @@ const FAQ_ENTRIES = [
 
 export const SkyscraperPage = () => (
   <main>
-    <TechniquePageHeader metadata={skyscraperPageMetadata} />
+    <PageHero>
+      <TechniquePageHeader metadata={skyscraperPageMetadata} />
+      <p className="page-hero__lead">
+        Two rows hold a digit twice and share a column. Erase it from cells that see both ends.
+      </p>
+      <TechniqueWorkedExample board={EXAMPLE_BOARD} technique={SolutionTechniqueEnum.XChain}>
+        A position from a Hard puzzle in the rated sample. On 9, row 3 and row 4 each have two
+        candidates, and r3c1 and r4c1 share column 1. The roofs r3c3 and r4c2 cannot both be empty
+        of 9, so 9 is erased from r5c3 and r6c3.
+      </TechniqueWorkedExample>
+    </PageHero>
     <p>
       A Skyscraper is a single-digit pattern made of two strong links in parallel rows, or in
       parallel columns, whose bottom ends share a line: one of the two top ends, the roofs, must
       hold the digit, so any cell that sees both roofs cannot.
     </p>
-    <TechniqueSummary>
-      <p>
-        Find a digit with exactly two candidates in each of two rows, where one candidate from each
-        row sits in the same column. The other two candidates are the roofs. One roof always holds
-        the digit, so erase it from every cell that sees both.
-      </p>
-    </TechniqueSummary>
+    <h2>Worked example</h2>
+    <p>
+      Row 3 holds 9 only in r3c1 and r3c3, and row 4 only in r4c1 and r4c2. Those are the two floors
+      of the Skyscraper. The base cells r3c1 and r4c1 stand in the same column, so at most one of
+      them is 9, which means at least one of the roofs, r3c3 or r4c2, is 9. r5c3 and r6c3 sit in
+      column 3 with r3c3 and in box 4 with r4c2, so they see both roofs and lose 9.
+    </p>
     <h2>How Suuudokuuu finds a Skyscraper</h2>
     <p>
       Suuudokuuu’s engine has no separate Skyscraper detector, and this page will not pretend it
@@ -79,18 +89,6 @@ export const SkyscraperPage = () => (
       cannot both hold the digit — that is a weak link. Follow it from either roof: if the first
       roof is not the digit, its partner in the row is, which rules out the base cell below it,
       which forces the second roof. Either way, one roof holds the digit.
-    </p>
-    <h2>Worked example</h2>
-    <TechniqueWorkedExample board={EXAMPLE_BOARD} technique={SolutionTechniqueEnum.XChain}>
-      A position from a Hard puzzle in the rated sample. On 9, row 3 and row 4 each have two
-      candidates, and r3c1 and r4c1 share column 1. The roofs r3c3 and r4c2 cannot both be empty of
-      9, so 9 is erased from r5c3 and r6c3.
-    </TechniqueWorkedExample>
-    <p>
-      Row 3 holds 9 only in r3c1 and r3c3, and row 4 only in r4c1 and r4c2. Those are the two floors
-      of the Skyscraper. The base cells r3c1 and r4c1 stand in the same column, so at most one of
-      them is 9, which means at least one of the roofs, r3c3 or r4c2, is 9. r5c3 and r6c3 sit in
-      column 3 with r3c3 and in box 4 with r4c2, so they see both roofs and lose 9.
     </p>
     <h2>How to spot a Skyscraper</h2>
     <HowTo name="How to spot a Skyscraper in Sudoku" steps={HOW_TO_STEPS} />

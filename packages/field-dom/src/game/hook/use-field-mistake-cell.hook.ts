@@ -5,14 +5,10 @@ import { isDefined } from "@rnw-community/shared";
 
 import { getVisibleMistakeCell } from "../util/get-visible-mistake-cell.util.ts";
 
-import type { FieldCellType } from "../../board/type/field-cell.type.ts";
 import type { FieldMistakeRecordInterface } from "../interface/field-mistake-record.interface.ts";
 import type { FieldEngine, FieldSnapshotInterface } from "@suuudokuuu/field-core";
 
-export const useFieldMistakeCell = (
-  engine: FieldEngine,
-  snapshot: FieldSnapshotInterface,
-): FieldCellType | null => {
+export const useFieldMistakeCell = (engine: FieldEngine, snapshot: FieldSnapshotInterface) => {
   const [mistakeRecord, setMistakeRecord] = useState<FieldMistakeRecordInterface | null>(null);
 
   useEffect(() => {
@@ -33,5 +29,9 @@ export const useFieldMistakeCell = (
     };
   }, [engine]);
 
-  return getVisibleMistakeCell(mistakeRecord, snapshot);
+  const clearMistake = () => {
+    setMistakeRecord(null);
+  };
+
+  return { clearMistake, mistakeCell: getVisibleMistakeCell(mistakeRecord, snapshot) };
 };

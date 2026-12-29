@@ -11,7 +11,6 @@ import { ArticleSchema } from "../../seo/component/article-schema.component.tsx"
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
 import { PageHeader } from "../../seo/component/page-header.component.tsx";
 import { solverPageMetadata } from "../../solver/metadata/solver-page.metadata.ts";
-import { TechniqueExampleBoard } from "../../technique/component/technique-example-board.component.tsx";
 import { TechniqueSummary } from "../../technique/component/technique-summary.component.tsx";
 import { boxLineReductionPageMetadata } from "../../technique/metadata/box-line-reduction-page.metadata.ts";
 import { fullHousePageMetadata } from "../../technique/metadata/full-house-page.metadata.ts";
@@ -22,7 +21,7 @@ import { nakedSinglePageMetadata } from "../../technique/metadata/naked-single-p
 import { pointingPairPageMetadata } from "../../technique/metadata/pointing-pair-page.metadata.ts";
 import { techniquesPageMetadata } from "../../technique/metadata/techniques-page.metadata.ts";
 import { xWingPageMetadata } from "../../technique/metadata/x-wing-page.metadata.ts";
-import { buildTechniqueExample } from "../../technique/util/build-technique-example.util.ts";
+import { TipBoard } from "../component/tip-board.component.tsx";
 import { howToPlayPageMetadata } from "../metadata/how-to-play-page.metadata.ts";
 import { learnSudokuPageMetadata } from "../metadata/learn-sudoku-page.metadata.ts";
 import { sudokuTipsPageMetadata } from "../metadata/sudoku-tips-page.metadata.ts";
@@ -43,8 +42,6 @@ const HIDDEN_PAIR_BOARD =
   ".......43..5....12..3..4.76......3.4..7.152.8..6...7.1..9721485758...129214958637";
 const X_WING_BOARD =
   "953168742862734..1417..28367.6..3.2...1.4...7..5.7..6..38....74.7438...96294.7...";
-
-const BOARD_CAPTION = "The highlighted cells are the pattern the solver found on this board.";
 
 const BREADCRUMBS = [{ label: "Home", path: homePageMetadata.path }, { label: "Sudoku tips" }];
 
@@ -102,11 +99,7 @@ export const SudokuTipsPage = () => (
       <Link href={fullHousePageMetadata.path}>full house</Link>, the cheapest deduction in sudoku,
       so check every house for a single missing digit before anything else.
     </p>
-    <TechniqueExampleBoard
-      example={buildTechniqueExample(FULL_HOUSE_BOARD, SolutionTechniqueEnum.FullHouse)}
-    >
-      {BOARD_CAPTION}
-    </TechniqueExampleBoard>
+    <TipBoard board={FULL_HOUSE_BOARD} technique={SolutionTechniqueEnum.FullHouse} />
     <h2>2. Scan by digit</h2>
     <p>
       Pick one digit and ask where it can still go in each box, row and column. When only one cell
@@ -114,11 +107,7 @@ export const SudokuTipsPage = () => (
       <Link href={hiddenSinglePageMetadata.path}>hidden single</Link>. Working one digit at a time,
       starting with the digit that appears most often on the board, finds most early moves.
     </p>
-    <TechniqueExampleBoard
-      example={buildTechniqueExample(HIDDEN_SINGLE_BOARD, SolutionTechniqueEnum.HiddenSingle)}
-    >
-      {BOARD_CAPTION}
-    </TechniqueExampleBoard>
+    <TipBoard board={HIDDEN_SINGLE_BOARD} technique={SolutionTechniqueEnum.HiddenSingle} />
     <h2>3. Scan by cell</h2>
     <p>
       Look at one empty cell and cross out every digit already in its row, column and box. If one
@@ -126,11 +115,7 @@ export const SudokuTipsPage = () => (
       in crowded areas, where a row, a column and a box are all nearly full, are the best places to
       look.
     </p>
-    <TechniqueExampleBoard
-      example={buildTechniqueExample(NAKED_SINGLE_BOARD, SolutionTechniqueEnum.NakedSingle)}
-    >
-      {BOARD_CAPTION}
-    </TechniqueExampleBoard>
+    <TipBoard board={NAKED_SINGLE_BOARD} technique={SolutionTechniqueEnum.NakedSingle} />
     <h2>4. Re-scan after every placement</h2>
     <p>
       Each new digit changes what its row, column and box can hold. Before hunting for anything
@@ -150,46 +135,27 @@ export const SudokuTipsPage = () => (
       row or column. That is a <Link href={pointingPairPageMetadata.path}>pointing pair</Link>, and
       it clears candidates from cells outside the box.
     </p>
-    <TechniqueExampleBoard
-      example={buildTechniqueExample(POINTING_PAIR_BOARD, SolutionTechniqueEnum.PointingPair)}
-    >
-      {BOARD_CAPTION}
-    </TechniqueExampleBoard>
+    <TipBoard board={POINTING_PAIR_BOARD} technique={SolutionTechniqueEnum.PointingPair} />
     <h2>7. Use box/line reduction</h2>
     <p>
       The mirror image: if a digit in a row or column can only sit inside one box, it is removed
       from the rest of that box. See{" "}
       <Link href={boxLineReductionPageMetadata.path}>box/line reduction</Link>.
     </p>
-    <TechniqueExampleBoard
-      example={buildTechniqueExample(
-        BOX_LINE_REDUCTION_BOARD,
-        SolutionTechniqueEnum.BoxLineReduction,
-      )}
-    >
-      {BOARD_CAPTION}
-    </TechniqueExampleBoard>
+    <TipBoard board={BOX_LINE_REDUCTION_BOARD} technique={SolutionTechniqueEnum.BoxLineReduction} />
     <h2>8. Spot naked pairs</h2>
     <p>
       Two cells in one house that share the same two candidates must hold those two digits between
       them, so both digits leave every other cell in the house. See{" "}
       <Link href={nakedPairPageMetadata.path}>naked pair</Link>.
     </p>
-    <TechniqueExampleBoard
-      example={buildTechniqueExample(NAKED_PAIR_BOARD, SolutionTechniqueEnum.NakedPair)}
-    >
-      {BOARD_CAPTION}
-    </TechniqueExampleBoard>
+    <TipBoard board={NAKED_PAIR_BOARD} technique={SolutionTechniqueEnum.NakedPair} />
     <h2>9. Spot hidden pairs</h2>
     <p>
       Two digits that appear in only two cells of a house own those cells, so every other candidate
       in them can go. See <Link href={hiddenPairPageMetadata.path}>hidden pair</Link>.
     </p>
-    <TechniqueExampleBoard
-      example={buildTechniqueExample(HIDDEN_PAIR_BOARD, SolutionTechniqueEnum.HiddenPair)}
-    >
-      {BOARD_CAPTION}
-    </TechniqueExampleBoard>
+    <TipBoard board={HIDDEN_PAIR_BOARD} technique={SolutionTechniqueEnum.HiddenPair} />
     <h2>10. Learn the X-Wing, and never guess</h2>
     <p>
       When a digit is confined to the same two columns in two different rows, the four corners form
@@ -200,11 +166,7 @@ export const SudokuTipsPage = () => (
       <Link href={solverPageMetadata.path}>step-by-step solver</Link> to see which technique is
       next.
     </p>
-    <TechniqueExampleBoard
-      example={buildTechniqueExample(X_WING_BOARD, SolutionTechniqueEnum.XWing)}
-    >
-      {BOARD_CAPTION}
-    </TechniqueExampleBoard>
+    <TipBoard board={X_WING_BOARD} technique={SolutionTechniqueEnum.XWing} />
     <h2>Where to go next</h2>
     <p>
       Practice the first habits on <Link href={newbieSudokuPageMetadata.path}>Newbie</Link> puzzles.

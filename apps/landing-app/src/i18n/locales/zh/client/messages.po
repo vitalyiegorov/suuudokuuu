@@ -23,6 +23,10 @@ msgstr "简单"
 msgid "Enter {value}, {remaining} still missing"
 msgstr "填入 {value}，还缺 {remaining} 个"
 
+#: src/technique/util/build-field-labels.util.ts
+msgid "Erase"
+msgstr "擦除"
+
 #: src/difficulty/constant/difficulty-name-messages.constant.ts
 msgid "Hard"
 msgstr "困难"
@@ -78,10 +82,6 @@ msgstr "上一步"
 #: src/technique/util/build-field-labels.util.ts
 msgid "Redo"
 msgstr "重做"
-
-#: src/technique/util/build-field-labels.util.ts
-msgid "Restart walkthrough"
-msgstr "重新开始演示"
 
 #: src/technique/util/build-field-labels.util.ts
 msgid "Step {step} of {stepCount}"

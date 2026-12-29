@@ -15,7 +15,7 @@ bun run typecheck         # TypeScript check
 This package owns markup, cell state vocabulary, keyboard/pointer interaction, and CSS class/data-attribute contracts. It owns no prose, no state, and no timing.
 
 - Engine state is read through `useFieldSnapshot(engine)` from `@suuudokuuu/field-core/react`. Never read `engine.Sudoku`: undo rebuilds it, so the reference is not stable.
-- Mutations go through engine methods only (`selectCell`, `moveSelection`, `inputValue`, `toggleInputMode`, `undo`, `redo`, `stepScriptNext`, `stepScriptBack`, `stepScriptReset`, `applyStepScript`).
+- Mutations go through engine methods only (`selectCell`, `moveSelection`, `inputValue`, `eraseValue`, `clearCandidates`, `toggleInputMode`, `undo`, `redo`, `stepScriptNext`, `stepScriptBack`, `applyStepScript`).
 - All user-visible text comes from the consumer through required `labels` props and a required `narrationRenderer`. The package ships no strings and no i18n dependency, so Lingui stays in the app and the landing keeps its own copy.
 - Appearance is owned by CSS. Components only emit `data-*` state attributes; they never compute colors, sizes, or inline styles.
 

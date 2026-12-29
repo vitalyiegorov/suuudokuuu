@@ -4,6 +4,7 @@ export interface TechniqueExampleCellInterface {
   placedValue: number;
   candidates: number[];
   eliminatedCandidates: number[];
+  patternCandidates: readonly number[];
   isPatternCell: boolean;
   isTargetCell: boolean;
 }

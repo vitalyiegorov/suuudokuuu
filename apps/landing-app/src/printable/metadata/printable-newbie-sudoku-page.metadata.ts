@@ -9,7 +9,7 @@ export const printableNewbieSudokuPageMetadata: PageMetadataInterface = {
   metaTitle: "Printable Newbie Sudoku PDF — Free Puzzles & Solutions",
   metaDescription: `Download a free printable Newbie sudoku PDF booklet: ${PRINTABLE_BOOKLET_SIZE} large-clue puzzles solved with full houses and naked singles, with solutions.`,
   publishedAt: "2026-08-11T00:00:00.000Z",
-  updatedAt: "2026-08-23T00:00:00.000Z",
+  updatedAt: "2026-12-29T00:00:00.000Z",
   changeFrequency: "monthly",
   priority: 0.7,
   translations: {
@@ -17,7 +17,7 @@ export const printableNewbieSudokuPageMetadata: PageMetadataInterface = {
       title: "سودوكو مبتدئ للطباعة",
       headline: "سودوكو مبتدئ للطباعة (PDF)",
       metaTitle: "سودوكو مبتدئ للطباعة PDF — ألغاز مجانية بالحلول",
-      metaDescription: `نزّل كتيّب سودوكو مبتدئ للطباعة مجانا بصيغة PDF: ${PRINTABLE_BOOKLET_SIZE} لغزًا بمعطيات كثيرة تُحل بآخر خانة فارغة والمفرد المكشوف، مع الحلول.`,
+      metaDescription: `نزّل كتيّب سودوكو مبتدئ للطباعة مجانا بصيغة PDF: ${PRINTABLE_BOOKLET_SIZE} لغز بمعطيات كثيرة، يكفي لحلّ كل منها استخدام تقنيتَي آخر خانة فارغة والمفرد المكشوف، مع الحلول.`,
     },
     bn: {
       title: "প্রিন্ট করার নতুন সুডোকু",

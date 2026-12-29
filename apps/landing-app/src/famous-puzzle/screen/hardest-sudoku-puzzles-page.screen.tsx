@@ -2,17 +2,19 @@ import { Trans } from "@lingui/react/macro";
 import { SE_RATING_CEILING } from "@suuudokuuu/rating";
 import Link from "next/link";
 
-import { SITE_PLAY_URL } from "../../@generic/constant/site-play-url.constant.ts";
 import { homePageMetadata } from "../../home/metadata/home-page.metadata.ts";
 import { activateLocale } from "../../i18n/util/activate-locale.util.ts";
-import { PuzzleBoard } from "../../puzzle/component/puzzle-board.component.tsx";
 import { sudokuDifficultyRatingPageMetadata } from "../../rating/metadata/sudoku-difficulty-rating-page.metadata.ts";
 import { ArticleSchema } from "../../seo/component/article-schema.component.tsx";
+import { PuzzleBoardTable } from "../../puzzle/component/puzzle-board-table.component.tsx";
 import { PageHeader } from "../../seo/component/page-header.component.tsx";
+import { PageHero } from "../../seo/component/page-hero.component.tsx";
 import { buildLocalizedPagePath } from "../../seo/util/build-localized-page-path.util.ts";
+import { FamousPuzzleBoard } from "../component/famous-puzzle-board.component.tsx";
 import { HardestSudokuPuzzlesFaq } from "../component/hardest-sudoku-puzzles-faq.component.tsx";
 import { HardestSudokuPuzzlesReasoning } from "../component/hardest-sudoku-puzzles-reasoning.component.tsx";
 import { HardestSudokuPuzzlesSummary } from "../component/hardest-sudoku-puzzles-summary.component.tsx";
+import { HardestSudokuPuzzlesTable } from "../component/hardest-sudoku-puzzles-table.component.tsx";
 import { FAMOUS_PUZZLES } from "../constant/famous-puzzles.constant.ts";
 import { aiEscargotPageMetadata } from "../metadata/ai-escargot-page.metadata.ts";
 import { easterMonsterPageMetadata } from "../metadata/easter-monster-page.metadata.ts";
@@ -40,7 +42,19 @@ export const HardestSudokuPuzzlesPage = ({ locale }: Props) => {
   return (
     <main>
       <ArticleSchema metadata={hardestSudokuPuzzlesPageMetadata} />
-      <PageHeader metadata={hardestSudokuPuzzlesPageMetadata} breadcrumbs={breadcrumbs} />
+      <PageHero>
+        <PageHeader metadata={hardestSudokuPuzzlesPageMetadata} breadcrumbs={breadcrumbs} />
+        <p className="page-hero__lead">
+          <Trans>Everest, Golden Nugget and Kolk are the hardest, each rated 11.9 out of 12.</Trans>
+        </p>
+        <FamousPuzzleBoard puzzle={FAMOUS_PUZZLES.EVEREST}>
+          <Trans>Arto Inkala’s “Everest” (2012), 21 givens, commonly rated around SE 11.9.</Trans>
+        </FamousPuzzleBoard>
+        <div className="page-hero__details">
+          <HardestSudokuPuzzlesTable />
+        </div>
+      </PageHero>
+      <HardestSudokuPuzzlesSummary />
       <p>
         <Trans>
           The hardest sudoku puzzles in the world are not the ones with the fewest clues. They are a
@@ -69,10 +83,6 @@ export const HardestSudokuPuzzlesPage = ({ locale }: Props) => {
           why we attribute rather than link to one disputed number.
         </Trans>
       </p>
-      <HardestSudokuPuzzlesSummary />
-      <a className="hero__cta" href={SITE_PLAY_URL}>
-        <Trans>Play Sudoku now</Trans>
-      </a>
       <h2>
         <Trans>The most difficult sudoku puzzles ever published</Trans>
       </h2>
@@ -84,6 +94,12 @@ export const HardestSudokuPuzzlesPage = ({ locale }: Props) => {
         </Trans>
       </p>
       <h3>{FAMOUS_PUZZLES.AI_ESCARGOT.name} (2006)</h3>
+      <div className="famous-puzzle-thumbnail">
+        <PuzzleBoardTable
+          givens={FAMOUS_PUZZLES.AI_ESCARGOT.givens}
+          label={FAMOUS_PUZZLES.AI_ESCARGOT.name}
+        />
+      </div>
       <p>
         <Trans>
           Finnish mathematician Arto Inkala published AI Escargot in late 2006 and called it the
@@ -95,9 +111,6 @@ export const HardestSudokuPuzzlesPage = ({ locale }: Props) => {
           <a href="https://www.sudokuwiki.org/Escargot">SudokuWiki, “AI Escargot”</a>.
         </Trans>
       </p>
-      <PuzzleBoard givens={FAMOUS_PUZZLES.AI_ESCARGOT.givens}>
-        <Trans>Arto Inkala’s AI Escargot (2006), 23 givens, commonly rated around SE 10.6.</Trans>
-      </PuzzleBoard>
       <p>
         <Trans>
           <Link href={buildLocalizedPagePath(aiEscargotPageMetadata)}>Play AI Escargot online</Link>
@@ -105,6 +118,12 @@ export const HardestSudokuPuzzlesPage = ({ locale }: Props) => {
         </Trans>
       </p>
       <h3>{FAMOUS_PUZZLES.EASTER_MONSTER.name}</h3>
+      <div className="famous-puzzle-thumbnail">
+        <PuzzleBoardTable
+          givens={FAMOUS_PUZZLES.EASTER_MONSTER.givens}
+          label={FAMOUS_PUZZLES.EASTER_MONSTER.name}
+        />
+      </div>
       <p>
         <Trans>
           Easter Monster comes from the solving community’s lists of the hardest known puzzles, and
@@ -122,9 +141,6 @@ export const HardestSudokuPuzzlesPage = ({ locale }: Props) => {
           .
         </Trans>
       </p>
-      <PuzzleBoard givens={FAMOUS_PUZZLES.EASTER_MONSTER.givens}>
-        <Trans>Easter Monster as published by Hanson and Marans (2008), 21 givens.</Trans>
-      </PuzzleBoard>
       <p>
         <Trans>
           <Link href={buildLocalizedPagePath(easterMonsterPageMetadata)}>
@@ -134,6 +150,12 @@ export const HardestSudokuPuzzlesPage = ({ locale }: Props) => {
         </Trans>
       </p>
       <h3>{FAMOUS_PUZZLES.GOLDEN_NUGGET.name}</h3>
+      <div className="famous-puzzle-thumbnail">
+        <PuzzleBoardTable
+          givens={FAMOUS_PUZZLES.GOLDEN_NUGGET.givens}
+          label={FAMOUS_PUZZLES.GOLDEN_NUGGET.name}
+        />
+      </div>
       <p>
         <Trans>
           Golden Nugget is an extreme puzzle posted to the Sudoku Players’ Forum as an open
@@ -146,9 +168,6 @@ export const HardestSudokuPuzzlesPage = ({ locale }: Props) => {
           .
         </Trans>
       </p>
-      <PuzzleBoard givens={FAMOUS_PUZZLES.GOLDEN_NUGGET.givens}>
-        <Trans>Golden Nugget, 21 givens, commonly rated around SE 11.9.</Trans>
-      </PuzzleBoard>
       <p>
         <Trans>
           <Link href={buildLocalizedPagePath(goldenNuggetPageMetadata)}>
@@ -158,6 +177,12 @@ export const HardestSudokuPuzzlesPage = ({ locale }: Props) => {
         </Trans>
       </p>
       <h3>{FAMOUS_PUZZLES.PLATINUM_BLONDE.name}</h3>
+      <div className="famous-puzzle-thumbnail">
+        <PuzzleBoardTable
+          givens={FAMOUS_PUZZLES.PLATINUM_BLONDE.givens}
+          label={FAMOUS_PUZZLES.PLATINUM_BLONDE.name}
+        />
+      </div>
       <p>
         <Trans>
           Platinum Blonde is a computer-generated puzzle built specifically to push the SE scale,
@@ -171,9 +196,6 @@ export const HardestSudokuPuzzlesPage = ({ locale }: Props) => {
           .
         </Trans>
       </p>
-      <PuzzleBoard givens={FAMOUS_PUZZLES.PLATINUM_BLONDE.givens}>
-        <Trans>Platinum Blonde, 21 givens, commonly rated around SE 10.9.</Trans>
-      </PuzzleBoard>
       <p>
         <Trans>
           <Link href={buildLocalizedPagePath(platinumBlondePageMetadata)}>
@@ -198,9 +220,6 @@ export const HardestSudokuPuzzlesPage = ({ locale }: Props) => {
           .
         </Trans>
       </p>
-      <PuzzleBoard givens={FAMOUS_PUZZLES.EVEREST.givens}>
-        <Trans>Arto Inkala’s “Everest” (2012), 21 givens, commonly rated around SE 11.9.</Trans>
-      </PuzzleBoard>
       <p>
         <Trans>
           <Link href={buildLocalizedPagePath(everestPageMetadata)}>

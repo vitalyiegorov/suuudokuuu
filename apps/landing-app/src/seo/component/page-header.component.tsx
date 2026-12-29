@@ -14,9 +14,9 @@ interface Props {
 }
 
 export const PageHeader = ({ breadcrumbs, metadata }: Props) => (
-  <>
+  <header className="page-header">
     <Breadcrumbs items={breadcrumbs} />
     <h1>{resolvePageHeadline(localizePageMetadata(metadata, getActiveLocale()))}</h1>
     <UpdatedDate updatedAt={metadata.updatedAt} />
-  </>
+  </header>
 );

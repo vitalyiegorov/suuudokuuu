@@ -3,10 +3,10 @@ import Link from "next/link";
 
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
 import { HowTo } from "../../seo/component/how-to.component.tsx";
+import { PageHero } from "../../seo/component/page-hero.component.tsx";
 import { TechniqueLink } from "../component/technique-link.component.tsx";
 import { TechniqueNavigation } from "../component/technique-navigation.component.tsx";
 import { TechniquePageHeader } from "../component/technique-page-header.component.tsx";
-import { TechniqueSummary } from "../component/technique-summary.component.tsx";
 import { TechniqueWorkedExample } from "../component/technique-worked-example.component.tsx";
 import { bugPageMetadata } from "../metadata/bug-page.metadata.ts";
 import { uniqueRectanglePageMetadata } from "../metadata/unique-rectangle-page.metadata.ts";
@@ -26,7 +26,7 @@ const HOW_TO_STEPS = [
   },
   {
     name: "Count that cell’s digits in its units",
-    text: "In the cell’s row, column and box, find the digit that appears three times while the other two appear twice.",
+    text: "In the cell’s row, column and box, find the digit that appears three times while the other two appear twice. Every other open digit must appear exactly twice in each row, column and box of the board.",
   },
   {
     name: "Place the digit that appears three times",
@@ -59,19 +59,41 @@ const FAQ_ENTRIES = [
 
 export const BugPage = () => (
   <main>
-    <TechniquePageHeader metadata={bugPageMetadata} />
+    <PageHero>
+      <TechniquePageHeader metadata={bugPageMetadata} />
+      <p className="page-hero__lead">
+        Every empty cell has two candidates, except one with three. BUG+1 solves that cell.
+      </p>
+      <TechniqueWorkedExample
+        board={EXAMPLE_BOARD}
+        technique={SolutionTechniqueEnum.BivalueUniversalGrave}
+      >
+        Thirteen cells are still empty. Twelve hold exactly two candidates; r8c3 holds 1, 8 and 9.
+        Digit 1 appears three times in row 8, in column 3 and in the bottom-left box, so the solver
+        places 1 in r8c3.
+      </TechniqueWorkedExample>
+    </PageHero>
     <p>
       A Bivalue Universal Grave, usually written BUG+1, is a uniqueness technique for the late game:
       when every empty cell holds exactly two candidates except one cell that holds three, the digit
       that appears three times in that cell’s row, column and box must be placed there.
     </p>
-    <TechniqueSummary>
-      <p>
-        Check that every empty cell is bivalue apart from a single three-candidate cell. In that
-        cell’s units, two of its digits appear twice and one appears three times. Place the one that
-        appears three times.
-      </p>
-    </TechniqueSummary>
+    <h2>Worked example</h2>
+    <p>
+      Count the candidates in row 8 first. r8c1 holds 1 and 8, r8c2 holds 1 and 9, and r8c3 holds 1,
+      8 and 9. Digit 8 appears twice, digit 9 appears twice, and digit 1 appears three times. Column
+      3 tells the same story: 1 sits in r2c3, r6c3 and r8c3, while 8 and 9 each appear twice. The
+      bottom-left box agrees, with 1 in r8c1, r8c2 and r8c3.
+    </p>
+    <p>
+      Strike the 1 from r8c3 and every empty cell holds two candidates, with every digit appearing
+      twice in every unit — the grave, which a single-solution puzzle can never reach. So the 1
+      cannot be ruled out of r8c3, and r8c3 must be 1. The highlighted cells are the ones in r8c3’s
+      units that still carry a 1, which is exactly the count that proves the placement. On this
+      particular board an <Link href={xyChainPageMetadata.path}>XY-Chain</Link> would also make
+      progress; the example isolates BUG+1 the same way every page in this guide isolates its own
+      technique.
+    </p>
     <h2>When a BUG+1 applies</h2>
     <p>
       A bivalue universal grave is a whole-board deadly pattern. Imagine a position where every
@@ -90,32 +112,8 @@ export const BugPage = () => (
     </p>
     <p>
       Like the <Link href={uniqueRectanglePageMetadata.path}>Unique Rectangle</Link>, BUG+1 depends
-      on the puzzle having one solution. Unlike it, the pattern is global: you have to confirm that
-      every other empty cell on the board is bivalue, not just four corners.
-    </p>
-    <h2>Worked example</h2>
-    <TechniqueWorkedExample
-      board={EXAMPLE_BOARD}
-      technique={SolutionTechniqueEnum.BivalueUniversalGrave}
-    >
-      Thirteen cells are still empty. Twelve hold exactly two candidates; r8c3 holds 1, 8 and 9.
-      Digit 1 appears three times in row 8, in column 3 and in the bottom-left box, so the solver
-      places 1 in r8c3.
-    </TechniqueWorkedExample>
-    <p>
-      Count the candidates in row 8 first. r8c1 holds 1 and 8, r8c2 holds 1 and 9, and r8c3 holds 1,
-      8 and 9. Digit 8 appears twice, digit 9 appears twice, and digit 1 appears three times. Column
-      3 tells the same story: 1 sits in r2c3, r6c3 and r8c3, while 8 and 9 each appear twice. The
-      bottom-left box agrees, with 1 in r8c1, r8c2 and r8c3.
-    </p>
-    <p>
-      Strike the 1 from r8c3 and every empty cell holds two candidates, with every digit appearing
-      twice in every unit — the grave, which a single-solution puzzle can never reach. So the 1
-      cannot be ruled out of r8c3, and r8c3 must be 1. The highlighted cells are the ones in r8c3’s
-      units that still carry a 1, which is exactly the count that proves the placement. On this
-      particular board an <Link href={xyChainPageMetadata.path}>XY-Chain</Link> would also make
-      progress; the example isolates BUG+1 the same way every page in this guide isolates its own
-      technique.
+      on the puzzle having one solution. Unlike it, the pattern is global: you have to check every
+      empty cell and every open digit on the board, not just four corners.
     </p>
     <h2>How to spot a BUG+1</h2>
     <HowTo name="How to spot a BUG+1 in Sudoku" steps={HOW_TO_STEPS} />

@@ -1,4 +1,4 @@
-import { Trans, useLingui } from "@lingui/react/macro";
+import { Trans } from "@lingui/react/macro";
 import { DifficultyEnum } from "@suuudokuuu/generator";
 import Link from "next/link";
 
@@ -7,21 +7,20 @@ import { hardSudokuPageMetadata } from "../../difficulty/metadata/hard-sudoku-pa
 import { getDifficultyClueCount } from "../../difficulty/util/get-difficulty-clue-count.util.ts";
 import { homePageMetadata } from "../../home/metadata/home-page.metadata.ts";
 import { activateLocale } from "../../i18n/util/activate-locale.util.ts";
-import { PuzzleBoard } from "../../puzzle/component/puzzle-board.component.tsx";
 import { sudokuDifficultyRatingPageMetadata } from "../../rating/metadata/sudoku-difficulty-rating-page.metadata.ts";
 import { formatSeRatingRange } from "../../rating/util/format-se-rating-range.util.ts";
 import { getTierTechniqueReport } from "../../rating/util/get-tier-technique-report.util.ts";
 import { ArticleSchema } from "../../seo/component/article-schema.component.tsx";
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
 import { PageHeader } from "../../seo/component/page-header.component.tsx";
+import { PageHero } from "../../seo/component/page-hero.component.tsx";
 import { buildLocalizedPagePath } from "../../seo/util/build-localized-page-path.util.ts";
 import { TechniqueLink } from "../../technique/component/technique-link.component.tsx";
 import { TechniqueSummary } from "../../technique/component/technique-summary.component.tsx";
 import { xWingPageMetadata } from "../../technique/metadata/x-wing-page.metadata.ts";
-import { PrintableDownloadCard } from "../component/printable-download-card.component.tsx";
+import { PrintableBookBuilder } from "../component/printable-book-builder.component.tsx";
 import { PRINTABLE_BOOKLET_PAGE_COUNT } from "../constant/printable-booklet-page-count.constant.ts";
 import { PRINTABLE_BOOKLET_PUZZLES_PER_PAGE } from "../constant/printable-booklet-puzzles-per-page.constant.ts";
-import { PRINTABLE_BOOKLET_PUZZLES } from "../constant/printable-booklet-puzzles.constant.ts";
 import { PRINTABLE_BOOKLET_SIZE } from "../constant/printable-booklet-size.constant.ts";
 import { printableHardSudokuPageMetadata } from "../metadata/printable-hard-sudoku-page.metadata.ts";
 import { printableMediumSudokuPageMetadata } from "../metadata/printable-medium-sudoku-page.metadata.ts";
@@ -34,12 +33,10 @@ interface Props {
   locale: LocaleType;
 }
 
-const [PREVIEW_PUZZLE] = PRINTABLE_BOOKLET_PUZZLES[DifficultyEnum.Hard];
 const hardReport = getTierTechniqueReport(DifficultyEnum.Hard);
 
 export const PrintableHardSudokuPage = ({ locale }: Props) => {
   activateLocale(locale);
-  const { t } = useLingui();
   const clueCount = getDifficultyClueCount(DifficultyEnum.Hard);
   const { sampleSize } = hardReport;
   const seRatingRange = formatSeRatingRange(hardReport);
@@ -68,8 +65,8 @@ export const PrintableHardSudokuPage = ({ locale }: Props) => {
       answer: (
         <Trans>
           At least one fish (<Link href={buildLocalizedPagePath(xWingPageMetadata)}>X-Wing</Link>{" "}
-          and its larger and finned relatives) or one bivalue wing pattern, on top of every
-          intersection and subset the easier booklets already need.
+          and its larger and finned relatives) or one wing pattern, on top of every intersection and
+          subset the easier booklets already need.
         </Trans>
       ),
     },
@@ -87,8 +84,8 @@ export const PrintableHardSudokuPage = ({ locale }: Props) => {
       question: <Trans>How many puzzles are in the printable Hard sudoku PDF?</Trans>,
       answer: (
         <Trans>
-          {PRINTABLE_BOOKLET_SIZE} puzzles across {PRINTABLE_BOOKLET_PAGE_COUNT} pages,{" "}
-          {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page, with the solved grids at the back.
+          {PRINTABLE_BOOKLET_SIZE} puzzles. Printed {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page,
+          the book has {PRINTABLE_BOOKLET_PAGE_COUNT} pages, with the solved grids at the back.
         </Trans>
       ),
     },
@@ -97,17 +94,22 @@ export const PrintableHardSudokuPage = ({ locale }: Props) => {
   return (
     <main>
       <ArticleSchema metadata={printableHardSudokuPageMetadata} />
-      <PageHeader metadata={printableHardSudokuPageMetadata} breadcrumbs={breadcrumbs} />
-      <p>
-        <Trans>
-          Hard drops to {clueCount} clues, and this is the first printable booklet on the site where
-          subsets alone will not carry you to the end. Every puzzle in it was tested against a
-          solver that already knows every intersection and every subset, and kept only because that
-          solver stalled. What finishes them is a fish or a wing: the{" "}
-          <Link href={buildLocalizedPagePath(xWingPageMetadata)}>X-Wing</Link> and its larger and
-          finned relatives, or one of the bivalue wing patterns.
-        </Trans>
-      </p>
+      <PageHero>
+        <PageHeader metadata={printableHardSudokuPageMetadata} breadcrumbs={breadcrumbs} />
+        <PrintableBookBuilder difficulty={DifficultyEnum.Hard} />
+        <div className="page-hero__details">
+          <p>
+            <Trans>
+              Hard drops to {clueCount} clues, and this is the first printable booklet on the site
+              where subsets alone will not carry you to the end. Every puzzle in it was tested
+              against a solver that already knows every intersection and every subset, and kept only
+              because that solver stalled. What finishes them is a fish or a wing: the{" "}
+              <Link href={buildLocalizedPagePath(xWingPageMetadata)}>X-Wing</Link> and its larger
+              and finned relatives, or one of the wing patterns.
+            </Trans>
+          </p>
+        </div>
+      </PageHero>
       <TechniqueSummary>
         <ul>
           <li>
@@ -118,8 +120,8 @@ export const PrintableHardSudokuPage = ({ locale }: Props) => {
           </li>
           <li>
             <Trans>
-              {PRINTABLE_BOOKLET_SIZE} puzzles, printed {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a
-              page, with a full solution key.
+              {PRINTABLE_BOOKLET_SIZE} puzzles, printed 1, 2, 4 or 6 to a page, with a full solution
+              key.
             </Trans>
           </li>
           <li>
@@ -132,20 +134,6 @@ export const PrintableHardSudokuPage = ({ locale }: Props) => {
           </li>
         </ul>
       </TechniqueSummary>
-      <PuzzleBoard givens={PREVIEW_PUZZLE}>
-        <Trans>Puzzle 1 from the Hard booklet, one of {PRINTABLE_BOOKLET_SIZE} in the PDF.</Trans>
-      </PuzzleBoard>
-      <PrintableDownloadCard fileName="hard.pdf" title={t`Hard Sudoku`}>
-        <li>
-          <Trans>{PRINTABLE_BOOKLET_SIZE} puzzles</Trans>
-        </li>
-        <li>
-          <Trans>{PRINTABLE_BOOKLET_PAGE_COUNT} pages</Trans>
-        </li>
-        <li>
-          <Trans>Solutions included on the last pages</Trans>
-        </li>
-      </PrintableDownloadCard>
       <h2>
         <Trans>What is inside the booklet</Trans>
       </h2>

@@ -12,7 +12,7 @@ export const mediumSudokuPageMetadata: PageMetadataInterface = {
   metaDescription:
     "Free medium Sudoku puzzles with 27 clues, every one guaranteed to need pointing pairs, box line reduction or a naked or hidden subset. Play free online.",
   publishedAt: "2026-08-11T00:00:00.000Z",
-  updatedAt: "2026-10-14T00:00:00.000Z",
+  updatedAt: "2026-12-29T00:00:00.000Z",
   changeFrequency: "weekly",
   priority: 0.8,
   translations: {
@@ -47,7 +47,7 @@ export const mediumSudokuPageMetadata: PageMetadataInterface = {
     fr: {
       title: "Sudoku Moyen",
       headline: "Sudoku moyen : grilles gratuites",
-      metaTitle: "Sudoku moyen : jouer gratuitement en ligne",
+      metaTitle: "Sudoku moyen gratuit : jouer en ligne, sans pub",
       metaDescription:
         "Sudoku moyen gratuit avec 27 chiffres donnés, chaque grille exigeant paires pointées, réduction bloc-ligne ou un sous-ensemble nu ou caché. Jouez gratuitement.",
     },
@@ -67,8 +67,8 @@ export const mediumSudokuPageMetadata: PageMetadataInterface = {
     },
     "pt-BR": {
       title: "Sudoku Médio",
-      headline: "Sudoku Médio para Jogar Online",
-      metaTitle: "Sudoku médio: jogar sudoku online grátis",
+      headline: "Jogar Sudoku Médio Online",
+      metaTitle: "Jogar sudoku médio online grátis, sem anúncios",
       metaDescription:
         "Sudokus médios grátis, com 27 pistas, que sempre exigem pares apontadores, redução caixa-linha ou um subconjunto nu ou oculto. Jogue online de graça.",
     },
@@ -81,10 +81,10 @@ export const mediumSudokuPageMetadata: PageMetadataInterface = {
     },
     uk: {
       title: "Середнє судоку",
-      headline: "Середні судоку",
+      headline: "Судоку середнього рівня",
       metaTitle: "Судоку середній рівень — грати онлайн безкоштовно",
       metaDescription:
-        "Судоку середнього рівня з 27 підказками: кожне гарантовано потребує вказівних пар, взаємодії блока і лінії або відкритої чи прихованої підмножини. Без реклами.",
+        "Судоку середнього рівня із 27 підказками: грайте просто на сторінці, безкоштовно, без реєстрації й реклами. Легких ходів замало, але складні техніки не потрібні.",
     },
     ur: {
       title: "درمیانہ سوڈوکو",

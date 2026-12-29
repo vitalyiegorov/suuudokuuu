@@ -20,31 +20,28 @@ interface Props {
 
 export const FieldStepPlayer = ({ engine, labels, narrationRenderer }: Props) => {
   const snapshot = useFieldSnapshot(engine);
-  const { stepIndex, stepScript } = snapshot;
+  const { hintPageCount, stepIndex, stepScript } = snapshot;
 
   const hasStepScript = isDefined(stepScript);
-  const steps = stepScript?.steps ?? [];
+  const steps = stepScript?.steps.slice(0, hintPageCount) ?? [];
   const currentStep = steps.at(stepIndex);
   const narration = isDefined(currentStep) ? narrationRenderer(currentStep) : null;
   const progressLabel = hasStepScript ? labels.stepProgress(stepIndex + 1, steps.length) : "";
   const isFirstStep = stepIndex === 0;
   const isLastStep = stepIndex >= steps.length - 1;
+  const forwardLabel = isLastStep ? labels.applySteps : labels.nextStep;
   const hasProgressCount = steps.length > maxProgressDots;
 
   const handleBack = () => {
     engine.stepScriptBack();
   };
 
-  const handleNext = () => {
-    engine.stepScriptNext();
-  };
-
-  const handleReset = () => {
-    engine.stepScriptReset();
-  };
-
-  const handleApply = () => {
-    engine.applyStepScript();
+  const handleForward = () => {
+    if (isLastStep) {
+      engine.applyStepScript();
+    } else {
+      engine.stepScriptNext();
+    }
   };
 
   return (
@@ -73,8 +70,8 @@ export const FieldStepPlayer = ({ engine, labels, narrationRenderer }: Props) =>
       {hasStepScript && (
         <div className="field-step-player__controls">
           <button
+            aria-disabled={isFirstStep}
             className="field-step-player__control"
-            disabled={isFirstStep}
             onClick={handleBack}
             type="button"
           >
@@ -82,17 +79,11 @@ export const FieldStepPlayer = ({ engine, labels, narrationRenderer }: Props) =>
           </button>
           <button
             className="field-step-player__control"
-            disabled={isLastStep}
-            onClick={handleNext}
+            data-primary="true"
+            onClick={handleForward}
             type="button"
           >
-            {labels.nextStep}
-          </button>
-          <button className="field-step-player__control" onClick={handleReset} type="button">
-            {labels.resetSteps}
-          </button>
-          <button className="field-step-player__control" onClick={handleApply} type="button">
-            {labels.applySteps}
+            {forwardLabel}
           </button>
         </div>
       )}

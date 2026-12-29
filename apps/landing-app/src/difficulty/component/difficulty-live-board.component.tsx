@@ -5,10 +5,13 @@ import { setupI18n } from "@lingui/core";
 import { msg } from "@lingui/core/macro";
 import { FieldEngine } from "@suuudokuuu/field-core";
 import { FieldGame, getGivenCellKeys } from "@suuudokuuu/field-dom";
-import { useReducer, useState } from "react";
+import { useEffect, useReducer, useRef, useState } from "react";
+
+import { isDefined } from "@rnw-community/shared";
 
 import { CLIENT_MESSAGES } from "../../i18n/constant/client-messages.constant.ts";
 import { ChatPlayButtons } from "../../product/component/chat-play-buttons.component.tsx";
+import { revealBoard } from "../../puzzle/util/reveal-board.util.ts";
 import { buildFieldLabels } from "../../technique/util/build-field-labels.util.ts";
 import { renderTechniqueNarration } from "../../technique/util/render-technique-narration.util.ts";
 import { DIFFICULTY_NAME_MESSAGES } from "../constant/difficulty-name-messages.constant.ts";
@@ -23,6 +26,7 @@ interface Props {
   puzzle: string;
   solution: string;
   readonly chatPlayLabels?: ChatPlayLabelsInterface | undefined;
+  readonly selectedCellIndex?: number | undefined;
 }
 
 interface LiveBoardState {
@@ -48,12 +52,20 @@ type LiveBoardAction =
       readonly puzzle: string;
     };
 
-const createInitialLiveBoardState = ({ difficulty, puzzle, solution }: Props): LiveBoardState => ({
-  engine: new FieldEngine({ sudokuString: puzzle, solutionString: solution, difficulty }),
-  givenCellKeys: getGivenCellKeys(puzzle),
+const createInitialLiveBoardState = ({
+  difficulty,
   puzzle,
-  isForging: false,
-});
+  selectedCellIndex,
+  solution,
+}: Props): LiveBoardState => {
+  const engine = new FieldEngine({ sudokuString: puzzle, solutionString: solution, difficulty });
+
+  if (isDefined(selectedCellIndex)) {
+    engine.selectCell(engine.Sudoku.Field.flat()[selectedCellIndex]);
+  }
+
+  return { engine, givenCellKeys: getGivenCellKeys(puzzle), puzzle, isForging: false };
+};
 
 const liveBoardReducer = (state: LiveBoardState, action: LiveBoardAction): LiveBoardState => {
   switch (action.type) {
@@ -84,7 +96,12 @@ export const DifficultyLiveBoard = (props: Props) => {
     props,
     createInitialLiveBoardState,
   );
+  const boardRef = useRef<HTMLDivElement>(null);
   const difficultyName = i18n._(DIFFICULTY_NAME_MESSAGES[difficulty]);
+
+  useEffect(() => {
+    revealBoard(boardRef.current);
+  }, [engine]);
 
   const startForgedPuzzle = ({ solutionString, sudokuString }: SerializedPuzzleInterface) => {
     dispatch({
@@ -96,6 +113,10 @@ export const DifficultyLiveBoard = (props: Props) => {
   };
 
   const handleNewPuzzle = () => {
+    if (isForging) {
+      return;
+    }
+
     dispatch({ type: LiveBoardActionTypeEnum.FORGE_STARTED });
     import("@suuudokuuu/puzzle-forge")
       .then(({ forgeSerializablePuzzle }) => startForgedPuzzle(forgeSerializablePuzzle(difficulty)))
@@ -103,7 +124,7 @@ export const DifficultyLiveBoard = (props: Props) => {
   };
 
   return (
-    <div className="difficulty-board__live">
+    <div className="difficulty-board__live" ref={boardRef}>
       <FieldGame
         engine={engine}
         givenCellKeys={givenCellKeys}
@@ -113,7 +134,7 @@ export const DifficultyLiveBoard = (props: Props) => {
       <div className="difficulty-board__actions">
         <button
           className="technique-embed__action"
-          disabled={isForging}
+          aria-disabled={isForging}
           onClick={handleNewPuzzle}
           type="button"
         >

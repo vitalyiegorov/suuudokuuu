@@ -20,6 +20,7 @@ test("walks a hint from the technique name to the walkthrough and applies it", a
 
   await page.goto(hintDemoPath);
   await expect(page.locator(".field-board")).toHaveCount(0);
+  await page.getByRole("link", { name: "Learn sudoku" }).first().click({ trial: true });
 
   await page.getByRole("button", { name: "Try the hint stepper" }).click();
   await expect(page.locator(".field-board").getByRole("gridcell")).toHaveCount(sudokuCellCount);

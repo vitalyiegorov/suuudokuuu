@@ -9,7 +9,7 @@ export const printableHardSudokuPageMetadata: PageMetadataInterface = {
   metaTitle: "Printable Hard Sudoku PDF — Free Puzzles & Solutions",
   metaDescription: `Download a free printable Hard sudoku PDF booklet: ${PRINTABLE_BOOKLET_SIZE} puzzles that each need a fish or a wing pattern beyond every subset, with solutions.`,
   publishedAt: "2026-08-11T00:00:00.000Z",
-  updatedAt: "2026-10-15T00:00:00.000Z",
+  updatedAt: "2026-12-29T00:00:00.000Z",
   changeFrequency: "monthly",
   priority: 0.7,
   translations: {
@@ -17,7 +17,7 @@ export const printableHardSudokuPageMetadata: PageMetadataInterface = {
       title: "سودوكو صعب للطباعة",
       headline: "سودوكو صعب للطباعة PDF",
       metaTitle: "سودوكو صعب للطباعة PDF — ألغاز مجانية بالحلول",
-      metaDescription: `نزّل كتيّب سودوكو صعب للطباعة مجانا بصيغة PDF: ${PRINTABLE_BOOKLET_SIZE} لغزًا يحتاج كل منها إلى نمط سمكة أو جناح يتجاوز كل المجموعات الجزئية، مع الحلول.`,
+      metaDescription: `نزّل كتيّب سودوكو صعب للطباعة مجانا بصيغة PDF: ${PRINTABLE_BOOKLET_SIZE} لغز لا تكفي المجموعات الجزئية لحلّها، بل يحتاج كل منها إلى نمط سمكة أو جناح، مع الحلول.`,
     },
     bn: {
       title: "প্রিন্ট করার কঠিন সুডোকু",

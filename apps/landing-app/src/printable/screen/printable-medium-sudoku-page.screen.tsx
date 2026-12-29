@@ -1,4 +1,4 @@
-import { Trans, useLingui } from "@lingui/react/macro";
+import { Trans } from "@lingui/react/macro";
 import { DifficultyEnum } from "@suuudokuuu/generator";
 import Link from "next/link";
 
@@ -7,21 +7,20 @@ import { mediumSudokuPageMetadata } from "../../difficulty/metadata/medium-sudok
 import { getDifficultyClueCount } from "../../difficulty/util/get-difficulty-clue-count.util.ts";
 import { homePageMetadata } from "../../home/metadata/home-page.metadata.ts";
 import { activateLocale } from "../../i18n/util/activate-locale.util.ts";
-import { PuzzleBoard } from "../../puzzle/component/puzzle-board.component.tsx";
 import { sudokuDifficultyRatingPageMetadata } from "../../rating/metadata/sudoku-difficulty-rating-page.metadata.ts";
 import { formatSeRatingRange } from "../../rating/util/format-se-rating-range.util.ts";
 import { getTierTechniqueReport } from "../../rating/util/get-tier-technique-report.util.ts";
 import { ArticleSchema } from "../../seo/component/article-schema.component.tsx";
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
 import { PageHeader } from "../../seo/component/page-header.component.tsx";
+import { PageHero } from "../../seo/component/page-hero.component.tsx";
 import { buildLocalizedPagePath } from "../../seo/util/build-localized-page-path.util.ts";
 import { TechniqueSummary } from "../../technique/component/technique-summary.component.tsx";
 import { boxLineReductionPageMetadata } from "../../technique/metadata/box-line-reduction-page.metadata.ts";
 import { pointingPairPageMetadata } from "../../technique/metadata/pointing-pair-page.metadata.ts";
-import { PrintableDownloadCard } from "../component/printable-download-card.component.tsx";
+import { PrintableBookBuilder } from "../component/printable-book-builder.component.tsx";
 import { PRINTABLE_BOOKLET_PAGE_COUNT } from "../constant/printable-booklet-page-count.constant.ts";
 import { PRINTABLE_BOOKLET_PUZZLES_PER_PAGE } from "../constant/printable-booklet-puzzles-per-page.constant.ts";
-import { PRINTABLE_BOOKLET_PUZZLES } from "../constant/printable-booklet-puzzles.constant.ts";
 import { PRINTABLE_BOOKLET_SIZE } from "../constant/printable-booklet-size.constant.ts";
 import { printableEasySudokuPageMetadata } from "../metadata/printable-easy-sudoku-page.metadata.ts";
 import { printableHardSudokuPageMetadata } from "../metadata/printable-hard-sudoku-page.metadata.ts";
@@ -34,12 +33,10 @@ interface Props {
   locale: LocaleType;
 }
 
-const [PREVIEW_PUZZLE] = PRINTABLE_BOOKLET_PUZZLES[DifficultyEnum.Medium];
 const mediumReport = getTierTechniqueReport(DifficultyEnum.Medium);
 
 export const PrintableMediumSudokuPage = ({ locale }: Props) => {
   activateLocale(locale);
-  const { t } = useLingui();
   const clueCount = getDifficultyClueCount(DifficultyEnum.Medium);
   const { sampleSize } = mediumReport;
   const seRatingRange = formatSeRatingRange(mediumReport);
@@ -68,12 +65,13 @@ export const PrintableMediumSudokuPage = ({ locale }: Props) => {
       answer: (
         <Trans>
           At least one{" "}
-          <Link href={buildLocalizedPagePath(pointingPairPageMetadata)}>pointing pair</Link>,{" "}
+          <Link href={buildLocalizedPagePath(pointingPairPageMetadata)}>pointing pair</Link> or
+          triple,{" "}
           <Link href={buildLocalizedPagePath(boxLineReductionPageMetadata)}>
             box-line reduction
           </Link>
-          , or a naked or hidden pair, on top of the singles the easier booklets already use.
-          Nothing needs a fish, a wing or a chain.
+          , or a naked or hidden pair, triple or quad, on top of the singles the easier booklets
+          already use. Nothing needs a fish, a wing or a chain.
         </Trans>
       ),
     },
@@ -90,8 +88,8 @@ export const PrintableMediumSudokuPage = ({ locale }: Props) => {
       question: <Trans>How many puzzles are in the printable Medium sudoku PDF?</Trans>,
       answer: (
         <Trans>
-          {PRINTABLE_BOOKLET_SIZE} puzzles across {PRINTABLE_BOOKLET_PAGE_COUNT} pages,{" "}
-          {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page, with the solved grids at the back.
+          {PRINTABLE_BOOKLET_SIZE} puzzles. Printed {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page,
+          the book has {PRINTABLE_BOOKLET_PAGE_COUNT} pages, with the solved grids at the back.
         </Trans>
       ),
     },
@@ -100,21 +98,28 @@ export const PrintableMediumSudokuPage = ({ locale }: Props) => {
   return (
     <main>
       <ArticleSchema metadata={printableMediumSudokuPageMetadata} />
-      <PageHeader metadata={printableMediumSudokuPageMetadata} breadcrumbs={breadcrumbs} />
-      <p>
-        <Trans>
-          At {clueCount} clues out of 81 cells, this booklet is the first one worth solving with a
-          pencil. Singles carry a Medium grid part of the way, but every puzzle in it provably
-          stalls on them — that is the test each board had to fail to be printed here — until you
-          spot a <Link href={buildLocalizedPagePath(pointingPairPageMetadata)}>pointing pair</Link>{" "}
-          or a{" "}
-          <Link href={buildLocalizedPagePath(boxLineReductionPageMetadata)}>
-            box-line reduction
-          </Link>
-          , an intersection between a box and a line that only eliminates candidates, never places a
-          digit outright. Nothing in the booklet needs a fish, a wing or a chain.
-        </Trans>
-      </p>
+      <PageHero>
+        <PageHeader metadata={printableMediumSudokuPageMetadata} breadcrumbs={breadcrumbs} />
+        <PrintableBookBuilder difficulty={DifficultyEnum.Medium} />
+        <div className="page-hero__details">
+          <p>
+            <Trans>
+              At {clueCount} clues out of 81 cells, this booklet is the first one worth solving with
+              a pencil. Singles carry a Medium grid part of the way, but every puzzle in it provably
+              stalls on them — that is the test each board had to fail to be printed here — until
+              you spot a{" "}
+              <Link href={buildLocalizedPagePath(pointingPairPageMetadata)}>pointing pair</Link> or
+              a{" "}
+              <Link href={buildLocalizedPagePath(boxLineReductionPageMetadata)}>
+                box-line reduction
+              </Link>
+              , an intersection between a box and a line that only eliminates candidates, never
+              places a digit outright. Some grids need a naked or hidden subset instead. Nothing in
+              the booklet needs a fish, a wing or a chain.
+            </Trans>
+          </p>
+        </div>
+      </PageHero>
       <TechniqueSummary>
         <ul>
           <li>
@@ -125,8 +130,8 @@ export const PrintableMediumSudokuPage = ({ locale }: Props) => {
           </li>
           <li>
             <Trans>
-              {PRINTABLE_BOOKLET_SIZE} puzzles, printed {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a
-              page, with a full solution key.
+              {PRINTABLE_BOOKLET_SIZE} puzzles, printed 1, 2, 4 or 6 to a page, with a full solution
+              key.
             </Trans>
           </li>
           <li>
@@ -139,20 +144,6 @@ export const PrintableMediumSudokuPage = ({ locale }: Props) => {
           </li>
         </ul>
       </TechniqueSummary>
-      <PuzzleBoard givens={PREVIEW_PUZZLE}>
-        <Trans>Puzzle 1 from the Medium booklet, one of {PRINTABLE_BOOKLET_SIZE} in the PDF.</Trans>
-      </PuzzleBoard>
-      <PrintableDownloadCard fileName="medium.pdf" title={t`Medium Sudoku`}>
-        <li>
-          <Trans>{PRINTABLE_BOOKLET_SIZE} puzzles</Trans>
-        </li>
-        <li>
-          <Trans>{PRINTABLE_BOOKLET_PAGE_COUNT} pages</Trans>
-        </li>
-        <li>
-          <Trans>Solutions included on the last pages</Trans>
-        </li>
-      </PrintableDownloadCard>
       <h2>
         <Trans>What is inside the booklet</Trans>
       </h2>

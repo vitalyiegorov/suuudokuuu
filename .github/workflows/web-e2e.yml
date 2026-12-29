@@ -87,6 +87,9 @@ jobs:
       - name: Check landing hreflang clusters
         run: bun run --cwd apps/landing-app check:hreflang
 
+      - name: Check landing protected pages
+        run: bun run --cwd apps/landing-app check:protected-pages
+
       - name: Check landing content overlap
         run: bun run --cwd apps/landing-app check:content-overlap
 

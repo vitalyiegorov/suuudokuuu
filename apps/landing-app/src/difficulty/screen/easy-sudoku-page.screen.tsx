@@ -15,6 +15,7 @@ import { getTierTechniqueReport } from "../../rating/util/get-tier-technique-rep
 import { ArticleSchema } from "../../seo/component/article-schema.component.tsx";
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
 import { PageHeader } from "../../seo/component/page-header.component.tsx";
+import { PageHero } from "../../seo/component/page-hero.component.tsx";
 import { buildLocalizedPagePath } from "../../seo/util/build-localized-page-path.util.ts";
 import { TechniqueSummary } from "../../technique/component/technique-summary.component.tsx";
 import { fullHousePageMetadata } from "../../technique/metadata/full-house-page.metadata.ts";
@@ -96,10 +97,36 @@ export const EasySudokuPage = ({ locale }: Props) => {
   return (
     <main>
       <ArticleSchema metadata={easySudokuPageMetadata} />
-      <PageHeader metadata={easySudokuPageMetadata} breadcrumbs={breadcrumbs} />
-      <DifficultyBoard chatPlayLabels={buildChatPlayLabels(i18n)} difficulty={DifficultyEnum.Easy}>
-        <Trans>An Easy board from the same generator the app uses. Play it right here.</Trans>
-      </DifficultyBoard>
+      <PageHero>
+        <PageHeader metadata={easySudokuPageMetadata} breadcrumbs={breadcrumbs} />
+        <p className="page-hero__lead">
+          <Trans>
+            {clueCount} clues and one new idea: the hidden single. You never have to guess.
+          </Trans>
+        </p>
+        <DifficultyBoard
+          chatPlayLabels={buildChatPlayLabels(i18n)}
+          difficulty={DifficultyEnum.Easy}
+        />
+        <TechniqueSummary>
+          <ul>
+            <li>
+              <Trans>
+                Our sample of {sampleSize} Easy boards measures SE {seRatingRange}.
+              </Trans>
+            </li>
+            <li>
+              <Trans>
+                A board that a full-house-and-naked-single solver can finish is rejected as too easy
+                for the tier.
+              </Trans>
+            </li>
+          </ul>
+        </TechniqueSummary>
+      </PageHero>
+      <h2>
+        <Trans>What makes a puzzle Easy</Trans>
+      </h2>
       <p>
         <Trans>
           Easy is the first tier where Suuudokuuu expects a genuine, if gentle, solve. An Easy board
@@ -113,39 +140,6 @@ export const EasySudokuPage = ({ locale }: Props) => {
           past the hidden single is rejected as too hard.
         </Trans>
       </p>
-      <TechniqueSummary>
-        <ul>
-          <li>
-            <Trans>
-              Easy boards carry {clueCount} clues and are guaranteed to need at least one hidden
-              single and nothing harder.
-            </Trans>
-          </li>
-          <li>
-            <Trans>
-              Full houses and naked singles still clear most of the grid; the hidden single is the
-              one addition over Newbie.
-            </Trans>
-          </li>
-          <li>
-            <Trans>
-              Our sample of {sampleSize} Easy boards measures SE {seRatingRange}.
-            </Trans>
-          </li>
-          <li>
-            <Trans>
-              A board that a full-house-and-naked-single solver can finish is rejected as too easy
-              for the tier.
-            </Trans>
-          </li>
-        </ul>
-      </TechniqueSummary>
-      <a className="hero__cta" href={buildDifficultyPlayUrl(DifficultyEnum.Easy)}>
-        <Trans>Play Easy Sudoku now</Trans>
-      </a>
-      <h2>
-        <Trans>What makes a puzzle Easy</Trans>
-      </h2>
       <p>
         <Trans>
           Those extra blanks over Newbie are enough that the grid stops filling itself in from{" "}
@@ -201,6 +195,9 @@ export const EasySudokuPage = ({ locale }: Props) => {
           hub back <Link href={buildLocalizedPagePath(homePageMetadata)}>home</Link>.
         </Trans>
       </p>
+      <a className="technique-embed__action" href={buildDifficultyPlayUrl(DifficultyEnum.Easy)}>
+        <Trans>Play Easy Sudoku now</Trans>
+      </a>
       <StoreBadges campaign={StoreBadgeCampaignEnum.DIFFICULTY} />
       <FaqPage heading={<Trans>Easy Sudoku FAQ</Trans>} entries={faqEntries} />
       <DifficultyNavigation next={mediumSudokuPageMetadata} previous={newbieSudokuPageMetadata} />

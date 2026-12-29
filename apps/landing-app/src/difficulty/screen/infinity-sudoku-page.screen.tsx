@@ -25,6 +25,7 @@ import { getTierTechniqueReport } from "../../rating/util/get-tier-technique-rep
 import { ArticleSchema } from "../../seo/component/article-schema.component.tsx";
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
 import { PageHeader } from "../../seo/component/page-header.component.tsx";
+import { PageHero } from "../../seo/component/page-hero.component.tsx";
 import { buildLocalizedPagePath } from "../../seo/util/build-localized-page-path.util.ts";
 import { TechniqueLink } from "../../technique/component/technique-link.component.tsx";
 import { TechniqueSummary } from "../../technique/component/technique-summary.component.tsx";
@@ -33,8 +34,6 @@ import { DifficultyBoard } from "../component/difficulty-board.component.tsx";
 import { DifficultyNavigation } from "../component/difficulty-navigation.component.tsx";
 import { INFINITY_HIGHEST_RATING } from "../constant/infinity-highest-rating.constant.ts";
 import { INFINITY_LOWEST_RATING } from "../constant/infinity-lowest-rating.constant.ts";
-import { INFINITY_MAXIMUM_GIVEN_COUNT } from "../constant/infinity-maximum-given-count.constant.ts";
-import { INFINITY_MINIMUM_GIVEN_COUNT } from "../constant/infinity-minimum-given-count.constant.ts";
 import { hellSudokuPageMetadata } from "../metadata/hell-sudoku-page.metadata.ts";
 import { infinitySudokuPageMetadata } from "../metadata/infinity-sudoku-page.metadata.ts";
 import { sudokuDifficultiesPageMetadata } from "../metadata/sudoku-difficulties-page.metadata.ts";
@@ -115,16 +114,39 @@ export const InfinitySudokuPage = ({ locale }: Props) => {
   return (
     <main>
       <ArticleSchema metadata={infinitySudokuPageMetadata} />
-      <PageHeader metadata={infinitySudokuPageMetadata} breadcrumbs={breadcrumbs} />
-      <DifficultyBoard
-        chatPlayLabels={buildChatPlayLabels(i18n)}
-        difficulty={DifficultyEnum.Infinity}
-      >
-        <Trans>
-          An Infinity record puzzle from the same curated set the app uses, reshuffled. Play it
-          right here.
-        </Trans>
-      </DifficultyBoard>
+      <PageHero>
+        <PageHeader metadata={infinitySudokuPageMetadata} breadcrumbs={breadcrumbs} />
+        <p className="page-hero__lead">
+          <Trans>
+            The hardest sudoku puzzles ever published, rated SE {lowestRatingLabel} to{" "}
+            {highestRatingLabel}.
+          </Trans>
+        </p>
+        <DifficultyBoard
+          chatPlayLabels={buildChatPlayLabels(i18n)}
+          difficulty={DifficultyEnum.Infinity}
+        />
+        <TechniqueSummary>
+          <ul>
+            <li>
+              <Trans>
+                Includes Everest (SE 11.9), Platinum Blonde (SE 10.9) and{" "}
+                <Link href={buildLocalizedPagePath(aiEscargotPageMetadata)}>AI Escargot</Link> (SE
+                10.6).
+              </Trans>
+            </li>
+            <li>
+              <Trans>
+                Every board is checked for exactly one solution by two independent solving
+                algorithms.
+              </Trans>
+            </li>
+          </ul>
+        </TechniqueSummary>
+      </PageHero>
+      <h2>
+        <Trans>What makes a puzzle Infinity</Trans>
+      </h2>
       <p>
         <Trans>
           Infinity is Suuudokuuu’s tier beyond Hell: a curated set of the hardest sudoku puzzles
@@ -139,40 +161,6 @@ export const InfinitySudokuPage = ({ locale }: Props) => {
           guide describes; Infinity is where you play them.
         </Trans>
       </p>
-      <TechniqueSummary>
-        <ul>
-          <li>
-            <Trans>
-              {infinityCorpusSize} record puzzles with {INFINITY_MINIMUM_GIVEN_COUNT} to{" "}
-              {INFINITY_MAXIMUM_GIVEN_COUNT} clues, published at SE {lowestRatingLabel} to{" "}
-              {highestRatingLabel}.
-            </Trans>
-          </li>
-          <li>
-            <Trans>
-              Includes Everest (SE 11.9), Platinum Blonde (SE 10.9) and{" "}
-              <Link href={buildLocalizedPagePath(aiEscargotPageMetadata)}>AI Escargot</Link> (SE
-              10.6).
-            </Trans>
-          </li>
-          <li>
-            <Trans>
-              Every board is checked for exactly one solution by two independent solving algorithms.
-            </Trans>
-          </li>
-          <li>
-            <Trans>
-              Each game reshuffles the grid, so a familiar record puzzle never looks the same twice.
-            </Trans>
-          </li>
-        </ul>
-      </TechniqueSummary>
-      <a className="hero__cta" href={buildDifficultyPlayUrl(DifficultyEnum.Infinity)}>
-        <Trans>Play Infinity Sudoku now</Trans>
-      </a>
-      <h2>
-        <Trans>What makes a puzzle Infinity</Trans>
-      </h2>
       <p>
         <Trans>
           The other tiers are defined by the techniques they require. Infinity is defined by
@@ -261,6 +249,9 @@ export const InfinitySudokuPage = ({ locale }: Props) => {
           <Link href={buildLocalizedPagePath(silverPlatePageMetadata)}>Silver Plate</Link>.
         </Trans>
       </p>
+      <a className="technique-embed__action" href={buildDifficultyPlayUrl(DifficultyEnum.Infinity)}>
+        <Trans>Play Infinity Sudoku now</Trans>
+      </a>
       <StoreBadges campaign={StoreBadgeCampaignEnum.DIFFICULTY} />
       <FaqPage heading={<Trans>Infinity Sudoku FAQ</Trans>} entries={faqEntries} />
       <DifficultyNavigation previous={hellSudokuPageMetadata} />

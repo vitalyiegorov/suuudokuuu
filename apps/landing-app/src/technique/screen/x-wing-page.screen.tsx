@@ -2,10 +2,10 @@ import { SolutionTechniqueEnum } from "@suuudokuuu/techniques";
 
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
 import { HowTo } from "../../seo/component/how-to.component.tsx";
+import { PageHero } from "../../seo/component/page-hero.component.tsx";
 import { TechniqueLink } from "../component/technique-link.component.tsx";
 import { TechniqueNavigation } from "../component/technique-navigation.component.tsx";
 import { TechniquePageHeader } from "../component/technique-page-header.component.tsx";
-import { TechniqueSummary } from "../component/technique-summary.component.tsx";
 import { TechniqueWorkedExample } from "../component/technique-worked-example.component.tsx";
 import { xWingPageMetadata } from "../metadata/x-wing-page.metadata.ts";
 
@@ -56,19 +56,36 @@ const FAQ_ENTRIES = [
 
 export const XWingPage = () => (
   <main>
-    <TechniquePageHeader metadata={xWingPageMetadata} />
+    <PageHero>
+      <TechniquePageHeader metadata={xWingPageMetadata} />
+      <p className="page-hero__lead">
+        In two rows, a digit fits only the same two columns. Erase it elsewhere in those columns.
+      </p>
+      <TechniqueWorkedExample board={EXAMPLE_BOARD} technique={SolutionTechniqueEnum.XWing}>
+        The digit 2 is confined to columns 1 and 4 in rows 5 and 6. That rectangle removes 2 from
+        every other cell in columns 1 and 4, which the solver reports as an elimination at r7c4.
+      </TechniqueWorkedExample>
+    </PageHero>
     <p>
       An X-Wing is a fish pattern where a digit is confined to the same two lines — the same two
       columns across two rows, or the same two rows across two columns — which lets that digit be
       erased from every other cell along those two lines.
     </p>
-    <TechniqueSummary>
-      <p>
-        Find two rows where a digit has only two candidate cells each, and check whether those cells
-        share the same two columns. When they do, that digit can be removed from both columns
-        everywhere outside the two rows.
-      </p>
-    </TechniqueSummary>
+    <h2>Worked example</h2>
+    <p>
+      Look at rows 5 and 6. In row 5, the only cells that can still hold 2 are r5c1 and r5c4. In row
+      6, the only cells that can still hold 2 are r6c1 and r6c4. Both rows restrict the digit to
+      exactly the same pair of columns, 1 and 4, so the four corner cells r5c1, r5c4, r6c1 and r6c4
+      form an X-Wing on 2.
+    </p>
+    <p>
+      One of those two rows must place 2 in column 1, and the other must place it in column 4 —
+      there is no third option, because nowhere else in either row can 2 go. That means column 1 and
+      column 4 each get their 2 from row 5 or row 6, which is enough to rule the digit out
+      everywhere else in both columns. r7c4 carried 2, 5, 6 and 9 before the deduction; the X-Wing
+      removes the 2 and leaves 5, 6 and 9 behind. No other cell in columns 1 or 4 outside rows 5 and
+      6 still had 2 as a candidate on this board, so r7c4 is the pattern’s only elimination here.
+    </p>
     <h2>When an X-Wing applies</h2>
     <p>
       Subsets reason inside a single unit. Fish patterns are the first techniques on this list that
@@ -84,25 +101,6 @@ export const XWingPage = () => (
       the same two rows, trap the digit just as tightly and let it be erased from the rest of those
       two rows instead. X-Wings are the smallest fish, sized at two lines by two lines; Swordfish
       and Jellyfish, later on this list, stretch the same idea to three and four lines.
-    </p>
-    <h2>Worked example</h2>
-    <TechniqueWorkedExample board={EXAMPLE_BOARD} technique={SolutionTechniqueEnum.XWing}>
-      The digit 2 is confined to columns 1 and 4 in rows 5 and 6. That rectangle removes 2 from
-      every other cell in columns 1 and 4, which the solver reports as an elimination at r7c4.
-    </TechniqueWorkedExample>
-    <p>
-      Look at rows 5 and 6. In row 5, the only cells that can still hold 2 are r5c1 and r5c4. In row
-      6, the only cells that can still hold 2 are r6c1 and r6c4. Both rows restrict the digit to
-      exactly the same pair of columns, 1 and 4, so the four corner cells r5c1, r5c4, r6c1 and r6c4
-      form an X-Wing on 2.
-    </p>
-    <p>
-      One of those two rows must place 2 in column 1, and the other must place it in column 4 —
-      there is no third option, because nowhere else in either row can 2 go. That means column 1 and
-      column 4 each get their 2 from row 5 or row 6, which is enough to rule the digit out
-      everywhere else in both columns. r7c4 carried 2, 5, 6 and 9 before the deduction; the X-Wing
-      removes the 2 and leaves 5, 6 and 9 behind. No other cell in columns 1 or 4 outside rows 5 and
-      6 still had 2 as a candidate on this board, so r7c4 is the pattern’s only elimination here.
     </p>
     <h2>How to spot an X-Wing</h2>
     <HowTo name="How to spot an X-Wing in Sudoku" steps={HOW_TO_STEPS} />

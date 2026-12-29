@@ -23,6 +23,10 @@ msgstr "Lätt"
 msgid "Enter {value}, {remaining} still missing"
 msgstr "Skriv {value}, {remaining} saknas fortfarande"
 
+#: src/technique/util/build-field-labels.util.ts
+msgid "Erase"
+msgstr "Radera"
+
 #: src/difficulty/constant/difficulty-name-messages.constant.ts
 msgid "Hard"
 msgstr "Svår"
@@ -78,10 +82,6 @@ msgstr "Föregående steg"
 #: src/technique/util/build-field-labels.util.ts
 msgid "Redo"
 msgstr "Gör om"
-
-#: src/technique/util/build-field-labels.util.ts
-msgid "Restart walkthrough"
-msgstr "Starta om genomgången"
 
 #: src/technique/util/build-field-labels.util.ts
 msgid "Step {step} of {stepCount}"

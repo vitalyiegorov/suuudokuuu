@@ -16,7 +16,6 @@
     --field-cell-given-color: #ffffff;
     --field-cell-placed-color: #7ee08a;
     --field-cell-wrong-color: #ff6b6b;
-    --field-cell-value-size: calc(var(--field-cell-size) * 0.6);
 
     --field-cell-background-color: transparent;
     --field-cell-given-background-color: rgba(255, 255, 255, 0.04);
@@ -29,7 +28,6 @@
 
     --field-candidate-color: #b3b3b3;
     --field-candidate-eliminated-color: #ff6b6b;
-    --field-candidate-size: calc(var(--field-cell-size) * 0.26);
 
     --field-focus-color: #4da3ff;
     --field-focus-width: 2px;
@@ -193,7 +191,7 @@
   }
 
   .field-cell__value {
-    font-size: var(--field-cell-value-size);
+    font-size: var(--field-cell-value-size, calc(var(--field-cell-size) * 0.6));
     font-weight: 600;
     line-height: var(--field-cell-size);
   }
@@ -211,7 +209,7 @@
     width: var(--field-cell-size);
     height: var(--field-cell-size);
     color: var(--field-candidate-color);
-    font-size: var(--field-candidate-size);
+    font-size: var(--field-candidate-size, calc(var(--field-cell-size) * 0.26));
     line-height: 1.1;
   }
 
@@ -230,6 +228,7 @@
   .field-number-pad__digits {
     display: grid;
     grid-template-columns: repeat(9, minmax(0, 1fr));
+    direction: ltr;
     gap: calc(var(--field-gap) / 3);
   }
 
@@ -241,14 +240,14 @@
   }
 
   .field-number-pad__digit-value {
-    font-size: var(--field-cell-value-size);
+    font-size: var(--field-cell-value-size, calc(var(--field-cell-size) * 0.6));
     font-weight: 600;
     line-height: 1;
   }
 
   .field-number-pad__digit-remaining {
     color: var(--field-muted-color);
-    font-size: var(--field-candidate-size);
+    font-size: var(--field-candidate-size, calc(var(--field-cell-size) * 0.26));
     line-height: 1.4;
   }
 
@@ -256,6 +255,11 @@
     display: flex;
     flex-wrap: wrap;
     gap: calc(var(--field-gap) / 3);
+  }
+
+  .field-number-pad__action {
+    flex: 1 1 0;
+    min-width: max-content;
   }
 
   .field-number-pad__digit,
@@ -290,9 +294,9 @@
     outline-offset: var(--field-focus-width);
   }
 
-  .field-number-pad__digit:disabled,
-  .field-number-pad__action:disabled,
-  .field-step-player__control:disabled {
+  .field-number-pad__digit[aria-disabled="true"],
+  .field-number-pad__action[aria-disabled="true"],
+  .field-step-player__control[aria-disabled="true"] {
     opacity: var(--field-button-disabled-opacity);
     cursor: not-allowed;
   }

@@ -2,10 +2,10 @@ import { SolutionTechniqueEnum } from "@suuudokuuu/techniques";
 
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
 import { HowTo } from "../../seo/component/how-to.component.tsx";
+import { PageHero } from "../../seo/component/page-hero.component.tsx";
 import { TechniqueLink } from "../component/technique-link.component.tsx";
 import { TechniqueNavigation } from "../component/technique-navigation.component.tsx";
 import { TechniquePageHeader } from "../component/technique-page-header.component.tsx";
-import { TechniqueSummary } from "../component/technique-summary.component.tsx";
 import { TechniqueWorkedExample } from "../component/technique-worked-example.component.tsx";
 import { uniqueRectanglePageMetadata } from "../metadata/unique-rectangle-page.metadata.ts";
 
@@ -56,20 +56,41 @@ const FAQ_ENTRIES = [
 
 export const UniqueRectanglePage = () => (
   <main>
-    <TechniquePageHeader metadata={uniqueRectanglePageMetadata} />
+    <PageHero>
+      <TechniquePageHeader metadata={uniqueRectanglePageMetadata} />
+      <p className="page-hero__lead">
+        Three corners of a two-box rectangle hold the same two digits. The fourth takes neither.
+      </p>
+      <TechniqueWorkedExample
+        board={EXAMPLE_BOARD}
+        technique={SolutionTechniqueEnum.UniqueRectangle}
+      >
+        r8c2, r9c2 and r9c5 hold only 1 and 9, and r8c5 holds 1, 3, 8 and 9. The four cells form a
+        rectangle across rows 8 and 9 and columns 2 and 5, in the bottom-left and bottom-middle
+        boxes. The solver erases 1 and 9 from r8c5.
+      </TechniqueWorkedExample>
+    </PageHero>
     <p>
       A Unique Rectangle is a uniqueness technique: when three corners of a rectangle spanning two
       rows, two columns and exactly two boxes hold the same two candidates and nothing else, the
       fourth corner cannot take either of those two digits, because doing so would give the puzzle a
       second solution. Some apps list it simply as uniqueness or as the deadly pattern.
     </p>
-    <TechniqueSummary>
-      <p>
-        Find four empty cells at the corners of a rectangle that sits in two boxes. If three of them
-        carry the same pair of candidates and the fourth carries that pair plus something extra,
-        erase the pair from the fourth corner.
-      </p>
-    </TechniqueSummary>
+    <h2>Worked example</h2>
+    <p>
+      Look at rows 8 and 9 near the bottom of the grid. Column 2 holds the pair 1 and 9 in both r8c2
+      and r9c2, and column 5 holds the same pair in r9c5. The rectangle sits in exactly two boxes:
+      the column 2 corners in the bottom-left box, the column 5 corners in the bottom-middle box.
+      Those three cells are the floor.
+    </p>
+    <p>
+      r8c5 is the roof, with candidates 1, 3, 8 and 9. Suppose it were 1. Then r8c2 would have to be
+      9, r9c2 would have to be 1, and r9c5 would have to be 9 — and the same grid with every 1 and 9
+      in those four cells exchanged would also be valid. Suppose it were 9 instead and the same swap
+      appears. Both choices lead to two solutions, which the puzzle does not have, so r8c5 is
+      neither 1 nor 9. The solver removes both and leaves 3 and 8, a much smaller choice for the
+      next step to work with.
+    </p>
     <h2>When a Unique Rectangle applies</h2>
     <p>
       Every proper sudoku has exactly one solution, and every puzzle Suuudokuuu serves is checked
@@ -92,26 +113,6 @@ export const UniqueRectanglePage = () => (
       b, all four corners would collapse into the deadly pattern, so the roof must take one of its
       other candidates. This is the most common form, often called type 1, and it is the one
       Suuudokuuu’s solver checks for.
-    </p>
-    <h2>Worked example</h2>
-    <TechniqueWorkedExample board={EXAMPLE_BOARD} technique={SolutionTechniqueEnum.UniqueRectangle}>
-      r8c2, r9c2 and r9c5 hold only 1 and 9, and r8c5 holds 1, 3, 8 and 9. The four cells form a
-      rectangle across rows 8 and 9 and columns 2 and 5, in the bottom-left and bottom-middle boxes.
-      The solver erases 1 and 9 from r8c5.
-    </TechniqueWorkedExample>
-    <p>
-      Look at rows 8 and 9 near the bottom of the grid. Column 2 holds the pair 1 and 9 in both r8c2
-      and r9c2, and column 5 holds the same pair in r9c5. The rectangle sits in exactly two boxes:
-      the column 2 corners in the bottom-left box, the column 5 corners in the bottom-middle box.
-      Those three cells are the floor.
-    </p>
-    <p>
-      r8c5 is the roof, with candidates 1, 3, 8 and 9. Suppose it were 1. Then r8c2 would have to be
-      9, r9c2 would have to be 1, and r9c5 would have to be 9 — and the same grid with every 1 and 9
-      in those four cells exchanged would also be valid. Suppose it were 9 instead and the same swap
-      appears. Both choices lead to two solutions, which the puzzle does not have, so r8c5 is
-      neither 1 nor 9. The solver removes both and leaves 3 and 8, a much smaller choice for the
-      next step to work with.
     </p>
     <h2>How to spot a Unique Rectangle</h2>
     <HowTo name="How to spot a Unique Rectangle in Sudoku" steps={HOW_TO_STEPS} />

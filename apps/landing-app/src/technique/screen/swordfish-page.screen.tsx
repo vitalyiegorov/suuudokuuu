@@ -2,10 +2,10 @@ import { SolutionTechniqueEnum } from "@suuudokuuu/techniques";
 
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
 import { HowTo } from "../../seo/component/how-to.component.tsx";
+import { PageHero } from "../../seo/component/page-hero.component.tsx";
 import { TechniqueLink } from "../component/technique-link.component.tsx";
 import { TechniqueNavigation } from "../component/technique-navigation.component.tsx";
 import { TechniquePageHeader } from "../component/technique-page-header.component.tsx";
-import { TechniqueSummary } from "../component/technique-summary.component.tsx";
 import { TechniqueWorkedExample } from "../component/technique-worked-example.component.tsx";
 import { swordfishPageMetadata } from "../metadata/swordfish-page.metadata.ts";
 
@@ -56,18 +56,35 @@ const FAQ_ENTRIES = [
 
 export const SwordfishPage = () => (
   <main>
-    <TechniquePageHeader metadata={swordfishPageMetadata} />
+    <PageHero>
+      <TechniquePageHeader metadata={swordfishPageMetadata} />
+      <p className="page-hero__lead">
+        In three rows, a digit fits only three columns. Erase it elsewhere in those columns.
+      </p>
+      <TechniqueWorkedExample board={EXAMPLE_BOARD} technique={SolutionTechniqueEnum.Swordfish}>
+        The digit 8 is confined to columns 2, 8 and 9 across rows 5, 6 and 9. That traps 8 out of
+        every other cell in those three columns, which the solver reports as eliminations at r4c2
+        and r4c9.
+      </TechniqueWorkedExample>
+    </PageHero>
     <p>
       A Swordfish is the three-line version of an X-Wing: a digit confined to the same three columns
       across three rows can be erased from every other cell in those three columns.
     </p>
-    <TechniqueSummary>
-      <p>
-        Find three rows where a digit’s remaining candidate cells all fall inside the same three
-        columns. The digit must occupy one cell in each of those columns, so it can be erased from
-        those columns everywhere else.
-      </p>
-    </TechniqueSummary>
+    <h2>Worked example</h2>
+    <p>
+      In row 5, 8 can only go in r5c2 and r5c8. In row 6, it can only go in r6c2 and r6c9. In row 9,
+      it can only go in r9c8 and r9c9. Collect the columns those six cells use: 2, 8, 2, 9, 8 and 9
+      — exactly three distinct columns, 2, 8 and 9, spread across exactly three rows. That is a
+      Swordfish on 8.
+    </p>
+    <p>
+      Because rows 5, 6 and 9 between them must place 8 in columns 2, 8 and 9, no other row can hold
+      an 8 in any of those three columns. r4c2 was carrying 4, 8 and 9 and loses the 8, leaving 4
+      and 9. r4c9 was carrying 5 and 8 and loses the 8, leaving 5 alone — which hands the next pass
+      a naked single. No other cell in columns 2, 8 or 9 outside rows 5, 6 and 9 still had 8 as a
+      candidate on this board, so those are the pattern’s only two eliminations.
+    </p>
     <h2>When a Swordfish applies</h2>
     <p>
       A Swordfish relaxes the X-Wing’s requirement in one useful way. An X-Wing needs exactly two
@@ -87,25 +104,6 @@ export const SwordfishPage = () => (
       As with the X-Wing, the pattern also runs on the column axis: three columns whose candidate
       cells for a digit span exactly three rows trap the digit just as tightly, eliminating it from
       those three rows elsewhere.
-    </p>
-    <h2>Worked example</h2>
-    <TechniqueWorkedExample board={EXAMPLE_BOARD} technique={SolutionTechniqueEnum.Swordfish}>
-      The digit 8 is confined to columns 2, 8 and 9 across rows 5, 6 and 9. That traps 8 out of
-      every other cell in those three columns, which the solver reports as eliminations at r4c2 and
-      r4c9.
-    </TechniqueWorkedExample>
-    <p>
-      In row 5, 8 can only go in r5c2 and r5c8. In row 6, it can only go in r6c2 and r6c9. In row 9,
-      it can only go in r9c8 and r9c9. Collect the columns those six cells use: 2, 8, 2, 9, 8 and 9
-      — exactly three distinct columns, 2, 8 and 9, spread across exactly three rows. That is a
-      Swordfish on 8.
-    </p>
-    <p>
-      Because rows 5, 6 and 9 between them must place 8 in columns 2, 8 and 9, no other row can hold
-      an 8 in any of those three columns. r4c2 was carrying 4, 8 and 9 and loses the 8, leaving 4
-      and 9. r4c9 was carrying 5 and 8 and loses the 8, leaving 5 alone — which hands the next pass
-      a naked single. No other cell in columns 2, 8 or 9 outside rows 5, 6 and 9 still had 8 as a
-      candidate on this board, so those are the pattern’s only two eliminations.
     </p>
     <h2>How to spot a Swordfish</h2>
     <HowTo name="How to spot a Swordfish in Sudoku" steps={HOW_TO_STEPS} />

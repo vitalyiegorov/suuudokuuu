@@ -8,7 +8,7 @@ export const skyscraperPageMetadata: PageMetadataInterface = {
   metaDescription:
     "A Skyscraper joins two strong links on one digit in parallel rows or columns; whichever roof holds the digit, cells seeing both roofs cannot. With a worked example.",
   publishedAt: "2026-10-15T00:00:00.000Z",
-  updatedAt: "2026-10-15T00:00:00.000Z",
+  updatedAt: "2026-12-29T00:00:00.000Z",
   changeFrequency: "monthly",
   priority: 0.6,
 };

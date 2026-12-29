@@ -8,8 +8,8 @@ msgstr ""
 "Language: pt-BR\n"
 
 #: src/famous-puzzle/screen/everest-page.screen.tsx
-msgid "“Everest” is the 21-clue sudoku Arto Inkala published in 2012 as the world’s hardest, the follow-up to his 2006 <0>AI Escargot</0>. The nickname comes from the solving community, and it stuck because the puzzle sits at the very top of the difficulty scale. Play the original grid below, print it, or read the engine’s step-by-step solution further down."
-msgstr "“Everest” é o sudoku de 21 pistas que Arto Inkala publicou em 2012 como o mais difícil do mundo, a continuação do seu <0>AI Escargot</0> de 2006. O apelido vem da comunidade de resolvedores e pegou porque o sudoku está no topo da escala de dificuldade. Jogue a grade original abaixo, imprima ou leia a solução passo a passo do mecanismo em inglês."
+msgid "“Everest” is the 21-clue sudoku Arto Inkala published in 2012 as the world’s hardest, the follow-up to his 2006 <0>AI Escargot</0>. The nickname comes from the solving community, and it stuck because the puzzle sits at the very top of the difficulty scale. Play the original grid here, print it, or read the engine’s step-by-step solution further down."
+msgstr "“Everest” é o sudoku de 21 pistas que Arto Inkala publicou em 2012 como o mais difícil do mundo, a continuação do seu <0>AI Escargot</0> de 2006. O apelido vem da comunidade de resolvedores e pegou porque o sudoku está no topo da escala de dificuldade. Jogue a grade original aqui, imprima ou leia a solução passo a passo do mecanismo em inglês."
 
 #: src/rating/screen/sudoku-difficulty-rating-page.screen.tsx
 msgid "“Guaranteed band” is the tier contract the generator enforces. “SE range” is the measured spread of per-puzzle ratings in the sample. “Singles only” counts puzzles finished with full houses, naked singles and hidden singles alone. “Past our detectors” counts puzzles where our technique registry ran out of justified steps before the grid was full."
@@ -51,7 +51,7 @@ msgstr "{RATING_SAMPLE_TOTAL, plural, one {Todos os números das tabelas abaixo 
 msgid "{RATING_SAMPLE_TOTAL, plural, one {Logical-solve results for # puzzle, {RATING_SAMPLE_SIZE} per tier.} other {Logical-solve results for # puzzles, {RATING_SAMPLE_SIZE} per tier.}}"
 msgstr "{RATING_SAMPLE_TOTAL, plural, one {Resultados da resolução lógica de # sudoku, {RATING_SAMPLE_SIZE} por nível.} other {Resultados da resolução lógica de # sudokus, {RATING_SAMPLE_SIZE} por nível.}}"
 
-#: src/famous-puzzle/component/famous-puzzle-board.component.tsx
+#: src/famous-puzzle/component/famous-puzzle-facts.component.tsx
 msgid "{rating}+, past every implemented technique"
 msgstr "{rating}+, além de todas as técnicas implementadas"
 
@@ -112,8 +112,8 @@ msgid "AI Escargot FAQ"
 msgstr "Perguntas frequentes sobre o AI Escargot"
 
 #: src/famous-puzzle/screen/ai-escargot-page.screen.tsx
-msgid "AI Escargot is a 23-clue sudoku that Finnish mathematician Arto Inkala published in 2006 and presented as the most difficult sudoku in the world. It is the puzzle most people find first when they search for the hardest sudoku ever made, and you can play it right here: the board below is the original grid, playable in your browser, printable, and solved step by step further down the page."
-msgstr "O AI Escargot é um sudoku de 23 pistas que o matemático finlandês Arto Inkala publicou em 2006 e apresentou como o mais difícil do mundo. É o primeiro que a maioria das pessoas encontra ao procurar o sudoku mais difícil já criado, e você pode jogá-lo aqui mesmo: o tabuleiro abaixo é a grade original, jogável no navegador, imprimível e resolvida passo a passo em inglês."
+msgid "AI Escargot is a 23-clue sudoku that Finnish mathematician Arto Inkala published in 2006 and presented as the most difficult sudoku in the world. It is the puzzle most people find first when they search for the hardest sudoku ever made, and you can play it right here: the board is the original grid, playable in your browser, printable, and solved step by step further down the page."
+msgstr "O AI Escargot é um sudoku de 23 pistas que o matemático finlandês Arto Inkala publicou em 2006 e apresentou como o mais difícil do mundo. É o primeiro que a maioria das pessoas encontra ao procurar o sudoku mais difícil já criado, e você pode jogá-lo aqui mesmo: o tabuleiro é a grade original, jogável no navegador, imprimível e resolvida passo a passo em inglês."
 
 #: src/famous-puzzle/component/famous-puzzle-walkthrough.component.tsx
 msgid "Along the way the walkthrough uses {techniqueLinks}."
@@ -138,10 +138,6 @@ msgstr "“Everest”, de Arto Inkala (2012), 21 pistas, como publicado."
 #: src/famous-puzzle/screen/hardest-sudoku-puzzles-page.screen.tsx
 msgid "Arto Inkala’s “Everest” (2012), 21 givens, commonly rated around SE 11.9."
 msgstr "“Everest”, de Arto Inkala (2012), 21 pistas, geralmente classificado em cerca de SE 11.9."
-
-#: src/famous-puzzle/screen/hardest-sudoku-puzzles-page.screen.tsx
-msgid "Arto Inkala’s AI Escargot (2006), 23 givens, commonly rated around SE 10.6."
-msgstr "AI Escargot, de Arto Inkala (2006), 23 pistas, geralmente classificado em cerca de SE 10.6."
 
 #: src/rating/screen/sudoku-difficulty-rating-page.screen.tsx
 msgid "Because our solver always takes the cheapest available step, a technique appears here only when nothing simpler would move the grid."
@@ -171,7 +167,8 @@ msgstr "Posso jogar o Platinum Blonde no app?"
 msgid "Can I play the hardest sudoku puzzles on Suuudokuuu?"
 msgstr "Posso jogar os sudokus mais difíceis no Suuudokuuu?"
 
-#: src/famous-puzzle/component/famous-puzzle-board.component.tsx
+#: src/famous-puzzle/component/famous-puzzle-facts.component.tsx
+#: src/famous-puzzle/component/hardest-sudoku-puzzles-table.component.tsx
 #: src/rating/component/tier-ladder-table.component.tsx
 msgid "Clues"
 msgstr "Pistas"
@@ -193,7 +190,6 @@ msgid "Each of our five generated tiers guarantees a required-technique band: th
 msgstr "Cada um dos nossos cinco níveis gerados garante uma faixa de técnicas obrigatórias: o sudoku precisa resistir ao nível de baixo e ceder à própria escada; caso contrário, é descartado e outro é gerado."
 
 #: src/famous-puzzle/screen/easter-monster-page.screen.tsx
-#: src/famous-puzzle/screen/hardest-sudoku-puzzles-page.screen.tsx
 msgid "Easter Monster as published by Hanson and Marans (2008), 21 givens."
 msgstr "Easter Monster como publicado por Hanson e Marans (2008), 21 pistas."
 
@@ -202,8 +198,8 @@ msgid "Easter Monster comes from the solving community’s lists of the hardest 
 msgstr "O Easter Monster vem das listas da comunidade com os sudokus mais difíceis conhecidos, e é famoso não tanto por um número, mas por um resultado: Bob Hanson e Dave Marans publicaram em 2008 uma solução lógica completa, e o SudokuOne o considera talvez o sudoku mais difícil já resolvido sem um programa de computador. Suas pistas formam um padrão quase simétrico, e é essa simetria que permite uma prova em escala humana. Fontes: <0>Hanson e Marans, “Easter Monster”</0> e <1>SudokuOne, “A General Sudoku Logic”</1>."
 
 #: src/famous-puzzle/screen/easter-monster-page.screen.tsx
-msgid "Easter Monster is a 21-clue sudoku from the solving community’s lists of the hardest known puzzles, famous less for a number than for a result: Bob Hanson and Dave Marans published a complete logical solution for it in 2008. Play the grid below, print it, or compare their human solution with the engine’s walkthrough further down."
-msgstr "O Easter Monster é um sudoku de 21 pistas das listas da comunidade com os mais difíceis conhecidos, famoso não tanto por um número, mas por um resultado: Bob Hanson e Dave Marans publicaram uma solução lógica completa em 2008. Jogue a grade abaixo, imprima ou compare a solução humana deles com a resolução do mecanismo em inglês."
+msgid "Easter Monster is a 21-clue sudoku from the solving community’s lists of the hardest known puzzles, famous less for a number than for a result: Bob Hanson and Dave Marans published a complete logical solution for it in 2008. Play the grid here, print it, or compare their human solution with the engine’s walkthrough further down."
+msgstr "O Easter Monster é um sudoku de 21 pistas das listas da comunidade com os mais difíceis conhecidos, famoso não tanto por um número, mas por um resultado: Bob Hanson e Dave Marans publicaram uma solução lógica completa em 2008. Jogue a grade aqui, imprima ou compare a solução humana deles com a resolução do mecanismo em inglês."
 
 #: src/famous-puzzle/screen/easter-monster-page.screen.tsx
 msgid "Easter Monster sudoku FAQ"
@@ -216,6 +212,10 @@ msgstr "Fácil"
 #: src/famous-puzzle/screen/everest-page.screen.tsx
 msgid "Everest sudoku FAQ"
 msgstr "Perguntas frequentes sobre o sudoku Everest"
+
+#: src/famous-puzzle/screen/hardest-sudoku-puzzles-page.screen.tsx
+msgid "Everest, Golden Nugget and Kolk are the hardest, each rated 11.9 out of 12."
+msgstr "Os mais difíceis são Everest, Golden Nugget e Kolk, todos com nota 11.9 de 12."
 
 #: src/famous-puzzle/screen/hardest-sudoku-puzzles-page.screen.tsx
 msgid "Every grid below is printed as its source publishes it, and each has exactly one solution. The SE ratings are the figures the source or the solving community attributes to each puzzle; where no source publishes one, we quote none."
@@ -238,8 +238,8 @@ msgid "For the same family of reasoning in shorter doses, play <0>Hell tier</0>,
 msgstr "Para o mesmo tipo de raciocínio em doses menores, jogue o <0>nível Inferno</0>, tirado de um acervo embutido que é verificado quanto à solução única e depois filtrado para os tabuleiros que exigem uma cadeia forçada, ou imprima o <1>PDF de sudoku Inferno</1>. O Inferno é difícil por causa da técnica que exige, não da quantidade de pistas; ter dezessete pistas é uma coisa, ser “o mais difícil” é outra, e as duas são confundidas o tempo todo. Veja o <2>guia do sudoku de 17 pistas</2> para entender por que mínimo e difícil não são a mesma propriedade. Medido na nossa escala, o Inferno fica claramente além do nível gerado Pesadelo e ainda bem abaixo dos sudokus desta página."
 
 #: src/famous-puzzle/screen/golden-nugget-page.screen.tsx
-msgid "Golden Nugget is a 21-clue sudoku posted to the Sudoku Players’ Forum as an open challenge, built to resist logical solving for as long as possible. It is commonly rated at SE 11.9, level with <0>Everest</0> at the top of the scale. Play the original grid below in your browser or in the app, print it, and follow the engine’s full solution further down."
-msgstr "O Golden Nugget é um sudoku de 21 pistas publicado no Sudoku Players’ Forum como desafio aberto, construído para resistir à resolução lógica pelo maior tempo possível. Ele é geralmente classificado em SE 11.9, no mesmo nível do <0>Everest</0>, no topo da escala. Jogue a grade original abaixo no navegador ou no app, imprima e acompanhe a solução completa do mecanismo em inglês."
+msgid "Golden Nugget is a 21-clue sudoku posted to the Sudoku Players’ Forum as an open challenge, built to resist logical solving for as long as possible. It is commonly rated at SE 11.9, level with <0>Everest</0> at the top of the scale. Play the original grid here in your browser or in the app, print it, and follow the engine’s full solution further down."
+msgstr "O Golden Nugget é um sudoku de 21 pistas publicado no Sudoku Players’ Forum como desafio aberto, construído para resistir à resolução lógica pelo maior tempo possível. Ele é geralmente classificado em SE 11.9, no mesmo nível do <0>Everest</0>, no topo da escala. Jogue a grade original aqui no navegador ou no app, imprima e acompanhe a solução completa do mecanismo em inglês."
 
 #: src/famous-puzzle/screen/hardest-sudoku-puzzles-page.screen.tsx
 msgid "Golden Nugget is an extreme puzzle posted to the Sudoku Players’ Forum as an open challenge, built for maximum resistance to logical solving. It is commonly cited at SE 11.9, level with Everest at the top of the scale, though — as with every puzzle at this end — the exact figure moves depending on which rater produced it. Source: <0>Sudoku Players’ Forum, “Golden Nugget challenge”</0>."
@@ -256,10 +256,6 @@ msgstr "O Golden Nugget não foi um sudoku de jornal. Ele saiu do fórum onde qu
 #: src/famous-puzzle/screen/golden-nugget-page.screen.tsx
 msgid "Golden Nugget, 21 givens, as posted to the Sudoku Players’ Forum."
 msgstr "Golden Nugget, 21 pistas, como publicado no Sudoku Players’ Forum."
-
-#: src/famous-puzzle/screen/hardest-sudoku-puzzles-page.screen.tsx
-msgid "Golden Nugget, 21 givens, commonly rated around SE 11.9."
-msgstr "Golden Nugget, 21 pistas, geralmente classificado em cerca de SE 11.9."
 
 #: src/rating/component/tier-ladder-table.component.tsx
 msgid "Guaranteed band"
@@ -365,8 +361,8 @@ msgid "Its givens form an almost symmetrical pattern, and that symmetry is what 
 msgstr "Suas pistas formam um padrão quase simétrico, e foi essa simetria que tornou possível uma prova em escala humana. O SudokuOne o considera talvez o sudoku mais difícil já resolvido sem um programa de computador. Ele não faz parte do acervo Infinito do Suuudokuuu."
 
 #: src/famous-puzzle/screen/kolk-page.screen.tsx
-msgid "Kolk is a 22-clue sudoku from the Sudoku Players’ Forum list of the hardest known puzzles, where it is rated SE 11.9 — the same top-of-scale figure as <0>Golden Nugget</0>. It never had the newspaper fame of AI Escargot, which makes it a good test of whether a famous name or the grid itself is what makes a puzzle hard. Play it below, print it, or follow the engine’s solution."
-msgstr "O Kolk é um sudoku de 22 pistas da lista dos mais difíceis conhecidos do Sudoku Players’ Forum, onde tem classificação SE 11.9, o mesmo valor máximo do <0>Golden Nugget</0>. Ele nunca teve nos jornais a fama do AI Escargot, o que o torna um bom teste para saber se o que deixa um sudoku difícil é um nome famoso ou a própria grade. Jogue abaixo, imprima ou acompanhe a solução do mecanismo em inglês."
+msgid "Kolk is a 22-clue sudoku from the Sudoku Players’ Forum list of the hardest known puzzles, where it is rated SE 11.9 — the same top-of-scale figure as <0>Golden Nugget</0>. It never had the newspaper fame of AI Escargot, which makes it a good test of whether a famous name or the grid itself is what makes a puzzle hard. Play it here, print it, or follow the engine’s solution."
+msgstr "O Kolk é um sudoku de 22 pistas da lista dos mais difíceis conhecidos do Sudoku Players’ Forum, onde tem classificação SE 11.9, o mesmo valor máximo do <0>Golden Nugget</0>. Ele nunca teve nos jornais a fama do AI Escargot, o que o torna um bom teste para saber se o que deixa um sudoku difícil é um nome famoso ou a própria grade. Jogue aqui, imprima ou acompanhe a solução do mecanismo em inglês."
 
 #: src/famous-puzzle/screen/kolk-page.screen.tsx
 msgid "Kolk, 22 givens, as listed on the Sudoku Players’ Forum."
@@ -408,9 +404,13 @@ msgstr "Não. A quantidade de pistas e a dificuldade lógica são fatos independ
 msgid "No. In our sample, {mediumClueCount}-clue Medium boards measure SE {mediumRatingRange} and {hardClueCount}-clue Hard boards measure SE {hardRatingRange} — one clue apart, a whole technique band apart. Our Hell boards carry anywhere from {HELL_CORPUS_MINIMUM_GIVEN_COUNT} to {HELL_CORPUS_MAXIMUM_GIVEN_COUNT} clues, some of them more than {nightmareClueCount}-clue Nightmare, yet every one needs a forcing chain that Nightmare never asks for."
 msgstr "Não. Na nossa amostra, os sudokus Médios de {mediumClueCount} pistas medem SE {mediumRatingRange} e os sudokus Difíceis de {hardClueCount} pistas medem SE {hardRatingRange}: uma pista de diferença, uma faixa inteira de técnicas de distância. Nossos sudokus Inferno têm de {HELL_CORPUS_MINIMUM_GIVEN_COUNT} a {HELL_CORPUS_MAXIMUM_GIVEN_COUNT} pistas, alguns com mais que o Pesadelo, de {nightmareClueCount} pistas, e mesmo assim todos precisam de uma cadeia forçada que o Pesadelo nunca pede."
 
-#: src/famous-puzzle/component/famous-puzzle-board.component.tsx
+#: src/famous-puzzle/component/famous-puzzle-facts.component.tsx
 msgid "none we can attribute"
 msgstr "nenhuma que possamos atribuir"
+
+#: src/famous-puzzle/component/hardest-sudoku-puzzle-row.component.tsx
+msgid "Not rated"
+msgstr "Sem classificação"
 
 #: src/rating/component/tier-band-requirement.component.tsx
 msgid "open ended"
@@ -437,8 +437,8 @@ msgid "Platinum Blonde comes from the era when solvers raced to find grids that 
 msgstr "O Platinum Blonde vem da época em que os resolvedores corriam para encontrar grades que derrotassem todas as técnicas nomeadas. Em vez de ser desenhado em torno de um padrão que uma pessoa reconheceria, ele foi encontrado numa busca por resistência à lógica, e a dificuldade só aparece quando os subconjuntos e fish comuns se esgotam e a resolução precisa recorrer a cadeias e redes que atravessam o tabuleiro inteiro."
 
 #: src/famous-puzzle/screen/platinum-blonde-page.screen.tsx
-msgid "Platinum Blonde is a 21-clue sudoku built specifically to push the Sudoku Explainer scale, and it is commonly rated around SE 10.9 — above AI Escargot, below Everest and Golden Nugget. Its givens run in a band from the top-right corner to the bottom-left, so the opening looks deceptively open. Play it below, print it, or read the engine’s solution."
-msgstr "O Platinum Blonde é um sudoku de 21 pistas construído especificamente para levar ao limite a escala Sudoku Explainer, e é geralmente classificado em cerca de SE 10.9: acima do AI Escargot, abaixo do Everest e do Golden Nugget. Suas pistas formam uma faixa do canto superior direito ao inferior esquerdo, então o começo parece enganosamente livre. Jogue abaixo, imprima ou leia a solução do mecanismo em inglês."
+msgid "Platinum Blonde is a 21-clue sudoku built specifically to push the Sudoku Explainer scale, and it is commonly rated around SE 10.9 — above AI Escargot, below Everest and Golden Nugget. Its givens run in a band from the top-right corner to the bottom-left, so the opening looks deceptively open. Play it here, print it, or read the engine’s solution."
+msgstr "O Platinum Blonde é um sudoku de 21 pistas construído especificamente para levar ao limite a escala Sudoku Explainer, e é geralmente classificado em cerca de SE 10.9: acima do AI Escargot, abaixo do Everest e do Golden Nugget. Suas pistas formam uma faixa do canto superior direito ao inferior esquerdo, então o começo parece enganosamente livre. Jogue aqui, imprima ou leia a solução do mecanismo em inglês."
 
 #: src/famous-puzzle/screen/hardest-sudoku-puzzles-page.screen.tsx
 msgid "Platinum Blonde is a computer-generated puzzle built specifically to push the SE scale, commonly cited at roughly SE 10.9. Its 21 givens run in a band from the top-right corner to the bottom-left, so the opening looks deceptively open — the difficulty only shows up once ordinary subset and fish techniques run out and the solve has to fall back on chains and coloring nets that span the whole board at once. Source: <0>sci.math, “Platinum Blonde”</0>."
@@ -452,15 +452,14 @@ msgstr "Perguntas frequentes sobre o sudoku Platinum Blonde"
 msgid "Platinum Blonde, 21 givens, as published."
 msgstr "Platinum Blonde, 21 pistas, como publicado."
 
-#: src/famous-puzzle/screen/hardest-sudoku-puzzles-page.screen.tsx
-msgid "Platinum Blonde, 21 givens, commonly rated around SE 10.9."
-msgstr "Platinum Blonde, 21 pistas, geralmente classificado em cerca de SE 10.9."
+#: src/famous-puzzle/component/famous-puzzle-board.component.tsx
+msgid "Play {name} here"
+msgstr "Jogar {name} aqui"
 
 #: src/famous-puzzle/component/famous-puzzle-board.component.tsx
 msgid "Play {name} in the app"
 msgstr "Jogar {name} no app"
 
-#: src/famous-puzzle/screen/hardest-sudoku-puzzles-page.screen.tsx
 #: src/rating/screen/sudoku-difficulty-rating-page.screen.tsx
 msgid "Play Sudoku now"
 msgstr "Jogar sudoku agora"
@@ -477,13 +476,18 @@ msgstr "Prefere papel? O <0>PDF de sudoku Infinito para imprimir</0> traz os sud
 msgid "Print {name} — PDF with the solution"
 msgstr "Imprimir {name}: PDF com a solução"
 
-#: src/famous-puzzle/component/famous-puzzle-board.component.tsx
+#: src/famous-puzzle/component/famous-puzzle-facts.component.tsx
+#: src/famous-puzzle/component/hardest-sudoku-puzzles-table.component.tsx
 msgid "Published SE rating"
 msgstr "Classificação SE publicada"
 
 #: src/rating/component/sudoku-difficulty-rating-summary.component.tsx
 msgid "Published technique costs: hidden single 1.5, X-Wing 3.2, swordfish 3.8, forcing chains 7.0 and up."
 msgstr "Custos publicados das técnicas: único oculto 1.5, X-Wing 3.2, swordfish 3.8, cadeias forçadas de 7.0 para cima."
+
+#: src/famous-puzzle/component/hardest-sudoku-puzzles-table.component.tsx
+msgid "Puzzle"
+msgstr "Sudoku"
 
 #: src/rating/screen/sudoku-difficulty-rating-page.screen.tsx
 msgid "Puzzles out of {RATING_SAMPLE_SIZE} per tier that required each technique at least once, generated from the same sample. Every row links to the worked example for that technique."
@@ -513,9 +517,13 @@ msgstr "O SE pontua a técnica mais difícil que um sudoku obriga você a usar, 
 msgid "See every step on the English page"
 msgstr "Veja todos os passos na página em inglês"
 
+#: src/famous-puzzle/component/hardest-sudoku-puzzles-table.component.tsx
+msgid "Seven record puzzles, highest published rating first. Each has exactly one solution."
+msgstr "Sete sudokus recordistas, da maior para a menor nota publicada. Cada um tem exatamente uma solução."
+
 #: src/famous-puzzle/screen/silver-plate-page.screen.tsx
-msgid "Silver Plate is a 21-clue sudoku from the Sudoku Players’ Forum list of the hardest known puzzles, rated SE 11.5 there — a notch below the 11.9 grids at the very top and still far beyond anything a newspaper prints. Play it below, print it, or follow the engine’s solution further down."
-msgstr "O Silver Plate é um sudoku de 21 pistas da lista dos mais difíceis conhecidos do Sudoku Players’ Forum, classificado lá em SE 11.5: um degrau abaixo das grades 11.9 do topo e ainda muito além de qualquer coisa que um jornal publique. Jogue abaixo, imprima ou acompanhe a solução do mecanismo em inglês."
+msgid "Silver Plate is a 21-clue sudoku from the Sudoku Players’ Forum list of the hardest known puzzles, rated SE 11.5 there — a notch below the 11.9 grids at the very top and still far beyond anything a newspaper prints. Play it here, print it, or follow the engine’s solution further down."
+msgstr "O Silver Plate é um sudoku de 21 pistas da lista dos mais difíceis conhecidos do Sudoku Players’ Forum, classificado lá em SE 11.5: um degrau abaixo das grades 11.9 do topo e ainda muito além de qualquer coisa que um jornal publique. Jogue aqui, imprima ou acompanhe a solução do mecanismo em inglês."
 
 #: src/famous-puzzle/screen/silver-plate-page.screen.tsx
 msgid "Silver Plate, 21 givens, as listed on the Sudoku Players’ Forum."
@@ -524,6 +532,10 @@ msgstr "Silver Plate, 21 pistas, como listado no Sudoku Players’ Forum."
 #: src/rating/component/tier-ladder-table.component.tsx
 msgid "Singles only"
 msgstr "Só únicos"
+
+#: src/famous-puzzle/component/famous-puzzle-facts.component.tsx
+msgid "Solution"
+msgstr "Solução"
 
 #: src/famous-puzzle/screen/platinum-blonde-page.screen.tsx
 msgid "Source: <0>sci.math, “Platinum Blonde”</0>. The SE figure is the published rating the Infinity corpus carries, not a Suuudokuuu measurement. The other record grids are on the <1>hardest sudoku puzzles</1> page."
@@ -553,6 +565,10 @@ msgstr "Fonte: <0>SudokuWiki, “Arto Inkala Sudoku”</0>. A classificação é
 msgid "Sources: <0>Hanson and Marans, “Easter Monster”</0> and <1>SudokuOne, “A General Sudoku Logic”</1>. The other record grids are on the <2>hardest sudoku puzzles</2> page."
 msgstr "Fontes: <0>Hanson e Marans, “Easter Monster”</0> e <1>SudokuOne, “A General Sudoku Logic”</1>. As outras grades recordistas estão na página de <2>sudokus mais difíceis</2>."
 
+#: src/famous-puzzle/component/famous-puzzle-facts.component.tsx
+msgid "Step by step"
+msgstr "Passo a passo"
+
 #: src/rating/screen/sudoku-difficulty-rating-page.screen.tsx
 msgid "Sudoku difficulty rating"
 msgstr "Classificação de dificuldade do sudoku"
@@ -565,7 +581,7 @@ msgstr "Perguntas frequentes sobre a classificação de dificuldade do sudoku"
 msgid "Sudoku Explainer, the Java solver the scale is named after, solves a puzzle the way a disciplined human would: it tries the cheapest technique it knows, applies the one step that technique justifies, and starts over. Each technique carries a fixed cost, and the puzzle’s rating is the highest cost the solver had to pay anywhere along that path. A grid that never needs more than a <0>hidden single</0> is rated at the hidden-single cost no matter how many of them it takes. That single-worst-step rule is what makes SE a difficulty measure rather than a length measure — and it is the number behind almost every “world’s hardest sudoku” claim, including the puzzles on our <1>hardest sudoku puzzles</1> page, where every landmark rating is attributed to its publisher or to the wider solving community rather than measured by our own rater."
 msgstr "O Sudoku Explainer, o solucionador em Java que dá nome à escala, resolve um sudoku como uma pessoa disciplinada faria: tenta a técnica mais barata que conhece, aplica o único passo que essa técnica justifica e começa de novo. Cada técnica tem um custo fixo, e a classificação do sudoku é o custo mais alto que o solucionador teve de pagar em algum ponto desse caminho. Uma grade que nunca precisa de mais que um <0>único oculto</0> é classificada com o custo do único oculto, não importa quantos sejam necessários. Essa regra do passo mais difícil é o que faz do SE uma medida de dificuldade, e não de comprimento, e é o número por trás de quase toda afirmação sobre “o sudoku mais difícil do mundo”, incluindo os sudokus da nossa página de <1>sudokus mais difíceis</1>, em que cada classificação de referência é atribuída a quem a publicou ou à comunidade de resolvedores, e não medida pelo nosso próprio avaliador."
 
-#: src/famous-puzzle/component/famous-puzzle-board.component.tsx
+#: src/famous-puzzle/component/famous-puzzle-facts.component.tsx
 msgid "Suuudokuuu rater"
 msgstr "Avaliador do Suuudokuuu"
 
@@ -750,8 +766,8 @@ msgid "Yes. Open it with the play-in-app button above, or play the <0>Infinity t
 msgstr "Sim. Abra pelo botão acima para jogar no app ou jogue o <0>nível Infinito</0>, que o traz junto com os outros sudokus recordistas."
 
 #: src/famous-puzzle/screen/ai-escargot-page.screen.tsx
-msgid "Yes. Press Play this puzzle here on the board above to solve it in the browser, or open it in the free Suuudokuuu app, which also serves it in the <0>Infinity tier</0>."
-msgstr "Sim. Toque em “Jogue este sudoku aqui” no tabuleiro acima para resolvê-lo no navegador, ou abra no app gratuito do Suuudokuuu, que também o traz no <0>nível Infinito</0>."
+msgid "Yes. Press Play AI Escargot here on the board above to solve it in the browser, or open it in the free Suuudokuuu app, which also serves it in the <0>Infinity tier</0>."
+msgstr "Sim. Toque em “Jogar AI Escargot aqui” no tabuleiro acima para resolvê-lo no navegador, ou abra no app gratuito do Suuudokuuu, que também o traz no <0>nível Infinito</0>."
 
 #: src/famous-puzzle/screen/ai-escargot-page.screen.tsx
 msgid "Yes. Suuudokuuu checks it with two independent solvers, and both find exactly one completed grid."

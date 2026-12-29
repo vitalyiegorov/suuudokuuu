@@ -2,7 +2,8 @@
 
 import { track } from "@vercel/analytics";
 import dynamic from "next/dynamic";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { flushSync } from "react-dom";
 
 import type { SolutionTechniqueEnum } from "@suuudokuuu/techniques";
 import type { ReactNode } from "react";
@@ -23,67 +24,40 @@ interface Props {
 
 export const TechniquePlayableBoard = ({ board, children, technique, techniqueName }: Props) => {
   const [isLive, setIsLive] = useState(false);
-  const [hasLoadedLive, setHasLoadedLive] = useState(false);
-
-  const handleShowStatic = () => setIsLive(false);
+  const hasOpenedRef = useRef(false);
+  const startButtonRef = useRef<HTMLButtonElement>(null);
 
   const handleShowLive = () => {
-    if (!hasLoadedLive) {
+    if (!hasOpenedRef.current) {
       track("island_opened", { technique: techniqueName });
-      setHasLoadedLive(true);
+      hasOpenedRef.current = true;
     }
 
     setIsLive(true);
   };
 
-  const livePanel = hasLoadedLive ? (
-    <div
-      aria-labelledby="technique-embed-live-tab"
-      className="technique-embed__panel"
-      hidden={!isLive}
-      id="technique-embed-live"
-      role="tabpanel"
-    >
-      <TechniqueLiveBoard board={board} technique={technique} />
-    </div>
-  ) : null;
+  const handleShowStatic = () => {
+    flushSync(() => setIsLive(false));
+    startButtonRef.current?.focus();
+  };
 
   return (
     <div className="technique-embed">
-      <div aria-label="Worked example view" className="technique-embed__tabs" role="tablist">
-        <button
-          aria-controls="technique-embed-static"
-          aria-selected={!isLive}
-          className="technique-embed__tab"
-          id="technique-embed-static-tab"
-          onClick={handleShowStatic}
-          role="tab"
-          type="button"
-        >
-          Worked example
-        </button>
-        <button
-          aria-controls="technique-embed-live"
-          aria-selected={isLive}
-          className="technique-embed__tab"
-          id="technique-embed-live-tab"
-          onClick={handleShowLive}
-          role="tab"
-          type="button"
-        >
-          Try it on a live board
-        </button>
-      </div>
-      <div
-        aria-labelledby="technique-embed-static-tab"
-        className="technique-embed__panel technique-embed__static"
-        hidden={isLive}
-        id="technique-embed-static"
-        role="tabpanel"
-      >
+      {isLive ? (
+        <TechniqueLiveBoard board={board} onClose={handleShowStatic} technique={technique} />
+      ) : null}
+      <div className="technique-embed__static">
         {children}
+        <button
+          className="hero__cta"
+          disabled={isLive}
+          onClick={handleShowLive}
+          ref={startButtonRef}
+          type="button"
+        >
+          Show me step by step
+        </button>
       </div>
-      {livePanel}
     </div>
   );
 };

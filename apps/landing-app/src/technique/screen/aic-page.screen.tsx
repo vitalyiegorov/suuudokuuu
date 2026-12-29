@@ -3,16 +3,16 @@ import Link from "next/link";
 
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
 import { HowTo } from "../../seo/component/how-to.component.tsx";
+import { PageHero } from "../../seo/component/page-hero.component.tsx";
 import { TechniqueLink } from "../component/technique-link.component.tsx";
 import { TechniqueNavigation } from "../component/technique-navigation.component.tsx";
 import { TechniquePageHeader } from "../component/technique-page-header.component.tsx";
-import { TechniqueSummary } from "../component/technique-summary.component.tsx";
 import { TechniqueWorkedExample } from "../component/technique-worked-example.component.tsx";
 import { aicPageMetadata } from "../metadata/aic-page.metadata.ts";
 import { uniqueRectanglePageMetadata } from "../metadata/unique-rectangle-page.metadata.ts";
 
 const EXAMPLE_BOARD =
-  "953168742862734..1417..28367.6..3.252.164...73.527..68.38.2.674.7438.2.96294.7..3";
+  "...6295.35.2.7316996351.2.72589413763147869257963528146.913.452.3.26.798.2..9.631";
 
 const HOW_TO_STEPS = [
   {
@@ -24,12 +24,12 @@ const HOW_TO_STEPS = [
     text: "Build a path where the link type alternates, allowing the active digit to change from one link to the next as the chain moves through a cell.",
   },
   {
-    name: "Check for a shared peer or a loop",
-    text: "See whether the chain’s two ends share a peer for the elimination to land on, or whether the chain loops back to contradict its own start.",
+    name: "Look at the two ends",
+    text: "Start and end the chain on a strong link. Then at least one of the two ends is true.",
   },
   {
-    name: "Apply the matching elimination rule",
-    text: "Erase the shared candidate from a common peer, or eliminate the starting candidate outright if the chain contradicts itself.",
+    name: "Erase what clashes with both ends",
+    text: "If both ends hold the same digit, erase it from every cell that sees both. If they hold different digits in two cells that see each other, each cell loses the digit of the other end.",
   },
 ];
 
@@ -47,7 +47,7 @@ const FAQ_ENTRIES = [
   {
     question: "Why does the worked example eliminate a candidate from a cell inside the chain?",
     answer:
-      "Because the chain loops back to contradict its own starting assumption rather than reaching an outside peer. That self-contradiction is enough to rule the starting candidate out directly.",
+      "Because the two ends hold different digits and see each other. One end says r9c1 is 4 and the other says r1c1 is 1. Whichever is true, r1c1 cannot be 4.",
   },
   {
     question: "Is an AIC the hardest technique on this list?",
@@ -65,19 +65,33 @@ const FAQ_ENTRIES = [
 
 export const AicPage = () => (
   <main>
-    <TechniquePageHeader metadata={aicPageMetadata} />
+    <PageHero>
+      <TechniquePageHeader metadata={aicPageMetadata} />
+      <p className="page-hero__lead">
+        Strong and weak links joined into a chain. Erase what both of its ends rule out.
+      </p>
+      <TechniqueWorkedExample board={EXAMPLE_BOARD} technique={SolutionTechniqueEnum.AIC}>
+        Either r9c1 is 4, or r8c1 is 4 and pushes the 1 of column 1 into r1c1. In both cases r1c1
+        cannot be 4, so the solver erases 4 from r1c1.
+      </TechniqueWorkedExample>
+    </PageHero>
     <p>
       An Alternating Inference Chain, or AIC, follows a path of alternating strong and weak links
       across candidates and cells, generalising X-Chains, XY-Chains and simple coloring into one
       technique that is not limited to a single digit or to bivalue cells.
     </p>
-    <TechniqueSummary>
-      <p>
-        Build a chain that alternates strong and weak links, switching digit and cell freely as the
-        links allow, until it either connects two candidates that share a peer or loops back to
-        contradict its own starting assumption.
-      </p>
-    </TechniqueSummary>
+    <h2>Worked example</h2>
+    <p>
+      The chain starts at the 4 in r9c1. In the bottom-left box only r8c1 and r9c1 can hold a 4, so
+      if r9c1 is not 4, r8c1 is. That is the first strong link. r8c1 cannot be 4 and 1 at once,
+      which is the weak link, and it is where the chain switches from 4 to 1. Column 1 has a 1 only
+      in r1c1 and r8c1, so if r8c1 is not 1, r1c1 is. That is the second strong link.
+    </p>
+    <p>
+      Read from end to end, the chain says: r9c1 is 4, or r1c1 is 1, or both. If r9c1 is 4, r1c1
+      cannot be 4, because they share column 1. If r1c1 is 1, it is not 4 either. So the solver
+      erases 4 from r1c1 and leaves 1 and 8.
+    </p>
     <h2>When an AIC applies</h2>
     <p>
       Every chain technique earlier on this list is a restricted case of an AIC. An X-Chain sticks
@@ -95,45 +109,27 @@ export const AicPage = () => (
       hold it.
     </p>
     <p>
-      An AIC can close in two ways. If the two ends land on different cells that share a peer, the
-      shared candidate can be erased from that peer, just as in an X-Chain or XY-Chain. If the chain
-      instead loops back to a second candidate of its own starting cell, or to a cell in the same
-      unit as its start, forcing a contradiction, the starting candidate itself is eliminated.
-    </p>
-    <h2>Worked example</h2>
-    <TechniqueWorkedExample board={EXAMPLE_BOARD} technique={SolutionTechniqueEnum.AIC}>
-      Assuming r4c7 is 9 forces r6c7 to 1, then r9c7 to 5, then r2c7 to 9 — which cannot be, since
-      r2c7 and r4c7 share column 7 and cannot both be 9. The solver eliminates 9 from r4c7 itself.
-    </TechniqueWorkedExample>
-    <p>
-      Column 7’s only two candidates for 1 are r4c7 and r6c7, a strong link. r9c7 is bivalue at 1
-      and 5. Column 7’s only two candidates for 5 are r2c7 and r9c7, another strong link. r2c7 is
-      bivalue at 5 and 9.
-    </p>
-    <p>
-      Suppose r4c7 is 9. Then r4c7 is not 1, so the strong link on 1 forces r6c7 to be 1. r6c7 and
-      r9c7 share column 7, so r9c7 cannot be 1 either; since r9c7 only has 1 and 5 as candidates, it
-      must be 5. r9c7 being 5 means r2c7, its strong-link partner on 5, is no longer needed to hold
-      5, so r2c7 is left with its other candidate and must be 9. But r2c7 and r4c7 also share column
-      7, and a column cannot hold the same digit twice — r4c7 was already assumed to be 9. The chain
-      contradicts its own starting assumption, so r4c7 cannot be 9 after all. The solver removes it
-      and leaves 1 and 4 behind.
+      A chain that starts and ends on a strong link proves that at least one of its two ends is
+      true. If both ends hold the same digit, every cell that sees both ends loses that digit, just
+      as in an X-Chain or XY-Chain. If the ends hold different digits in two cells that see each
+      other, each of the two cells loses the digit of the other end, as r1c1 does in the example
+      above.
     </p>
     <h2>How to spot an AIC</h2>
     <HowTo name="How to spot an AIC in Sudoku" steps={HOW_TO_STEPS} />
     <h2>Common mistakes</h2>
     <ul>
       <li>
-        Breaking the strong-weak alternation. Two strong links or two weak links in a row do not
-        carry the same guarantee as a proper alternation.
+        Breaking the strong-weak alternation. Two weak links in a row prove nothing. A strong link
+        may stand in for a weak one, but never the other way round.
       </li>
       <li>
         Forgetting that a cell link is only strong when the cell is bivalue. A three-candidate cell
         only gives a weak link between any two of its candidates.
       </li>
       <li>
-        Missing the self-contradiction ending. A chain that loops back to the start does not need a
-        separate target cell; it eliminates its own first candidate.
+        Overlooking a chain that comes back to its start. If it leaves a candidate on a strong link
+        and returns to it on a strong link, that candidate is true and can be placed.
       </li>
       <li>
         Assuming an AIC always tracks one digit. Switching digits mid-chain, through bivalue cell

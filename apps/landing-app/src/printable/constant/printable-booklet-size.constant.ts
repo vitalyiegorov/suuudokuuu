@@ -1,1 +1,1 @@
-export const PRINTABLE_BOOKLET_SIZE = 16;
+export const PRINTABLE_BOOKLET_SIZE = 100;

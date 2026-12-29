@@ -1,6 +1,5 @@
 import { DifficultyEnum } from "@suuudokuuu/generator";
 
-import { SITE_ORIGIN } from "../../@generic/constant/site-origin.constant.ts";
 import { buildDifficultyPageTitle } from "../../difficulty/util/build-difficulty-page-title.util.ts";
 
 import type { DEFAULT_LOCALE } from "../../i18n/constant/default-locale.constant.ts";
@@ -21,15 +20,20 @@ export const PRINTABLE_PDF_LABELS: Readonly<
       [DifficultyEnum.Hell]: buildDifficultyPageTitle(DifficultyEnum.Hell),
       [DifficultyEnum.Infinity]: buildDifficultyPageTitle(DifficultyEnum.Infinity),
     },
+    mixedBookName: "Sudoku Book",
     puzzlesHeading: "Puzzles",
     solutionsHeading: "Solutions",
     puzzleLabel: "Puzzle",
     solutionLabel: "Solution",
-    documentTitle: (bookletName) => `${bookletName} — Printable Puzzle Booklet`,
+    pageLabel: "page",
+    layoutLines: {
+      1: "1 puzzle per page",
+      2: "2 puzzles per page, large print",
+      4: "4 puzzles per page",
+      6: "6 puzzles per page",
+    },
+    documentTitle: (bookletName) => `${bookletName} — Printable Puzzle Book`,
     puzzleCountLine: (puzzleCount) => `${puzzleCount} free printable puzzles with solutions`,
-    pageCountLine: (pageCount, puzzlesPerPage) =>
-      `${pageCount}-page PDF, US Letter, ${puzzlesPerPage} puzzles per page`,
-    playMoreLine: `Play more at ${SITE_ORIGIN}`,
   },
   ar: {
     bookletNames: {
@@ -41,15 +45,20 @@ export const PRINTABLE_PDF_LABELS: Readonly<
       [DifficultyEnum.Hell]: "سودوكو جحيم",
       [DifficultyEnum.Infinity]: "سودوكو لانهاية",
     },
+    mixedBookName: "كتاب سودوكو",
     puzzlesHeading: "الألغاز",
     solutionsHeading: "الحلول",
     puzzleLabel: "اللغز",
     solutionLabel: "الحل",
-    documentTitle: (bookletName) => `${bookletName}: كتيّب ألغاز للطباعة`,
-    puzzleCountLine: (puzzleCount) => `${puzzleCount} لغزا مجانيا للطباعة مع الحلول`,
-    pageCountLine: (pageCount, puzzlesPerPage) =>
-      `ملف PDF من ${pageCount} صفحات، ورق US Letter، ${puzzlesPerPage} ألغاز في كل صفحة`,
-    playMoreLine: `العب المزيد على ${SITE_ORIGIN}`,
+    pageLabel: "صفحة",
+    layoutLines: {
+      1: "لغز واحد في كل صفحة",
+      2: "لغزان في كل صفحة، بخط كبير",
+      4: "4 ألغاز في كل صفحة",
+      6: "6 ألغاز في كل صفحة",
+    },
+    documentTitle: (bookletName) => `${bookletName}: كتاب ألغاز للطباعة مع الحلول`,
+    puzzleCountLine: (puzzleCount) => `${puzzleCount} لغز مجاني للطباعة مع الحلول`,
   },
   de: {
     bookletNames: {
@@ -61,16 +70,21 @@ export const PRINTABLE_PDF_LABELS: Readonly<
       [DifficultyEnum.Hell]: "Sudoku Hölle",
       [DifficultyEnum.Infinity]: "Sudoku Unendlich",
     },
+    mixedBookName: "Sudoku-Buch",
     puzzlesHeading: "Rätsel",
     solutionsHeading: "Lösungen",
     puzzleLabel: "Rätsel",
     solutionLabel: "Lösung",
+    pageLabel: "Seite",
+    layoutLines: {
+      1: "1 Rätsel pro Seite",
+      2: "2 Rätsel pro Seite, Großdruck",
+      4: "4 Rätsel pro Seite",
+      6: "6 Rätsel pro Seite",
+    },
     documentTitle: (bookletName) => `${bookletName}: Rätselheft zum Ausdrucken`,
     puzzleCountLine: (puzzleCount) =>
       `${puzzleCount} kostenlose Sudokus zum Ausdrucken, mit Lösungen`,
-    pageCountLine: (pageCount, puzzlesPerPage) =>
-      `PDF mit ${pageCount} Seiten, US-Letter, ${puzzlesPerPage} Rätsel pro Seite`,
-    playMoreLine: `Mehr Sudoku auf ${SITE_ORIGIN}`,
   },
   es: {
     bookletNames: {
@@ -82,15 +96,20 @@ export const PRINTABLE_PDF_LABELS: Readonly<
       [DifficultyEnum.Hell]: "Sudoku Infierno",
       [DifficultyEnum.Infinity]: "Sudoku Infinito",
     },
+    mixedBookName: "Libro de sudokus",
     puzzlesHeading: "Sudokus",
     solutionsHeading: "Soluciones",
     puzzleLabel: "Sudoku",
     solutionLabel: "Solución",
+    pageLabel: "página",
+    layoutLines: {
+      1: "1 sudoku por página",
+      2: "2 sudokus por página, letra grande",
+      4: "4 sudokus por página",
+      6: "6 sudokus por página",
+    },
     documentTitle: (bookletName) => `${bookletName}: cuadernillo para imprimir`,
     puzzleCountLine: (puzzleCount) => `${puzzleCount} sudokus gratis para imprimir, con soluciones`,
-    pageCountLine: (pageCount, puzzlesPerPage) =>
-      `PDF de ${pageCount} páginas, tamaño carta, ${puzzlesPerPage} sudokus por página`,
-    playMoreLine: `Juega más en ${SITE_ORIGIN}`,
   },
   fr: {
     bookletNames: {
@@ -102,16 +121,21 @@ export const PRINTABLE_PDF_LABELS: Readonly<
       [DifficultyEnum.Hell]: "Sudoku Enfer",
       [DifficultyEnum.Infinity]: "Sudoku Infini",
     },
+    mixedBookName: "Livre de sudokus",
     puzzlesHeading: "Grilles",
     solutionsHeading: "Solutions",
     puzzleLabel: "Grille",
     solutionLabel: "Solution",
+    pageLabel: "page",
+    layoutLines: {
+      1: "1 grille par page",
+      2: "2 grilles par page, gros caractères",
+      4: "4 grilles par page",
+      6: "6 grilles par page",
+    },
     documentTitle: (bookletName) => `${bookletName} : cahier de grilles à imprimer`,
     puzzleCountLine: (puzzleCount) =>
       `${puzzleCount} grilles gratuites à imprimer, avec les solutions`,
-    pageCountLine: (pageCount, puzzlesPerPage) =>
-      `PDF de ${pageCount} pages, format US Letter, ${puzzlesPerPage} grilles par page`,
-    playMoreLine: `Encore plus de grilles sur ${SITE_ORIGIN}`,
   },
   id: {
     bookletNames: {
@@ -123,16 +147,21 @@ export const PRINTABLE_PDF_LABELS: Readonly<
       [DifficultyEnum.Hell]: "Sudoku Neraka",
       [DifficultyEnum.Infinity]: "Sudoku Tak Terhingga",
     },
+    mixedBookName: "Buku Sudoku",
     puzzlesHeading: "Teka-teki",
     solutionsHeading: "Solusi",
     puzzleLabel: "Teka-teki",
     solutionLabel: "Solusi",
+    pageLabel: "halaman",
+    layoutLines: {
+      1: "1 teka-teki per halaman",
+      2: "2 teka-teki per halaman, cetak besar",
+      4: "4 teka-teki per halaman",
+      6: "6 teka-teki per halaman",
+    },
     documentTitle: (bookletName) => `${bookletName}: buku teka-teki siap cetak`,
     puzzleCountLine: (puzzleCount) =>
       `${puzzleCount} sudoku gratis siap cetak, lengkap dengan solusi`,
-    pageCountLine: (pageCount, puzzlesPerPage) =>
-      `PDF ${pageCount} halaman, ukuran US Letter, ${puzzlesPerPage} teka-teki per halaman`,
-    playMoreLine: `Main lebih banyak di ${SITE_ORIGIN}`,
   },
   "pt-BR": {
     bookletNames: {
@@ -144,16 +173,21 @@ export const PRINTABLE_PDF_LABELS: Readonly<
       [DifficultyEnum.Hell]: "Sudoku Inferno",
       [DifficultyEnum.Infinity]: "Sudoku Infinito",
     },
+    mixedBookName: "Livro de Sudoku",
     puzzlesHeading: "Jogos",
     solutionsHeading: "Soluções",
     puzzleLabel: "Jogo",
     solutionLabel: "Solução",
+    pageLabel: "página",
+    layoutLines: {
+      1: "1 jogo por página",
+      2: "2 jogos por página, letras grandes",
+      4: "4 jogos por página",
+      6: "6 jogos por página",
+    },
     documentTitle: (bookletName) => `${bookletName}: caderno para imprimir`,
     puzzleCountLine: (puzzleCount) =>
       `${puzzleCount} sudokus grátis para imprimir, com as soluções`,
-    pageCountLine: (pageCount, puzzlesPerPage) =>
-      `PDF de ${pageCount} páginas, tamanho carta, ${puzzlesPerPage} jogos por página`,
-    playMoreLine: `Jogue mais em ${SITE_ORIGIN}`,
   },
   sv: {
     bookletNames: {
@@ -165,15 +199,20 @@ export const PRINTABLE_PDF_LABELS: Readonly<
       [DifficultyEnum.Hell]: "Sudoku Helvete",
       [DifficultyEnum.Infinity]: "Sudoku Oändlighet",
     },
+    mixedBookName: "Sudokubok",
     puzzlesHeading: "Sudokun",
     solutionsHeading: "Lösningar",
     puzzleLabel: "Sudoku",
     solutionLabel: "Lösning",
+    pageLabel: "sida",
+    layoutLines: {
+      1: "1 sudoku per sida",
+      2: "2 sudokun per sida, stor stil",
+      4: "4 sudokun per sida",
+      6: "6 sudokun per sida",
+    },
     documentTitle: (bookletName) => `${bookletName} – häfte att skriva ut`,
     puzzleCountLine: (puzzleCount) => `${puzzleCount} gratis sudokun att skriva ut, med lösningar`,
-    pageCountLine: (pageCount, puzzlesPerPage) =>
-      `PDF på ${pageCount} sidor, US Letter, ${puzzlesPerPage} sudokun per sida`,
-    playMoreLine: `Spela fler på ${SITE_ORIGIN}`,
   },
   uk: {
     bookletNames: {
@@ -185,14 +224,19 @@ export const PRINTABLE_PDF_LABELS: Readonly<
       [DifficultyEnum.Hell]: "Судоку «Пекло»",
       [DifficultyEnum.Infinity]: "Судоку «Нескінченність»",
     },
+    mixedBookName: "Книга судоку",
     puzzlesHeading: "Головоломки",
     solutionsHeading: "Відповіді",
     puzzleLabel: "Головоломка",
     solutionLabel: "Відповідь",
+    pageLabel: "сторінка",
+    layoutLines: {
+      1: "1 головоломка на сторінці",
+      2: "2 головоломки на сторінці, великий шрифт",
+      4: "4 головоломки на сторінці",
+      6: "6 головоломок на сторінці",
+    },
     documentTitle: (bookletName) => `${bookletName}: збірка головоломок для друку`,
     puzzleCountLine: (puzzleCount) => `${puzzleCount} безкоштовних судоку для друку з відповідями`,
-    pageCountLine: (pageCount, puzzlesPerPage) =>
-      `PDF на ${pageCount} сторінок, US Letter, по ${puzzlesPerPage} головоломки на сторінці`,
-    playMoreLine: `Грайте більше на ${SITE_ORIGIN}`,
   },
 };

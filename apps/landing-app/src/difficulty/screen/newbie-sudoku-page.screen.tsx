@@ -16,6 +16,7 @@ import { getTierTechniqueReport } from "../../rating/util/get-tier-technique-rep
 import { ArticleSchema } from "../../seo/component/article-schema.component.tsx";
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
 import { PageHeader } from "../../seo/component/page-header.component.tsx";
+import { PageHero } from "../../seo/component/page-hero.component.tsx";
 import { buildLocalizedPagePath } from "../../seo/util/build-localized-page-path.util.ts";
 import { TechniqueSummary } from "../../technique/component/technique-summary.component.tsx";
 import { fullHousePageMetadata } from "../../technique/metadata/full-house-page.metadata.ts";
@@ -96,13 +97,37 @@ export const NewbieSudokuPage = ({ locale }: Props) => {
   return (
     <main>
       <ArticleSchema metadata={newbieSudokuPageMetadata} />
-      <PageHeader metadata={newbieSudokuPageMetadata} breadcrumbs={breadcrumbs} />
-      <DifficultyBoard
-        chatPlayLabels={buildChatPlayLabels(i18n)}
-        difficulty={DifficultyEnum.Newbie}
-      >
-        <Trans>A Newbie board from the same generator the app uses. Play it right here.</Trans>
-      </DifficultyBoard>
+      <PageHero>
+        <PageHeader metadata={newbieSudokuPageMetadata} breadcrumbs={breadcrumbs} />
+        <p className="page-hero__lead">
+          <Trans>
+            {clueCount} of the 81 cells are already filled in. You need no notes and you never have
+            to guess.
+          </Trans>
+        </p>
+        <DifficultyBoard
+          chatPlayLabels={buildChatPlayLabels(i18n)}
+          difficulty={DifficultyEnum.Newbie}
+        />
+        <TechniqueSummary>
+          <ul>
+            <li>
+              <Trans>
+                Our sample of {sampleSize} Newbie boards measures SE {seRatingRange}.
+              </Trans>
+            </li>
+            <li>
+              <Trans>
+                A board that needs a hidden single or anything harder is rejected and regenerated,
+                never labelled Newbie.
+              </Trans>
+            </li>
+          </ul>
+        </TechniqueSummary>
+      </PageHero>
+      <h2>
+        <Trans>What makes a puzzle Newbie</Trans>
+      </h2>
       <p>
         <Trans>
           Newbie is Suuudokuuu’s beginner tier, the gentlest possible introduction to the grid. A
@@ -118,36 +143,6 @@ export const NewbieSudokuPage = ({ locale }: Props) => {
           ever required.
         </Trans>
       </p>
-      <TechniqueSummary>
-        <ul>
-          <li>
-            <Trans>
-              Newbie boards carry {clueCount} clues and are guaranteed to finish with full houses
-              and naked singles alone.
-            </Trans>
-          </li>
-          <li>
-            <Trans>No pencil marks, no elimination logic and no guessing are ever required.</Trans>
-          </li>
-          <li>
-            <Trans>
-              Our sample of {sampleSize} Newbie boards measures SE {seRatingRange}.
-            </Trans>
-          </li>
-          <li>
-            <Trans>
-              A board that needs a hidden single or anything harder is rejected and regenerated,
-              never labelled Newbie.
-            </Trans>
-          </li>
-        </ul>
-      </TechniqueSummary>
-      <a className="hero__cta" href={buildDifficultyPlayUrl(DifficultyEnum.Newbie)}>
-        <Trans>Play Newbie Sudoku now</Trans>
-      </a>
-      <h2>
-        <Trans>What makes a puzzle Newbie</Trans>
-      </h2>
       <p>
         <Trans>
           Full House and Naked Single are the first two strategies Suuudokuuu’s solving engine tries
@@ -202,6 +197,9 @@ export const NewbieSudokuPage = ({ locale }: Props) => {
           hub.
         </Trans>
       </p>
+      <a className="technique-embed__action" href={buildDifficultyPlayUrl(DifficultyEnum.Newbie)}>
+        <Trans>Play Newbie Sudoku now</Trans>
+      </a>
       <StoreBadges campaign={StoreBadgeCampaignEnum.DIFFICULTY} />
       <FaqPage heading={<Trans>Newbie Sudoku FAQ</Trans>} entries={faqEntries} />
       <DifficultyNavigation next={easySudokuPageMetadata} />

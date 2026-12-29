@@ -2,10 +2,10 @@ import { SolutionTechniqueEnum } from "@suuudokuuu/techniques";
 
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
 import { HowTo } from "../../seo/component/how-to.component.tsx";
+import { PageHero } from "../../seo/component/page-hero.component.tsx";
 import { TechniqueLink } from "../component/technique-link.component.tsx";
 import { TechniqueNavigation } from "../component/technique-navigation.component.tsx";
 import { TechniquePageHeader } from "../component/technique-page-header.component.tsx";
-import { TechniqueSummary } from "../component/technique-summary.component.tsx";
 import { TechniqueWorkedExample } from "../component/technique-worked-example.component.tsx";
 import { nakedSinglePageMetadata } from "../metadata/naked-single-page.metadata.ts";
 
@@ -56,19 +56,32 @@ const FAQ_ENTRIES = [
 
 export const NakedSinglePage = () => (
   <main>
-    <TechniquePageHeader metadata={nakedSinglePageMetadata} />
+    <PageHero>
+      <TechniquePageHeader metadata={nakedSinglePageMetadata} />
+      <p className="page-hero__lead">
+        An empty cell with one candidate left. That candidate is the answer.
+      </p>
+      <TechniqueWorkedExample board={EXAMPLE_BOARD} technique={SolutionTechniqueEnum.NakedSingle}>
+        The Suuudokuuu solver places 4 in r1c8. Every other digit is blocked by row 1, column 8 or
+        the top-right box, the highlighted cells.
+      </TechniqueWorkedExample>
+    </PageHero>
     <p>
       A naked single is an empty cell whose row, column and box between them already contain eight
       of the nine digits, so exactly one candidate survives and that candidate is the answer. It is
       also called a sole candidate.
     </p>
-    <TechniqueSummary>
-      <p>
-        Pick an empty cell, cross off every digit that appears in its row, its column or its box,
-        and if one digit is left, write it. The deduction lives entirely inside a single cell, which
-        is what separates it from a hidden single.
-      </p>
-    </TechniqueSummary>
+    <h2>Worked example</h2>
+    <p>
+      Look only at r1c8. Row 1 already holds 9, 3, 6, 8 and 2. Column 8 already holds 5, 3, 2, 9, 6
+      and 7. The top-right box already holds 2, 5, 1, 8, 3 and 6. Put those three lists together and
+      they cover 1, 2, 3, 5, 6, 7, 8 and 9. Only 4 is left, so 4 goes in r1c8.
+    </p>
+    <p>
+      Note how little of the grid was needed: twenty cells at most, all of them visible from the
+      target. That locality is why naked singles are cheap to scan for and why a solver tries them
+      immediately after full houses.
+    </p>
     <h2>When a naked single applies</h2>
     <p>
       Every cell in a Sudoku grid sits at the intersection of three units: one row, one column and
@@ -86,21 +99,6 @@ export const NakedSinglePage = () => (
       Naked singles are the workhorse of every easy and medium puzzle. They also appear constantly
       as a follow-up: almost every elimination technique on this site is worth using precisely
       because the candidates it removes turn some nearby cell into a naked single.
-    </p>
-    <h2>Worked example</h2>
-    <TechniqueWorkedExample board={EXAMPLE_BOARD} technique={SolutionTechniqueEnum.NakedSingle}>
-      The Suuudokuuu solver marks r1c8 as its reason cell and places 4 there. Every other digit is
-      blocked by row 1, column 8 or the top-right box.
-    </TechniqueWorkedExample>
-    <p>
-      Look only at r1c8. Row 1 already holds 9, 3, 6, 8 and 2. Column 8 already holds 5, 3, 2, 9, 6
-      and 7. The top-right box already holds 2, 5, 1, 8, 3 and 6. Put those three lists together and
-      they cover 1, 2, 3, 5, 6, 7, 8 and 9. Only 4 is left, so 4 goes in r1c8.
-    </p>
-    <p>
-      Note how little of the grid was needed: twenty cells at most, all of them visible from the
-      target. That locality is why naked singles are cheap to scan for and why a solver tries them
-      immediately after full houses.
     </p>
     <h2>How to spot a naked single</h2>
     <HowTo name="How to spot a naked single in Sudoku" steps={HOW_TO_STEPS} />

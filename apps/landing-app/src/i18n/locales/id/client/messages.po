@@ -23,6 +23,10 @@ msgstr "Mudah"
 msgid "Enter {value}, {remaining} still missing"
 msgstr "Masukkan {value}, {remaining} masih kurang"
 
+#: src/technique/util/build-field-labels.util.ts
+msgid "Erase"
+msgstr "Hapus"
+
 #: src/difficulty/constant/difficulty-name-messages.constant.ts
 msgid "Hard"
 msgstr "Sulit"
@@ -78,10 +82,6 @@ msgstr "Langkah sebelumnya"
 #: src/technique/util/build-field-labels.util.ts
 msgid "Redo"
 msgstr "Ulangi"
-
-#: src/technique/util/build-field-labels.util.ts
-msgid "Restart walkthrough"
-msgstr "Mulai ulang penjelasan"
 
 #: src/technique/util/build-field-labels.util.ts
 msgid "Step {step} of {stepCount}"

@@ -6,9 +6,9 @@ export const blankSudokuGridPageMetadata: PageMetadataInterface = {
   headline: "Blank Sudoku Grid to Print (PDF)",
   metaTitle: "Blank Sudoku Grid — Free Printable PDF",
   metaDescription:
-    "Download a free blank sudoku grid as a PDF: one full-page 9×9 grid and a sheet of four practice grids. Vector lines, US Letter, no sign-up.",
+    "Download free blank sudoku grids as a PDF: pages with 1, 2, 4 and 6 empty 9×9 grids. They fit A4 and US Letter paper. No sign-up.",
   publishedAt: "2026-10-15T00:00:00.000Z",
-  updatedAt: "2026-10-15T00:00:00.000Z",
+  updatedAt: "2026-12-29T00:00:00.000Z",
   changeFrequency: "monthly",
   priority: 0.6,
 };

@@ -22,6 +22,7 @@ import { getTierTechniqueReport } from "../../rating/util/get-tier-technique-rep
 import { ArticleSchema } from "../../seo/component/article-schema.component.tsx";
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
 import { PageHeader } from "../../seo/component/page-header.component.tsx";
+import { PageHero } from "../../seo/component/page-hero.component.tsx";
 import { buildLocalizedPagePath } from "../../seo/util/build-localized-page-path.util.ts";
 import { TechniqueLink } from "../../technique/component/technique-link.component.tsx";
 import { TechniqueSummary } from "../../technique/component/technique-summary.component.tsx";
@@ -120,10 +121,37 @@ export const HellSudokuPage = ({ locale }: Props) => {
   return (
     <main>
       <ArticleSchema metadata={hellSudokuPageMetadata} />
-      <PageHeader metadata={hellSudokuPageMetadata} breadcrumbs={breadcrumbs} />
-      <DifficultyBoard chatPlayLabels={buildChatPlayLabels(i18n)} difficulty={DifficultyEnum.Hell}>
-        <Trans>A Hell board from the same verified corpus the app uses. Play it right here.</Trans>
-      </DifficultyBoard>
+      <PageHero>
+        <PageHeader metadata={hellSudokuPageMetadata} breadcrumbs={breadcrumbs} />
+        <p className="page-hero__lead">
+          <Trans>
+            Every puzzle needs a forcing chain. You can still solve it without guessing.
+          </Trans>
+        </p>
+        <DifficultyBoard
+          chatPlayLabels={buildChatPlayLabels(i18n)}
+          difficulty={DifficultyEnum.Hell}
+        />
+        <TechniqueSummary>
+          <ul>
+            <li>
+              <Trans>
+                {hellCorpusSize} verified puzzles with {HELL_CORPUS_MINIMUM_GIVEN_COUNT} to{" "}
+                {HELL_CORPUS_MAXIMUM_GIVEN_COUNT} clues, drawn from the tdoku 17-clue catalog and
+                the magictour top1465 list rather than generated fresh.
+              </Trans>
+            </li>
+            <li>
+              <Trans>
+                Our sample of {sampleSize} Hell boards measures SE {hellSeRatingRange}.
+              </Trans>
+            </li>
+          </ul>
+        </TechniqueSummary>
+      </PageHero>
+      <h2>
+        <Trans>What makes a puzzle Hell</Trans>
+      </h2>
       <p>
         <Trans>
           Hell is Suuudokuuu’s hardest technique-graded tier — what most competitors call evil or
@@ -140,39 +168,6 @@ export const HellSudokuPage = ({ locale }: Props) => {
           breaks the deadlock.
         </Trans>
       </p>
-      <TechniqueSummary>
-        <ul>
-          <li>
-            <Trans>
-              Every Hell board needs a forcing chain: none can be solved with the techniques
-              Nightmare allows, up to AIC.
-            </Trans>
-          </li>
-          <li>
-            <Trans>
-              {hellCorpusSize} verified puzzles with {HELL_CORPUS_MINIMUM_GIVEN_COUNT} to{" "}
-              {HELL_CORPUS_MAXIMUM_GIVEN_COUNT} clues, drawn from the tdoku 17-clue catalog and the
-              magictour top1465 list rather than generated fresh.
-            </Trans>
-          </li>
-          <li>
-            <Trans>
-              Our sample of {sampleSize} Hell boards measures SE {hellSeRatingRange}.
-            </Trans>
-          </li>
-          <li>
-            <Trans>
-              Hardness here comes from the technique each board requires, not from the clue count.
-            </Trans>
-          </li>
-        </ul>
-      </TechniqueSummary>
-      <a className="hero__cta" href={buildDifficultyPlayUrl(DifficultyEnum.Hell)}>
-        <Trans>Play Hell Sudoku now</Trans>
-      </a>
-      <h2>
-        <Trans>What makes a puzzle Hell</Trans>
-      </h2>
       <p>
         <Trans>
           A chain follows an alternating sequence of strong and weak links, starting from a
@@ -249,6 +244,9 @@ export const HellSudokuPage = ({ locale }: Props) => {
           hub, or head <Link href={buildLocalizedPagePath(homePageMetadata)}>home</Link>.
         </Trans>
       </p>
+      <a className="technique-embed__action" href={buildDifficultyPlayUrl(DifficultyEnum.Hell)}>
+        <Trans>Play Hell Sudoku now</Trans>
+      </a>
       <StoreBadges campaign={StoreBadgeCampaignEnum.DIFFICULTY} />
       <FaqPage heading={<Trans>Hell Sudoku FAQ</Trans>} entries={faqEntries} />
       <DifficultyNavigation

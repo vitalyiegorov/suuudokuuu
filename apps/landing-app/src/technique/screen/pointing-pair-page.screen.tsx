@@ -2,10 +2,10 @@ import { SolutionTechniqueEnum } from "@suuudokuuu/techniques";
 
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
 import { HowTo } from "../../seo/component/how-to.component.tsx";
+import { PageHero } from "../../seo/component/page-hero.component.tsx";
 import { TechniqueLink } from "../component/technique-link.component.tsx";
 import { TechniqueNavigation } from "../component/technique-navigation.component.tsx";
 import { TechniquePageHeader } from "../component/technique-page-header.component.tsx";
-import { TechniqueSummary } from "../component/technique-summary.component.tsx";
 import { TechniqueWorkedExample } from "../component/technique-worked-example.component.tsx";
 import { pointingPairPageMetadata } from "../metadata/pointing-pair-page.metadata.ts";
 
@@ -56,19 +56,32 @@ const FAQ_ENTRIES = [
 
 export const PointingPairPage = () => (
   <main>
-    <TechniquePageHeader metadata={pointingPairPageMetadata} />
+    <PageHero>
+      <TechniquePageHeader metadata={pointingPairPageMetadata} />
+      <p className="page-hero__lead">
+        A box holds a digit only in two cells of one line. Erase it elsewhere in that line.
+      </p>
+      <TechniqueWorkedExample board={EXAMPLE_BOARD} technique={SolutionTechniqueEnum.PointingPair}>
+        In the bottom-left box the digit 1 survives only in r7c1 and r8c1, both in column 1. The
+        solver therefore erases 1 from r3c1.
+      </TechniqueWorkedExample>
+    </PageHero>
     <p>
       A pointing pair occurs when a digit can only go in two cells of a box and both of those cells
       lie on the same row or column, so the digit can be erased from every other cell of that line.
       Many solvers and apps call it locked candidates, or pointing.
     </p>
-    <TechniqueSummary>
-      <p>
-        Two cells, one box, one line. Because the box must contain the digit somewhere, and both of
-        its remaining homes sit on the same line, the digit is committed to that line inside the box
-        and cannot appear anywhere else along it.
-      </p>
-    </TechniqueSummary>
+    <h2>Worked example</h2>
+    <p>
+      The bottom-left box has four empty cells: r7c1, r7c3, r8c1 and r9c3. Only r7c1 and r8c1 can
+      still take a 1, and they sit one above the other in column 1. Whichever of the two ends up
+      holding the digit, column 1 gets its 1 from inside that box.
+    </p>
+    <p>
+      Column 1 has one other cell that still listed 1 as a candidate, r3c1, and it is now
+      impossible. Removing it leaves r3c1 with 4, 5 and 8. Nothing was placed, but the column is one
+      step closer to a single, which is exactly what an intersection technique is for.
+    </p>
     <h2>When a pointing pair applies</h2>
     <p>
       A pointing pair is the first technique on this list that never places a digit. It removes
@@ -86,21 +99,6 @@ export const PointingPairPage = () => (
       Pointing pairs are extremely common in medium puzzles. They usually appear the moment a box
       loses most of its blanks, because the surviving candidates for a digit get squeezed into a
       single band of three cells.
-    </p>
-    <h2>Worked example</h2>
-    <TechniqueWorkedExample board={EXAMPLE_BOARD} technique={SolutionTechniqueEnum.PointingPair}>
-      In the bottom-left box the digit 1 survives only in r7c1 and r8c1, both in column 1. The
-      solver therefore erases 1 from r3c1.
-    </TechniqueWorkedExample>
-    <p>
-      The bottom-left box has four empty cells: r7c1, r7c3, r8c1 and r9c3. Only r7c1 and r8c1 can
-      still take a 1, and they sit one above the other in column 1. Whichever of the two ends up
-      holding the digit, column 1 gets its 1 from inside that box.
-    </p>
-    <p>
-      Column 1 has one other cell that still listed 1 as a candidate, r3c1, and it is now
-      impossible. Removing it leaves r3c1 with 4, 5 and 8. Nothing was placed, but the column is one
-      step closer to a single, which is exactly what an intersection technique is for.
     </p>
     <h2>How to spot a pointing pair</h2>
     <HowTo name="How to spot a pointing pair in Sudoku" steps={HOW_TO_STEPS} />

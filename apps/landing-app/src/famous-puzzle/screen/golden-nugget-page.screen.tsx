@@ -3,10 +3,12 @@ import Link from "next/link";
 
 import { infinitySudokuPageMetadata } from "../../difficulty/metadata/infinity-sudoku-page.metadata.ts";
 import { activateLocale } from "../../i18n/util/activate-locale.util.ts";
+import { PageHero } from "../../seo/component/page-hero.component.tsx";
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
 import { buildLocalizedPagePath } from "../../seo/util/build-localized-page-path.util.ts";
 import { cellForcingChainPageMetadata } from "../../technique/metadata/cell-forcing-chain-page.metadata.ts";
 import { FamousPuzzleBoard } from "../component/famous-puzzle-board.component.tsx";
+import { FamousPuzzleFacts } from "../component/famous-puzzle-facts.component.tsx";
 import { FamousPuzzlePageHeader } from "../component/famous-puzzle-page-header.component.tsx";
 import { FamousPuzzleWalkthrough } from "../component/famous-puzzle-walkthrough.component.tsx";
 import { FAMOUS_PUZZLES } from "../constant/famous-puzzles.constant.ts";
@@ -47,20 +49,25 @@ export const GoldenNuggetPage = ({ locale }: Props) => {
 
   return (
     <main>
-      <FamousPuzzlePageHeader metadata={goldenNuggetPageMetadata} />
-      <p>
-        <Trans>
-          Golden Nugget is a 21-clue sudoku posted to the Sudoku Players’ Forum as an open
-          challenge, built to resist logical solving for as long as possible. It is commonly rated
-          at SE 11.9, level with{" "}
-          <Link href={buildLocalizedPagePath(everestPageMetadata)}>Everest</Link> at the top of the
-          scale. Play the original grid below in your browser or in the app, print it, and follow
-          the engine’s full solution further down.
-        </Trans>
-      </p>
-      <FamousPuzzleBoard puzzle={FAMOUS_PUZZLES.GOLDEN_NUGGET}>
-        <Trans>Golden Nugget, 21 givens, as posted to the Sudoku Players’ Forum.</Trans>
-      </FamousPuzzleBoard>
+      <PageHero>
+        <FamousPuzzlePageHeader metadata={goldenNuggetPageMetadata} />
+        <FamousPuzzleBoard puzzle={FAMOUS_PUZZLES.GOLDEN_NUGGET}>
+          <Trans>Golden Nugget, 21 givens, as posted to the Sudoku Players’ Forum.</Trans>
+        </FamousPuzzleBoard>
+        <FamousPuzzleFacts puzzle={FAMOUS_PUZZLES.GOLDEN_NUGGET} />
+        <div className="page-hero__details">
+          <p>
+            <Trans>
+              Golden Nugget is a 21-clue sudoku posted to the Sudoku Players’ Forum as an open
+              challenge, built to resist logical solving for as long as possible. It is commonly
+              rated at SE 11.9, level with{" "}
+              <Link href={buildLocalizedPagePath(everestPageMetadata)}>Everest</Link> at the top of
+              the scale. Play the original grid here in your browser or in the app, print it, and
+              follow the engine’s full solution further down.
+            </Trans>
+          </p>
+        </div>
+      </PageHero>
       <h2>
         <Trans>Where Golden Nugget comes from</Trans>
       </h2>
@@ -88,7 +95,7 @@ export const GoldenNuggetPage = ({ locale }: Props) => {
           page.
         </Trans>
       </p>
-      <h2>
+      <h2 id="solution">
         <Trans>The Golden Nugget solution, step by step</Trans>
       </h2>
       <FamousPuzzleWalkthrough puzzle={FAMOUS_PUZZLES.GOLDEN_NUGGET} />

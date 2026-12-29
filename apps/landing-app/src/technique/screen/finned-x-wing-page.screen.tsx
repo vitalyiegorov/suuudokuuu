@@ -2,10 +2,10 @@ import { SolutionTechniqueEnum } from "@suuudokuuu/techniques";
 
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
 import { HowTo } from "../../seo/component/how-to.component.tsx";
+import { PageHero } from "../../seo/component/page-hero.component.tsx";
 import { TechniqueLink } from "../component/technique-link.component.tsx";
 import { TechniqueNavigation } from "../component/technique-navigation.component.tsx";
 import { TechniquePageHeader } from "../component/technique-page-header.component.tsx";
-import { TechniqueSummary } from "../component/technique-summary.component.tsx";
 import { TechniqueWorkedExample } from "../component/technique-worked-example.component.tsx";
 import { finnedXWingPageMetadata } from "../metadata/finned-x-wing-page.metadata.ts";
 
@@ -19,11 +19,11 @@ const HOW_TO_STEPS = [
   },
   {
     name: "Identify the fin",
-    text: "The extra candidate cell is the fin. If a row has two or more extra cells, the pattern does not qualify as a Finned X-Wing.",
+    text: "The extra candidate cell is the fin. If that row has two extra cells, both are fins, and a cell is cleared only when it sees both.",
   },
   {
     name: "Find cells that see both a cover line and the fin",
-    text: "Look at the cells the ordinary X-Wing would have cleared, and keep only the ones that also share a row, column or box with the fin.",
+    text: "Look at the cells the ordinary X-Wing would have cleared, and keep only the ones that also share a box with the fin.",
   },
   {
     name: "Eliminate the digit from those cells only",
@@ -50,46 +50,29 @@ const FAQ_ENTRIES = [
   {
     question: "How does a Finned X-Wing relate to a Sashimi X-Wing?",
     answer:
-      "A Sashimi X-Wing is a special case where removing the fin cell’s own candidate would leave a smaller, still valid X-Wing behind. The Sashimi X-Wing page covers that variant directly.",
+      "A Sashimi X-Wing is a finned X-Wing whose fin line is missing one of its corners. The Sashimi X-Wing page covers that variant directly.",
   },
 ];
 
 export const FinnedXWingPage = () => (
   <main>
-    <TechniquePageHeader metadata={finnedXWingPageMetadata} />
+    <PageHero>
+      <TechniquePageHeader metadata={finnedXWingPageMetadata} />
+      <p className="page-hero__lead">
+        An X-Wing with one extra candidate, the fin. Erase the digit only in cells it sees.
+      </p>
+      <TechniqueWorkedExample board={EXAMPLE_BOARD} technique={SolutionTechniqueEnum.FinnedXWing}>
+        The digit 1 forms an X-Wing on rows 4 and 9 across columns 5 and 7, but row 9 also carries 1
+        at r9c8 — the fin. Because r7c7 shares the fin’s box, the solver reports an elimination
+        there.
+      </TechniqueWorkedExample>
+    </PageHero>
     <p>
       A Finned X-Wing is an X-Wing that has picked up one extra candidate cell, called a fin, in one
       of its base rows or columns, and still supports a smaller but safe set of eliminations near
       that fin.
     </p>
-    <TechniqueSummary>
-      <p>
-        Find an almost-X-Wing where one base line has a third candidate cell outside the two cover
-        lines. The pattern still works, but only against cells that also see the fin, not the whole
-        cover line.
-      </p>
-    </TechniqueSummary>
-    <h2>When a Finned X-Wing applies</h2>
-    <p>
-      A plain X-Wing needs exactly two candidate cells in each of its two base rows. Real boards are
-      less tidy than that, and a digit often has a third candidate cell in one of the rows, sitting
-      outside the two shared columns. That extra cell is the fin. A fin does not automatically break
-      the pattern; it just means the digit could be placed there instead of at the fish’s corner in
-      that row, so the clean rectangle logic no longer covers the whole cover line unconditionally.
-    </p>
-    <p>
-      What still holds is narrower but genuine: any cell that would be eliminated by the ordinary
-      X-Wing, and that also sees the fin cell — shares its row, column or box — cannot hold the
-      digit either way. If the fin turns out to hold the digit, that cell is eliminated because it
-      sees the fin. If the fin does not hold the digit, the row collapses back into a clean X-Wing
-      and the cell is eliminated by the ordinary rectangle logic. Either branch removes the
-      candidate, so the elimination is safe even though the fin’s own value is still unknown.
-    </p>
     <h2>Worked example</h2>
-    <TechniqueWorkedExample board={EXAMPLE_BOARD} technique={SolutionTechniqueEnum.FinnedXWing}>
-      The digit 1 forms an X-Wing on rows 4 and 9 across columns 5 and 7, but row 9 also carries 1
-      at r9c8 — the fin. Because r7c7 shares the fin’s box, the solver reports an elimination there.
-    </TechniqueWorkedExample>
     <p>
       In row 4, the digit 1 is a candidate at r4c5 and r4c7. In row 9, it is a candidate at r9c5 and
       r9c7 as well — the same two columns — which is exactly an X-Wing shape. Row 9 also carries 1
@@ -104,6 +87,22 @@ export const FinnedXWingPage = () => (
       columns 5 and 7, and r7c7 cannot hold 1 for that reason instead. Either way 1 is impossible at
       r7c7, so the solver removes it and leaves 5 and 6 behind.
     </p>
+    <h2>When a Finned X-Wing applies</h2>
+    <p>
+      A plain X-Wing needs exactly two candidate cells in each of its two base rows. Real boards are
+      less tidy than that, and a digit often has a third candidate cell in one of the rows, sitting
+      outside the two shared columns. That extra cell is the fin. A fin does not automatically break
+      the pattern; it just means the digit could be placed there instead of at the fish’s corner in
+      that row, so the clean rectangle logic no longer covers the whole cover line unconditionally.
+    </p>
+    <p>
+      What still holds is narrower but genuine: any cell that would be eliminated by the ordinary
+      X-Wing, and that also shares the fin’s box, cannot hold the digit either way. If the fin turns
+      out to hold the digit, that cell is eliminated because it sees the fin. If the fin does not
+      hold the digit, the row collapses back into a clean X-Wing and the cell is eliminated by the
+      ordinary rectangle logic. Either branch removes the candidate, so the elimination is safe even
+      though the fin’s own value is still unknown.
+    </p>
     <h2>How to spot a Finned X-Wing</h2>
     <HowTo name="How to spot a Finned X-Wing in Sudoku" steps={HOW_TO_STEPS} />
     <h2>Common mistakes</h2>
@@ -113,12 +112,12 @@ export const FinnedXWingPage = () => (
         only clears cells that also see the fin.
       </li>
       <li>
-        Allowing more than one fin cell per base line. Two or more extra candidates usually mean the
-        fish needs a bigger frame, not a fin.
+        Ignoring a second fin. If the row has two extra candidates, a cell is cleared only when it
+        sees both.
       </li>
       <li>
-        Forgetting to check whether the fin sits in the same box as a candidate cell, not just the
-        same row or column. Box visibility is often the only link available.
+        Forgetting to check the box. A cell to clear is outside the fin’s row and in another column,
+        so sharing the fin’s box is the only way it can see the fin.
       </li>
       <li>
         Treating the fin as a placement. The fin is still just a candidate; the technique never

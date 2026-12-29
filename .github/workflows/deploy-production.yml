@@ -108,6 +108,9 @@ jobs:
       - name: Check landing hreflang clusters
         run: bun run --cwd "$LANDING_DIR" check:hreflang
 
+      - name: Check landing protected pages
+        run: bun run --if-present --cwd "$LANDING_DIR" check:protected-pages
+
       - name: Pull Vercel project settings
         working-directory: ${{ env.GAME_DIR }}
         env:

@@ -8,7 +8,7 @@ export const goldenNuggetPageMetadata: GuidePageMetadataInterface = {
   metaDescription:
     "Play the Golden Nugget sudoku online, one of the hardest puzzles ever posted: the 21-clue grid, its SE 11.9 rating, a printable PDF and an engine walkthrough.",
   publishedAt: "2026-10-15T00:00:00.000Z",
-  updatedAt: "2026-12-28T00:00:00.000Z",
+  updatedAt: "2026-12-29T00:00:00.000Z",
   changeFrequency: "monthly",
   priority: 0.7,
   translations: {
