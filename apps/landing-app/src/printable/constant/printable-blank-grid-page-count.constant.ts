@@ -1,6 +1,3 @@
-import { PRINTABLE_COVER_PAGE_COUNT } from "./printable-cover-page-count.constant.ts";
+import { PRINTABLE_LAYOUTS } from "./printable-layouts.constant.ts";
 
-const BLANK_GRID_SHEET_PAGE_COUNT = 2;
-
-export const PRINTABLE_BLANK_GRID_PAGE_COUNT =
-  PRINTABLE_COVER_PAGE_COUNT + BLANK_GRID_SHEET_PAGE_COUNT;
+export const PRINTABLE_BLANK_GRID_PAGE_COUNT = PRINTABLE_LAYOUTS.length;

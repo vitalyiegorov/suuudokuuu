@@ -9,6 +9,7 @@
   "scripts": {
     "build": "bun run generate:printables && bun run generate:og-images && bun run generate:indexing && next build && bun scripts/generate-llms-full.ts",
     "clear": "rm -rf .next out node_modules/.cache .turbo",
+    "generate:book-puzzles": "bun scripts/generate-book-puzzles.ts",
     "generate:indexing": "bun scripts/generate-indexing-files.ts",
     "generate:og-images": "bun scripts/generate-og-images.ts",
     "generate:printables": "bun scripts/generate-printables.ts",
@@ -17,6 +18,7 @@
     "check:hreflang": "bun scripts/check-hreflang.ts",
     "check:lighthouse": "lhci autorun --config=lighthouserc.json",
     "check:live": "bun scripts/check-live.ts",
+    "check:protected-pages": "bun scripts/check-protected-pages.ts",
     "check:tier-reports": "bun scripts/check-tier-reports.ts",
     "i18n:compile": "lingui compile --strict --typescript && lingui compile --strict --typescript --config lingui.guide.config.ts",
     "i18n:extract": "lingui extract --overwrite --clean && lingui extract --overwrite --clean --config lingui.guide.config.ts",

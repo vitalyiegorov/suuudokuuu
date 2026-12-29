@@ -1,4 +1,4 @@
-import { Trans, useLingui } from "@lingui/react/macro";
+import { Trans } from "@lingui/react/macro";
 import { DifficultyEnum } from "@suuudokuuu/generator";
 import {
   HELL_CORPUS_MAXIMUM_GIVEN_COUNT,
@@ -10,20 +10,19 @@ import { DifficultyNavigation } from "../../difficulty/component/difficulty-navi
 import { hellSudokuPageMetadata } from "../../difficulty/metadata/hell-sudoku-page.metadata.ts";
 import { homePageMetadata } from "../../home/metadata/home-page.metadata.ts";
 import { activateLocale } from "../../i18n/util/activate-locale.util.ts";
-import { PuzzleBoard } from "../../puzzle/component/puzzle-board.component.tsx";
 import { seventeenClueSudokuPageMetadata } from "../../rating/metadata/seventeen-clue-sudoku-page.metadata.ts";
 import { formatSeRatingRange } from "../../rating/util/format-se-rating-range.util.ts";
 import { getTierTechniqueReport } from "../../rating/util/get-tier-technique-report.util.ts";
 import { ArticleSchema } from "../../seo/component/article-schema.component.tsx";
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
 import { PageHeader } from "../../seo/component/page-header.component.tsx";
+import { PageHero } from "../../seo/component/page-hero.component.tsx";
 import { buildLocalizedPagePath } from "../../seo/util/build-localized-page-path.util.ts";
 import { TechniqueLink } from "../../technique/component/technique-link.component.tsx";
 import { TechniqueSummary } from "../../technique/component/technique-summary.component.tsx";
-import { PrintableDownloadCard } from "../component/printable-download-card.component.tsx";
+import { PrintableBookBuilder } from "../component/printable-book-builder.component.tsx";
 import { PRINTABLE_BOOKLET_PAGE_COUNT } from "../constant/printable-booklet-page-count.constant.ts";
 import { PRINTABLE_BOOKLET_PUZZLES_PER_PAGE } from "../constant/printable-booklet-puzzles-per-page.constant.ts";
-import { PRINTABLE_BOOKLET_PUZZLES } from "../constant/printable-booklet-puzzles.constant.ts";
 import { PRINTABLE_BOOKLET_SIZE } from "../constant/printable-booklet-size.constant.ts";
 import { printableHardSudokuPageMetadata } from "../metadata/printable-hard-sudoku-page.metadata.ts";
 import { printableHellSudokuPageMetadata } from "../metadata/printable-hell-sudoku-page.metadata.ts";
@@ -37,12 +36,10 @@ interface Props {
   locale: LocaleType;
 }
 
-const [PREVIEW_PUZZLE] = PRINTABLE_BOOKLET_PUZZLES[DifficultyEnum.Hell];
 const hellReport = getTierTechniqueReport(DifficultyEnum.Hell);
 
 export const PrintableHellSudokuPage = ({ locale }: Props) => {
   activateLocale(locale);
-  const { t } = useLingui();
   const { sampleSize } = hellReport;
   const seRatingRange = formatSeRatingRange(hellReport);
 
@@ -93,8 +90,8 @@ export const PrintableHellSudokuPage = ({ locale }: Props) => {
       question: <Trans>How many puzzles are in the printable Hell sudoku PDF?</Trans>,
       answer: (
         <Trans>
-          {PRINTABLE_BOOKLET_SIZE} puzzles across {PRINTABLE_BOOKLET_PAGE_COUNT} pages,{" "}
-          {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page, with the solved grids at the back.
+          {PRINTABLE_BOOKLET_SIZE} puzzles. Printed {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page,
+          the book has {PRINTABLE_BOOKLET_PAGE_COUNT} pages, with the solved grids at the back.
         </Trans>
       ),
     },
@@ -103,19 +100,26 @@ export const PrintableHellSudokuPage = ({ locale }: Props) => {
   return (
     <main>
       <ArticleSchema metadata={printableHellSudokuPageMetadata} />
-      <PageHeader metadata={printableHellSudokuPageMetadata} breadcrumbs={breadcrumbs} />
-      <p>
-        <Trans>
-          Every puzzle in this booklet needs a forcing chain: none can be finished with the
-          techniques Nightmare allows, and each is drawn from our bundled and independently verified
-          Hell corpus rather than generated fresh. Our published sample of {sampleSize} boards
-          measures the tier at SE {seRatingRange}, with the{" "}
-          <TechniqueLink technique={hellReport.typicalHardestTechnique} /> as the most common
-          hardest step. See the{" "}
-          <Link href={buildLocalizedPagePath(seventeenClueSudokuPageMetadata)}>17-clue guide</Link>{" "}
-          for why the clue count is not what makes them hard.
-        </Trans>
-      </p>
+      <PageHero>
+        <PageHeader metadata={printableHellSudokuPageMetadata} breadcrumbs={breadcrumbs} />
+        <PrintableBookBuilder difficulty={DifficultyEnum.Hell} />
+        <div className="page-hero__details">
+          <p>
+            <Trans>
+              Every puzzle in this booklet needs a forcing chain: none can be finished with the
+              techniques Nightmare allows, and each is drawn from our bundled and independently
+              verified Hell corpus rather than generated fresh. Our published sample of {sampleSize}{" "}
+              boards measures the tier at SE {seRatingRange}, with the{" "}
+              <TechniqueLink technique={hellReport.typicalHardestTechnique} /> as the most common
+              hardest step. See the{" "}
+              <Link href={buildLocalizedPagePath(seventeenClueSudokuPageMetadata)}>
+                17-clue guide
+              </Link>{" "}
+              for why the clue count is not what makes them hard.
+            </Trans>
+          </p>
+        </div>
+      </PageHero>
       <TechniqueSummary>
         <ul>
           <li>
@@ -127,8 +131,8 @@ export const PrintableHellSudokuPage = ({ locale }: Props) => {
           </li>
           <li>
             <Trans>
-              {PRINTABLE_BOOKLET_SIZE} puzzles, printed {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a
-              page, with a full solution key.
+              {PRINTABLE_BOOKLET_SIZE} puzzles, printed 1, 2, 4 or 6 to a page, with a full solution
+              key.
             </Trans>
           </li>
           <li>
@@ -145,20 +149,6 @@ export const PrintableHellSudokuPage = ({ locale }: Props) => {
           </li>
         </ul>
       </TechniqueSummary>
-      <PuzzleBoard givens={PREVIEW_PUZZLE}>
-        <Trans>Puzzle 1 from the Hell booklet, one of {PRINTABLE_BOOKLET_SIZE} in the PDF.</Trans>
-      </PuzzleBoard>
-      <PrintableDownloadCard fileName="hell.pdf" title={t`Hell Sudoku`}>
-        <li>
-          <Trans>{PRINTABLE_BOOKLET_SIZE} puzzles</Trans>
-        </li>
-        <li>
-          <Trans>{PRINTABLE_BOOKLET_PAGE_COUNT} pages</Trans>
-        </li>
-        <li>
-          <Trans>Solutions included on the last pages</Trans>
-        </li>
-      </PrintableDownloadCard>
       <h2>
         <Trans>What is inside the booklet</Trans>
       </h2>

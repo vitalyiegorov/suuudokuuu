@@ -1,4 +1,4 @@
-import { Trans, useLingui } from "@lingui/react/macro";
+import { Trans } from "@lingui/react/macro";
 import { DifficultyEnum } from "@suuudokuuu/generator";
 import { SE_RATING_CEILING } from "@suuudokuuu/rating";
 import Link from "next/link";
@@ -12,16 +12,15 @@ import { infinitySudokuPageMetadata } from "../../difficulty/metadata/infinity-s
 import { hardestSudokuPuzzlesPageMetadata } from "../../famous-puzzle/metadata/hardest-sudoku-puzzles-page.metadata.ts";
 import { homePageMetadata } from "../../home/metadata/home-page.metadata.ts";
 import { activateLocale } from "../../i18n/util/activate-locale.util.ts";
-import { PuzzleBoard } from "../../puzzle/component/puzzle-board.component.tsx";
 import { ArticleSchema } from "../../seo/component/article-schema.component.tsx";
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
 import { PageHeader } from "../../seo/component/page-header.component.tsx";
+import { PageHero } from "../../seo/component/page-hero.component.tsx";
 import { buildLocalizedPagePath } from "../../seo/util/build-localized-page-path.util.ts";
 import { TechniqueSummary } from "../../technique/component/technique-summary.component.tsx";
-import { PrintableDownloadCard } from "../component/printable-download-card.component.tsx";
+import { PrintableBookBuilder } from "../component/printable-book-builder.component.tsx";
 import { PRINTABLE_BOOKLET_PAGE_COUNT } from "../constant/printable-booklet-page-count.constant.ts";
 import { PRINTABLE_BOOKLET_PUZZLES_PER_PAGE } from "../constant/printable-booklet-puzzles-per-page.constant.ts";
-import { PRINTABLE_BOOKLET_PUZZLES } from "../constant/printable-booklet-puzzles.constant.ts";
 import { PRINTABLE_BOOKLET_SIZE } from "../constant/printable-booklet-size.constant.ts";
 import { printableHellSudokuPageMetadata } from "../metadata/printable-hell-sudoku-page.metadata.ts";
 import { printableInfinitySudokuPageMetadata } from "../metadata/printable-infinity-sudoku-page.metadata.ts";
@@ -33,13 +32,11 @@ interface Props {
   locale: LocaleType;
 }
 
-const [PREVIEW_PUZZLE] = PRINTABLE_BOOKLET_PUZZLES[DifficultyEnum.Infinity];
 const lowestRatingLabel = INFINITY_LOWEST_RATING.toFixed(1);
 const highestRatingLabel = INFINITY_HIGHEST_RATING.toFixed(1);
 
 export const PrintableInfinitySudokuPage = ({ locale }: Props) => {
   activateLocale(locale);
-  const { t } = useLingui();
 
   const breadcrumbs = [
     { label: <Trans>Home</Trans>, path: buildLocalizedPagePath(homePageMetadata) },
@@ -83,8 +80,8 @@ export const PrintableInfinitySudokuPage = ({ locale }: Props) => {
       question: <Trans>How many puzzles are in the printable Infinity sudoku PDF?</Trans>,
       answer: (
         <Trans>
-          {PRINTABLE_BOOKLET_SIZE} puzzles across {PRINTABLE_BOOKLET_PAGE_COUNT} pages,{" "}
-          {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page, with the solved grids at the back.
+          {PRINTABLE_BOOKLET_SIZE} puzzles. Printed {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page,
+          the book has {PRINTABLE_BOOKLET_PAGE_COUNT} pages, with the solved grids at the back.
         </Trans>
       ),
     },
@@ -93,22 +90,27 @@ export const PrintableInfinitySudokuPage = ({ locale }: Props) => {
   return (
     <main>
       <ArticleSchema metadata={printableInfinitySudokuPageMetadata} />
-      <PageHeader metadata={printableInfinitySudokuPageMetadata} breadcrumbs={breadcrumbs} />
-      <p>
-        <Trans>
-          This booklet prints {PRINTABLE_BOOKLET_SIZE} of the hardest sudoku puzzles ever published,
-          taken from Suuudokuuu’s Infinity tier: Arto Inkala’s Everest, AI Escargot, Platinum
-          Blonde, Golden Nugget and other record grids, each with a published SE (Sudoku Explainer)
-          rating between {lowestRatingLabel} and {highestRatingLabel}. Every one has exactly one
-          solution, and the solved grids are at the back.
-        </Trans>
-      </p>
+      <PageHero>
+        <PageHeader metadata={printableInfinitySudokuPageMetadata} breadcrumbs={breadcrumbs} />
+        <PrintableBookBuilder difficulty={DifficultyEnum.Infinity} />
+        <div className="page-hero__details">
+          <p>
+            <Trans>
+              This booklet prints {PRINTABLE_BOOKLET_SIZE} of the hardest sudoku puzzles ever
+              published, taken from Suuudokuuu’s Infinity tier: Arto Inkala’s Everest, AI Escargot,
+              Platinum Blonde, Golden Nugget and other record grids, each with a published SE
+              (Sudoku Explainer) rating between {lowestRatingLabel} and {highestRatingLabel}. Every
+              one has exactly one solution, and the solved grids are at the back.
+            </Trans>
+          </p>
+        </div>
+      </PageHero>
       <TechniqueSummary>
         <ul>
           <li>
             <Trans>
-              {PRINTABLE_BOOKLET_SIZE} record puzzles, printed {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE}{" "}
-              to a page, with a full solution key.
+              {PRINTABLE_BOOKLET_SIZE} record puzzles, printed 1, 2, 4 or 6 to a page, with a full
+              solution key.
             </Trans>
           </li>
           <li>
@@ -130,22 +132,6 @@ export const PrintableInfinitySudokuPage = ({ locale }: Props) => {
           </li>
         </ul>
       </TechniqueSummary>
-      <PuzzleBoard givens={PREVIEW_PUZZLE}>
-        <Trans>
-          Puzzle 1 from the Infinity booklet, one of {PRINTABLE_BOOKLET_SIZE} in the PDF.
-        </Trans>
-      </PuzzleBoard>
-      <PrintableDownloadCard fileName="infinity.pdf" title={t`Infinity Sudoku`}>
-        <li>
-          <Trans>{PRINTABLE_BOOKLET_SIZE} puzzles</Trans>
-        </li>
-        <li>
-          <Trans>{PRINTABLE_BOOKLET_PAGE_COUNT} pages</Trans>
-        </li>
-        <li>
-          <Trans>Solutions included on the last pages</Trans>
-        </li>
-      </PrintableDownloadCard>
       <h2>
         <Trans>What is inside the booklet</Trans>
       </h2>
@@ -156,10 +142,11 @@ export const PrintableInfinitySudokuPage = ({ locale }: Props) => {
           <Link href={buildLocalizedPagePath(hardestSudokuPuzzlesPageMetadata)}>
             hardest sudoku puzzles
           </Link>{" "}
-          page. They print {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page with room for a full set
-          of pencil marks, which you will need: at this level most solvers keep every candidate
-          written in and test chains on a separate sheet. The final pages hold the completed grids,
-          so you can check a long line of reasoning without having to finish it first.
+          page. By default they print {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page, with room for
+          a full set of pencil marks, which you will need: at this level most solvers keep every
+          candidate written in and test chains on a separate sheet. The final pages hold the
+          completed grids, so you can check a long line of reasoning without having to finish it
+          first.
         </Trans>
       </p>
       <h2>

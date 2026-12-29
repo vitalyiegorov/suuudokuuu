@@ -1,4 +1,4 @@
-import { Trans, useLingui } from "@lingui/react/macro";
+import { Trans } from "@lingui/react/macro";
 import { DifficultyEnum } from "@suuudokuuu/generator";
 import Link from "next/link";
 
@@ -7,22 +7,20 @@ import { easySudokuPageMetadata } from "../../difficulty/metadata/easy-sudoku-pa
 import { getDifficultyClueCount } from "../../difficulty/util/get-difficulty-clue-count.util.ts";
 import { homePageMetadata } from "../../home/metadata/home-page.metadata.ts";
 import { activateLocale } from "../../i18n/util/activate-locale.util.ts";
-import { PuzzleBoard } from "../../puzzle/component/puzzle-board.component.tsx";
 import { sudokuDifficultyRatingPageMetadata } from "../../rating/metadata/sudoku-difficulty-rating-page.metadata.ts";
 import { formatSeRatingRange } from "../../rating/util/format-se-rating-range.util.ts";
 import { getTierTechniqueReport } from "../../rating/util/get-tier-technique-report.util.ts";
 import { ArticleSchema } from "../../seo/component/article-schema.component.tsx";
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
 import { PageHeader } from "../../seo/component/page-header.component.tsx";
+import { PageHero } from "../../seo/component/page-hero.component.tsx";
 import { buildLocalizedPagePath } from "../../seo/util/build-localized-page-path.util.ts";
 import { TechniqueSummary } from "../../technique/component/technique-summary.component.tsx";
 import { hiddenSinglePageMetadata } from "../../technique/metadata/hidden-single-page.metadata.ts";
-import { PrintableDownloadCard } from "../component/printable-download-card.component.tsx";
+import { PrintableBookBuilder } from "../component/printable-book-builder.component.tsx";
 import { PRINTABLE_BOOKLET_PAGE_COUNT } from "../constant/printable-booklet-page-count.constant.ts";
 import { PRINTABLE_BOOKLET_PUZZLES_PER_PAGE } from "../constant/printable-booklet-puzzles-per-page.constant.ts";
-import { PRINTABLE_BOOKLET_PUZZLES } from "../constant/printable-booklet-puzzles.constant.ts";
 import { PRINTABLE_BOOKLET_SIZE } from "../constant/printable-booklet-size.constant.ts";
-import { PRINTABLE_LARGE_PRINT_SIZE } from "../constant/printable-large-print-size.constant.ts";
 import { printableEasySudokuPageMetadata } from "../metadata/printable-easy-sudoku-page.metadata.ts";
 import { printableMediumSudokuPageMetadata } from "../metadata/printable-medium-sudoku-page.metadata.ts";
 import { printableNewbieSudokuPageMetadata } from "../metadata/printable-newbie-sudoku-page.metadata.ts";
@@ -34,12 +32,10 @@ interface Props {
   locale: LocaleType;
 }
 
-const [PREVIEW_PUZZLE] = PRINTABLE_BOOKLET_PUZZLES[DifficultyEnum.Easy];
 const easyReport = getTierTechniqueReport(DifficultyEnum.Easy);
 
 export const PrintableEasySudokuPage = ({ locale }: Props) => {
   activateLocale(locale);
-  const { t } = useLingui();
   const clueCount = getDifficultyClueCount(DifficultyEnum.Easy);
   const { sampleSize } = easyReport;
   const seRatingRange = formatSeRatingRange(easyReport);
@@ -78,9 +74,8 @@ export const PrintableEasySudokuPage = ({ locale }: Props) => {
       question: <Trans>Does Suuudokuuu offer a large-print version of this booklet?</Trans>,
       answer: (
         <Trans>
-          Yes. Easy is the source tier for the large-print PDF, sampled at{" "}
-          {PRINTABLE_LARGE_PRINT_SIZE} puzzles with bigger cells for readers who want more room to
-          write.
+          Yes. Choose 2 puzzles per page above and every cell and digit prints bigger, or choose 1
+          for a single puzzle on each sheet.
         </Trans>
       ),
     },
@@ -88,8 +83,8 @@ export const PrintableEasySudokuPage = ({ locale }: Props) => {
       question: <Trans>How many puzzles are in the printable Easy sudoku PDF?</Trans>,
       answer: (
         <Trans>
-          {PRINTABLE_BOOKLET_SIZE} puzzles across {PRINTABLE_BOOKLET_PAGE_COUNT} pages,{" "}
-          {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page, with the solved grids at the back.
+          {PRINTABLE_BOOKLET_SIZE} puzzles. Printed {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page,
+          the book has {PRINTABLE_BOOKLET_PAGE_COUNT} pages, with the solved grids at the back.
         </Trans>
       ),
     },
@@ -98,18 +93,21 @@ export const PrintableEasySudokuPage = ({ locale }: Props) => {
   return (
     <main>
       <ArticleSchema metadata={printableEasySudokuPageMetadata} />
-      <PageHeader metadata={printableEasySudokuPageMetadata} breadcrumbs={breadcrumbs} />
-      <p>
-        <Trans>
-          Easy starts at {clueCount} clues, six below Newbie, and adds exactly one technique: every
-          puzzle in this booklet needs at least one{" "}
-          <Link href={buildLocalizedPagePath(hiddenSinglePageMetadata)}>hidden single</Link>, and
-          none of them needs anything harder. That single extra pattern is what makes this the
-          booklet people print for a relaxed coffee-break solve rather than a teaching aid. It is
-          also the source tier for our large-print PDF, sampled at {PRINTABLE_LARGE_PRINT_SIZE}{" "}
-          puzzles for readers who want bigger cells.
-        </Trans>
-      </p>
+      <PageHero>
+        <PageHeader metadata={printableEasySudokuPageMetadata} breadcrumbs={breadcrumbs} />
+        <PrintableBookBuilder difficulty={DifficultyEnum.Easy} />
+        <div className="page-hero__details">
+          <p>
+            <Trans>
+              Easy starts at {clueCount} clues, six below Newbie, and adds exactly one technique:
+              every puzzle in this booklet needs at least one{" "}
+              <Link href={buildLocalizedPagePath(hiddenSinglePageMetadata)}>hidden single</Link>,
+              and none of them needs anything harder. That single extra pattern is what makes this
+              the booklet people print for a relaxed coffee-break solve rather than a teaching aid.
+            </Trans>
+          </p>
+        </div>
+      </PageHero>
       <TechniqueSummary>
         <ul>
           <li>
@@ -120,8 +118,8 @@ export const PrintableEasySudokuPage = ({ locale }: Props) => {
           </li>
           <li>
             <Trans>
-              {PRINTABLE_BOOKLET_SIZE} puzzles, printed {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a
-              page, with a full solution key.
+              {PRINTABLE_BOOKLET_SIZE} puzzles, printed 1, 2, 4 or 6 to a page, with a full solution
+              key.
             </Trans>
           </li>
           <li>
@@ -129,38 +127,18 @@ export const PrintableEasySudokuPage = ({ locale }: Props) => {
               Our sample of {sampleSize} Easy boards measures SE {seRatingRange}.
             </Trans>
           </li>
-          <li>
-            <Trans>
-              Also the source tier for the large-print PDF, sampled at {PRINTABLE_LARGE_PRINT_SIZE}{" "}
-              puzzles.
-            </Trans>
-          </li>
         </ul>
       </TechniqueSummary>
-      <PuzzleBoard givens={PREVIEW_PUZZLE}>
-        <Trans>Puzzle 1 from the Easy booklet, one of {PRINTABLE_BOOKLET_SIZE} in the PDF.</Trans>
-      </PuzzleBoard>
-      <PrintableDownloadCard fileName="easy.pdf" title={t`Easy Sudoku`}>
-        <li>
-          <Trans>{PRINTABLE_BOOKLET_SIZE} puzzles</Trans>
-        </li>
-        <li>
-          <Trans>{PRINTABLE_BOOKLET_PAGE_COUNT} pages</Trans>
-        </li>
-        <li>
-          <Trans>Solutions included on the last pages</Trans>
-        </li>
-      </PrintableDownloadCard>
       <h2>
         <Trans>What is inside the booklet</Trans>
       </h2>
       <p>
         <Trans>
-          A cover page states the puzzle and page counts up front, then {PRINTABLE_BOOKLET_SIZE}{" "}
-          puzzles print {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page so a single sheet holds{" "}
-          {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} complete grids. The last pages hold every solved grid
-          at the same layout, so checking an answer never means hunting through a different page
-          format. The whole file is vector graphics and a standard PDF font, so it prints cleanly at
+          A cover page states the number of puzzles and how many share a page, then{" "}
+          {PRINTABLE_BOOKLET_SIZE} puzzles print {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} to a page by
+          default, so a single sheet holds {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} complete grids. The
+          last pages hold every solved grid with the number of its puzzle, so an answer is quick to
+          find. The whole file is vector graphics and a standard PDF font, so it prints cleanly at
           any size a printer supports. Our published sample of {sampleSize} Easy boards measures SE{" "}
           {seRatingRange} — numbers the{" "}
           <Link href={buildLocalizedPagePath(sudokuDifficultyRatingPageMetadata)}>

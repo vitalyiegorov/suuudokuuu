@@ -10,11 +10,11 @@ import { sudokuForSeniorsPageMetadata } from "../../product/metadata/sudoku-for-
 import { ArticleSchema } from "../../seo/component/article-schema.component.tsx";
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
 import { PageHeader } from "../../seo/component/page-header.component.tsx";
-import { PrintableDownloadCard } from "../component/printable-download-card.component.tsx";
+import { PageHero } from "../../seo/component/page-hero.component.tsx";
+import { PrintableBookBuilder } from "../component/printable-book-builder.component.tsx";
 import { PRINTABLE_BOOKLET_PUZZLES_PER_PAGE } from "../constant/printable-booklet-puzzles-per-page.constant.ts";
-import { PRINTABLE_LARGE_PRINT_PAGE_COUNT } from "../constant/printable-large-print-page-count.constant.ts";
+import { PRINTABLE_BOOKLET_SIZE } from "../constant/printable-booklet-size.constant.ts";
 import { PRINTABLE_LARGE_PRINT_PUZZLES_PER_PAGE } from "../constant/printable-large-print-puzzles-per-page.constant.ts";
-import { PRINTABLE_LARGE_PRINT_SIZE } from "../constant/printable-large-print-size.constant.ts";
 import { largePrintSudokuPageMetadata } from "../metadata/large-print-sudoku-page.metadata.ts";
 import { printableEasySudokuPageMetadata } from "../metadata/printable-easy-sudoku-page.metadata.ts";
 import { printableNewbieSudokuPageMetadata } from "../metadata/printable-newbie-sudoku-page.metadata.ts";
@@ -30,16 +30,16 @@ const FAQ_ENTRIES = [
     question: "How much bigger is the large-print booklet than the regular one?",
     answer: (
       <>
-        It prints {PRINTABLE_LARGE_PRINT_PUZZLES_PER_PAGE} puzzles per US Letter page instead of{" "}
-        {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE}, so each grid and its digits take up roughly twice the
-        space on the page.
+        It prints {PRINTABLE_LARGE_PRINT_PUZZLES_PER_PAGE} puzzles on a page instead of{" "}
+        {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE}, so each cell and digit is clearly bigger. For the
+        biggest digits, choose 1 puzzle per page.
       </>
     ),
   },
   {
     question: "Are the solutions included?",
     answer:
-      "Yes. The large-print PDF carries full solved grids on its last pages, at the same larger layout as the puzzles.",
+      "Yes. Every book has all the solved grids on its last pages. With 1 or 2 puzzles per page, the solutions are printed bigger too.",
   },
   {
     question: "Is there a way to get bigger digits without printing anything?",
@@ -55,38 +55,33 @@ const FAQ_ENTRIES = [
 export const LargePrintSudokuPage = () => (
   <main>
     <ArticleSchema metadata={largePrintSudokuPageMetadata} />
-    <PageHeader metadata={largePrintSudokuPageMetadata} breadcrumbs={BREADCRUMBS} />
-    <p>
-      Large print sudoku, here, is a free PDF booklet that prints just{" "}
-      {PRINTABLE_LARGE_PRINT_PUZZLES_PER_PAGE} puzzles to a US Letter page instead of the usual{" "}
-      {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE}, so every grid line and every digit comes out noticeably
-      bigger. It sits alongside an on-screen alternative — an adjustable text-size control and the
-      app’s Number size setting — for anyone who would rather read a bigger board than print one.
-    </p>
-    <PrintableDownloadCard fileName="large-print.pdf" title="Large Print Sudoku">
-      <li>{PRINTABLE_LARGE_PRINT_SIZE} puzzles</li>
-      <li>{PRINTABLE_LARGE_PRINT_PAGE_COUNT} pages</li>
-      <li>Solutions included on the last pages</li>
-    </PrintableDownloadCard>
+    <PageHero>
+      <PageHeader metadata={largePrintSudokuPageMetadata} breadcrumbs={BREADCRUMBS} />
+      <PrintableBookBuilder initialLayout={PRINTABLE_LARGE_PRINT_PUZZLES_PER_PAGE} />
+      <div className="page-hero__details">
+        <p>
+          Free large print sudoku as a PDF book: {PRINTABLE_BOOKLET_SIZE} puzzles, just{" "}
+          {PRINTABLE_LARGE_PRINT_PUZZLES_PER_PAGE} to a page, with the solutions at the back. Choose
+          a level, or 1 puzzle per page for the biggest digits.
+        </p>
+      </div>
+    </PageHero>
     <h2>Who reaches for large print</h2>
     <p>
       A bigger grid helps whenever the standard print looks cramped: low-vision solvers, anyone
       reading without their glasses close by, a caregiver setting up an activity for someone else,
       or a teacher printing a worksheet meant to be read from across a table rather than held a few
-      inches from the eyes. The puzzles themselves are not simplified — they are the same gentle{" "}
-      <Link href={easySudokuPageMetadata.path}>Easy-tier</Link>
-      logic as the <Link href={printableEasySudokuPageMetadata.path}>standard Easy booklet</Link>,
-      so the only thing that changes is how much space each digit gets on the page.
+      inches from the eyes. The puzzles are not simplified: each level holds the same kind of
+      puzzles as in the standard book. If you are not sure where to start, take the{" "}
+      <Link href={printableEasySudokuPageMetadata.path}>Easy book</Link>, which has the same logic
+      as the <Link href={easySudokuPageMetadata.path}>Easy tier</Link> on screen.
     </p>
     <h2>What is inside the booklet</h2>
     <p>
-      The PDF opens with a cover page stating the puzzle and page counts, then{" "}
-      {PRINTABLE_LARGE_PRINT_SIZE} puzzles print {PRINTABLE_LARGE_PRINT_PUZZLES_PER_PAGE} to a page,
-      drawn from the same Easy-tier logic as our standard booklets so the solving level stays gentle
-      while the print size grows. Full solved grids follow on the last pages at the same larger
-      layout, so checking an answer never means switching to smaller print. Every line and digit is
-      vector graphics on a standard PDF font, so it stays crisp at any size a printer supports —
-      nothing is a scanned or rasterized image that blurs when enlarged.
+      The PDF opens with a cover, then {PRINTABLE_BOOKLET_SIZE} puzzles print{" "}
+      {PRINTABLE_LARGE_PRINT_PUZZLES_PER_PAGE} to a page. The solved grids follow on the last pages,
+      each with the number of its puzzle. Every line and digit is drawn as a vector, so it stays
+      sharp at any size.
     </p>
     <h2>Progress with the per-tier booklets</h2>
     <p>
@@ -94,20 +89,16 @@ export const LargePrintSudokuPage = () => (
       <Link href={printableNewbieSudokuPageMetadata.path}>Newbie booklet</Link> or the{" "}
       <Link href={newbieSudokuPageMetadata.path}>Newbie tier</Link> on screen. The{" "}
       <Link href={printableSudokuPageMetadata.path}>printable sudoku hub</Link> has a full booklet
-      for every difficulty from Newbie through Infinity, each printing{" "}
-      {PRINTABLE_BOOKLET_PUZZLES_PER_PAGE} puzzles per page with solutions included. Working through
-      the tiers in order is the same progression the site’s digital difficulty ladder uses, just on
-      paper.
+      for every difficulty from Newbie through Infinity, each with solutions included. Working
+      through the tiers in order is the same progression the site’s digital difficulty ladder uses,
+      just on paper.
     </p>
     <h2>Printing tips</h2>
     <p>
-      Print at 100% scale rather than “fit to page”, which can shrink or distort the grid on some
-      printers, and print single-sided if you want the solutions on separate sheets from the
-      puzzles. A laser printer or a fresh inkjet cartridge keeps the thin grid lines crisp; a
-      low-ink page can blur the box borders that separate one 3×3 block from the next. If a
-      printer’s default margins crop part of the page, check the print dialog for an “actual size”
-      or “no scaling” option before shrinking the whole document to fit — that keeps the digits at
-      their intended size instead of scaling everything down together.
+      Every page fits both A4 and US Letter paper. Choose “actual size” or 100% in the print dialog
+      to keep the digits as big as they can be, and print one-sided if you want the solutions on
+      separate sheets. A low-ink page can blur the lines between the boxes, so check the cartridge
+      before you print a whole book.
     </p>
     <h2>The on-screen alternative</h2>
     <p>

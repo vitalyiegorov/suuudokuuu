@@ -10,7 +10,7 @@ export const printableEasySudokuPageMetadata: PageMetadataInterface = {
   metaTitle: "Printable Easy Sudoku PDF — Free Puzzles & Solutions",
   metaDescription: `Download a free printable Easy sudoku PDF booklet: ${PRINTABLE_BOOKLET_SIZE} single-technique puzzles for a relaxed solve, with solutions on the last pages. No sign-up needed.`,
   publishedAt: "2026-08-11T00:00:00.000Z",
-  updatedAt: "2026-10-15T00:00:00.000Z",
+  updatedAt: "2026-12-29T00:00:00.000Z",
   changeFrequency: "monthly",
   priority: 0.7,
   translations: {
@@ -18,7 +18,7 @@ export const printableEasySudokuPageMetadata: PageMetadataInterface = {
       title: "سودوكو سهل للطباعة",
       headline: "سودوكو سهل للطباعة (PDF)",
       metaTitle: "سودوكو سهل PDF للطباعة مع الحل — تحميل مجاني",
-      metaDescription: `حمّل ملف سودوكو سهل PDF للطباعة مجانا: ${PRINTABLE_BOOKLET_SIZE} لغزًا في ${PRINTABLE_BOOKLET_PAGE_COUNT} صفحات مع الحلول في الصفحات الأخيرة، وبلا تسجيل.`,
+      metaDescription: `حمّل ملف سودوكو سهل PDF للطباعة مجانا: ${PRINTABLE_BOOKLET_SIZE} لغز في ${PRINTABLE_BOOKLET_PAGE_COUNT} صفحة مع الحلول في الصفحات الأخيرة، وبلا تسجيل.`,
     },
     bn: {
       title: "প্রিন্ট করার সহজ সুডোকু",

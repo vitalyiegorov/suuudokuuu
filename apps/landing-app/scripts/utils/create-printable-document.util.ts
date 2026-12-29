@@ -1,41 +1,30 @@
 import { readFileSync } from "node:fs";
 
 import * as fontkit from "@pdf-lib/fontkit";
-import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
+import { PDFDocument, ReadingDirection, StandardFonts } from "pdf-lib";
 
 import { isDefined } from "@rnw-community/shared";
 
 import { SITE_NAME } from "../../src/@generic/constant/site-name.constant.ts";
 import { SITE_ORIGIN } from "../../src/@generic/constant/site-origin.constant.ts";
 import { RIGHT_TO_LEFT_LOCALES } from "../../src/i18n/constant/right-to-left-locales.constant.ts";
+import { PRINTABLE_PAGE } from "../../src/printable/constant/printable-page.constant.ts";
+import { computePrintableGridPlacements } from "../../src/printable/util/compute-printable-grid-placements.util.ts";
 
-import type { Color, PDFFont, PDFPage } from "pdf-lib";
+import { addPrintableOutline } from "./add-printable-outline.util.ts";
+import { drawPrintableGrids } from "./draw-printable-grid.util.ts";
+import { GRAY, PrintableTextWriter } from "./printable-text-writer.util.ts";
 
-const PAGE_WIDTH = 612;
-const PAGE_HEIGHT = 792;
-const PAGE_MARGIN = 54;
-const HEADER_HEIGHT = 46;
-const FOOTER_HEIGHT = 26;
-const GRID_GAP = 22;
-const LABEL_HEIGHT = 16;
-const LABEL_GAP = 5;
-const GRID_LENGTH = 9;
-const BOX_LENGTH = 3;
-const THIN_LINE = 0.6;
-const THICK_LINE = 1.6;
-const DIGIT_FONT_SCALE = 0.5;
-const DIGIT_VERTICAL_ADJUST = 0.32;
-export const BLANK_CHARACTER = ".";
-const BLACK = rgb(0, 0, 0);
-const GRAY_INTENSITY = 0.45;
-const GRAY = rgb(GRAY_INTENSITY, GRAY_INTENSITY, GRAY_INTENSITY);
-const TITLE_FONT_SIZE = 26;
-const SUBTITLE_FONT_SIZE = 13;
-const HEADER_FONT_SIZE = 15;
-const LABEL_FONT_SIZE = 10;
-const FOOTER_FONT_SIZE = 9;
-const COVER_LINE_GAP = 22;
-const COVER_LINE_START_OFFSET = 150;
+import type { PrintableGridPlacementInterface } from "../../src/printable/interface/printable-grid-placement.interface.ts";
+import type { GridFontsInterface } from "./draw-printable-grid.util.ts";
+import type { TextBoxInterface } from "./printable-text-writer.util.ts";
+import type {
+  PrintableCoverInterface,
+  PrintableDocumentInterface,
+  PrintableSectionInterface,
+} from "./printable-document.interface.ts";
+import type { PDFFont, PDFPage } from "pdf-lib";
+
 const EMBEDDED_FONTS = new Map([
   [
     "ar",
@@ -56,242 +45,294 @@ const EMBEDDED_FONTS = new Map([
     },
   ],
 ]);
-const ARABIC_PATTERN = /\p{Script=Arabic}/u;
-const LEFT_TO_RIGHT_RUN_PATTERN = /\w(?:[\w ./:-]*\w)?/gu;
-
-const CONTENT_LEFT = PAGE_MARGIN;
+const {
+  FOOTER_BASELINE,
+  HEADER_BASELINE,
+  HEIGHT: PAGE_HEIGHT,
+  LABEL_HEIGHT,
+  MARGIN: PAGE_MARGIN,
+  WIDTH: PAGE_WIDTH,
+} = PRINTABLE_PAGE;
 const CONTENT_WIDTH = PAGE_WIDTH - PAGE_MARGIN * 2;
-const CONTENT_TOP = PAGE_HEIGHT - PAGE_MARGIN - HEADER_HEIGHT;
-const CONTENT_BOTTOM = PAGE_MARGIN + FOOTER_HEIGHT;
-const CONTENT_HEIGHT = CONTENT_TOP - CONTENT_BOTTOM;
+const HEADER_FONT_SIZE = 10;
+const LABEL_FONT_SIZE = 10;
+const LARGE_PRINT_LABEL_FONT_SIZE = 13;
+const LARGE_PRINT_GRID_SIZE = 280;
+const FOOTER_FONT_SIZE = 9;
+const COVER_TITLE_FONT_SIZE = 42;
+const COVER_LINE_FONT_SIZE = 14;
+const COVER_LINE_HEIGHT = 22;
+const COVER_GRID_SIZE = 260;
+const COVER_TITLE_TOP = 150;
+const COVER_LINES_GAP = 36;
+const COVER_GRID_GAP = 54;
+const COVER_CONTENTS_GAP = 44;
+const COVER_TITLE_BASELINE = PAGE_HEIGHT - COVER_TITLE_TOP;
+const COVER_CONTENTS_WIDTH = 260;
+const LEADER_GAP = 8;
 
-interface TypographyInterface {
-  regular: PDFFont;
-  bold: PDFFont;
-  isRightToLeft: boolean;
+interface PrintableFontsInterface extends GridFontsInterface {
+  readonly bold: PDFFont;
+  readonly regular: PDFFont;
 }
 
-interface GridPlacementInterface {
-  x: number;
-  gridTopY: number;
-  labelY: number;
-}
+class PrintableDocumentWriter {
+  private readonly pages: PDFPage[] = [];
+  private readonly text: PrintableTextWriter;
 
-interface GridArrangementInterface {
-  columns: number;
-  rows: number;
-}
-
-interface LabelledGridInterface {
-  readonly digits: string;
-  readonly label: string;
-}
-
-interface PrintableDocumentInterface {
-  readonly doc: PDFDocument;
-  readonly addCoverPage: (title: string, lines: string[]) => void;
-  readonly addGridPages: (
-    headerText: string,
-    grids: LabelledGridInterface[],
-    perPage: number,
-  ) => void;
-}
-
-const GRID_ARRANGEMENTS = new Map<number, GridArrangementInterface>([
-  [1, { columns: 1, rows: 1 }],
-  [2, { columns: 1, rows: 2 }],
-  [4, { columns: 2, rows: 2 }],
-]);
-
-const toVisualText = (text: string): string =>
-  ARABIC_PATTERN.test(text)
-    ? text.replaceAll(LEFT_TO_RIGHT_RUN_PATTERN, (run) => Array.from(run).toReversed().join(""))
-    : text;
-
-const createCenteredTextWriter =
-  (font: PDFFont, size: number, color: Color) =>
-  (page: PDFPage, text: string, y: number): void => {
-    const width = font.widthOfTextAtSize(text, size);
-
-    page.drawText(toVisualText(text), { x: (PAGE_WIDTH - width) / 2, y, size, font, color });
-  };
-
-const getGridArrangement = (puzzlesPerPage: number): GridArrangementInterface => {
-  const arrangement = GRID_ARRANGEMENTS.get(puzzlesPerPage);
-
-  if (!isDefined(arrangement)) {
-    throw new Error(`Unsupported printable layout of ${puzzlesPerPage} grids per page`);
+  constructor(
+    private readonly document: PDFDocument,
+    private readonly fonts: PrintableFontsInterface,
+    private readonly isRightToLeft: boolean,
+  ) {
+    this.text = new PrintableTextWriter(document, isRightToLeft);
   }
 
-  return arrangement;
-};
+  write({ cover, sections }: Pick<PrintableDocumentInterface, "cover" | "sections">): void {
+    const pageCount = sections.reduce(
+      (total, { grids, gridsPerPage }) => total + Math.ceil(grids.length / gridsPerPage),
+      isDefined(cover) ? 1 : 0,
+    );
 
-const computeGridPlacements = (
-  columns: number,
-  rows: number,
-  isRightToLeft: boolean,
-): { gridSize: number; placements: GridPlacementInterface[] } => {
-  const blockWidth = (CONTENT_WIDTH - (columns - 1) * GRID_GAP) / columns;
-  const blockHeight = (CONTENT_HEIGHT - (rows - 1) * GRID_GAP) / rows;
-  const gridSize = Math.min(blockWidth, blockHeight - LABEL_HEIGHT);
-  const blockActualHeight = gridSize + LABEL_HEIGHT;
-  const totalHeight = rows * blockActualHeight + (rows - 1) * GRID_GAP;
-  const startTopY = CONTENT_TOP - (CONTENT_HEIGHT - totalHeight) / 2;
+    this.pages.push(
+      ...Array.from({ length: pageCount }, () => this.document.addPage([PAGE_WIDTH, PAGE_HEIGHT])),
+    );
 
-  const placements: GridPlacementInterface[] = [];
+    if (isDefined(cover)) {
+      this.writeCover(cover);
+    }
 
-  for (let row = 0; row < rows; row += 1) {
-    for (let column = 0; column < columns; column += 1) {
-      const visualColumn = isRightToLeft ? columns - 1 - column : column;
-      const blockX = CONTENT_LEFT + visualColumn * (blockWidth + GRID_GAP);
-      const blockTopY = startTopY - row * (blockActualHeight + GRID_GAP);
-      const gridTopY = blockTopY - LABEL_HEIGHT;
+    sections.reduce(
+      (pageIndex, section) => this.writeSection(section, pageIndex),
+      isDefined(cover) ? 1 : 0,
+    );
+  }
 
-      placements.push({
-        x: blockX + (blockWidth - gridSize) / 2,
-        gridTopY,
-        labelY: blockTopY - LABEL_GAP,
+  private writeCover({ contents, grid, lines, title }: PrintableCoverInterface): void {
+    const page = this.getPage(0);
+    const box = { left: PAGE_MARGIN, width: CONTENT_WIDTH };
+    const titleSize = Math.min(
+      COVER_TITLE_FONT_SIZE,
+      (COVER_TITLE_FONT_SIZE * CONTENT_WIDTH) /
+        this.fonts.bold.widthOfTextAtSize(title, COVER_TITLE_FONT_SIZE),
+    );
+    const gridTop =
+      COVER_TITLE_BASELINE - COVER_GRID_GAP - lines.length * COVER_LINE_HEIGHT - LABEL_HEIGHT;
+    const placement = {
+      x: (PAGE_WIDTH - COVER_GRID_SIZE) / 2,
+      top: gridTop,
+      size: COVER_GRID_SIZE,
+    };
+
+    this.text.writeText(page, title, {
+      box: { ...box, y: COVER_TITLE_BASELINE },
+      style: { align: "center", font: this.fonts.bold, size: titleSize },
+    });
+    lines.forEach((line, index) => {
+      this.text.writeText(page, line, {
+        box: { ...box, y: COVER_TITLE_BASELINE - COVER_LINES_GAP - index * COVER_LINE_HEIGHT },
+        style: {
+          align: "center",
+          font: this.fonts.regular,
+          size: COVER_LINE_FONT_SIZE,
+          isMuted: true,
+        },
       });
+    });
+    drawPrintableGrids(page, [{ digits: grid.digits, givens: grid.givens, placement }], this.fonts);
+    this.writeGridLabels(page, placement, grid);
+    contents.forEach(({ detail, label, pageNumber }, index) => {
+      const row = {
+        left: (PAGE_WIDTH - COVER_CONTENTS_WIDTH) / 2,
+        width: COVER_CONTENTS_WIDTH,
+        y: gridTop - COVER_GRID_SIZE - COVER_CONTENTS_GAP - index * COVER_LINE_HEIGHT,
+      };
+
+      const labelStyle = { align: "start", font: this.fonts.bold, size: 12 } as const;
+      const detailStyle = {
+        align: "end",
+        font: this.fonts.regular,
+        size: 12,
+        isMuted: true,
+      } as const;
+
+      this.text.writeText(page, label, { box: row, style: labelStyle });
+      this.text.writeText(page, detail, { box: row, style: detailStyle });
+      this.drawLeader(page, row, {
+        end: this.text.measureText(detail, detailStyle),
+        start: this.text.measureText(label, labelStyle),
+      });
+      this.text.linkToPage(page, row, this.getPage(pageNumber - 1));
+    });
+    this.writeSiteLink(page);
+  }
+
+  private drawLeader(
+    page: PDFPage,
+    { left, width, y }: TextBoxInterface,
+    textWidths: { readonly end: number; readonly start: number },
+  ): void {
+    const [leftText, rightText] = this.isRightToLeft
+      ? [textWidths.end, textWidths.start]
+      : [textWidths.start, textWidths.end];
+
+    page.drawLine({
+      start: { x: left + leftText + LEADER_GAP, y: y + 1 },
+      end: { x: left + width - rightText - LEADER_GAP, y: y + 1 },
+      thickness: 1,
+      color: GRAY,
+      dashArray: [1, 4],
+    });
+  }
+
+  private writeSection(
+    { gridsPerPage, grids, heading, title }: PrintableSectionInterface,
+    firstPageIndex: number,
+  ): number {
+    const placements = computePrintableGridPlacements(gridsPerPage, this.isRightToLeft);
+
+    const nextPageIndex = firstPageIndex + Math.ceil(grids.length / gridsPerPage);
+
+    this.pages.slice(firstPageIndex, nextPageIndex).forEach((page, index) => {
+      const pageGrids = placements.flatMap((placement, offset) => {
+        const grid = grids[index * gridsPerPage + offset];
+
+        return isDefined(grid) ? [{ grid, placement }] : [];
+      });
+
+      drawPrintableGrids(
+        page,
+        pageGrids.map(({ grid: { digits, givens }, placement }) => ({ digits, givens, placement })),
+        this.fonts,
+      );
+      pageGrids.forEach(({ grid, placement }) => {
+        this.writeGridLabels(page, placement, grid);
+      });
+      this.writePageFrame(page, { heading, pageNumber: firstPageIndex + index + 1, title });
+    });
+
+    return nextPageIndex;
+  }
+
+  private writeGridLabels(
+    page: PDFPage,
+    { size, top, x }: PrintableGridPlacementInterface,
+    { label, linkedPage, note }: PrintableSectionInterface["grids"][number],
+  ): void {
+    const fontSize = size > LARGE_PRINT_GRID_SIZE ? LARGE_PRINT_LABEL_FONT_SIZE : LABEL_FONT_SIZE;
+    const box = { left: x, width: size, y: top + LABEL_HEIGHT - LABEL_FONT_SIZE };
+    const labelStyle = { align: "start", font: this.fonts.bold, size: fontSize } as const;
+    const noteStyle = {
+      align: "end",
+      font: this.fonts.regular,
+      size: fontSize - 1,
+      isMuted: true,
+    } as const;
+    const textWidth =
+      this.text.measureText(label, labelStyle) +
+      this.text.measureText(note ?? "", noteStyle) +
+      LEADER_GAP;
+    const scale = Math.min(1, size / textWidth);
+
+    this.text.writeText(page, label, {
+      box,
+      style: { ...labelStyle, size: labelStyle.size * scale },
+    });
+
+    if (isDefined(note) && isDefined(linkedPage)) {
+      this.text.writeText(page, note, {
+        box,
+        style: { ...noteStyle, size: noteStyle.size * scale },
+      });
+      this.text.linkToPage(page, box, this.getPage(linkedPage - 1));
     }
   }
 
-  return { gridSize, placements };
-};
+  private writePageFrame(
+    page: PDFPage,
+    {
+      heading,
+      pageNumber,
+      title,
+    }: { readonly heading: string; readonly pageNumber: number; readonly title: string },
+  ): void {
+    const box = { left: PAGE_MARGIN, width: CONTENT_WIDTH, y: HEADER_BASELINE };
 
-const drawGridLines = (
-  page: PDFPage,
-  { x, gridTopY }: GridPlacementInterface,
-  size: number,
-): void => {
-  for (let index = 0; index <= GRID_LENGTH; index += 1) {
-    const thickness = index % BOX_LENGTH === 0 ? THICK_LINE : THIN_LINE;
-    const offset = (index * size) / GRID_LENGTH;
-
-    page.drawLine({
-      start: { x: x + offset, y: gridTopY - size },
-      end: { x: x + offset, y: gridTopY },
-      thickness,
-      color: BLACK,
+    this.text.writeText(page, title, {
+      box,
+      style: { align: "start", font: this.fonts.bold, size: HEADER_FONT_SIZE },
     });
-    page.drawLine({
-      start: { x, y: gridTopY - offset },
-      end: { x: x + size, y: gridTopY - offset },
-      thickness,
-      color: BLACK,
+    this.text.writeText(page, heading, {
+      box,
+      style: { align: "end", font: this.fonts.regular, size: HEADER_FONT_SIZE, isMuted: true },
     });
+    this.text.writeText(page, String(pageNumber), {
+      box: { ...box, y: FOOTER_BASELINE },
+      style: { align: "end", font: this.fonts.bold, size: FOOTER_FONT_SIZE },
+    });
+    this.writeSiteLink(page);
   }
-};
 
-const createGridDigitWriter =
-  (font: PDFFont, size: number) =>
-  (page: PDFPage, { x, gridTopY }: GridPlacementInterface, digits: string): void => {
-    const cell = size / GRID_LENGTH;
-    const fontSize = cell * DIGIT_FONT_SCALE;
+  private writeSiteLink(page: PDFPage): void {
+    const box = { left: PAGE_MARGIN, width: CONTENT_WIDTH, y: FOOTER_BASELINE };
 
-    Array.from(digits).forEach((character, index) => {
-      if (character === BLANK_CHARACTER) {
-        return;
-      }
-
-      const column = index % GRID_LENGTH;
-      const row = Math.floor(index / GRID_LENGTH);
-      const textWidth = font.widthOfTextAtSize(character, fontSize);
-      const cellLeftX = x + column * cell;
-      const cellTopY = gridTopY - row * cell;
-
-      page.drawText(character, {
-        x: cellLeftX + (cell - textWidth) / 2,
-        y: cellTopY - cell / 2 - fontSize * DIGIT_VERTICAL_ADJUST,
-        size: fontSize,
-        font,
-        color: BLACK,
-      });
+    this.text.writeText(page, `${SITE_NAME} · ${SITE_ORIGIN.replace("https://", "")}`, {
+      box,
+      style: {
+        align: "start",
+        font: this.fonts.regular,
+        size: FOOTER_FONT_SIZE,
+        isMuted: true,
+      },
     });
-  };
+    this.text.linkToSite(page, box);
+  }
 
-const createGridLabelWriter =
-  (font: PDFFont, gridSize: number) =>
-  (page: PDFPage, placement: GridPlacementInterface, text: string): void => {
-    const width = font.widthOfTextAtSize(text, LABEL_FONT_SIZE);
+  private getPage(pageIndex: number): PDFPage {
+    const page = this.pages[pageIndex];
 
-    page.drawText(toVisualText(text), {
-      x: placement.x + (gridSize - width) / 2,
-      y: placement.labelY,
-      size: LABEL_FONT_SIZE,
-      font,
-      color: GRAY,
-    });
-  };
+    if (!isDefined(page)) {
+      throw new RangeError(`The printable document has no page ${pageIndex + 1}`);
+    }
 
-const embedFonts = async (doc: PDFDocument, locale: string): Promise<TypographyInterface> => {
-  const { regular, bold } = EMBEDDED_FONTS.get(locale) ?? {
-    regular: StandardFonts.Helvetica,
+    return page;
+  }
+}
+
+export const createPrintableDocument = async ({
+  bookmarks,
+  cover,
+  locale,
+  sections,
+  title,
+}: PrintableDocumentInterface): Promise<PDFDocument> => {
+  const document = await PDFDocument.create();
+  const isRightToLeft = RIGHT_TO_LEFT_LOCALES.includes(locale);
+  const { bold, regular } = EMBEDDED_FONTS.get(locale) ?? {
     bold: StandardFonts.HelveticaBold,
+    regular: StandardFonts.Helvetica,
   };
 
-  doc.registerFontkit(fontkit);
+  document.registerFontkit(fontkit);
+  document.setTitle(title, { showInWindowTitleBar: true });
+  document.setAuthor(SITE_NAME);
+  document.setLanguage(locale);
 
-  return {
-    regular: await doc.embedFont(regular, { subset: true }),
-    bold: await doc.embedFont(bold, { subset: true }),
-    isRightToLeft: RIGHT_TO_LEFT_LOCALES.includes(locale),
-  };
-};
+  if (isRightToLeft) {
+    document.catalog.getOrCreateViewerPreferences().setReadingDirection(ReadingDirection.R2L);
+  }
 
-export const labelGrids = (labelPrefix: string, grids: string[]): LabelledGridInterface[] =>
-  grids.map((digits, index) => ({ digits, label: `${labelPrefix} ${index + 1}` }));
-
-export const createPrintableDocument = async (
-  locale: string,
-  documentTitle: string,
-): Promise<PrintableDocumentInterface> => {
-  const doc = await PDFDocument.create();
-  const fonts = await embedFonts(doc, locale);
-  const drawTitle = createCenteredTextWriter(fonts.bold, TITLE_FONT_SIZE, BLACK);
-  const drawSubtitle = createCenteredTextWriter(fonts.regular, SUBTITLE_FONT_SIZE, GRAY);
-  const drawHeader = createCenteredTextWriter(fonts.bold, HEADER_FONT_SIZE, BLACK);
-  const drawFooter = createCenteredTextWriter(fonts.regular, FOOTER_FONT_SIZE, GRAY);
-
-  doc.setTitle(documentTitle);
-  doc.setAuthor(SITE_NAME);
-
-  return {
-    doc,
-    addCoverPage: (title, lines) => {
-      const page = doc.addPage([PAGE_WIDTH, PAGE_HEIGHT]);
-
-      drawTitle(page, title, PAGE_HEIGHT - COVER_LINE_START_OFFSET);
-
-      lines.forEach((line, index) => {
-        drawSubtitle(
-          page,
-          line,
-          PAGE_HEIGHT - COVER_LINE_START_OFFSET - TITLE_FONT_SIZE - (index + 1) * COVER_LINE_GAP,
-        );
-      });
+  new PrintableDocumentWriter(
+    document,
+    {
+      bold: await document.embedFont(bold, { subset: true }),
+      regular: await document.embedFont(regular, { subset: true }),
+      given: await document.embedFont(StandardFonts.HelveticaBold),
+      filled: await document.embedFont(StandardFonts.Helvetica),
     },
-    addGridPages: (headerText, grids, perPage) => {
-      const { columns, rows } = getGridArrangement(perPage);
-      const { gridSize, placements } = computeGridPlacements(columns, rows, fonts.isRightToLeft);
-      const drawDigits = createGridDigitWriter(fonts.regular, gridSize);
-      const drawLabel = createGridLabelWriter(fonts.bold, gridSize);
+    isRightToLeft,
+  ).write({ cover, sections });
+  addPrintableOutline(document, bookmarks ?? []);
 
-      for (let pageStart = 0; pageStart < grids.length; pageStart += perPage) {
-        const page = doc.addPage([PAGE_WIDTH, PAGE_HEIGHT]);
-
-        drawHeader(page, headerText, PAGE_HEIGHT - PAGE_MARGIN - HEADER_FONT_SIZE);
-        drawFooter(page, `${SITE_NAME} — ${SITE_ORIGIN}`, PAGE_MARGIN - FOOTER_FONT_SIZE);
-
-        placements.forEach((placement, offset) => {
-          const grid = grids[pageStart + offset];
-
-          if (isDefined(grid)) {
-            drawGridLines(page, placement, gridSize);
-            drawDigits(page, placement, grid.digits);
-            drawLabel(page, placement, grid.label);
-          }
-        });
-      }
-    },
-  };
+  return document;
 };

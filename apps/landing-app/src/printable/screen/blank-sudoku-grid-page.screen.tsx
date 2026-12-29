@@ -26,12 +26,12 @@ const FAQ_ENTRIES = [
   },
   {
     question: "What paper size is it?",
-    answer:
-      "US Letter. Print at 100% scale to keep the grid square; “fit to page” can distort it on some printers.",
+    answer: "Every page fits both A4 and US Letter paper.",
   },
   {
     question: "How many grids are included?",
-    answer: "One full-page grid and a page of four smaller practice grids, after a one-page cover.",
+    answer:
+      "Thirteen, on four pages: one page each with 1, 2, 4 and 6 grids. Print only the page you need.",
   },
 ];
 
@@ -41,19 +41,18 @@ export const BlankSudokuGridPage = () => (
     <PageHeader metadata={blankSudokuGridPageMetadata} breadcrumbs={BREADCRUMBS} />
     <p>
       A blank sudoku grid is a 9×9 square split into nine 3×3 boxes with no digits in it. This free
-      PDF gives you a full-page grid for copying out a puzzle and a second page of four smaller
-      grids for quick practice. It needs nothing but a printer.
+      PDF has four pages, with 1, 2, 4 and 6 empty grids. Print the page with the size you need.
     </p>
     <PrintableDownloadCard fileName="blank-grid.pdf" title="Blank Sudoku Grid">
       <li>{PRINTABLE_BLANK_GRID_PAGE_COUNT} pages</li>
-      <li>One full-page grid and four practice grids</li>
+      <li>1, 2, 4 or 6 grids on a page</li>
     </PrintableDownloadCard>
     <h2>What is in the PDF</h2>
     <p>
-      The first page is a cover. The next page holds one large grid that fills the sheet, which
-      suits copying a puzzle out of a book, a newspaper or a screenshot and solving it with a
-      pencil. The last page holds four smaller grids, so a single sheet covers a handful of quick
-      puzzles or lets you try the same position several ways.
+      The first page holds one large grid that fills the sheet. It suits copying a puzzle out of a
+      book, a newspaper or a screenshot and solving it with a pencil. The next pages hold two, four
+      and six grids, so a single sheet covers a handful of quick puzzles or lets you try the same
+      position several ways.
     </p>
     <h2>What a blank grid is good for</h2>
     <ul>
@@ -73,9 +72,8 @@ export const BlankSudokuGridPage = () => (
     </ul>
     <h2>Printing tips</h2>
     <p>
-      Print at 100% scale rather than “fit to page”, and single-sided if you plan to write on both.
-      The lines are vector graphics, so the grid stays sharp at any size. If you would rather have
-      puzzles already filled in, the{" "}
+      Print one-sided if you plan to write with a pen. The lines are vector graphics, so the grid
+      stays sharp at any size. If you would rather have puzzles already filled in, the{" "}
       <Link href={printableSudokuPageMetadata.path}>printable sudoku hub</Link> has a booklet for
       every difficulty, and the{" "}
       <Link href={largePrintSudokuPageMetadata.path}>large-print booklet</Link> uses bigger grids
