@@ -12,7 +12,7 @@ export const hardSudokuPageMetadata: PageMetadataInterface = {
   metaDescription:
     "Free hard Sudoku puzzles with 26 clues, every one guaranteed to need a fish or a wing pattern beyond every subset. Play hard-level Sudoku online for free.",
   publishedAt: "2026-08-11T00:00:00.000Z",
-  updatedAt: "2026-10-14T00:00:00.000Z",
+  updatedAt: "2026-12-29T00:00:00.000Z",
   changeFrequency: "weekly",
   priority: 0.8,
   translations: {
@@ -47,7 +47,7 @@ export const hardSudokuPageMetadata: PageMetadataInterface = {
     fr: {
       title: "Sudoku Difficile",
       headline: "Sudoku difficile : grilles gratuites",
-      metaTitle: "Sudoku difficile : jouer gratuitement en ligne",
+      metaTitle: "Sudoku difficile gratuit : jouer en ligne, sans pub",
       metaDescription:
         "Sudoku difficile gratuit avec 26 chiffres donnés, chaque grille exigeant un fish ou un wing au-delà des sous-ensembles. Jouez en ligne gratuitement, sans pub.",
     },
@@ -81,10 +81,10 @@ export const hardSudokuPageMetadata: PageMetadataInterface = {
     },
     uk: {
       title: "Важке судоку",
-      headline: "Складні судоку (важкий рівень)",
-      metaTitle: "Складні судоку онлайн — безкоштовно і без реклами",
+      headline: "Складні судоку онлайн",
+      metaTitle: "Судоку складні — грати онлайн безкоштовно",
       metaDescription:
-        "Складні судоку з 26 підказками: кожне гарантовано потребує фігури «риба» або «крило», складнішої за будь-яку підмножину. Грайте безкоштовно і без реклами.",
+        "Складні судоку із 26 підказками. Грайте онлайн безкоштовно, без реєстрації й реклами. Самих підмножин замало — потрібна «риба» або «крило».",
     },
     ur: {
       title: "مشکل سوڈوکو",

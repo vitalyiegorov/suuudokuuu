@@ -12,7 +12,7 @@ export const hellSudokuPageMetadata: PageMetadataInterface = {
   metaDescription:
     "Free evil, extreme Sudoku where every board needs a forcing chain, beyond chains, coloring and AIC. Play the hardest Hell-level Sudoku online for free.",
   publishedAt: "2026-08-11T00:00:00.000Z",
-  updatedAt: "2026-10-14T00:00:00.000Z",
+  updatedAt: "2026-12-29T00:00:00.000Z",
   changeFrequency: "weekly",
   priority: 0.8,
   translations: {
@@ -40,9 +40,9 @@ export const hellSudokuPageMetadata: PageMetadataInterface = {
     es: {
       title: "Sudoku infierno",
       headline: "Sudoku diabólico (nivel Infierno)",
-      metaTitle: "Sudoku diabólico (Infierno): los más difíciles",
+      metaTitle: "Sudoku diabólico gratis: juega online (nivel Infierno)",
       metaDescription:
-        "Sudoku diabólico gratis: cada tablero exige una cadena forzada, más allá de las cadenas, el coloreado y AIC. Juega online y gratis al nivel Infierno.",
+        "Juega gratis a un sudoku diabólico aquí mismo, sin registro ni anuncios. Cada tablero tiene una sola solución y exige cadenas forzadas: es el nivel Infierno.",
     },
     fr: {
       title: "Sudoku Enfer",

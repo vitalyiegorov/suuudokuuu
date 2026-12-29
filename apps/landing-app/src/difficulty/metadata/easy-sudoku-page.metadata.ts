@@ -12,7 +12,7 @@ export const easySudokuPageMetadata: PageMetadataInterface = {
   metaDescription:
     "Free easy Sudoku puzzles with 31 clues, every one guaranteed to need a hidden single and nothing harder. Play easy-level Sudoku online for free, no ads.",
   publishedAt: "2026-08-11T00:00:00.000Z",
-  updatedAt: "2026-10-14T00:00:00.000Z",
+  updatedAt: "2026-12-29T00:00:00.000Z",
   changeFrequency: "weekly",
   priority: 0.8,
   translations: {
@@ -39,15 +39,15 @@ export const easySudokuPageMetadata: PageMetadataInterface = {
     },
     es: {
       title: "Sudoku fácil",
-      headline: "Sudoku fácil",
-      metaTitle: "Sudoku fácil: juega gratis online",
+      headline: "Sudoku fácil gratis",
+      metaTitle: "Sudoku fácil gratis: juega online y sin anuncios",
       metaDescription:
         "Sudokus fáciles gratis con 31 pistas, todos con la garantía de necesitar un único oculto y nada más difícil. Juega al sudoku fácil online y gratis, sin anuncios.",
     },
     fr: {
       title: "Sudoku Facile",
-      headline: "Sudoku facile : grilles gratuites",
-      metaTitle: "Sudoku facile : jouer gratuitement en ligne",
+      headline: "Sudoku facile gratuit",
+      metaTitle: "Sudoku facile gratuit : jouer en ligne, sans pub",
       metaDescription:
         "Sudoku facile gratuit avec 31 chiffres donnés, chaque grille exigeant un singleton caché et rien de plus difficile. Jouez en ligne gratuitement, sans publicité.",
     },
@@ -67,8 +67,8 @@ export const easySudokuPageMetadata: PageMetadataInterface = {
     },
     "pt-BR": {
       title: "Sudoku Fácil",
-      headline: "Sudoku Fácil para Jogar Online",
-      metaTitle: "Sudoku fácil: jogar sudoku online grátis",
+      headline: "Jogar Sudoku Fácil Online",
+      metaTitle: "Jogar sudoku fácil online grátis, sem anúncios",
       metaDescription:
         "Sudokus fáceis grátis, com 31 pistas, que exigem no máximo um único oculto e nada mais difícil. Jogue sudoku fácil online de graça e sem anúncios.",
     },

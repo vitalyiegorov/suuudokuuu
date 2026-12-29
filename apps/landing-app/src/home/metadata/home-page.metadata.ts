@@ -10,7 +10,7 @@ export const homePageMetadata: PageMetadataInterface = {
   metaTitle: "Play Sudoku Online Free — No Ads, Seven Difficulty Levels",
   metaDescription: SITE_DESCRIPTION,
   publishedAt: "2026-08-11T00:00:00.000Z",
-  updatedAt: "2026-10-06T00:00:00.000Z",
+  updatedAt: "2026-12-29T00:00:00.000Z",
   openGraphType: "website",
   changeFrequency: "weekly",
   priority: 1,
@@ -38,8 +38,8 @@ export const homePageMetadata: PageMetadataInterface = {
     },
     es: {
       title: "Suuudokuuu",
-      headline: "Juega al sudoku online gratis",
-      metaTitle: "Sudoku online gratis: sin anuncios y con siete niveles de dificultad",
+      headline: "Sudoku online gratis en español",
+      metaTitle: "Sudoku online gratis en español y sin anuncios",
       metaDescription:
         "Suuudokuuu es un sudoku gratuito y sin anuncios que funciona sin conexión. Siete niveles de dificultad, pistas que explican cada técnica, rachas y sudokus para compartir.",
     },
@@ -80,8 +80,8 @@ export const homePageMetadata: PageMetadataInterface = {
     },
     uk: {
       title: "Suuudokuuu",
-      headline: "Судоку онлайн безкоштовно",
-      metaTitle: "Судоку онлайн безкоштовно — без реклами, 7 рівнів складності",
+      headline: "Судоку онлайн українською",
+      metaTitle: "Судоку українською — грати онлайн безкоштовно, без реклами",
       metaDescription:
         "Suuudokuuu — безкоштовне судоку без реклами, що працює без інтернету. Сім рівнів складності, підказки з поясненням технік, серії та головоломки для обміну.",
     },
