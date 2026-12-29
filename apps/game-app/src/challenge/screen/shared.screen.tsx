@@ -1,5 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
 import { SharedPayloadKindEnum } from "@suuudokuuu/encoder";
+import { gameStateToString } from "@suuudokuuu/progress";
 import { Redirect } from "expo-router";
 import { use } from "react";
 import { View } from "react-native";
@@ -14,21 +15,45 @@ import { AppLinkButton } from "../../chrome/component/app-link-button.component.
 import { BlackText } from "../../chrome/component/black-text.component.tsx";
 import { Header } from "../../chrome/component/header.component.tsx";
 import { GameContext } from "../../game/context/game.context.ts";
+import { useConfirmRunReplacement } from "../../game/hook/use-confirm-run-replacement.hook.ts";
+import { useCurrentRunValue } from "../../game/hook/use-current-run-value.hook.ts";
+import { useResumeGame } from "../../game/hook/use-resume-game.hook.ts";
 import { decodeSharedGameState } from "../../game/util/decode-shared-game-state.util.ts";
 import { SharedScreenSelectorsEnum } from "../enum/shared-screen-selectors.enum.ts";
 import { SharedScreenStyles as styles } from "../style/shared-screen.style.ts";
 
 import { ChallengeAcceptScreen } from "./challenge-accept.screen.tsx";
 
+import type { CurrentRunType } from "@suuudokuuu/progress";
+
 interface Props {
   readonly stateString: string;
 }
 
+const isSameRun = (sharedRun: CurrentRunType, currentRun: CurrentRunType): boolean => {
+  if (!isNotEmptyString(currentRun.sudokuString)) {
+    return false;
+  }
+
+  if (isNotEmptyString(sharedRun.challengeState)) {
+    return sharedRun.challengeState === currentRun.challengeState;
+  }
+
+  const startedPuzzle = decodeSharedGameState(
+    gameStateToString(currentRun, SharedPayloadKindEnum.Puzzle),
+  ).gameState.sudokuString;
+
+  return [currentRun.sudokuString, startedPuzzle].includes(sharedRun.sudokuString);
+};
+
 export const SharedScreen = ({ stateString }: Props) => {
   const { i18n, t } = useLingui();
   const { createFromState, isCreatingGame } = use(GameContext);
+  const confirmRunReplacement = useConfirmRunReplacement();
+  const handleResumeGame = useResumeGame();
 
   const { gameState, kind } = decodeSharedGameState(stateString);
+  const isAlreadyRunning = useCurrentRunValue((currentRun) => isSameRun(gameState, currentRun));
   const resumeTimeText = useTimerText(gameState.elapsedTime);
 
   if (!isNotEmptyString(gameState.sudokuString)) {
@@ -38,7 +63,13 @@ export const SharedScreen = ({ stateString }: Props) => {
   const { challengeState, challengeTime } = gameState;
 
   const handleOpenPuzzle = () => {
-    createFromState(gameState);
+    if (isAlreadyRunning) {
+      handleResumeGame();
+
+      return;
+    }
+
+    confirmRunReplacement(() => createFromState(gameState));
   };
 
   if (kind === SharedPayloadKindEnum.Challenge && isNotEmptyString(challengeState)) {

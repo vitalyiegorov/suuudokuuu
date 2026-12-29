@@ -58,21 +58,25 @@ test("14 hint flow", async ({ suuudokuuu }) => {
     await core.expectNoId(ctx, "HintPanelSelectors.Root");
   });
 
-  await core.phase("apply the hint", async () => {
+  await core.phase("reach the last step", async () => {
     await core.tapId(ctx, "HintButtonSelectors.Root");
     await next(ctx, 3);
     await core.expectIdText(ctx, "HintPanelSelectors.ApplyButton", /^Place 4$/iu);
+    await core.tapId(ctx, "HintPanelSelectors.DismissButton");
+    await core.expectNoId(ctx, "HintPanelSelectors.Root");
+  });
+
+  await core.phase("show the answer and apply it", async () => {
+    await core.tapId(ctx, "HintButtonSelectors.Root");
+    await core.tapId(ctx, "HintPanelSelectors.ShowAnswerButton");
+    await expectProgress(ctx, 4);
     await core.tapId(ctx, "HintPanelSelectors.ApplyButton");
     await expectPlacedFour(ctx);
     await game.quitCurrentGame(ctx);
   });
 
-  await core.phase("show the answer", async () => {
+  await core.phase("the same link continues the running game", async () => {
     await game.openSharedHandoff(ctx, HINT_LINK);
-    await core.tapId(ctx, "HintButtonSelectors.Root");
-    await core.tapId(ctx, "HintPanelSelectors.ShowAnswerButton");
-    await expectProgress(ctx, 4);
-    await core.tapId(ctx, "HintPanelSelectors.ApplyButton");
     await expectPlacedFour(ctx);
     await game.quitCurrentGame(ctx);
   });
