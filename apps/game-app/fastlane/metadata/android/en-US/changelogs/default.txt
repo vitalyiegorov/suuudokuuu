@@ -2,7 +2,7 @@ Color marks, clearer hints and a calmer game.
 
 • New: mark cells with four colors to follow an idea.
 • Pause, win and statistics screens are calmer and easier to read.
-• Hints tell you their price first and end with the reason.
+• Hints show their cost in points first and end with the reason.
 • A wrong digit is easy to see, and quick taps are no longer lost.
 • Your running game is safer: a shared puzzle asks before replacing it.
 • Photo and text import read more puzzles, and the board lines are crisp.

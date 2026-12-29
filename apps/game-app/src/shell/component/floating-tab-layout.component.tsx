@@ -1,5 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
-import { Tabs } from "expo-router";
+import { Tabs, useSegments } from "expo-router";
 import CalendarDays from "lucide-react-native/icons/calendar-days";
 import BarChart3 from "lucide-react-native/icons/chart-column";
 import Play from "lucide-react-native/icons/play";
@@ -30,10 +30,19 @@ interface TabBarIconInput {
 const screenOptions = { headerShown: false, tabBarHideOnKeyboard: true };
 const hiddenTabOptions = { href: null };
 const isWeb = Platform.OS === "web";
+const boardRoutes = new Set<string>([
+  "game",
+  "pause",
+  "winner",
+  "loser",
+  "challenge-won",
+  "challenge-lost",
+]);
 const renderTabBar = (props: BottomTabBarProps) => <FloatingTabBar {...props} />;
 
 export const FloatingTabLayout = () => {
   const { t } = useLingui();
+  const [rootSegment] = useSegments();
 
   const playOptions = {
     tabBarIcon: (props: TabBarIconInput) => <Play color={String(props.color)} size={props.size} />,
@@ -64,10 +73,16 @@ export const FloatingTabLayout = () => {
 
   const indexTabOptions = isWeb ? hiddenTabOptions : playOptions;
   const playTabOptions = isWeb ? playOptions : hiddenTabOptions;
+  const isCoveredByBoard = isWeb && boardRoutes.has(rootSegment);
 
   return (
     <TabBarInsetContext value={FloatingTabBarOccupiedHeight}>
-      <Tabs backBehavior="none" screenOptions={screenOptions} tabBar={renderTabBar}>
+      <Tabs
+        activityEnabled={isCoveredByBoard}
+        backBehavior="none"
+        screenOptions={screenOptions}
+        tabBar={renderTabBar}
+      >
         <Tabs.Screen name="index" options={indexTabOptions} />
         <Tabs.Screen name="play" options={playTabOptions} />
         <Tabs.Screen name="daily" options={dailyOptions} />

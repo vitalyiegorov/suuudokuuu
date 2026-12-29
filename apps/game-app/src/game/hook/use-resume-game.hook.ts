@@ -7,9 +7,7 @@ import { runCurrentRunCommand } from "../util/run-current-run-command.util.ts";
 
 import { useOpenBoard } from "./use-open-board.hook.ts";
 
-import type { OnEventFn } from "@rnw-community/shared";
-
-export const useResumeGame = (): OnEventFn => {
+export const useResumeGame = () => {
   const pathname = usePathname();
   const openBoard = useOpenBoard();
   const pathnameRef = useRef(pathname);

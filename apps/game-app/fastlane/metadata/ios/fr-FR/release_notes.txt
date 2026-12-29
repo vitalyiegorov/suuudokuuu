@@ -2,7 +2,7 @@ Marques de couleur, indices plus clairs et jeu plus calme.
 
 • Nouveau : marquez des cases avec quatre couleurs pour suivre une idée.
 • Pause, victoire et statistiques sont plus calmes et plus lisibles.
-• Les indices annoncent d’abord leur prix et finissent par la raison.
-• Un chiffre faux se voit aussitôt et les touches rapides ne se perdent plus.
+• Les indices annoncent leur coût en points, puis la raison.
+• Un chiffre faux se voit aussitôt et les touchers rapides ne se perdent plus.
 • Une grille partagée demande avant de remplacer votre partie en cours.
 • L’import lit plus de photos et de textes ; les lignes sont nettes.

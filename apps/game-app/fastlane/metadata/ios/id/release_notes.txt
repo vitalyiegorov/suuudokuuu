@@ -2,7 +2,7 @@ Tanda warna, petunjuk lebih jelas, dan permainan lebih tenang.
 
 • Baru: tandai sel dengan empat warna untuk mengikuti sebuah ide.
 • Layar jeda, kemenangan, dan statistik lebih tenang dan mudah dibaca.
-• Petunjuk menyebutkan harganya dulu dan diakhiri dengan alasannya.
+• Petunjuk menyebutkan biayanya dalam poin, lalu alasannya.
 • Angka yang salah langsung terlihat, dan ketukan cepat tidak lagi hilang.
-• Teka-teki yang dibagikan bertanya dulu sebelum mengganti permainan Anda.
+• Sudoku yang dibagikan bertanya dulu sebelum mengganti permainanmu.
 • Impor membaca lebih banyak foto dan teks, dan garis papan tajam.

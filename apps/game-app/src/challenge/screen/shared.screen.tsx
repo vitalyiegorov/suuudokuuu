@@ -36,18 +36,15 @@ interface Props {
 const getStartingGrid = ({ sudokuString, timelineEvents }: CurrentRunType): string =>
   removeCellEventsFromField(sudokuString, [...timelineEvents]);
 
-const getPlacedCells = ({ timelineEvents }: CurrentRunType): string =>
-  timelineEvents
-    .map((event) =>
-      event.kind === TimelineEventKindEnum.Cell ? `${event.cellIndex}:${event.value} ` : "",
-    )
-    .join("");
-
 const isSameRun = (sharedRun: CurrentRunType, currentRun: CurrentRunType): boolean =>
   isNotEmptyString(sharedRun.challengeState)
     ? sharedRun.challengeState === currentRun.challengeState
     : getStartingGrid(sharedRun) === getStartingGrid(currentRun) &&
-      getPlacedCells(currentRun).startsWith(getPlacedCells(sharedRun));
+      sharedRun.timelineEvents.every(
+        (event) =>
+          event.kind !== TimelineEventKindEnum.Cell ||
+          currentRun.sudokuString[event.cellIndex] === String(event.value),
+      );
 
 export const SharedScreen = ({ stateString }: Props) => {
   const { i18n, t } = useLingui();

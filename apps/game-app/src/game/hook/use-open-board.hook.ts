@@ -3,9 +3,7 @@ import { Platform } from "react-native";
 
 import { HomeHrefConstant } from "../../@generic/constant/home-href.constant.ts";
 
-import type { OnEventFn } from "@rnw-community/shared";
-
-export const useOpenBoard = (): OnEventFn => {
+export const useOpenBoard = () => {
   const router = useRouter();
   const [rootSegment] = useSegments();
 
