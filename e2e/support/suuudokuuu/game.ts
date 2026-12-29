@@ -9,6 +9,7 @@ import {
   expectText,
   expectNoId,
   openLink,
+  openTab,
   scrollDown,
   scrollToId,
   seconds,
@@ -76,7 +77,7 @@ export async function enableChallengeMode(ctx: Ctx): Promise<void> {
 export async function relaunchHome(ctx: Ctx): Promise<void> {
   await retryOnce(async () => {
     await ctx.app.restart();
-    await tapId(ctx, "MainTabSelectors.Play");
+    await openTab(ctx, "Play");
     await expectId(ctx, "HomeScreenSelectors.Root", WAIT_SLOW);
   });
 }

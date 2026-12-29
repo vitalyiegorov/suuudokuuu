@@ -12,7 +12,7 @@ test("23 tab navigation", async ({ suuudokuuu }) => {
       ["Daily", "DailyScreenSelectors.Root"],
       ["Play", "HomeScreenSelectors.Root"],
     ] as const) {
-      await core.tapId(ctx, `MainTabSelectors.${tab}`);
+      await core.openTab(ctx, tab);
       await core.expectId(ctx, root);
     }
   });
