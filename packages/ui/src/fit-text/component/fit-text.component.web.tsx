@@ -48,7 +48,6 @@ export const FitText = (props: Props) => {
     };
     const resizeObserver = new ResizeObserver(handleResize);
 
-    handleResize();
     resizeObserver.observe(element.parentElement);
     document.fonts.addEventListener("loadingdone", handleResize);
 
