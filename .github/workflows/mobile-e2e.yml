@@ -112,7 +112,7 @@ jobs:
       # The tester-army e2e suite (e2e/), run from Linux against simulators
       # leased from the Mac Studio simlock farm: no macOS test runner is used.
       e2e-dir: e2e
-      e2e-runner-labels: '["self-hosted","linux-portable-4x8"]'
+      e2e-runner-labels: '["self-hosted","linux-portable-2x4"]'
       e2e-workers: "8"
       e2e-retries: "1"
       e2e-timeout-minutes: 45
@@ -166,7 +166,7 @@ jobs:
       # The same e2e suite as iOS, against Pixel 6 emulators leased from
       # the simlock farm.
       e2e-dir: e2e
-      e2e-runner-labels: '["self-hosted","linux-portable-4x8"]'
+      e2e-runner-labels: '["self-hosted","linux-portable-2x4"]'
       e2e-workers: "2"
       e2e-retries: "1"
       e2e-timeout-minutes: 45
