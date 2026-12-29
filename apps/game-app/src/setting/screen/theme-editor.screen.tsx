@@ -3,15 +3,15 @@ import { CustomThemeService } from "@suuudokuuu/progress";
 import { validateCustomThemeColors } from "@suuudokuuu/theme";
 import * as Effect from "effect/Effect";
 import { router, usePreventRemove } from "expo-router";
-import { use, useState } from "react";
+import { useState } from "react";
 
 import { isDefined, isNotEmptyArray, isNotEmptyString } from "@rnw-community/shared";
 
 import { Alert } from "../../@generic/util/alert.util.ts";
 import { logErrorCause } from "../../@generic/util/log-error-cause.util.ts";
 import { CollapsibleChromePage } from "../../chrome/component/collapsible-chrome-page.component.tsx";
+import { useSaveSettings } from "../../preference/hook/use-save-settings.hook.ts";
 import { appRuntime } from "../../storage/runtime/app.runtime.ts";
-import { ThemeContext } from "../../theme/context/theme.context.ts";
 import { ThemeEditorActions } from "../component/theme-editor-actions.component.tsx";
 import { ThemeEditorColorSections } from "../component/theme-editor-color-sections.component.tsx";
 import { ThemeEditorContrastWarnings } from "../component/theme-editor-contrast-warnings.component.tsx";
@@ -25,7 +25,7 @@ import { ThemeEditorScreenStyles as styles } from "../style/theme-editor-screen.
 
 export const ThemeEditorScreen = () => {
   const { t } = useLingui();
-  const { changeTheme } = use(ThemeContext);
+  const saveSettings = useSaveSettings();
   const editor = useThemeEditorDraft();
   const { draftColors, draftTheme, existingTheme } = editor;
   const [hasNameError, setHasNameError] = useState(false);
@@ -56,7 +56,7 @@ export const ThemeEditorScreen = () => {
       ).pipe(
         Effect.tap(() =>
           Effect.sync(() => {
-            changeTheme(draftTheme.id);
+            saveSettings({ theme: draftTheme.id });
             leaveEditor();
           }),
         ),

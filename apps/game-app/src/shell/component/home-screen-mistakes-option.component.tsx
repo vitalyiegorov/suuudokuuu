@@ -2,8 +2,8 @@ import { use } from "react";
 import { Pressable } from "react-native";
 
 import { BlackText } from "../../chrome/component/black-text.component.tsx";
+import { useSaveSettings } from "../../preference/hook/use-save-settings.hook.ts";
 import { useSettings } from "../../preference/hook/use-settings.hook.ts";
-import { updateSettings } from "../../preference/util/update-settings.util.ts";
 import { ThemeContext } from "../../theme/context/theme.context.ts";
 import { HomeScreenSelectorsEnum } from "../enum/home-screen-selectors.enum.ts";
 import { HomeScreenStyles as styles } from "../style/home-screen.style.ts";
@@ -17,6 +17,7 @@ interface Props {
 export const HomeScreenMistakesOption = ({ description, maxMistakes, title }: Props) => {
   const { theme } = use(ThemeContext);
   const { lastGameMaxMistakes } = useSettings();
+  const saveSettings = useSaveSettings();
   const { ink, inkText, surface, text } = theme.colors;
 
   const isSelected = lastGameMaxMistakes === maxMistakes;
@@ -31,7 +32,7 @@ export const HomeScreenMistakesOption = ({ description, maxMistakes, title }: Pr
   const titleStyles = [styles.optionTitle, { color: isSelected ? inkText : text.primary }];
   const descriptionStyles = [styles.optionDescription, { color: isSelected ? inkText : text.hint }];
 
-  const handlePress = () => void updateSettings({ lastGameMaxMistakes: maxMistakes });
+  const handlePress = () => saveSettings({ lastGameMaxMistakes: maxMistakes });
 
   return (
     <Pressable

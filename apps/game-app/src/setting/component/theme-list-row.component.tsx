@@ -6,6 +6,7 @@ import Pencil from "lucide-react-native/icons/pencil";
 import { use } from "react";
 import { Pressable, View } from "react-native";
 
+import { useSaveSettings } from "../../preference/hook/use-save-settings.hook.ts";
 import { useSettings } from "../../preference/hook/use-settings.hook.ts";
 import { ThemeContext } from "../../theme/context/theme.context.ts";
 import { isCustomThemeId } from "../../theme/type-guard/is-custom-theme-id.type-guard.ts";
@@ -21,11 +22,12 @@ interface Props {
 
 export const ThemeListRow = ({ description, themeId, title }: Props) => {
   const { t } = useLingui();
-  const { changeTheme, theme } = use(ThemeContext);
+  const { theme } = use(ThemeContext);
+  const saveSettings = useSaveSettings();
   const isSelected = useSettings().theme === themeId;
   const isCustom = isCustomThemeId(themeId);
 
-  const handlePress = () => changeTheme(themeId);
+  const handlePress = () => saveSettings({ theme: themeId });
   const handleEdit = () =>
     router.push({
       pathname: "/settings/themes/editor",

@@ -2,14 +2,13 @@ import { useLingui } from "@lingui/react/macro";
 import { CustomThemeService } from "@suuudokuuu/progress";
 import { AppButton } from "@suuudokuuu/ui";
 import * as Effect from "effect/Effect";
-import { use } from "react";
 import { View } from "react-native";
 
 import { Alert } from "../../@generic/util/alert.util.ts";
 import { logErrorCause } from "../../@generic/util/log-error-cause.util.ts";
+import { useSaveSettings } from "../../preference/hook/use-save-settings.hook.ts";
 import { useSettings } from "../../preference/hook/use-settings.hook.ts";
 import { appRuntime } from "../../storage/runtime/app.runtime.ts";
-import { ThemeContext } from "../../theme/context/theme.context.ts";
 import { useCustomThemes } from "../../theme/hook/use-custom-themes.hook.ts";
 import { createCustomTheme } from "../../theme/util/create-custom-theme.util.ts";
 import { ThemeEditorScreenSelectorsEnum } from "../enum/theme-editor-screen-selectors.enum.ts";
@@ -24,7 +23,7 @@ interface Props {
 
 export const ThemeEditorActions = ({ draftTheme, onLeave }: Props) => {
   const { t } = useLingui();
-  const { changeTheme } = use(ThemeContext);
+  const saveSettings = useSaveSettings();
   const customThemes = useCustomThemes();
   const { theme: activeThemeId } = useSettings();
 
@@ -36,7 +35,7 @@ export const ThemeEditorActions = ({ draftTheme, onLeave }: Props) => {
         Effect.tap(() =>
           Effect.sync(() => {
             if (activeThemeId === draftTheme.id) {
-              changeTheme(draftTheme.sourceTheme);
+              saveSettings({ theme: draftTheme.sourceTheme });
             }
             onLeave();
           }),

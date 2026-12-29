@@ -15,12 +15,10 @@ import Animated, {
 } from "react-native-reanimated";
 import { useUnistyles } from "react-native-unistyles";
 
-import { emptyFn } from "@rnw-community/shared";
-
 import { useReduceMotion } from "../../preference/hook/use-reduce-motion.hook.ts";
+import { useSaveSettings } from "../../preference/hook/use-save-settings.hook.ts";
 import { useSettings } from "../../preference/hook/use-settings.hook.ts";
 import { useVibration } from "../../preference/hook/use-vibration.hook.ts";
-import { updateSettings } from "../../preference/util/update-settings.util.ts";
 import { ChallengeModeSwitchSelectorsEnum } from "../enum/challenge-mode-switch-selectors.enum.ts";
 import { ChallengeModeSwitchStyles as styles } from "../style/challenge-mode-switch.style.ts";
 
@@ -36,6 +34,7 @@ export const ChallengeModeSwitch = () => {
   const { t } = useLingui();
   const { theme } = useUnistyles();
   const [, hapticImpact] = useVibration();
+  const saveSettings = useSaveSettings();
   const isChallengeMode = useSettings().lastGameChallengeMode;
   const isMotionReduced = useReduceMotion();
   const colorDurationMs = isMotionReduced ? InstantDurationMs : ColorDurationMs;
@@ -50,7 +49,7 @@ export const ChallengeModeSwitch = () => {
 
   const handlePress = () => {
     hapticImpact(ImpactFeedbackStyle.Light);
-    void updateSettings({ lastGameChallengeMode: !isChallengeMode }).catch(emptyFn);
+    saveSettings({ lastGameChallengeMode: !isChallengeMode });
   };
   const handlePressIn = () => {
     pressed.set(withTiming(1, { duration: pressDurationMs }));

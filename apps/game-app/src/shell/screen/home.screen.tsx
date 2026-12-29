@@ -14,7 +14,6 @@ import { CollapsibleChromePage } from "../../chrome/component/collapsible-chrome
 import { ScreenChromeWashAlphaContext } from "../../chrome/context/screen-chrome-wash-alpha.context.ts";
 import { useCurrentRunValue } from "../../game/hook/use-current-run-value.hook.ts";
 import { useSettings } from "../../preference/hook/use-settings.hook.ts";
-import { updateSettings } from "../../preference/util/update-settings.util.ts";
 import { DifficultyComplexityPreview } from "../component/difficulty-complexity-preview.component.tsx";
 import { DifficultyComplexitySlider } from "../component/difficulty-complexity-slider.component.tsx";
 import { HomeScreenBestRun } from "../component/home-screen-best-run.component.tsx";
@@ -27,8 +26,6 @@ import { SupportUkrainePill } from "../component/support-ukraine-pill.component.
 import { HomeScreenSelectorsEnum } from "../enum/home-screen-selectors.enum.ts";
 import { StoreIntentSchema } from "../schema/store-intent.schema.ts";
 import { HomeScreenStyles as styles } from "../style/home-screen.style.ts";
-
-import type { DifficultyEnum } from "@suuudokuuu/generator";
 
 export const HomeScreen = () => {
   const { t } = useLingui();
@@ -62,9 +59,6 @@ export const HomeScreen = () => {
     />
   );
 
-  const handleDifficultyChange = (newDifficulty: DifficultyEnum) =>
-    void updateSettings({ lastGameDifficulty: newDifficulty });
-
   return (
     <ScreenChromeWashAlphaContext value={1}>
       <CollapsibleChromePage
@@ -93,7 +87,7 @@ export const HomeScreen = () => {
             <ChallengeModeSwitch />
           </HomeScreenSectionHeader>
 
-          <DifficultyComplexitySlider difficulty={difficulty} onChange={handleDifficultyChange} />
+          <DifficultyComplexitySlider difficulty={difficulty} />
           <HomeScreenMistakes />
 
           {hasStoreIntent ? null : (

@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
 import { ImpactFeedbackStyle } from "expo-haptics";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { View } from "react-native";
 import { GestureDetector } from "react-native-gesture-handler";
 
@@ -41,20 +41,20 @@ export const DifficultyComplexityRail = ({ difficulty, onChange }: Props) => {
   const selectedIndex = Difficulties.indexOf(difficulty);
   const difficultyStopFraction = (selectedIndex + 0.5) / optionCount;
 
+  useEffect(() => {
+    requestedDifficultyRef.current = difficulty;
+  }, [difficulty]);
+
   const setSelectedDifficulty = (newDifficulty: DifficultyEnum) => {
     if (newDifficulty !== requestedDifficultyRef.current) {
       hapticImpact(ImpactFeedbackStyle.Light);
-    }
-
-    if (newDifficulty !== requestedDifficultyRef.current || newDifficulty !== difficulty) {
       requestedDifficultyRef.current = newDifficulty;
       onChange(newDifficulty);
     }
   };
 
-  const commitDifficultyIndex = (newDifficultyIndex: number) => {
+  const commitDifficultyIndex = (newDifficultyIndex: number) =>
     setSelectedDifficulty(Difficulties[newDifficultyIndex] ?? difficulty);
-  };
 
   const { difficultyProgressValue, handleRailLayout, railGesture, railWidth } =
     useDifficultyComplexityRailGesture({
