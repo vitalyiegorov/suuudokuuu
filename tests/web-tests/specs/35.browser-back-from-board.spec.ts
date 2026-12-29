@@ -1,0 +1,106 @@
+import { expect, test } from "@playwright/test";
+import {
+  ChallengeResultFooterSelectorsEnum,
+  DailyScreenSelectorsEnum,
+  GameScreenSelectorsEnum,
+  HomeScreenSelectorsEnum,
+} from "@suuudokuuu/game-app/selectors";
+
+import { launchHome } from "../src/game/util/launch-home.util.ts";
+import { startNewGame } from "../src/game/util/start-new-game.util.ts";
+import { SharedLinksConstant } from "../src/share/constant/shared-links.constant.ts";
+import { completeWinningSharedChallenge } from "../src/share/util/complete-winning-shared-challenge.util.ts";
+
+import type { Page } from "@playwright/test";
+
+const boardTimeoutMilliseconds = 15_000;
+
+const expectPlayScreen = async (page: Page, hasRunningGame: boolean): Promise<void> => {
+  await expect(page.getByTestId(HomeScreenSelectorsEnum.Root)).toBeVisible();
+  await expect(page).toHaveURL("/play");
+  await expect(page.getByTestId(HomeScreenSelectorsEnum.ResumeButton)).toBeVisible({
+    visible: hasRunningGame,
+  });
+  await expect(page.getByTestId(GameScreenSelectorsEnum.Root)).toHaveCount(0);
+};
+
+const expectBoard = async (page: Page): Promise<void> => {
+  await expect(page.getByTestId(GameScreenSelectorsEnum.Root)).toBeVisible({
+    timeout: boardTimeoutMilliseconds,
+  });
+  await expect(page).toHaveURL("/game");
+};
+
+test.beforeEach(({ page }) => page.goto("about:blank"));
+
+test("Back on the board shows the play screen and Forward opens the board again", async ({
+  page,
+}) => {
+  await launchHome(page);
+  await startNewGame(page);
+  await expectBoard(page);
+
+  await page.goBack();
+  await expectPlayScreen(page, true);
+
+  await page.goForward();
+  await expectBoard(page);
+});
+
+test("Back shows the play screen after Continue and after a reload of the board", async ({
+  page,
+}) => {
+  await launchHome(page);
+  await startNewGame(page);
+  await launchHome(page);
+  await page.getByTestId(HomeScreenSelectorsEnum.ResumeButton).click();
+  await expectBoard(page);
+
+  await page.reload();
+  await expectBoard(page);
+  await page.goBack();
+  await expectPlayScreen(page, true);
+});
+
+test("Back returns to the daily screen and Escape still goes to the play screen", async ({
+  page,
+}) => {
+  await page.goto("/daily");
+  await page.getByTestId(DailyScreenSelectorsEnum.ActionButton).click();
+  await expectBoard(page);
+
+  await page.goBack();
+  await expect(page.getByTestId(DailyScreenSelectorsEnum.Root)).toBeVisible();
+  await expect(page).toHaveURL("/daily");
+
+  await page.getByTestId(DailyScreenSelectorsEnum.ActionButton).click();
+  await expectBoard(page);
+  await page.keyboard.press("Escape");
+  await expectPlayScreen(page, true);
+});
+
+test("a direct visit to the board opens the running game", async ({ page }) => {
+  await launchHome(page);
+  await startNewGame(page);
+  await page.goto("about:blank");
+  await page.goto("/game");
+  await expectBoard(page);
+
+  await page.keyboard.press("Escape");
+  await expectPlayScreen(page, true);
+});
+
+test("Back and Home on a result show the play screen, never the finished board", async ({
+  page,
+}) => {
+  await completeWinningSharedChallenge(page, SharedLinksConstant.winningChallenge);
+  await page.goBack();
+  await expectPlayScreen(page, false);
+
+  await page.goForward();
+  await expectPlayScreen(page, false);
+
+  await completeWinningSharedChallenge(page, SharedLinksConstant.winningChallenge);
+  await page.getByTestId(ChallengeResultFooterSelectorsEnum.HomeButton).click();
+  await expectPlayScreen(page, false);
+});

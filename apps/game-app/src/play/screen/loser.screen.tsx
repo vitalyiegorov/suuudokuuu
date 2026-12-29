@@ -1,9 +1,8 @@
 import { getSudokuProgress } from "@suuudokuuu/progress";
-import { Redirect } from "expo-router";
 
-import { HomeHrefConstant } from "../../@generic/constant/home-href.constant.ts";
 import { getLevelRatingText } from "../../@generic/util/get-level-rating-text.util.ts";
 import { getMistakesValueText } from "../../@generic/util/get-mistakes-value-text.util.ts";
+import { DismissToHome } from "../../chrome/component/dismiss-to-home.component.ts";
 import { UkraineSupportCard } from "../../chrome/component/ukraine-support-card.component.tsx";
 import { CompletedGameMetrics } from "../component/completed-game-metrics.component.tsx";
 import { GameResultPage } from "../component/game-result-page.component.tsx";
@@ -20,7 +19,7 @@ export const LoserScreen = () => {
   }
 
   if (completedGameResult.kind === "redirect") {
-    return <Redirect href={HomeHrefConstant} />;
+    return <DismissToHome />;
   }
 
   const { gameState, retrySetup, timeText } = completedGameResult;

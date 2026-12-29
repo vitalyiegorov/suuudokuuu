@@ -30,7 +30,7 @@ export const useGameCreationRunner = () => {
       Effect.andThen(
         Effect.sync(() =>
           Alert(t`Invalid Sudoku`, "", [
-            { onPress: () => router.replace(HomeHrefConstant), text: t`OK` },
+            { onPress: () => router.dismissTo(HomeHrefConstant), text: t`OK` },
           ]),
         ),
       ),
@@ -91,5 +91,5 @@ export const useGameCreationRunner = () => {
     };
   }, []);
 
-  return { isCreatingGame, router, runGameCreation, handleInvalidGame };
+  return { isCreatingGame, runGameCreation, handleInvalidGame };
 };
