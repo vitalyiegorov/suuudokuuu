@@ -8,7 +8,7 @@ import { toIsoDay } from "./report-date.util.ts";
 import { TOP_ROW_LIMIT } from "./search-console.util.ts";
 
 import type { DateRangeInterface } from "./report-date.util.ts";
-import type { SearchRowInterface, SearchTotalsInterface } from "./search-console.util.ts";
+import type { SearchRowInterface, SearchTotalsInterface } from "./search-console.interface.ts";
 
 const BING_API_ORIGIN = "https://ssl.bing.com/webmaster/api.svc/json";
 export const BING_SITE_URL = "https://suuudokuuu.com/";

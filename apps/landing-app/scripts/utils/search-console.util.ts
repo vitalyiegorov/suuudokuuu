@@ -6,8 +6,10 @@ import * as HttpClient from "effect/http/HttpClient";
 
 import { getErrorMessage, isDefined, isNotEmptyString } from "@rnw-community/shared";
 
+import { SITE_ORIGIN } from "../../src/@generic/constant/site-origin.constant.ts";
 import { DEFAULT_LOCALE } from "../../src/i18n/constant/default-locale.constant.ts";
 import { SUPPORTED_LOCALES } from "../../src/i18n/constant/supported-locales.constant.ts";
+import { PROTECTED_PAGES } from "../../src/seo/constant/protected-pages.constant.ts";
 
 import {
   isJsonRecord,
@@ -21,6 +23,11 @@ import {
 } from "./read-json.util.ts";
 
 import type { DateRangeInterface } from "./report-date.util.ts";
+import type {
+  ProtectedPageRowInterface,
+  SearchRowInterface,
+  SearchTotalsInterface,
+} from "./search-console.interface.ts";
 
 export const SERVICE_ACCOUNT_ENVIRONMENT_VARIABLE = "GCP_SA_KEY";
 const GOOGLE_TOKEN_ENDPOINT = "https://oauth2.googleapis.com/token";
@@ -29,55 +36,17 @@ const SEARCH_CONSOLE_SCOPE = "https://www.googleapis.com/auth/webmasters.readonl
 const SEARCH_CONSOLE_API_ORIGIN = "https://www.googleapis.com/webmasters/v3";
 const TOKEN_LIFETIME_SECONDS = 3600;
 export const TOP_ROW_LIMIT = 20;
-const SEARCH_ROW_LIMIT = 1000;
+const SEARCH_ROW_LIMIT = 25_000;
 const LOW_CTR_THRESHOLD = 0.04;
+const PROTECTED_MINIMUM_CLICKS = 20;
+const PROTECTED_CLICKS_RATIO = 0.7;
+const PROTECTED_MINIMUM_IMPRESSIONS = 50;
+const PROTECTED_POSITION_LOSS = 3;
 const SEARCH_CONSOLE_PROPERTY = "sc-domain:suuudokuuu.com";
 
 interface ServiceAccountInterface {
   clientEmail: string;
   privateKey: string;
-}
-
-export interface SearchTotalsInterface {
-  clicks: number;
-  impressions: number;
-  ctr: number;
-  position: number;
-}
-
-interface SearchWindowInterface {
-  range: DateRangeInterface;
-  totals: SearchTotalsInterface;
-}
-
-export interface SearchRowInterface extends SearchTotalsInterface {
-  key: string;
-}
-
-interface SitemapStatusInterface {
-  path: string;
-  lastSubmitted: string;
-  lastDownloaded: string;
-  isPending: boolean;
-  warnings: number;
-  errors: number;
-  submitted: number;
-  indexed: number;
-}
-
-export interface SearchConsoleReportInterface {
-  property: string;
-  current: SearchWindowInterface;
-  previous: SearchWindowInterface;
-  topQueries: SearchRowInterface[];
-  topPages: SearchRowInterface[];
-  readonly strikingDistanceQueries: SearchRowInterface[];
-  readonly lowCtrPages: SearchRowInterface[];
-  readonly byLocale: SearchRowInterface[];
-  readonly bySection: SearchRowInterface[];
-  readonly countries: SearchRowInterface[];
-  readonly devices: SearchRowInterface[];
-  sitemaps: SitemapStatusInterface[];
 }
 
 const toBase64Url = (value: string): string => Buffer.from(value).toString("base64url");
@@ -272,6 +241,18 @@ const readPageGroups = (page: string): { readonly locale: string; readonly secti
   };
 };
 
+const findPageTotals = (rows: SearchRowInterface[], path: string): SearchTotalsInterface => {
+  const pageUrl = new URL(path, SITE_ORIGIN).href;
+  const { clicks, ctr, impressions, position } = rows.find(({ key }) => key === pageUrl) ?? {
+    clicks: 0,
+    ctr: 0,
+    impressions: 0,
+    position: 0,
+  };
+
+  return { clicks, ctr, impressions, position };
+};
+
 const aggregatePages = (
   rows: SearchRowInterface[],
   dimension: "locale" | "section",
@@ -302,6 +283,39 @@ const aggregatePages = (
   return aggregatedRows;
 };
 
+const countClicks = (rows: SearchRowInterface[]): number =>
+  rows.reduce((total, { clicks }) => total + clicks, 0);
+
+const compareProtectedPages = (
+  currentPages: SearchRowInterface[],
+  previousPages: SearchRowInterface[],
+): ProtectedPageRowInterface[] => {
+  const currentClicks = countClicks(currentPages);
+  const previousClicks = countClicks(previousPages);
+
+  return PROTECTED_PAGES.map(({ path }) => {
+    const current = findPageTotals(currentPages, path);
+    const previous = findPageTotals(previousPages, path);
+    const otherPagesClicks = currentClicks - current.clicks;
+    const previousOtherPagesClicks = previousClicks - previous.clicks;
+    const otherPagesTrend =
+      previousOtherPagesClicks >= PROTECTED_MINIMUM_CLICKS
+        ? otherPagesClicks / previousOtherPagesClicks
+        : 1;
+    const lostClicks =
+      previous.clicks >= PROTECTED_MINIMUM_CLICKS &&
+      current.clicks < previous.clicks * Math.min(otherPagesTrend, 1) * PROTECTED_CLICKS_RATIO;
+    const lostPosition =
+      Math.min(current.impressions, previous.impressions) >= PROTECTED_MINIMUM_IMPRESSIONS &&
+      current.position - previous.position >= PROTECTED_POSITION_LOSS;
+
+    const isGone =
+      previous.impressions >= PROTECTED_MINIMUM_IMPRESSIONS && current.impressions === 0;
+
+    return { current, needsAttention: isGone || lostClicks || lostPosition, path, previous };
+  });
+};
+
 export const collectSearchConsole = Effect.fnUntraced(function* (
   rawKey: string,
   currentRange: DateRangeInterface,
@@ -310,11 +324,14 @@ export const collectSearchConsole = Effect.fnUntraced(function* (
   const accessToken = yield* requestAccessToken(parseServiceAccount(rawKey));
   const queries = yield* querySearchRows(accessToken, currentRange, "query");
   const pages = yield* querySearchRows(accessToken, currentRange, "page");
+  const previousPages = yield* querySearchRows(accessToken, previousRange, "page");
+  const current = yield* querySearchTotals(accessToken, currentRange);
+  const previous = yield* querySearchTotals(accessToken, previousRange);
 
   return {
     property: SEARCH_CONSOLE_PROPERTY,
-    current: yield* querySearchTotals(accessToken, currentRange),
-    previous: yield* querySearchTotals(accessToken, previousRange),
+    current,
+    previous,
     topQueries: queries.slice(0, TOP_ROW_LIMIT),
     topPages: pages.slice(0, TOP_ROW_LIMIT),
     strikingDistanceQueries: findStrikingDistanceQueries(queries),
@@ -326,6 +343,7 @@ export const collectSearchConsole = Effect.fnUntraced(function* (
       TOP_ROW_LIMIT,
     ),
     devices: yield* querySearchRows(accessToken, currentRange, "device"),
+    protectedPages: compareProtectedPages(pages, previousPages),
     sitemaps: yield* querySitemaps(accessToken),
   };
 });
