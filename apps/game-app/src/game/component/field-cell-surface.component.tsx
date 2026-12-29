@@ -21,6 +21,7 @@ import type { ReactNode } from "react";
 
 const candidatesClipStyle: ViewStyle = { ...StyleSheet.absoluteFill, overflow: "hidden" };
 const ErrorOutlineWidth = 3;
+const TargetOutlineWidth = 2;
 
 const hintTintProgress = 0.36;
 
@@ -44,11 +45,7 @@ const fieldCellGetBackgroundColor = (params: FieldCellBackgroundColorParamsInter
   } else if (isActive) {
     return theme.colors.board.selected;
   } else if (isHintCell) {
-    return mixColors(
-      isEmpty || !showFilledNumbers ? theme.colors.surface.raised : theme.colors.board.filled,
-      theme.colors.accent,
-      hintTintProgress,
-    );
+    return mixColors(theme.colors.surface.raised, theme.colors.accent, hintTintProgress);
   } else if (isWrong) {
     return theme.colors.board.error;
   } else if (isActiveValue && showIdenticalNumbers) {
@@ -112,12 +109,16 @@ export const FieldCellSurface = ({
     theme.hasErrorOutline && isWrong
       ? { borderColor: theme.colors.ink, borderWidth: ErrorOutlineWidth }
       : null;
+  const targetOutlineStyle = state.isTargetCell
+    ? { borderColor: theme.colors.accent, borderWidth: TargetOutlineWidth }
+    : null;
   const cornerStyle = gameGetCellCornerRadius(position, cellMargin);
   const surfaceStyles = [
     styles.container(cellSize),
     cornerStyle,
     gameGetCellGap(position, cellMargin),
     { backgroundColor },
+    targetOutlineStyle,
     errorOutlineStyle,
   ];
   const candidatesStyles = [candidatesClipStyle, cornerStyle];

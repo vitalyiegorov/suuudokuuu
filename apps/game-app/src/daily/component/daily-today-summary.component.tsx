@@ -1,16 +1,15 @@
 import { Trans, useLingui } from "@lingui/react/macro";
+import { CompactMaxFontSizeMultiplierConstant } from "@suuudokuuu/theme";
 import { use } from "react";
 import { View } from "react-native";
 
 import { applyColorAlpha } from "../../@generic/util/apply-color-alpha.util.ts";
 import { getDifficultyMessage } from "../../@generic/util/get-difficulty-message.util.ts";
 import { BlackText } from "../../chrome/component/black-text.component.tsx";
+import { HistoryDifficultyMeter } from "../../history/component/history-difficulty-meter.component.tsx";
 import { ThemeContext } from "../../theme/context/theme.context.ts";
-import { DailyTintAlpha } from "../constant/daily-tint-alpha.constant.ts";
 import { DailyTodaySummarySelectorsEnum } from "../enum/daily-today-summary-selectors.enum.ts";
 import { DailyTodaySummaryStyles as styles } from "../style/daily-today-summary.style.ts";
-
-import { DailyDifficultyBars } from "./daily-difficulty-bars.component.tsx";
 
 import type { DifficultyEnum } from "@suuudokuuu/generator";
 
@@ -26,10 +25,7 @@ export const DailyTodaySummary = ({ difficulty, todayDateString }: Props) => {
   const { primary } = theme.colors.text;
   const eyebrowStyles = [styles.eyebrow, { color: applyColorAlpha(theme.colors.accent, 1) }];
   const dateStyles = [styles.date, { color: primary }];
-  const chipStyles = [
-    styles.chip,
-    { backgroundColor: applyColorAlpha(primary, DailyTintAlpha.chip) },
-  ];
+  const chipStyles = [styles.chip, { borderColor: theme.colors.surface.border }];
   const chipTextStyles = [styles.chipText, { color: primary }];
 
   return (
@@ -39,7 +35,7 @@ export const DailyTodaySummary = ({ difficulty, todayDateString }: Props) => {
           <Trans>Today</Trans>
         </BlackText>
 
-        <BlackText numberOfLines={1} style={dateStyles}>
+        <BlackText style={dateStyles}>
           {new Intl.DateTimeFormat(i18n.locales, {
             day: "numeric",
             month: "long",
@@ -50,9 +46,14 @@ export const DailyTodaySummary = ({ difficulty, todayDateString }: Props) => {
       </View>
 
       <View style={chipStyles} testID={DailyTodaySummarySelectorsEnum.Difficulty}>
-        <DailyDifficultyBars color={primary} difficulty={difficulty} />
+        <HistoryDifficultyMeter difficulty={difficulty} />
 
-        <BlackText style={chipTextStyles}>{t(getDifficultyMessage(difficulty))}</BlackText>
+        <BlackText
+          maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
+          style={chipTextStyles}
+        >
+          {t(getDifficultyMessage(difficulty))}
+        </BlackText>
       </View>
     </View>
   );

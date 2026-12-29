@@ -1,1 +1,1 @@
-export const GameResultHeroIconSize = 64;
+export const GameResultHeroIconSize = 36;

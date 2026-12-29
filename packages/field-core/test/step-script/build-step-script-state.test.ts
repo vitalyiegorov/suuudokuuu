@@ -181,7 +181,7 @@ describe("buildStepScriptState", () => {
   });
 
   it("tints only the current deduction of a merged hint chain", () => {
-    expect.assertions(4);
+    expect.assertions(5);
 
     const singleCells = [placementCell, createCell(2, 0), createCell(2, 1)];
     const mergedScript: StepScriptInterface = {
@@ -203,7 +203,8 @@ describe("buildStepScriptState", () => {
     };
     const stepState = buildStepScriptState(mergedScript, 3);
 
-    expect([...stepState.patternCellKeys]).toEqual(["2-2", "2-0", "2-1"]);
+    expect([...stepState.regionCellKeys]).toEqual(Array.from({ length: 9 }, (_, x) => `2-${x}`));
+    expect([...stepState.patternCellKeys]).toEqual([]);
     expect([...stepState.revealedCandidates.keys()]).toEqual(["2-2"]);
     expect(stepState.eliminatedCandidates.get("0-4")).toEqual([3]);
     expect(stepState.targetCellKey).toBe("2-2");

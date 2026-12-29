@@ -12,6 +12,7 @@ import { AppMetricStripItem } from "./app-metric-strip-item.component.tsx";
 interface Props {
   readonly label: string;
   readonly labelStyle?: StyleProp<TextStyle>;
+  readonly maxFontSizeMultiplier?: number;
   readonly style?: StyleProp<ViewStyle>;
   readonly testID?: string;
   readonly value: string;
@@ -21,6 +22,7 @@ interface Props {
 export const AppMetricStripValueItem = ({
   label,
   labelStyle,
+  maxFontSizeMultiplier = CompactMaxFontSizeMultiplierConstant,
   style,
   testID,
   value,
@@ -29,10 +31,15 @@ export const AppMetricStripValueItem = ({
   const valueStyles = [styles.value, valueStyle];
 
   return (
-    <AppMetricStripItem label={label} labelStyle={labelStyle} style={style}>
+    <AppMetricStripItem
+      label={label}
+      labelStyle={labelStyle}
+      maxFontSizeMultiplier={maxFontSizeMultiplier}
+      style={style}
+    >
       <FitText
         adjustsFontSizeToFit
-        maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
+        maxFontSizeMultiplier={maxFontSizeMultiplier}
         minimumFontScale={MetricMinimumFontScaleConstant}
         numberOfLines={1}
         style={valueStyles}

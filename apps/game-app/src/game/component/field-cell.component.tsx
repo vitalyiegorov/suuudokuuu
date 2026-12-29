@@ -20,6 +20,7 @@ import { animationDurationConstant } from "../constant/animation-duration.consta
 import { GameContext } from "../context/game.context.ts";
 import { gameGetCellAccessibilityLabel } from "../util/game-get-cell-accessibility-label.util.ts";
 
+import { FieldCellMistakeOutline } from "./field-cell-mistake-outline.component.tsx";
 import { FieldCellSuccessOutline } from "./field-cell-success-outline.component.tsx";
 import { FieldCellSuccessRing } from "./field-cell-success-ring.component.tsx";
 import { FieldCellSurface } from "./field-cell-surface.component.tsx";
@@ -34,6 +35,10 @@ const successAnimationConfig = {
   easing: Easing.out(Easing.cubic),
 };
 const successHoldConfig = { duration: 3 * animationDurationConstant };
+const mistakeAnimationConfig = { duration: 3 * animationDurationConstant, easing: Easing.linear };
+const mistakeHoldConfig = { duration: 5 * animationDurationConstant };
+const MistakeShakeDistance = 4;
+const MistakeShakeAngle = 6 * Math.PI;
 const SUCCESS_POP_PEAK = 1.25;
 const SUCCESS_POP_INPUT = [0, 0.5, 1];
 const SUCCESS_POP_OUTPUT = [1, SUCCESS_POP_PEAK, 1];
@@ -61,10 +66,23 @@ export const FieldCell = memo(function FieldCell(props: Props) {
   const isMotionReduced = useReduceMotion();
 
   const [isSuccessPulsing, setIsSuccessPulsing] = useState(false);
+  const [isMistakeShown, setIsMistakeShown] = useState(false);
 
   const successAnimation = useSharedValue(0);
 
-  const raisedCellStyle = useAnimatedStyle(() => ({ zIndex: successAnimation.value > 0 ? 2 : 0 }));
+  const mistakeAnimation = useSharedValue(0);
+
+  const cellStyle = useAnimatedStyle(() => ({
+    transform: [
+      {
+        translateX:
+          Math.sin(mistakeAnimation.value * MistakeShakeAngle) *
+          (1 - mistakeAnimation.value) *
+          MistakeShakeDistance,
+      },
+    ],
+    zIndex: successAnimation.value > 0 || mistakeAnimation.value > 0 ? 2 : 0,
+  }));
   const digitPopStyle = useAnimatedStyle(() => ({
     transform: [
       {
@@ -76,7 +94,24 @@ export const FieldCell = memo(function FieldCell(props: Props) {
   }));
 
   useImperativeHandle(ref, () => ({
+    triggerMistake: () => {
+      setIsMistakeShown(true);
+      mistakeAnimation.set(0);
+      mistakeAnimation.set(
+        withSequence(
+          withTiming(1, isMotionReduced ? instantAnimationConfig : mistakeAnimationConfig),
+          withTiming(1, mistakeHoldConfig),
+          withTiming(0, instantAnimationConfig, (finished) => {
+            if (finished === true) {
+              scheduleOnRN(setIsMistakeShown, false);
+            }
+          }),
+        ),
+      );
+    },
     triggerSuccess: () => {
+      setIsMistakeShown(false);
+      mistakeAnimation.set(0);
       setIsSuccessPulsing(true);
       successAnimation.set(
         withSequence(
@@ -96,11 +131,9 @@ export const FieldCell = memo(function FieldCell(props: Props) {
   }
 
   const handlePress = () => {
-    if (content.isActive) {
-      onSelect();
-    } else {
-      onSelect(content.cell);
-    }
+    const currentContent = engine.getSnapshot().cellStates[y]?.[x]?.content;
+
+    onSelect(currentContent?.isActive === true ? undefined : currentContent?.cell);
   };
 
   const successMarker = isMotionReduced ? (
@@ -117,7 +150,7 @@ export const FieldCell = memo(function FieldCell(props: Props) {
       accessibilityState={cellAccessibilityState}
       {...getWebButtonStateProps(cellAccessibilityState)}
       onPress={handlePress}
-      style={raisedCellStyle}
+      style={cellStyle}
       tabIndex={-1}
       testID={`CellSelectors.Cell.${y}-${x}`}
     >
@@ -128,6 +161,7 @@ export const FieldCell = memo(function FieldCell(props: Props) {
         digitPopStyle={digitPopStyle}
         position={position}
       >
+        {isMistakeShown ? <FieldCellMistakeOutline /> : null}
         {isSuccessPulsing ? successMarker : null}
       </FieldCellSurface>
     </ReanimatedPressable>

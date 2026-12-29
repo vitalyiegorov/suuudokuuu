@@ -27,7 +27,7 @@ interface Props {
 }
 
 export const ReplayHeader = ({ children, game, gameState }: Props) => {
-  const { t } = useLingui();
+  const { i18n, t } = useLingui();
   const elapsedTimeText = useTimerText(game.elapsedTime);
   const mistakesValue = getMistakesValueText(game.mistakes, game.maxMistakes);
   const hasRating = isPositiveNumber(game.rating);
@@ -90,7 +90,7 @@ export const ReplayHeader = ({ children, game, gameState }: Props) => {
           label={t`Score`}
           labelStyle={styles.label}
           style={styles.item}
-          value={String(game.score)}
+          value={new Intl.NumberFormat(i18n.locales).format(game.score)}
           valueStyle={styles.value}
         />
       </AppMetricStrip>

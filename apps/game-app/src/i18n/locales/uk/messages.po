@@ -88,17 +88,13 @@ msgstr "{durationText} швидше"
 msgid "{durationText} slower"
 msgstr "{durationText} повільніше"
 
-#: src/play/screen/pause.screen.tsx
+#: src/play/component/pause-screen-progress-card.component.tsx
 msgid "{filledCells}/{totalCells} filled"
 msgstr "{filledCells}/{totalCells} заповнено"
 
 #: src/setting/component/theme-editor-contrast-warnings.component.tsx
 msgid "{foregroundLabel} on {backgroundLabel}: {contrastRatioText} — minimum {minimumRatio}"
 msgstr "{foregroundLabel} на {backgroundLabel}: {contrastRatioText} — мінімум {minimumRatio}"
-
-#: src/history/component/history-difficulty.component.tsx
-msgid "{gamesCompleted, plural, one {# game played} other {# games played}}"
-msgstr "{gamesCompleted, plural, one {# зіграна гра} few {# зіграні гри} many {# зіграних ігор} other {# зіграної гри}}"
 
 #: src/history/component/completed-game-technique-summary.component.tsx
 msgid "{hintCount, plural, one {# hint} other {# hints}}"
@@ -139,6 +135,10 @@ msgstr "{revealCount, plural, one {# розкриття} few {# розкритт
 #: src/daily/component/daily-recent-solve-result.component.tsx
 msgid "{score, plural, one {# point} other {# points}}"
 msgstr "{score, plural, one {# бал} few {# бали} many {# балів} other {# бала}}"
+
+#: src/game/component/hint-cost.component.tsx
+msgid "{stepCost, plural, one {Cost: # point so far, {fullCost} with the final move.} other {Cost: # points so far, {fullCost} with the final move.}}"
+msgstr "{stepCost, plural, one {Ціна: поки що # бал, з останнім ходом — {fullCost}.} few {Ціна: поки що # бали, з останнім ходом — {fullCost}.} many {Ціна: поки що # балів, з останнім ходом — {fullCost}.} other {Ціна: поки що # бала, з останнім ходом — {fullCost}.}}"
 
 #: src/daily/component/daily-streak-pill.component.tsx
 #: src/daily/component/daily-streak-summary.component.tsx
@@ -243,7 +243,6 @@ msgstr "Усі клітинки числа (1-9)"
 
 #: src/game/hook/use-confirm-run-replacement.hook.ts
 #: src/play/hook/use-game-exit.hook.ts
-#: src/play/screen/pause.screen.tsx
 #: src/setting/screen/theme-editor.screen.tsx
 msgid "All progress will be lost"
 msgstr "Увесь прогрес буде втрачено"
@@ -301,8 +300,8 @@ msgstr "Принаймні один кінець цього ланцюжка м�
 msgid "Attempts to load the latest development build again"
 msgstr "Намагається знову завантажити найновішу збірку для розробки"
 
+#: src/history/component/history-difficulty.component.tsx
 #: src/history/component/history-games-summary-band.component.tsx
-#: src/history/component/history-progress-box.component.tsx
 msgid "Average"
 msgstr "Середнє"
 
@@ -345,7 +344,7 @@ msgstr "Bahasa Indonesia"
 msgid "Balanced digits for most players"
 msgstr "Збалансовані цифри для більшості гравців"
 
-#: src/shell/component/difficulty-complexity-preview.component.tsx
+#: src/shell/component/difficulty-complexity-slider.component.tsx
 msgid "Balanced solve"
 msgstr "Збалансоване розв’язання"
 
@@ -370,17 +369,21 @@ msgstr "Думайте мудро, грайте швидко..."
 msgid "Best score"
 msgstr "Рекорд"
 
+#: src/history/component/history-progress-box.component.tsx
+msgid "Best score and best time count only wins without hints."
+msgstr "Для визначення рекорду й найкращого часу враховуються лише перемоги без підказок."
+
+#: src/history/component/completed-game-technique-summary.component.tsx
 #: src/history/component/history-techniques.component.tsx
 msgid "Best technique"
 msgstr "Найкраща техніка"
 
+#: src/history/component/history-difficulty.component.tsx
 #: src/history/component/history-games-summary-band.component.tsx
-#: src/history/component/history-progress-box.component.tsx
 msgid "Best time"
 msgstr "Найкращий час"
 
 #: src/app/loser.tsx
-#: src/play/component/loser-screen-result-hero.component.tsx
 msgid "Better luck next time!"
 msgstr "Наступного разу пощастить!"
 
@@ -440,7 +443,6 @@ msgstr "Спокійна гра"
 #: src/game/hook/use-confirm-run-replacement.hook.ts
 #: src/game/hook/use-share-game.hook.ts
 #: src/play/hook/use-game-exit.hook.ts
-#: src/play/screen/pause.screen.tsx
 #: src/setting/component/settings-backup-import-row.component.tsx
 #: src/setting/component/theme-editor-actions.component.tsx
 #: src/setting/component/theme-editor-color-sheet.component.tsx
@@ -545,7 +547,6 @@ msgid "Classic"
 msgstr "Класична"
 
 #: src/history/component/history-games-summary-band.component.tsx
-#: src/history/component/history-progress-box.component.tsx
 msgid "Clean"
 msgstr "Без помилок"
 
@@ -556,6 +557,10 @@ msgstr "Чиста чорно-біла дошка"
 #: src/play/screen/winner.screen.tsx
 msgid "Clean win"
 msgstr "Чиста перемога"
+
+#: src/history/component/history-progress-box.component.tsx
+msgid "Clean wins"
+msgstr "Без помилок"
 
 #: src/import/component/import-cell-pad.component.tsx
 msgid "Clear cell"
@@ -690,7 +695,7 @@ msgstr "Темне накладання"
 msgid "Dead even"
 msgstr "Нічия"
 
-#: src/shell/component/difficulty-complexity-preview.component.tsx
+#: src/shell/component/difficulty-complexity-slider.component.tsx
 msgid "Deep focus"
 msgstr "Глибока концентрація"
 
@@ -841,7 +846,7 @@ msgstr "Кожна можливість у підсвічених клітинк
 msgid "Expert"
 msgstr "Експерт"
 
-#: src/shell/component/difficulty-complexity-preview.component.tsx
+#: src/shell/component/difficulty-complexity-slider.component.tsx
 msgid "Expert grid"
 msgstr "Сітка для експертів"
 
@@ -894,7 +899,7 @@ msgstr "Як у системі"
 msgid "Follow the chain {path}. \"=\" is a strong link (at least one end is true) and \"−\" is a weak link (both ends cannot be true), so one end of the chain is always true."
 msgstr "Простежте ланцюжок {path}. «=» — сильний зв’язок (принаймні один кінець істинний), а «−» — слабкий зв’язок (обидва кінці не можуть бути істинними), тож один кінець ланцюжка завжди істинний."
 
-#: src/shell/component/difficulty-complexity-preview.component.tsx
+#: src/shell/component/difficulty-complexity-slider.component.tsx
 msgid "Forcing chains"
 msgstr "Примусові ланцюги"
 
@@ -943,7 +948,7 @@ msgstr "Ігри, статистика й теми з файлу тепер на
 msgid "General"
 msgstr "Загальне"
 
-#: src/shell/component/difficulty-complexity-preview.component.tsx
+#: src/shell/component/difficulty-complexity-slider.component.tsx
 msgid "Gentle start"
 msgstr "М’який старт"
 
@@ -986,11 +991,14 @@ msgstr "Вибрано «Важкий». Переглядайте заверше
 
 #: src/@generic/util/get-mistakes-type-text.util.ts
 #: src/history/component/history-games-summary-band.component.tsx
-#: src/history/component/history-progress-box.component.tsx
 #: src/history/component/scoring-mistakes-bonus.component.tsx
 #: src/shell/component/home-screen-mistakes.component.tsx
 msgid "Hardcore"
 msgstr "Хардкор"
+
+#: src/history/component/history-progress-box.component.tsx
+msgid "Hardcore wins"
+msgstr "Хардкор-перемоги"
 
 #: src/history/component/history-solver-profile.component.tsx
 msgid "Hardest solve"
@@ -1052,12 +1060,18 @@ msgstr "Підказка"
 msgid "Hint text"
 msgstr "Текст підказки"
 
+#: src/play/component/completed-game-metrics.component.tsx
+msgid "Hints"
+msgstr "Підказки"
+
 #: src/setting/component/settings-guidance-section.component.tsx
 msgid "Hints on the hardest puzzles"
 msgstr "Підказки в найскладніших судоку"
 
 #: src/challenge/component/challenge-result-home-button.component.tsx
+#: src/play/component/game-actions.component.tsx
 #: src/play/component/loser-screen-actions.component.tsx
+#: src/play/component/pause-screen-actions.component.tsx
 #: src/play/component/winner-screen-actions.component.tsx
 msgid "Home"
 msgstr "Додому"
@@ -1114,55 +1128,55 @@ msgid "Import backup?"
 msgstr "Імпортувати резервну копію?"
 
 #: src/game/constant/elimination-reveal-narrations.constant.ts
-msgid "In box {boxNumber}, {valueList} fits only in the highlighted cells, and they all lie in column {columnNumber}."
+msgid "In box {boxNumber}, the digit {valueList} fits only in the highlighted cells, and they all lie in column {columnNumber}."
 msgstr "У блоці {boxNumber} цифра {valueList} може стояти лише в підсвічених клітинках, і всі вони лежать у стовпці {columnNumber}."
 
 #: src/game/constant/elimination-reveal-narrations.constant.ts
-msgid "In box {boxNumber}, {valueList} fits only in the highlighted cells, and they all lie in row {rowNumber}."
+msgid "In box {boxNumber}, the digit {valueList} fits only in the highlighted cells, and they all lie in row {rowNumber}."
 msgstr "У блоці {boxNumber} цифра {valueList} може стояти лише в підсвічених клітинках, і всі вони лежать у рядку {rowNumber}."
 
-#: src/game/util/game-get-step-narration.util.ts
-msgid "In box {regionNumber}, {digitList} fit only in {cellList}."
-msgstr "У блоці {regionNumber} цифри {digitList} можуть стояти лише в клітинках {cellList}."
-
 #: src/game/component/hint-level-narration.component.tsx
-msgid "In box {regionNumber}, {value} fits in only one cell."
+msgid "In box {regionNumber}, the digit {value} fits in only one cell."
 msgstr "У блоці {regionNumber} цифра {value} може стояти лише в одній клітинці."
 
 #: src/game/util/game-get-placement-reveal-narration.util.ts
-msgid "In box {regionNumber}, {value} fits only in the marked cell."
+msgid "In box {regionNumber}, the digit {value} fits only in the marked cell."
 msgstr "У блоці {regionNumber} цифра {value} може стояти лише в позначеній клітинці."
 
+#: src/game/util/game-get-step-narration.util.ts
+msgid "In box {regionNumber}, the digits {digitList} fit only in {cellList}."
+msgstr "У блоці {regionNumber} цифри {digitList} можуть стояти лише в клітинках {cellList}."
+
 #: src/game/constant/elimination-reveal-narrations.constant.ts
-msgid "In column {columnNumber}, {valueList} fits only in the highlighted cells, and they all lie in box {boxNumber}."
+msgid "In column {columnNumber}, the digit {valueList} fits only in the highlighted cells, and they all lie in box {boxNumber}."
 msgstr "У стовпці {columnNumber} цифра {valueList} може стояти лише в підсвічених клітинках, і всі вони лежать у блоці {boxNumber}."
 
-#: src/game/util/game-get-step-narration.util.ts
-msgid "In column {regionNumber}, {digitList} fit only in {cellList}."
-msgstr "У стовпці {regionNumber} цифри {digitList} можуть стояти лише в клітинках {cellList}."
-
 #: src/game/component/hint-level-narration.component.tsx
-msgid "In column {regionNumber}, {value} fits in only one cell."
+msgid "In column {regionNumber}, the digit {value} fits in only one cell."
 msgstr "У стовпці {regionNumber} цифра {value} може стояти лише в одній клітинці."
 
 #: src/game/util/game-get-placement-reveal-narration.util.ts
-msgid "In column {regionNumber}, {value} fits only in the marked cell."
+msgid "In column {regionNumber}, the digit {value} fits only in the marked cell."
 msgstr "У стовпці {regionNumber} цифра {value} може стояти лише в позначеній клітинці."
 
 #: src/game/util/game-get-step-narration.util.ts
-msgid "In row {regionNumber}, {digitList} fit only in {cellList}."
-msgstr "У рядку {regionNumber} цифри {digitList} можуть стояти лише в клітинках {cellList}."
+msgid "In column {regionNumber}, the digits {digitList} fit only in {cellList}."
+msgstr "У стовпці {regionNumber} цифри {digitList} можуть стояти лише в клітинках {cellList}."
 
 #: src/game/component/hint-level-narration.component.tsx
-msgid "In row {regionNumber}, {value} fits in only one cell."
+msgid "In row {regionNumber}, the digit {value} fits in only one cell."
 msgstr "У рядку {regionNumber} цифра {value} може стояти лише в одній клітинці."
 
 #: src/game/util/game-get-placement-reveal-narration.util.ts
-msgid "In row {regionNumber}, {value} fits only in the marked cell."
+msgid "In row {regionNumber}, the digit {value} fits only in the marked cell."
 msgstr "У рядку {regionNumber} цифра {value} може стояти лише в позначеній клітинці."
 
+#: src/game/util/game-get-step-narration.util.ts
+msgid "In row {regionNumber}, the digits {digitList} fit only in {cellList}."
+msgstr "У рядку {regionNumber} цифри {digitList} можуть стояти лише в клітинках {cellList}."
+
 #: src/game/constant/elimination-reveal-narrations.constant.ts
-msgid "In row {rowNumber}, {valueList} fits only in the highlighted cells, and they all lie in box {boxNumber}."
+msgid "In row {rowNumber}, the digit {valueList} fits only in the highlighted cells, and they all lie in box {boxNumber}."
 msgstr "У рядку {rowNumber} цифра {valueList} може стояти лише в підсвічених клітинках, і всі вони лежать у блоці {boxNumber}."
 
 #: src/game/constant/elimination-reveal-narrations.constant.ts
@@ -1172,10 +1186,6 @@ msgstr "У підсвічених базових лініях {valueList} мож
 #: src/game/constant/elimination-reveal-narrations.constant.ts
 msgid "In the highlighted box, {valueList} fits only on one row and one column, and the highlighted pair outside the box holds {valueList} at one end or the other."
 msgstr "У підсвіченому блоці {valueList} вміщується лише в одному рядку й одному стовпці, а підсвічена пара поза блоком містить {valueList} на одному з кінців."
-
-#: src/play/screen/loser.screen.tsx
-msgid "Incomplete"
-msgstr "Незавершено"
 
 #: src/@generic/util/get-difficulty-message.util.ts
 msgid "Infinity"
@@ -1258,7 +1268,7 @@ msgstr "Світла"
 msgid "Light overlay"
 msgstr "Світле накладання"
 
-#: src/shell/component/difficulty-complexity-preview.component.tsx
+#: src/shell/component/difficulty-complexity-slider.component.tsx
 msgid "Light warm-up"
 msgstr "Легка розминка"
 
@@ -1323,7 +1333,6 @@ msgid "Look at the highlighted cells."
 msgstr "Подивіться на підсвічені клітинки."
 
 #: src/history/component/history-games-summary-band.component.tsx
-#: src/history/component/history-progress-box.component.tsx
 msgid "Lost"
 msgstr "Поразки"
 
@@ -1371,7 +1380,7 @@ msgstr "Мінімальні бали"
 #: src/history/component/completed-game-item.component.tsx
 #: src/history/component/replay-header.component.tsx
 #: src/history/component/scoring-penalties.component.tsx
-#: src/play/component/completed-game-result-details.component.tsx
+#: src/play/component/completed-game-metrics.component.tsx
 #: src/play/component/game-screen-metrics.component.tsx
 #: src/play/component/pause-screen-stats.component.tsx
 #: src/shell/component/home-screen-mistakes.component.tsx
@@ -1421,6 +1430,11 @@ msgstr "Нова гра"
 #: src/play/component/winner-result-hero.component.tsx
 msgid "New personal best"
 msgstr "Новий особистий рекорд"
+
+#: src/play/component/new-puzzle-button.component.tsx
+#: src/play/component/winner-screen-actions.component.tsx
+msgid "New puzzle"
+msgstr "Нове судоку"
 
 #: src/daily/component/daily-next-puzzle-bar.component.tsx
 msgid "New puzzle in {hoursText} {minutesText}"
@@ -1495,10 +1509,6 @@ msgstr "У буфері обміну немає головоломки"
 msgid "No solution"
 msgstr "Немає розв’язку"
 
-#: src/daily/component/daily-recent-solves.component.tsx
-msgid "No solves yet. Today’s puzzle is waiting."
-msgstr "Ще жодного розв'язання. Сьогоднішнє судоку чекає."
-
 #: src/history/component/history-overview.component.tsx
 msgid "No stats yet"
 msgstr "Статистики ще немає"
@@ -1551,7 +1561,6 @@ msgstr "Пропонувати підказки також у судоку рі�
 #: src/game/hook/use-confirm-run-replacement.hook.ts
 #: src/game/hook/use-game-creation-runner.hook.ts
 #: src/play/hook/use-game-exit.hook.ts
-#: src/play/screen/pause.screen.tsx
 #: src/setting/screen/theme-editor.screen.tsx
 msgid "OK"
 msgstr "Гаразд"
@@ -1607,6 +1616,7 @@ msgstr "Відкриває цей коміт на GitHub"
 
 #: src/challenge/component/challenge-result-headline.component.tsx
 #: src/challenge/component/challenge-result-margin-card.component.tsx
+#: src/play/component/loser-screen-result-hero.component.tsx
 msgid "Out of mistakes"
 msgstr "Вичерпано ліміт помилок"
 
@@ -1661,12 +1671,6 @@ msgstr "Поставте {valueList} у позначену клітинку."
 #: src/shell/component/native-tab-layout.component.tsx
 msgid "Play"
 msgstr "Грати"
-
-#: src/play/component/loser-screen-actions.component.tsx
-#: src/play/component/play-again-button.component.tsx
-#: src/play/component/winner-screen-actions.component.tsx
-msgid "Play again"
-msgstr "Зіграти знову"
 
 #: src/app/(tabs)/index.tsx
 msgid "Play free Sudoku online with seven difficulty levels, hints, and no ads. Fast, distraction-free puzzles in your browser."
@@ -1758,10 +1762,6 @@ msgstr "Судоку завершено"
 #: src/play/hook/use-game-engine-events.hook.ts
 msgid "Puzzle solved."
 msgstr "Судоку розв’язано."
-
-#: src/play/component/pause-screen-actions.component.tsx
-msgid "Quit"
-msgstr "Вийти"
 
 #: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Raised surface"
@@ -1975,7 +1975,7 @@ msgstr "Фон екрана"
 msgid "Screenshots"
 msgstr "Скриншоти"
 
-#: src/history/component/history-techniques.component.tsx
+#: src/history/component/history-solver-profile.component.tsx
 msgid "SE {seValueText}"
 msgstr "SE {seValueText}"
 
@@ -2007,8 +2007,8 @@ msgstr "Вибрана цифра"
 msgid "Send the puzzle to solve from scratch, or hand off your run to continue elsewhere."
 msgstr "Надішли судоку, щоб розв’язати з нуля, або передай свою партію, щоб продовжити деінде."
 
+#: src/preference/hook/use-save-settings.hook.ts
 #: src/setting/component/settings-page-content.component.tsx
-#: src/setting/hook/use-select-setting.hook.ts
 #: src/setting/screen/settings.screen.tsx
 #: src/shell/component/floating-tab-layout.component.tsx
 #: src/shell/component/native-tab-layout.component.tsx
@@ -2028,20 +2028,16 @@ msgid "Shade cells that already have a number"
 msgstr "Затіняти клітинки, які вже мають число"
 
 #: src/daily/component/daily-share-button.component.tsx
+#: src/game/component/puzzle-share-button.component.tsx
 #: src/game/hook/use-share-game.hook.ts
 #: src/history/component/replay-share-action.component.tsx
 #: src/play/component/pause-screen-actions.component.tsx
-#: src/play/component/winner-screen-actions.component.tsx
 msgid "Share puzzle"
 msgstr "Поділитися судоку"
 
 #: src/game/hook/use-share-game.hook.ts
 msgid "Share this game"
 msgstr "Поділитися цією грою"
-
-#: src/play/component/game-share-button.component.tsx
-msgid "Share this puzzle"
-msgstr "Поділитися цим судоку"
 
 #: src/challenge/component/challenge-conditions-row.component.tsx
 msgid "shareable"
@@ -2115,6 +2111,10 @@ msgstr "М’яка сіра дошка з відчуттям паперу"
 msgid "Solve a Sudoku puzzle online with hints, notes, and mistake tracking."
 msgstr "Розв’язуйте судоку онлайн: підказки, нотатки та облік помилок."
 
+#: src/daily/component/daily-week-card.component.tsx
+msgid "Solve the daily puzzle every day to build a streak."
+msgstr "Розв’язуйте щоденне судоку кожного дня, щоб почати серію."
+
 #: src/daily/component/daily-week-day.component.tsx
 #: src/play/screen/winner.screen.tsx
 msgid "Solved"
@@ -2177,7 +2177,7 @@ msgstr "Статистика"
 msgid "Stayed in app"
 msgstr "Без виходу із застосунку"
 
-#: src/game/component/hint-stepper-progress.component.tsx
+#: src/game/component/hint-panel-progress.component.tsx
 msgid "Step {currentStepNumber} of {stepCount}"
 msgstr "Крок {currentStepNumber} із {stepCount}"
 
@@ -2187,7 +2187,6 @@ msgstr "Час ходу"
 
 #: src/game/hook/use-confirm-run-replacement.hook.ts
 #: src/play/hook/use-game-exit.hook.ts
-#: src/play/screen/pause.screen.tsx
 msgid "Stop current run?"
 msgstr "Завершити поточну партію?"
 
@@ -2308,6 +2307,10 @@ msgstr "Не вдалося зберегти файл резервної коп�
 msgid "The commit link could not be opened on this device."
 msgstr "Не вдалося відкрити посилання на коміт на цьому пристрої."
 
+#: src/chrome/component/ukraine-support-card.component.tsx
+msgid "The fight for freedom in Ukraine continues. Every $1 makes a difference."
+msgstr "Боротьба за свободу в Україні триває. Кожен пожертвуваний долар має значення."
+
 #: src/game/util/game-get-step-narration.util.ts
 msgid "The highlighted cells hold exactly as many digits as there are cells, so {valueList} can only go in these cells."
 msgstr "Підсвічені клітинки містять рівно стільки цифр, скільки є клітинок, тож {valueList} може стояти лише в цих клітинках."
@@ -2376,10 +2379,6 @@ msgstr "Назва теми"
 msgid "These cells conflict"
 msgstr "Ці клітинки конфліктують"
 
-#: src/chrome/component/ukraine-support-card.component.tsx
-msgid "This board did not go your way. The fight for freedom in Ukraine continues. Every $1 makes a difference."
-msgstr "Цю дошку цього разу не завершено. Боротьба за свободу в Україні триває. Кожен донат у 1 $ має значення."
-
 #: src/setting/component/settings-backup-import-row.component.tsx
 msgid "This file is not a {appName} backup, or it was made by a newer version of the app."
 msgstr "Цей файл не є резервною копією {appName} або створений новішою версією застосунку."
@@ -2416,7 +2415,7 @@ msgstr "Щільний"
 #: src/history/component/completed-game-item.component.tsx
 #: src/history/component/replay-header.component.tsx
 #: src/history/component/scoring-penalties.component.tsx
-#: src/play/component/completed-game-result-details.component.tsx
+#: src/play/component/completed-game-metrics.component.tsx
 #: src/play/component/game-screen-metrics.component.tsx
 #: src/play/component/pause-screen-stats.component.tsx
 #: src/shell/component/home-screen-best-run.component.tsx
@@ -2452,10 +2451,6 @@ msgstr "Сьогодні"
 msgid "Tomorrow:"
 msgstr "Завтра:"
 
-#: src/play/component/loser-screen-result-hero.component.tsx
-msgid "Too many mistakes"
-msgstr "Забагато помилок"
-
 #: src/app/(tabs)/history.tsx
 msgid "Track your solved Sudoku puzzles, best times, and scores across every difficulty."
 msgstr "Стежте за розв’язаними судоку, найкращим часом і балами на всіх рівнях складності."
@@ -2477,6 +2472,10 @@ msgstr "Спробувати ще раз"
 #: src/game/component/hint-level-narration.component.tsx
 msgid "Try each highlighted possibility in turn and follow what it forces."
 msgstr "Спробуйте по черзі кожну підсвічену можливість і простежте, що з неї випливає."
+
+#: src/play/component/retry-puzzle-button.component.tsx
+msgid "Try this puzzle again"
+msgstr "Спробувати це судоку ще раз"
 
 #: src/import/component/import-sources.component.tsx
 msgid "Type it in"
@@ -2608,10 +2607,6 @@ msgstr "Не вдалося завантажити найновішу збірк
 msgid "Whichever way the highlighted pivot cell is solved, one of its pincer cells becomes {valueList}."
 msgstr "Як би не розв'язалася підсвічена клітинка-опора, одна з її клітинок-кліщів стає {valueList}."
 
-#: src/chrome/component/ukraine-support-card.component.tsx
-msgid "While you were away, the fight for freedom continued. Every $1 makes a difference."
-msgstr "Поки вас не було, боротьба за свободу тривала. Кожен донат у 1 $ має значення."
-
 #: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Wider gaps for easier tapping"
 msgstr "Ширші проміжки для легших дотиків"
@@ -2637,7 +2632,11 @@ msgstr "Перевага в часі"
 msgid "Won"
 msgstr "Перемоги"
 
-#: src/shell/component/difficulty-complexity-preview.component.tsx
+#: src/history/component/history-difficulty.component.tsx
+msgid "Won {gamesWon} of {gamesCompleted}"
+msgstr "Виграно {gamesWon} з {gamesCompleted}"
+
+#: src/shell/component/difficulty-complexity-slider.component.tsx
 msgid "World-record puzzles"
 msgstr "Світові рекорди"
 
@@ -2677,10 +2676,6 @@ msgstr "Ви"
 msgid "You beat your rival"
 msgstr "Суперника переможено"
 
-#: src/chrome/component/ukraine-support-card.component.tsx
-msgid "You finished your puzzle. The fight for freedom in Ukraine continues. Every $1 makes a difference."
-msgstr "Ви завершили своє судоку. Боротьба за свободу в Україні триває. Кожен донат у 1 $ має значення."
-
 #: src/play/component/loser-screen-result-hero.component.tsx
 msgid "You got to"
 msgstr "Ви дійшли до"
@@ -2705,7 +2700,8 @@ msgstr "Ваша найкраща партія"
 msgid "Your browser may ask for permission to install unknown apps. Android will also show an operating-system security warning before installation."
 msgstr "Браузер може запитати дозвіл на інсталяцію застосунків із невідомих джерел. Перед інсталяцією Android також покаже попередження безпеки операційної системи."
 
-#: src/setting/hook/use-select-setting.hook.ts
+#: src/play/hook/use-game-engine-events.hook.ts
+#: src/preference/hook/use-save-settings.hook.ts
 msgid "Your change could not be saved. Please try again."
 msgstr "Не вдалося зберегти зміни. Спробуйте ще раз."
 
@@ -2718,7 +2714,6 @@ msgid "Your hardest solve"
 msgstr "Ваше найскладніше судоку"
 
 #: src/history/component/history-progress-box.component.tsx
-#: src/play/screen/pause.screen.tsx
 msgid "Your progress"
 msgstr "Ваш прогрес"
 

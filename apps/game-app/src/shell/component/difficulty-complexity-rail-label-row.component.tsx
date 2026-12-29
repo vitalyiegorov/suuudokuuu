@@ -22,26 +22,15 @@ const LastOptionIndex = OptionCount - 1;
 const getLabelSlotStyle = (difficulty: DifficultyEnum, isRightToLeft: boolean): ViewStyle => {
   const index = Difficulties.indexOf(difficulty);
   const visualIndex = isRightToLeft ? LastOptionIndex - index : index;
-  const slotStyle: ViewStyle = {
-    justifyContent: "center",
-    position: "absolute",
-    width: `${(2 / OptionCount) * 100}%`,
-    ...(index % 2 === 1 ? { bottom: 0 } : { top: 0 }),
-  };
-
-  if (visualIndex === 0) {
-    return { ...slotStyle, alignItems: "flex-start", left: 0 };
-  }
-
-  if (visualIndex === LastOptionIndex) {
-    return { ...slotStyle, alignItems: "flex-end", right: 0 };
-  }
 
   return {
-    ...slotStyle,
     alignItems: "center",
+    justifyContent: "center",
     left: `${((visualIndex + 0.5) / OptionCount) * 100}%`,
+    position: "absolute",
     transform: [{ translateX: "-50%" }],
+    width: `${(2 / OptionCount) * 100}%`,
+    ...(index % 2 === 1 ? { bottom: 0 } : { top: 0 }),
   };
 };
 

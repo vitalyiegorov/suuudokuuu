@@ -11,7 +11,7 @@ test("16 rated challenge win rating", async ({ suuudokuuu }) => {
     await core.expectIdText(
       ctx,
       "ChallengeResultScreenSelectors.OutcomeValue",
-      / · \d+\.\d\+? · /u,
+      / · SE \d+\.\d\+? · /u,
     );
   });
 

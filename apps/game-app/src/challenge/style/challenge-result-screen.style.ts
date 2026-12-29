@@ -6,7 +6,6 @@ import { PageHorizontalPaddingConstant } from "../../@generic/constant/page-hori
 export const ChallengeResultScreenStyles = StyleSheet.create({
   content: {
     alignItems: "stretch",
-    flexGrow: 1,
     gap: 20,
     maxWidth: ContentWidthConstant.standard,
     paddingHorizontal: PageHorizontalPaddingConstant,

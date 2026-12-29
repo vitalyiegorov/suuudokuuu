@@ -24,7 +24,8 @@ import { ChallengeModeSwitchStyles as styles } from "../style/challenge-mode-swi
 
 const AnimatedPressable = createAnimatedComponent(Pressable);
 
-const GlyphSize = 11;
+const GlyphSize = 14;
+const TouchSlop = 5;
 const PressedScale = 0.94;
 const ColorDurationMs = 180;
 const PressDurationMs = 90;
@@ -74,12 +75,16 @@ export const ChallengeModeSwitch = () => {
     ],
   }));
   const contentAnimatedStyles = useAnimatedStyle(() => ({
-    color: interpolateColor(progress.value, [0, 1], [theme.colors.text.hint, theme.colors.inkText]),
+    color: interpolateColor(
+      progress.value,
+      [0, 1],
+      [theme.colors.text.primary, theme.colors.inkText],
+    ),
   }));
 
   const chipStyles = [resolveUnistyleForAnimated(styles.chip), chipAnimatedStyles];
   const labelStyles = [resolveUnistyleForAnimated(styles.label), contentAnimatedStyles];
-  const glyphColor = isChallengeMode ? theme.colors.inkText : theme.colors.text.hint;
+  const glyphColor = isChallengeMode ? theme.colors.inkText : theme.colors.text.primary;
   const glyphFill = isChallengeMode ? glyphColor : "transparent";
   const accessibilityState = { checked: isChallengeMode };
 
@@ -90,6 +95,7 @@ export const ChallengeModeSwitch = () => {
       accessibilityLabel={t`Challenge mode`}
       accessibilityRole="switch"
       accessibilityState={accessibilityState}
+      hitSlop={TouchSlop}
       onPress={handlePress}
       onPressIn={handlePressIn}
       onPressOut={handlePressOut}

@@ -1,6 +1,9 @@
 import { SolutionTechniqueEnum } from "@suuudokuuu/techniques";
+import { use } from "react";
 import { View } from "react-native";
 
+import { applyColorAlpha } from "../../@generic/util/apply-color-alpha.util.ts";
+import { ThemeContext } from "../../theme/context/theme.context.ts";
 import { TechniqueGlyphStyles as styles } from "../style/technique-glyph.style.ts";
 
 import type { ViewStyle } from "react-native";
@@ -9,6 +12,8 @@ const GRID_ROWS = [0, 1, 2];
 const GRID_COLUMNS = [0, 1, 2];
 const GRID_SIZE = 3;
 const DEFAULT_GAP = 2;
+const AccentCellAlpha = 0.5;
+const DimCellAlpha = 0.16;
 
 const TechniqueGlyphCells: Record<
   SolutionTechniqueEnum,
@@ -54,21 +59,16 @@ const TechniqueGlyphCells: Record<
 interface Props {
   readonly technique: SolutionTechniqueEnum;
   readonly litColor: string;
-  readonly dimColor: string;
-  readonly accentColor: string;
   readonly size: number;
   readonly gap?: number;
 }
 
-export const TechniqueGlyph = ({
-  technique,
-  litColor,
-  dimColor,
-  accentColor,
-  size,
-  gap = DEFAULT_GAP,
-}: Props) => {
+export const TechniqueGlyph = ({ technique, litColor, size, gap = DEFAULT_GAP }: Props) => {
+  const { theme } = use(ThemeContext);
   const { primary, accent } = TechniqueGlyphCells[technique];
+
+  const accentColor = applyColorAlpha(theme.colors.text.primary, AccentCellAlpha);
+  const dimColor = applyColorAlpha(theme.colors.text.primary, DimCellAlpha);
 
   const containerStyle: ViewStyle = { gap, height: size, width: size };
   const rowStyles = [styles.row, { gap }];

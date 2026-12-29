@@ -30,6 +30,16 @@ test("27 pause button", async ({ suuudokuuu }) => {
     const resumed = await core.seconds(ctx, "GameScreenSelectors.Time");
     expect((Date.now() - pausedAt) / 1000 - (resumed - before)).toBeGreaterThanOrEqual(3);
     await game.assertTimerAdvances(ctx);
+  });
+
+  await core.phase("home keeps the run", async () => {
+    const left = await core.seconds(ctx, "GameScreenSelectors.Time");
+    await core.tapId(ctx, "GameScreenSelectors.PauseButton");
+    await core.tapId(ctx, "PauseScreenSelectors.HomeButton");
+    await core.expectId(ctx, "HomeScreenSelectors.Root");
+    await core.tapId(ctx, "HomeScreenSelectors.ResumeButton");
+    await core.expectId(ctx, "GameScreenSelectors.Root", core.WAIT_SLOW);
+    expect(await core.seconds(ctx, "GameScreenSelectors.Time")).toBeGreaterThanOrEqual(left);
     await game.quitCurrentGame(ctx);
   });
 });

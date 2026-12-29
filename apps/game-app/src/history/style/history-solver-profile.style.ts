@@ -1,30 +1,33 @@
 import { StyleSheet } from "react-native-unistyles";
 
 export const HistorySolverProfileStyles = StyleSheet.create((theme) => ({
-  container: {
+  card: {
     gap: 20,
+  },
+  container: {
+    gap: 10,
     width: "100%",
   },
-  eyebrow: {
-    fontSize: 11,
-    fontWeight: "800",
-    letterSpacing: 1.1,
-    textAlign: "start",
-    textTransform: "uppercase",
-  },
   hero: {
-    gap: 6,
+    alignItems: "center",
+    flexDirection: "row",
+    gap: theme.spacing.sm,
     _web: {
       cursor: "pointer",
       _hover: { opacity: 0.85 },
     },
   },
+  heroText: {
+    flex: 1,
+    gap: 6,
+  },
   headline: {
-    fontSize: 56,
+    alignSelf: "flex-start",
+    fontSize: 34,
     fontVariant: ["tabular-nums"],
     fontWeight: "800",
-    letterSpacing: -1.5,
-    lineHeight: 60,
+    letterSpacing: -0.8,
+    lineHeight: 40,
     textAlign: "start",
   },
   spectrum: {

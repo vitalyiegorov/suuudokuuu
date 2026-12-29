@@ -9,12 +9,11 @@ import { TimeConstant } from "../../@generic/constant/time.constant.ts";
 import { applyColorAlpha } from "../../@generic/util/apply-color-alpha.util.ts";
 import { getDifficultyMessage } from "../../@generic/util/get-difficulty-message.util.ts";
 import { BlackText } from "../../chrome/component/black-text.component.tsx";
+import { HistoryDifficultyMeter } from "../../history/component/history-difficulty-meter.component.tsx";
 import { ThemeContext } from "../../theme/context/theme.context.ts";
 import { DailyTintAlpha } from "../constant/daily-tint-alpha.constant.ts";
 import { DailyNextPuzzleBarSelectorsEnum } from "../enum/daily-next-puzzle-bar-selectors.enum.ts";
 import { DailyNextPuzzleBarStyles as styles } from "../style/daily-next-puzzle-bar.style.ts";
-
-import { DailyDifficultyBars } from "./daily-difficulty-bars.component.tsx";
 
 import type { ReactNode } from "react";
 
@@ -55,10 +54,7 @@ export const DailyNextPuzzleBar = ({ children, nowMs, todayDayNumber }: Props) =
 
   return (
     <View style={rootStyles} testID={DailyNextPuzzleBarSelectorsEnum.Root}>
-      <LucideClock
-        color={applyColorAlpha(primary, DailyTintAlpha.secondaryText)}
-        size={ClockIconSize}
-      />
+      <LucideClock color={hint} size={ClockIconSize} />
 
       <View style={styles.texts}>
         <BlackText
@@ -72,7 +68,7 @@ export const DailyNextPuzzleBar = ({ children, nowMs, todayDayNumber }: Props) =
         <View style={styles.tomorrow}>
           <BlackText style={tomorrowTextStyles}>{t`Tomorrow:`}</BlackText>
 
-          <DailyDifficultyBars color={hint} difficulty={tomorrowDifficulty} />
+          <HistoryDifficultyMeter difficulty={tomorrowDifficulty} />
 
           <BlackText style={tomorrowTextStyles}>
             {t(getDifficultyMessage(tomorrowDifficulty))}

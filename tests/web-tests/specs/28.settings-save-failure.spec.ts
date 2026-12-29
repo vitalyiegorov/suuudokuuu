@@ -108,7 +108,7 @@ test("explains once when a choice on the home screen cannot be saved", async ({ 
   const startButton = page.getByTestId(HomeScreenSelectorsEnum.StartButton);
   const challengeSwitch = page.getByTestId(ChallengeModeSwitchSelectorsEnum.Root);
   const slider = page.getByRole("slider", { name: "Difficulty" });
-  const thumb = slider.locator(":scope > div").nth(2);
+  const thumb = slider.locator(":scope > div").last();
   const getThumbFraction = async () => {
     const [rail, knob] = await Promise.all([slider.boundingBox(), thumb.boundingBox()]);
 

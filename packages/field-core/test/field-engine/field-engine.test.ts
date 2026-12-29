@@ -573,6 +573,34 @@ describe("FieldEngine", () => {
       expect(engine.getSnapshot().stepScript).not.toBeNull();
     });
 
+    it("selects the cell again when the script is closed without a placement", () => {
+      expect.assertions(2);
+
+      const engine = createEngine();
+      const script = requireStepScript(findStepScript(engine.Sudoku));
+
+      engine.selectCell(getCell(engine, 0, 0));
+      engine.startStepScript(script);
+      engine.stopStepScript();
+
+      expect(engine.getSnapshot().selectedCell).toMatchObject({ x: 0, y: 0 });
+      expect(engine.getSnapshot().stepScript).toBeNull();
+    });
+
+    it("keeps the placed cell selected when the script places a digit", () => {
+      expect.assertions(2);
+
+      const engine = createEngine();
+      const script = requireStepScript(findStepScript(engine.Sudoku));
+
+      engine.selectCell(getCell(engine, 0, 0));
+      engine.startStepScript(script);
+      engine.applyStepScript();
+
+      expect(script.placement).toBeDefined();
+      expect(engine.getSnapshot().selectedCell?.value).toBe(script.placement?.value);
+    });
+
     it("resets the player position", () => {
       expect.assertions(2);
 

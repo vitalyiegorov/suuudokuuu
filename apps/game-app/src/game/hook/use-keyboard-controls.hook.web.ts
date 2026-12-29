@@ -85,7 +85,11 @@ export const useKeyboardControls = (
 
     const findKeyAction = (event: KeyboardEvent): OnEventFn<void> | null => {
       const { key, code } = event;
-      const { selectedCell, stepScript } = engine.getSnapshot();
+      const { isWon, selectedCell, stepScript } = engine.getSnapshot();
+
+      if (isWon) {
+        return null;
+      }
 
       if (isDefined(stepScript)) {
         return key === "Escape" ? () => engine.stopStepScript() : null;

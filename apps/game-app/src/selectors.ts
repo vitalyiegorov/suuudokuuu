@@ -22,6 +22,7 @@ export { AutoCandidatesButtonSelectorsEnum } from "./game/enum/auto-candidates-b
 export { AvailableValueItemSelectorsEnum } from "./game/enum/available-value-item-selectors.enum.ts";
 export { CandidateInputItemSelectorsEnum } from "./game/enum/candidate-input-item-selectors.enum.ts";
 export { DifficultyComplexityOptionSelectorsEnum } from "./shell/enum/difficulty-complexity-option-selectors.enum.ts";
+export { FieldCellMistakeOutlineSelectorsEnum } from "./game/enum/field-cell-mistake-outline-selectors.enum.ts";
 export { FieldWitnessOverlaySelectorsEnum } from "./game/enum/field-witness-overlay-selectors.enum.ts";
 export { HintButtonSelectorsEnum } from "./game/enum/hint-button-selectors.enum.ts";
 export { HintPanelSelectorsEnum } from "./game/enum/hint-panel-selectors.enum.ts";

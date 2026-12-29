@@ -21,7 +21,7 @@ test("09 challenge mode run", async ({ suuudokuuu }) => {
     await core.expectId(ctx, "GameScreenSelectors.Root");
     await core.expectNoId(ctx, "PauseScreenSelectors.Root");
     expect(await core.seconds(ctx, "GameScreenSelectors.Time")).toBeGreaterThan(before);
-    await game.quitCurrentGame(ctx);
+    await game.quitChallengeRun(ctx);
   });
 
   await core.phase("turn challenge mode off", async () => {

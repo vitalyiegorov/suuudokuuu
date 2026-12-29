@@ -1,8 +1,10 @@
 import { StyleSheet } from "react-native-unistyles";
 
-export const HintPanelShowAnswerStyles = StyleSheet.create((theme) => ({
+export const HintPanelShowAnswerStyles = StyleSheet.create((theme, rt) => ({
   button: {
-    alignSelf: "stretch",
+    justifyContent: "center",
+    minHeight: 44,
+    ...(rt.fontScale <= 1 && { flex: 1 }),
   },
   text: {
     color: theme.colors.surface.raisedText,
@@ -10,6 +12,5 @@ export const HintPanelShowAnswerStyles = StyleSheet.create((theme) => ({
     fontWeight: "700",
     lineHeight: 18,
     textAlign: "center",
-    textDecorationLine: "underline",
   },
 }));

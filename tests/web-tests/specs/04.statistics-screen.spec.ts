@@ -24,6 +24,7 @@ import { SharedLinksConstant } from "../src/share/constant/shared-links.constant
 import { completeWinningSharedChallenge } from "../src/share/util/complete-winning-shared-challenge.util.ts";
 
 const newbieDifficultyCardTestId = `${HistoryDifficultySelectorsEnum.Card}.Newbie`;
+const emptyStatisticsTitle = "No stats yet";
 const noRatingSuffixPattern = /^[^·]*$/u;
 
 test("reviews and replays a completed game from statistics", async ({ page }) => {
@@ -93,7 +94,7 @@ test("reviews and replays a completed game from statistics", async ({ page }) =>
   await expect(page.getByTestId(HomeScreenSelectorsEnum.Root)).toBeVisible();
 });
 
-test("shows the hardest-solve hero, SE spectrum, and best-technique arsenal for a rated completed game", async ({
+test("shows the hardest solve without a one-bar chart and the best-technique arsenal for a rated completed game", async ({
   page,
 }) => {
   await launchHome(page);
@@ -110,7 +111,9 @@ test("shows the hardest-solve hero, SE spectrum, and best-technique arsenal for 
   const solverProfile = historyScreen.getByTestId(HistorySolverProfileSelectorsEnum.Root);
   await expect(solverProfile).toBeVisible();
   await expect(solverProfile.getByText("Hardest solve", { exact: true })).toBeVisible();
-  await expect(solverProfile.getByTestId(HistorySolverProfileSelectorsEnum.Spectrum)).toBeVisible();
+  await expect(solverProfile.getByTestId(HistorySolverProfileSelectorsEnum.Spectrum)).toHaveCount(
+    0,
+  );
 
   const techniquesSection = historyScreen.getByTestId(HistoryTechniquesSelectorsEnum.Root);
   await expect(techniquesSection).toBeVisible();
@@ -124,4 +127,20 @@ test("shows the hardest-solve hero, SE spectrum, and best-technique arsenal for 
   await expect(
     historyGamesScreen.getByTestId(CompletedGameItemSelectorsEnum.DifficultyValue),
   ).not.toHaveText(noRatingSuffixPattern);
+});
+
+test("never shows the empty message to a player with finished games", async ({ page }) => {
+  await launchHome(page);
+  await completeWinningSharedChallenge(page, SharedLinksConstant.winningChallenge);
+  await page.addInitScript((emptyMessage) => {
+    new MutationObserver(() => {
+      if (document.body.innerText.includes(emptyMessage)) {
+        document.documentElement.setAttribute("data-empty-message-seen", "");
+      }
+    }).observe(document, { childList: true, subtree: true });
+  }, emptyStatisticsTitle);
+
+  await page.goto("/history");
+  await expect(page.getByTestId(newbieDifficultyCardTestId)).toBeVisible();
+  await expect(page.locator("html")).not.toHaveAttribute("data-empty-message-seen");
 });

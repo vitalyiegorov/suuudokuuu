@@ -1,4 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro";
+import { AppSurfaceCard } from "@suuudokuuu/ui";
 import { router } from "expo-router";
 import { use } from "react";
 import { Pressable, View } from "react-native";
@@ -16,7 +17,9 @@ import { HistorySolverProfileStyles as styles } from "../style/history-solver-pr
 import { getRatingExplainerHref } from "../util/get-rating-explainer-href.util.ts";
 import { getSeRatingBand } from "../util/get-se-rating-band.util.ts";
 
+import { HistoryDisclosureChevron } from "./history-disclosure-chevron.component.tsx";
 import { HistoryRatingBandSegment } from "./history-rating-band-segment.component.tsx";
+import { HistorySectionTitle } from "./history-section-title.component.tsx";
 
 import type { HistorySeProfileInterface } from "../interface/history-se-profile.interface.ts";
 import type { CompletedGameType } from "@suuudokuuu/progress";
@@ -47,7 +50,8 @@ export const HistorySolverProfile = ({ profile, completedGames }: Props) => {
 
   const bandCounts = historyGetRatingBandCounts(completedGames);
   const maxCount = Math.max(...bandCounts.map((entry) => entry.count));
-  const hardestSolveText = formatSeRatingValue(
+  const hasSeveralSolves = bandCounts.reduce((total, { count }) => total + count, 0) > 1;
+  const seValueText = formatSeRatingValue(
     profile.hardestSolveRating,
     profile.hardestSolveIsCeiling,
   );
@@ -60,7 +64,6 @@ export const HistorySolverProfile = ({ profile, completedGames }: Props) => {
     : HistoryMissingValueText;
   const subtitleText = t`Avg recent ${averageRecentSeText} · Most played ${mostPlayedDifficultyText}`;
 
-  const eyebrowStyles = [styles.eyebrow, { color: theme.colors.text.hint }];
   const headlineStyles = [styles.headline, { color: theme.colors.text.primary }];
   const subtitleStyles = [styles.subtitle, { color: theme.colors.text.hint }];
 
@@ -70,43 +73,50 @@ export const HistorySolverProfile = ({ profile, completedGames }: Props) => {
 
   return (
     <View style={styles.container} testID={HistorySolverProfileSelectorsEnum.Root}>
-      <Pressable
-        accessibilityRole="button"
-        onPress={handlePressHardestSolve}
-        style={styles.hero}
-        testID={HistorySolverProfileSelectorsEnum.HardestSolve}
-      >
-        <BlackText style={eyebrowStyles}>
-          <Trans>Hardest solve</Trans>
-        </BlackText>
-        <BlackText
-          adjustsFontSizeToFit
-          minimumFontScale={0.62}
-          numberOfLines={1}
-          style={headlineStyles}
+      <HistorySectionTitle>
+        <Trans>Hardest solve</Trans>
+      </HistorySectionTitle>
+
+      <AppSurfaceCard style={styles.card}>
+        <Pressable
+          accessibilityRole="button"
+          onPress={handlePressHardestSolve}
+          style={styles.hero}
+          testID={HistorySolverProfileSelectorsEnum.HardestSolve}
         >
-          {hardestSolveText}
-        </BlackText>
-        <BlackText numberOfLines={1} style={subtitleStyles}>
-          {subtitleText}
-        </BlackText>
-      </Pressable>
+          <View style={styles.heroText}>
+            <BlackText
+              adjustsFontSizeToFit
+              minimumFontScale={0.62}
+              numberOfLines={1}
+              style={headlineStyles}
+            >
+              <Trans>SE {seValueText}</Trans>
+            </BlackText>
+            {hasSeveralSolves ? (
+              <BlackText numberOfLines={1} style={subtitleStyles}>
+                {subtitleText}
+              </BlackText>
+            ) : null}
+          </View>
 
-      <View style={styles.spectrum} testID={HistorySolverProfileSelectorsEnum.Spectrum}>
-        {SeRatingBandsConstant.map((band) => {
-          const entry = bandCounts.find((bandCount) => bandCount.band.id === band.id);
+          <HistoryDisclosureChevron />
+        </Pressable>
 
-          return (
-            <HistoryRatingBandSegment
-              band={band}
-              count={entry?.count ?? 0}
-              key={band.id}
-              maxCount={maxCount}
-              testID={`${HistorySolverProfileSelectorsEnum.BandSegment}.${band.id}`}
-            />
-          );
-        })}
-      </View>
+        {hasSeveralSolves ? (
+          <View style={styles.spectrum} testID={HistorySolverProfileSelectorsEnum.Spectrum}>
+            {bandCounts.map(({ band, count }) => (
+              <HistoryRatingBandSegment
+                band={band}
+                count={count}
+                key={band.id}
+                maxCount={maxCount}
+                testID={`${HistorySolverProfileSelectorsEnum.BandSegment}.${band.id}`}
+              />
+            ))}
+          </View>
+        ) : null}
+      </AppSurfaceCard>
     </View>
   );
 };

@@ -3,7 +3,7 @@ import {
   MetricMinimumFontScaleConstant,
 } from "@suuudokuuu/theme";
 import { use } from "react";
-import { View, useWindowDimensions } from "react-native";
+import { Platform, View, useWindowDimensions } from "react-native";
 
 import {
   SCREEN_CHROME_DEFAULT_CONFIG,
@@ -11,6 +11,7 @@ import {
   CollapsibleHeaderBackdrop,
   CollapsibleHeaderSlot,
   CollapsibleHeaderTitleSlot,
+  EdgeFade,
   ScreenChromeFrame,
   ScreenChromeHeader,
   ScreenChromeScrollView,
@@ -19,6 +20,7 @@ import { isDefined } from "@rnw-community/shared";
 
 import { AppScreenChromeConfig } from "../constant/app-screen-chrome-config.constant.ts";
 import { CollapsibleChromePageCapWidth } from "../constant/collapsible-chrome-page-cap-width.constant.ts";
+import { ScreenChromeWashAlphaContext } from "../context/screen-chrome-wash-alpha.context.ts";
 import { TabBarInsetContext } from "../context/tab-bar-inset.context.ts";
 import { useBackdropRecompositeRef } from "../hook/use-backdrop-recomposite-ref.hook.ts";
 import { CollapsibleChromePageStyles as styles } from "../style/collapsible-chrome-page.style.ts";
@@ -40,6 +42,7 @@ interface Props {
 }
 
 const FooterContentInset = 96;
+const TabBarFadeHeight = Platform.select({ ios: 44, web: 104, default: 124 });
 const HeaderBackdropScrollAnimation = {
   opacityInputRange: [
     SCREEN_CHROME_DEFAULT_CONFIG.collapseStart,
@@ -130,6 +133,14 @@ export const CollapsibleChromePage = (props: Props) => {
 
           {footer}
         </ScreenChromeFrame>
+
+        {isTabRoot ? (
+          <ScreenChromeWashAlphaContext value={1}>
+            <ScreenChromeThemeProvider>
+              <EdgeFade height={TabBarFadeHeight} position="bottom" />
+            </ScreenChromeThemeProvider>
+          </ScreenChromeWashAlphaContext>
+        ) : null}
       </ScreenChromeThemeProvider>
     </View>
   );

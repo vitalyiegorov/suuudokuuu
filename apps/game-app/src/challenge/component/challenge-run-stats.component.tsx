@@ -35,7 +35,7 @@ export const ChallengeRunStats = ({ summary }: Props) => {
 
   const { awaySeconds, exitCount, pencilCount, screenshotCount, techniqueEvents } = summary;
 
-  const iconColor = theme.colors.inkText;
+  const iconColor = theme.colors.text.primary;
   const hasExits = isPositiveNumber(exitCount);
   const hasScreenshots = isPositiveNumber(screenshotCount);
 

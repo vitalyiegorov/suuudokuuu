@@ -9,4 +9,10 @@ export const GameActionsStyles = StyleSheet.create((theme, rt) => ({
     gap: theme.spacing.sm,
     justifyContent: appLayoutScreenIsWide(rt.screen) ? "space-between" : "center",
   },
+  narrowButton: {
+    borderRadius: 22,
+    height: 44,
+    minHeight: 44,
+    width: 44,
+  },
 }));

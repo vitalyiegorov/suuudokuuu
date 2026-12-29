@@ -60,8 +60,16 @@ export const HintPanelStyles = StyleSheet.create((theme, rt) => ({
     gap: theme.spacing.sm,
     minHeight: appLayoutScreenIsWide(rt.screen) ? getWideNarrationMinHeight(rt.fontScale) : 0,
   },
-  header: { alignItems: "center", flexDirection: "row", flexShrink: 0 },
+  header: { alignItems: "center", flexDirection: "row", flexShrink: 0, gap: theme.spacing.sm },
   dismissButton: { height: hintPanelControlSize, width: hintPanelControlSize },
+  progress: {
+    color: theme.colors.text.hint,
+    fontSize: theme.typography.size.sm,
+    fontVariant: ["tabular-nums"],
+    fontWeight: "700",
+    maxWidth: "40%",
+    textAlign: "end",
+  },
   titles: { flex: 1 },
   technique: {
     color: theme.colors.text.hint,
@@ -84,7 +92,6 @@ export const HintPanelStyles = StyleSheet.create((theme, rt) => ({
   },
   footerButton: {
     borderRadius: theme.radius.pill,
-    flex: 1,
     height: gameGetHintFooterHeight(rt.fontScale),
   },
 }));

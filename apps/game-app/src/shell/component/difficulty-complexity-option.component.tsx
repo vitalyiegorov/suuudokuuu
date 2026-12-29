@@ -1,4 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
+import { DisplayMaxFontSizeMultiplierConstant } from "@suuudokuuu/theme";
 import { Pressable } from "react-native";
 
 import { getDifficultyMessage } from "../../@generic/util/get-difficulty-message.util.ts";
@@ -25,7 +26,11 @@ export const DifficultyComplexityOption = ({ difficulty, labelStyle, onPress, st
       style={style}
       testID={`${DifficultyComplexityOptionSelectorsEnum.Option}.${difficulty}`}
     >
-      <BlackText numberOfLines={1} style={labelStyle}>
+      <BlackText
+        maxFontSizeMultiplier={DisplayMaxFontSizeMultiplierConstant}
+        numberOfLines={1}
+        style={labelStyle}
+      >
         {t(getDifficultyMessage(difficulty))}
       </BlackText>
     </Pressable>

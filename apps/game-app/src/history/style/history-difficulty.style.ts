@@ -4,11 +4,9 @@ export const HistoryDifficultyStyles = StyleSheet.create((theme) => ({
   chevronSlot: {
     width: 16,
   },
-  missingTrack: {
-    borderColor: theme.colors.surface.border,
-    borderStyle: "dashed",
-    borderTopWidth: 1.5,
-    flex: 1,
+  metrics: {
+    flexDirection: "row",
+    width: 152,
   },
   pressableRow: {
     _web: {
@@ -41,29 +39,6 @@ export const HistoryDifficultyStyles = StyleSheet.create((theme) => ({
     textAlign: "start",
   },
   titleGroup: {
-    width: 118,
-  },
-  track: {
-    backgroundColor: theme.colors.numpad.track,
-    borderRadius: 5,
     flex: 1,
-    height: 10,
-    overflow: "hidden",
-  },
-  trackFill: {
-    backgroundColor: theme.colors.ink,
-    borderRadius: 5,
-    height: "100%",
-  },
-  unplayedRow: {
-    opacity: 0.4,
-  },
-  winRate: {
-    color: theme.colors.text.primary,
-    fontSize: 15,
-    fontVariant: ["tabular-nums"],
-    fontWeight: "800",
-    minWidth: 56,
-    textAlign: "end",
   },
 }));

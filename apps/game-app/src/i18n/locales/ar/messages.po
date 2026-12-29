@@ -86,17 +86,13 @@ msgstr "{durationText} أسرع"
 msgid "{durationText} slower"
 msgstr "{durationText} أبطأ"
 
-#: src/play/screen/pause.screen.tsx
+#: src/play/component/pause-screen-progress-card.component.tsx
 msgid "{filledCells}/{totalCells} filled"
 msgstr "{filledCells}/{totalCells} ممتلئة"
 
 #: src/setting/component/theme-editor-contrast-warnings.component.tsx
 msgid "{foregroundLabel} on {backgroundLabel}: {contrastRatioText} — minimum {minimumRatio}"
 msgstr "{foregroundLabel} على {backgroundLabel}: {contrastRatioText} — الحد الأدنى {minimumRatio}"
-
-#: src/history/component/history-difficulty.component.tsx
-msgid "{gamesCompleted, plural, one {# game played} other {# games played}}"
-msgstr "{gamesCompleted, plural, zero {لا ألعاب} one {لعبة واحدة} two {لعبتان} few {# ألعاب} many {# لعبة} other {# لعبة}}"
 
 #: src/history/component/completed-game-technique-summary.component.tsx
 msgid "{hintCount, plural, one {# hint} other {# hints}}"
@@ -137,6 +133,10 @@ msgstr "{revealCount, plural, zero {# كشف} one {# كشف} two {# كشفان} 
 #: src/daily/component/daily-recent-solve-result.component.tsx
 msgid "{score, plural, one {# point} other {# points}}"
 msgstr "{score, plural, zero {# نقطة} one {# نقطة} two {# نقطتان} few {# نقاط} many {# نقطة} other {# نقطة}}"
+
+#: src/game/component/hint-cost.component.tsx
+msgid "{stepCost, plural, one {Cost: # point so far, {fullCost} with the final move.} other {Cost: # points so far, {fullCost} with the final move.}}"
+msgstr "{stepCost, plural, zero {التكلفة: لا خصم حتى الآن، و{fullCost} مع النقلة الأخيرة.} one {التكلفة: نقطة واحدة حتى الآن، و{fullCost} مع النقلة الأخيرة.} two {التكلفة: نقطتان حتى الآن، و{fullCost} مع النقلة الأخيرة.} few {التكلفة: # نقاط حتى الآن، و{fullCost} مع النقلة الأخيرة.} many {التكلفة: # نقطة حتى الآن، و{fullCost} مع النقلة الأخيرة.} other {التكلفة: # نقطة حتى الآن، و{fullCost} مع النقلة الأخيرة.}}"
 
 #: src/daily/component/daily-streak-pill.component.tsx
 #: src/daily/component/daily-streak-summary.component.tsx
@@ -241,7 +241,6 @@ msgstr "كل خانات رقم معين (1-9)"
 
 #: src/game/hook/use-confirm-run-replacement.hook.ts
 #: src/play/hook/use-game-exit.hook.ts
-#: src/play/screen/pause.screen.tsx
 #: src/setting/screen/theme-editor.screen.tsx
 msgid "All progress will be lost"
 msgstr "سيضيع كل التقدم"
@@ -299,8 +298,8 @@ msgstr "يجب أن يكون أحد طرفي هذه السلسلة صحيحًا 
 msgid "Attempts to load the latest development build again"
 msgstr "يحاول تحميل أحدث إصدار تطوير مرة أخرى"
 
+#: src/history/component/history-difficulty.component.tsx
 #: src/history/component/history-games-summary-band.component.tsx
-#: src/history/component/history-progress-box.component.tsx
 msgid "Average"
 msgstr "المعدل"
 
@@ -343,7 +342,7 @@ msgstr "Bahasa Indonesia"
 msgid "Balanced digits for most players"
 msgstr "أرقام متوازنة لمعظم اللاعبين"
 
-#: src/shell/component/difficulty-complexity-preview.component.tsx
+#: src/shell/component/difficulty-complexity-slider.component.tsx
 msgid "Balanced solve"
 msgstr "حل متوازن"
 
@@ -368,17 +367,21 @@ msgstr "فكر بذكاء والعب بسرعة..."
 msgid "Best score"
 msgstr "أفضل نتيجة"
 
+#: src/history/component/history-progress-box.component.tsx
+msgid "Best score and best time count only wins without hints."
+msgstr "تُحتسب أفضل نتيجة وأفضل وقت من مرات الفوز بلا تلميحات فقط."
+
+#: src/history/component/completed-game-technique-summary.component.tsx
 #: src/history/component/history-techniques.component.tsx
 msgid "Best technique"
 msgstr "أفضل تقنية"
 
+#: src/history/component/history-difficulty.component.tsx
 #: src/history/component/history-games-summary-band.component.tsx
-#: src/history/component/history-progress-box.component.tsx
 msgid "Best time"
 msgstr "أفضل وقت"
 
 #: src/app/loser.tsx
-#: src/play/component/loser-screen-result-hero.component.tsx
 msgid "Better luck next time!"
 msgstr "حظًا أوفر في المرة القادمة!"
 
@@ -438,7 +441,6 @@ msgstr "لعب هادئ"
 #: src/game/hook/use-confirm-run-replacement.hook.ts
 #: src/game/hook/use-share-game.hook.ts
 #: src/play/hook/use-game-exit.hook.ts
-#: src/play/screen/pause.screen.tsx
 #: src/setting/component/settings-backup-import-row.component.tsx
 #: src/setting/component/theme-editor-actions.component.tsx
 #: src/setting/component/theme-editor-color-sheet.component.tsx
@@ -543,7 +545,6 @@ msgid "Classic"
 msgstr "كلاسيكي"
 
 #: src/history/component/history-games-summary-band.component.tsx
-#: src/history/component/history-progress-box.component.tsx
 msgid "Clean"
 msgstr "بلا أخطاء"
 
@@ -554,6 +555,10 @@ msgstr "لوحة نظيفة بالأبيض والأسود"
 #: src/play/screen/winner.screen.tsx
 msgid "Clean win"
 msgstr "فوز نظيف"
+
+#: src/history/component/history-progress-box.component.tsx
+msgid "Clean wins"
+msgstr "فوز بلا أخطاء"
 
 #: src/import/component/import-cell-pad.component.tsx
 msgid "Clear cell"
@@ -688,7 +693,7 @@ msgstr "طبقة داكنة"
 msgid "Dead even"
 msgstr "تعادل تام"
 
-#: src/shell/component/difficulty-complexity-preview.component.tsx
+#: src/shell/component/difficulty-complexity-slider.component.tsx
 msgid "Deep focus"
 msgstr "تركيز عميق"
 
@@ -839,7 +844,7 @@ msgstr "كل احتمال في الخلايا المحددة يؤدي إلى {va
 msgid "Expert"
 msgstr "خبير"
 
-#: src/shell/component/difficulty-complexity-preview.component.tsx
+#: src/shell/component/difficulty-complexity-slider.component.tsx
 msgid "Expert grid"
 msgstr "شبكة للخبراء"
 
@@ -892,7 +897,7 @@ msgstr "حسب النظام"
 msgid "Follow the chain {path}. \"=\" is a strong link (at least one end is true) and \"−\" is a weak link (both ends cannot be true), so one end of the chain is always true."
 msgstr "تتبّع السلسلة {path}. \"=\" رابط قوي (طرف واحد على الأقل صحيح) و\"−\" رابط ضعيف (لا يمكن أن يكون الطرفان صحيحين معًا)، لذا فأحد طرفي السلسلة صحيح دائمًا."
 
-#: src/shell/component/difficulty-complexity-preview.component.tsx
+#: src/shell/component/difficulty-complexity-slider.component.tsx
 msgid "Forcing chains"
 msgstr "سلاسل الإجبار"
 
@@ -941,7 +946,7 @@ msgstr "أصبحت الألعاب والإحصاءات والسمات من ال�
 msgid "General"
 msgstr "عام"
 
-#: src/shell/component/difficulty-complexity-preview.component.tsx
+#: src/shell/component/difficulty-complexity-slider.component.tsx
 msgid "Gentle start"
 msgstr "بداية سهلة"
 
@@ -984,11 +989,14 @@ msgstr "تم اختيار الصعب. أعد تشغيل الألغاز المك�
 
 #: src/@generic/util/get-mistakes-type-text.util.ts
 #: src/history/component/history-games-summary-band.component.tsx
-#: src/history/component/history-progress-box.component.tsx
 #: src/history/component/scoring-mistakes-bonus.component.tsx
 #: src/shell/component/home-screen-mistakes.component.tsx
 msgid "Hardcore"
 msgstr "هاردكور"
+
+#: src/history/component/history-progress-box.component.tsx
+msgid "Hardcore wins"
+msgstr "فوز هاردكور"
 
 #: src/history/component/history-solver-profile.component.tsx
 msgid "Hardest solve"
@@ -1050,12 +1058,18 @@ msgstr "تلميح"
 msgid "Hint text"
 msgstr "نص التلميح"
 
+#: src/play/component/completed-game-metrics.component.tsx
+msgid "Hints"
+msgstr "التلميحات"
+
 #: src/setting/component/settings-guidance-section.component.tsx
 msgid "Hints on the hardest puzzles"
 msgstr "التلميحات في أصعب الألغاز"
 
 #: src/challenge/component/challenge-result-home-button.component.tsx
+#: src/play/component/game-actions.component.tsx
 #: src/play/component/loser-screen-actions.component.tsx
+#: src/play/component/pause-screen-actions.component.tsx
 #: src/play/component/winner-screen-actions.component.tsx
 msgid "Home"
 msgstr "الرئيسية"
@@ -1112,55 +1126,55 @@ msgid "Import backup?"
 msgstr "استيراد النسخة الاحتياطية؟"
 
 #: src/game/constant/elimination-reveal-narrations.constant.ts
-msgid "In box {boxNumber}, {valueList} fits only in the highlighted cells, and they all lie in column {columnNumber}."
+msgid "In box {boxNumber}, the digit {valueList} fits only in the highlighted cells, and they all lie in column {columnNumber}."
 msgstr "في المربع {boxNumber}، لا يمكن لـ {valueList} أن يوضع إلا في الخلايا المحددة، وكلها تقع في العمود {columnNumber}."
 
 #: src/game/constant/elimination-reveal-narrations.constant.ts
-msgid "In box {boxNumber}, {valueList} fits only in the highlighted cells, and they all lie in row {rowNumber}."
+msgid "In box {boxNumber}, the digit {valueList} fits only in the highlighted cells, and they all lie in row {rowNumber}."
 msgstr "في المربع {boxNumber}، لا يمكن لـ {valueList} أن يوضع إلا في الخلايا المحددة، وكلها تقع في الصف {rowNumber}."
 
-#: src/game/util/game-get-step-narration.util.ts
-msgid "In box {regionNumber}, {digitList} fit only in {cellList}."
-msgstr "في المربع {regionNumber}، لا تناسب الأرقام {digitList} إلا الخلايا {cellList}."
-
 #: src/game/component/hint-level-narration.component.tsx
-msgid "In box {regionNumber}, {value} fits in only one cell."
+msgid "In box {regionNumber}, the digit {value} fits in only one cell."
 msgstr "في المربع {regionNumber}، لا يمكن لـ {value} أن يوضع إلا في خلية واحدة."
 
 #: src/game/util/game-get-placement-reveal-narration.util.ts
-msgid "In box {regionNumber}, {value} fits only in the marked cell."
+msgid "In box {regionNumber}, the digit {value} fits only in the marked cell."
 msgstr "في المربع {regionNumber}، لا يمكن لـ {value} أن يوضع إلا في الخلية المميَّزة."
 
+#: src/game/util/game-get-step-narration.util.ts
+msgid "In box {regionNumber}, the digits {digitList} fit only in {cellList}."
+msgstr "في المربع {regionNumber}، لا تناسب الأرقام {digitList} إلا الخلايا {cellList}."
+
 #: src/game/constant/elimination-reveal-narrations.constant.ts
-msgid "In column {columnNumber}, {valueList} fits only in the highlighted cells, and they all lie in box {boxNumber}."
+msgid "In column {columnNumber}, the digit {valueList} fits only in the highlighted cells, and they all lie in box {boxNumber}."
 msgstr "في العمود {columnNumber}، لا يمكن لـ {valueList} أن يوضع إلا في الخلايا المحددة، وكلها تقع في المربع {boxNumber}."
 
-#: src/game/util/game-get-step-narration.util.ts
-msgid "In column {regionNumber}, {digitList} fit only in {cellList}."
-msgstr "في العمود {regionNumber}، لا تناسب الأرقام {digitList} إلا الخلايا {cellList}."
-
 #: src/game/component/hint-level-narration.component.tsx
-msgid "In column {regionNumber}, {value} fits in only one cell."
+msgid "In column {regionNumber}, the digit {value} fits in only one cell."
 msgstr "في العمود {regionNumber}، لا يمكن لـ {value} أن يوضع إلا في خلية واحدة."
 
 #: src/game/util/game-get-placement-reveal-narration.util.ts
-msgid "In column {regionNumber}, {value} fits only in the marked cell."
+msgid "In column {regionNumber}, the digit {value} fits only in the marked cell."
 msgstr "في العمود {regionNumber}، لا يمكن لـ {value} أن يوضع إلا في الخلية المميَّزة."
 
 #: src/game/util/game-get-step-narration.util.ts
-msgid "In row {regionNumber}, {digitList} fit only in {cellList}."
-msgstr "في الصف {regionNumber}، لا تناسب الأرقام {digitList} إلا الخلايا {cellList}."
+msgid "In column {regionNumber}, the digits {digitList} fit only in {cellList}."
+msgstr "في العمود {regionNumber}، لا تناسب الأرقام {digitList} إلا الخلايا {cellList}."
 
 #: src/game/component/hint-level-narration.component.tsx
-msgid "In row {regionNumber}, {value} fits in only one cell."
+msgid "In row {regionNumber}, the digit {value} fits in only one cell."
 msgstr "في الصف {regionNumber}، لا يمكن لـ {value} أن يوضع إلا في خلية واحدة."
 
 #: src/game/util/game-get-placement-reveal-narration.util.ts
-msgid "In row {regionNumber}, {value} fits only in the marked cell."
+msgid "In row {regionNumber}, the digit {value} fits only in the marked cell."
 msgstr "في الصف {regionNumber}، لا يمكن لـ {value} أن يوضع إلا في الخلية المميَّزة."
 
+#: src/game/util/game-get-step-narration.util.ts
+msgid "In row {regionNumber}, the digits {digitList} fit only in {cellList}."
+msgstr "في الصف {regionNumber}، لا تناسب الأرقام {digitList} إلا الخلايا {cellList}."
+
 #: src/game/constant/elimination-reveal-narrations.constant.ts
-msgid "In row {rowNumber}, {valueList} fits only in the highlighted cells, and they all lie in box {boxNumber}."
+msgid "In row {rowNumber}, the digit {valueList} fits only in the highlighted cells, and they all lie in box {boxNumber}."
 msgstr "في الصف {rowNumber}، لا يمكن لـ {valueList} أن يوضع إلا في الخلايا المحددة، وكلها تقع في المربع {boxNumber}."
 
 #: src/game/constant/elimination-reveal-narrations.constant.ts
@@ -1170,10 +1184,6 @@ msgstr "في خطوط الأساس المحددة، لا يمكن لـ {valueLis
 #: src/game/constant/elimination-reveal-narrations.constant.ts
 msgid "In the highlighted box, {valueList} fits only on one row and one column, and the highlighted pair outside the box holds {valueList} at one end or the other."
 msgstr "في المربع المحدد، لا يناسب {valueList} إلا صفاً واحداً وعموداً واحداً، ويحمل الزوج المحدد خارج المربع {valueList} في أحد طرفيه."
-
-#: src/play/screen/loser.screen.tsx
-msgid "Incomplete"
-msgstr "غير مكتمل"
 
 #: src/@generic/util/get-difficulty-message.util.ts
 msgid "Infinity"
@@ -1256,7 +1266,7 @@ msgstr "فاتح"
 msgid "Light overlay"
 msgstr "طبقة فاتحة"
 
-#: src/shell/component/difficulty-complexity-preview.component.tsx
+#: src/shell/component/difficulty-complexity-slider.component.tsx
 msgid "Light warm-up"
 msgstr "إحماء خفيف"
 
@@ -1321,7 +1331,6 @@ msgid "Look at the highlighted cells."
 msgstr "انظر إلى الخلايا المحددة."
 
 #: src/history/component/history-games-summary-band.component.tsx
-#: src/history/component/history-progress-box.component.tsx
 msgid "Lost"
 msgstr "خسائر"
 
@@ -1369,7 +1378,7 @@ msgstr "الحد الأدنى للنقاط"
 #: src/history/component/completed-game-item.component.tsx
 #: src/history/component/replay-header.component.tsx
 #: src/history/component/scoring-penalties.component.tsx
-#: src/play/component/completed-game-result-details.component.tsx
+#: src/play/component/completed-game-metrics.component.tsx
 #: src/play/component/game-screen-metrics.component.tsx
 #: src/play/component/pause-screen-stats.component.tsx
 #: src/shell/component/home-screen-mistakes.component.tsx
@@ -1419,6 +1428,11 @@ msgstr "لعبة جديدة"
 #: src/play/component/winner-result-hero.component.tsx
 msgid "New personal best"
 msgstr "رقم قياسي شخصي جديد"
+
+#: src/play/component/new-puzzle-button.component.tsx
+#: src/play/component/winner-screen-actions.component.tsx
+msgid "New puzzle"
+msgstr "لغز جديد"
 
 #: src/daily/component/daily-next-puzzle-bar.component.tsx
 msgid "New puzzle in {hoursText} {minutesText}"
@@ -1493,10 +1507,6 @@ msgstr "لا يوجد لغز في الحافظة"
 msgid "No solution"
 msgstr "لا يوجد حل"
 
-#: src/daily/component/daily-recent-solves.component.tsx
-msgid "No solves yet. Today’s puzzle is waiting."
-msgstr "لا حلول بعد. سودوكو اليوم ينتظرك."
-
 #: src/history/component/history-overview.component.tsx
 msgid "No stats yet"
 msgstr "لا توجد إحصاءات بعد"
@@ -1549,7 +1559,6 @@ msgstr "تقديم التلميحات أيضًا في ألغاز كابوس وج
 #: src/game/hook/use-confirm-run-replacement.hook.ts
 #: src/game/hook/use-game-creation-runner.hook.ts
 #: src/play/hook/use-game-exit.hook.ts
-#: src/play/screen/pause.screen.tsx
 #: src/setting/screen/theme-editor.screen.tsx
 msgid "OK"
 msgstr "حسنًا"
@@ -1605,6 +1614,7 @@ msgstr "يفتح هذا الالتزام على GitHub"
 
 #: src/challenge/component/challenge-result-headline.component.tsx
 #: src/challenge/component/challenge-result-margin-card.component.tsx
+#: src/play/component/loser-screen-result-hero.component.tsx
 msgid "Out of mistakes"
 msgstr "نفدت الأخطاء المسموحة"
 
@@ -1659,12 +1669,6 @@ msgstr "ضع {valueList} في الخلية المميَّزة."
 #: src/shell/component/native-tab-layout.component.tsx
 msgid "Play"
 msgstr "العب"
-
-#: src/play/component/loser-screen-actions.component.tsx
-#: src/play/component/play-again-button.component.tsx
-#: src/play/component/winner-screen-actions.component.tsx
-msgid "Play again"
-msgstr "العب مرة أخرى"
 
 #: src/app/(tabs)/index.tsx
 msgid "Play free Sudoku online with seven difficulty levels, hints, and no ads. Fast, distraction-free puzzles in your browser."
@@ -1756,10 +1760,6 @@ msgstr "اكتمل اللغز"
 #: src/play/hook/use-game-engine-events.hook.ts
 msgid "Puzzle solved."
 msgstr "تم حل اللغز."
-
-#: src/play/component/pause-screen-actions.component.tsx
-msgid "Quit"
-msgstr "إنهاء"
 
 #: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Raised surface"
@@ -1973,7 +1973,7 @@ msgstr "خلفية الشاشة"
 msgid "Screenshots"
 msgstr "لقطات الشاشة"
 
-#: src/history/component/history-techniques.component.tsx
+#: src/history/component/history-solver-profile.component.tsx
 msgid "SE {seValueText}"
 msgstr "SE {seValueText}"
 
@@ -2005,8 +2005,8 @@ msgstr "الرقم المحدد"
 msgid "Send the puzzle to solve from scratch, or hand off your run to continue elsewhere."
 msgstr "أرسل اللغز ليُحل من البداية، أو سلّم جولتك لمتابعتها في مكان آخر."
 
+#: src/preference/hook/use-save-settings.hook.ts
 #: src/setting/component/settings-page-content.component.tsx
-#: src/setting/hook/use-select-setting.hook.ts
 #: src/setting/screen/settings.screen.tsx
 #: src/shell/component/floating-tab-layout.component.tsx
 #: src/shell/component/native-tab-layout.component.tsx
@@ -2026,20 +2026,16 @@ msgid "Shade cells that already have a number"
 msgstr "تظليل الخلايا التي تحتوي بالفعل على رقم"
 
 #: src/daily/component/daily-share-button.component.tsx
+#: src/game/component/puzzle-share-button.component.tsx
 #: src/game/hook/use-share-game.hook.ts
 #: src/history/component/replay-share-action.component.tsx
 #: src/play/component/pause-screen-actions.component.tsx
-#: src/play/component/winner-screen-actions.component.tsx
 msgid "Share puzzle"
 msgstr "مشاركة السودوكو"
 
 #: src/game/hook/use-share-game.hook.ts
 msgid "Share this game"
 msgstr "مشاركة هذه اللعبة"
-
-#: src/play/component/game-share-button.component.tsx
-msgid "Share this puzzle"
-msgstr "مشاركة هذا اللغز"
 
 #: src/challenge/component/challenge-conditions-row.component.tsx
 msgid "shareable"
@@ -2113,6 +2109,10 @@ msgstr "لوحة رمادية ناعمة بإحساس الورق"
 msgid "Solve a Sudoku puzzle online with hints, notes, and mistake tracking."
 msgstr "حل لغز سودوكو على الإنترنت مع التلميحات والملاحظات وتتبع الأخطاء."
 
+#: src/daily/component/daily-week-card.component.tsx
+msgid "Solve the daily puzzle every day to build a streak."
+msgstr "حل اللغز اليومي كل يوم لتبدأ تتابعًا."
+
 #: src/daily/component/daily-week-day.component.tsx
 #: src/play/screen/winner.screen.tsx
 msgid "Solved"
@@ -2175,7 +2175,7 @@ msgstr "الإحصاءات"
 msgid "Stayed in app"
 msgstr "بقيت في التطبيق"
 
-#: src/game/component/hint-stepper-progress.component.tsx
+#: src/game/component/hint-panel-progress.component.tsx
 msgid "Step {currentStepNumber} of {stepCount}"
 msgstr "الخطوة {currentStepNumber} من {stepCount}"
 
@@ -2185,7 +2185,6 @@ msgstr "وقت الحركة"
 
 #: src/game/hook/use-confirm-run-replacement.hook.ts
 #: src/play/hook/use-game-exit.hook.ts
-#: src/play/screen/pause.screen.tsx
 msgid "Stop current run?"
 msgstr "إنهاء الجولة الحالية؟"
 
@@ -2306,6 +2305,10 @@ msgstr "تعذّر حفظ ملف النسخة الاحتياطية. يُرجى �
 msgid "The commit link could not be opened on this device."
 msgstr "تعذّر فتح رابط الالتزام على هذا الجهاز."
 
+#: src/chrome/component/ukraine-support-card.component.tsx
+msgid "The fight for freedom in Ukraine continues. Every $1 makes a difference."
+msgstr "يستمر الكفاح من أجل الحرية في أوكرانيا. كل تبرع بقيمة $1 يحدث فرقًا."
+
 #: src/game/util/game-get-step-narration.util.ts
 msgid "The highlighted cells hold exactly as many digits as there are cells, so {valueList} can only go in these cells."
 msgstr "تحتوي الخلايا المحددة على عدد من الأرقام يساوي عدد الخلايا تماماً، لذا لا يمكن أن يوضع {valueList} إلا في هذه الخلايا."
@@ -2374,10 +2377,6 @@ msgstr "اسم السمة"
 msgid "These cells conflict"
 msgstr "هذه الخلايا متعارضة"
 
-#: src/chrome/component/ukraine-support-card.component.tsx
-msgid "This board did not go your way. The fight for freedom in Ukraine continues. Every $1 makes a difference."
-msgstr "لم تكتمل هذه اللوحة هذه المرة. يستمر الكفاح من أجل الحرية في أوكرانيا. كل تبرع بقيمة $1 يحدث فرقًا."
-
 #: src/setting/component/settings-backup-import-row.component.tsx
 msgid "This file is not a {appName} backup, or it was made by a newer version of the app."
 msgstr "هذا الملف ليس نسخة احتياطية من {appName}، أو أنه أُنشئ بإصدار أحدث من التطبيق."
@@ -2414,7 +2413,7 @@ msgstr "متقارب"
 #: src/history/component/completed-game-item.component.tsx
 #: src/history/component/replay-header.component.tsx
 #: src/history/component/scoring-penalties.component.tsx
-#: src/play/component/completed-game-result-details.component.tsx
+#: src/play/component/completed-game-metrics.component.tsx
 #: src/play/component/game-screen-metrics.component.tsx
 #: src/play/component/pause-screen-stats.component.tsx
 #: src/shell/component/home-screen-best-run.component.tsx
@@ -2450,10 +2449,6 @@ msgstr "اليوم"
 msgid "Tomorrow:"
 msgstr "غدًا:"
 
-#: src/play/component/loser-screen-result-hero.component.tsx
-msgid "Too many mistakes"
-msgstr "أخطاء كثيرة جدًا"
-
 #: src/app/(tabs)/history.tsx
 msgid "Track your solved Sudoku puzzles, best times, and scores across every difficulty."
 msgstr "تابع ألغاز السودوكو التي حللتها وأفضل أوقاتك ونقاطك في كل مستويات الصعوبة."
@@ -2475,6 +2470,10 @@ msgstr "حاول مجددًا"
 #: src/game/component/hint-level-narration.component.tsx
 msgid "Try each highlighted possibility in turn and follow what it forces."
 msgstr "جرّب كل احتمال محدد بدوره وتتبّع ما يفرضه."
+
+#: src/play/component/retry-puzzle-button.component.tsx
+msgid "Try this puzzle again"
+msgstr "حاول حل هذا اللغز مجددًا"
 
 #: src/import/component/import-sources.component.tsx
 msgid "Type it in"
@@ -2606,10 +2605,6 @@ msgstr "تعذّر تحميل أحدث إصدار تطوير. يُرجى الم�
 msgid "Whichever way the highlighted pivot cell is solved, one of its pincer cells becomes {valueList}."
 msgstr "مهما كان حل خلية المحور المحددة، تصبح إحدى خليتي الكماشة التابعتين لها {valueList}."
 
-#: src/chrome/component/ukraine-support-card.component.tsx
-msgid "While you were away, the fight for freedom continued. Every $1 makes a difference."
-msgstr "بينما كنت بعيدًا، استمر الكفاح من أجل الحرية. كل تبرع بقيمة $1 يحدث فرقًا."
-
 #: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Wider gaps for easier tapping"
 msgstr "مسافات أوسع لتسهيل الضغط"
@@ -2635,7 +2630,11 @@ msgstr "هامش الفوز"
 msgid "Won"
 msgstr "فوز"
 
-#: src/shell/component/difficulty-complexity-preview.component.tsx
+#: src/history/component/history-difficulty.component.tsx
+msgid "Won {gamesWon} of {gamesCompleted}"
+msgstr "فزت في {gamesWon} من {gamesCompleted}"
+
+#: src/shell/component/difficulty-complexity-slider.component.tsx
 msgid "World-record puzzles"
 msgstr "ألغاز قياسية عالمية"
 
@@ -2675,10 +2674,6 @@ msgstr "أنت"
 msgid "You beat your rival"
 msgstr "لقد هزمت منافسك"
 
-#: src/chrome/component/ukraine-support-card.component.tsx
-msgid "You finished your puzzle. The fight for freedom in Ukraine continues. Every $1 makes a difference."
-msgstr "أكملت لغزك. يستمر الكفاح من أجل الحرية في أوكرانيا. كل تبرع بقيمة $1 يحدث فرقًا."
-
 #: src/play/component/loser-screen-result-hero.component.tsx
 msgid "You got to"
 msgstr "وصلت إلى"
@@ -2703,7 +2698,8 @@ msgstr "أفضل جولة لك"
 msgid "Your browser may ask for permission to install unknown apps. Android will also show an operating-system security warning before installation."
 msgstr "قد يطلب متصفحك إذنًا لتثبيت تطبيقات من مصادر غير معروفة. سيعرض Android أيضًا تحذير أمان من نظام التشغيل قبل التثبيت."
 
-#: src/setting/hook/use-select-setting.hook.ts
+#: src/play/hook/use-game-engine-events.hook.ts
+#: src/preference/hook/use-save-settings.hook.ts
 msgid "Your change could not be saved. Please try again."
 msgstr "تعذّر حفظ التغيير. يُرجى المحاولة مرة أخرى."
 
@@ -2716,7 +2712,6 @@ msgid "Your hardest solve"
 msgstr "أصعب حل لك"
 
 #: src/history/component/history-progress-box.component.tsx
-#: src/play/screen/pause.screen.tsx
 msgid "Your progress"
 msgstr "تقدمك"
 

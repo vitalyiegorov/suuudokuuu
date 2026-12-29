@@ -12,7 +12,7 @@ export const GameStatusBlock = () => {
   const elapsedTime = useElapsedTime();
   const { hasTimer } = useSettings();
 
-  const maxMistakesReached = mistakes >= maxMistakes;
+  const isLastMistakeLeft = maxMistakes - mistakes <= 1;
 
   return (
     <View style={styles.statusBlock}>
@@ -20,7 +20,7 @@ export const GameStatusBlock = () => {
         elapsedTime={elapsedTime}
         hasTimer={hasTimer}
         maxMistakes={maxMistakes}
-        maxMistakesReached={maxMistakesReached}
+        isLastMistakeLeft={isLastMistakeLeft}
         mistakes={mistakes}
         score={score}
       />

@@ -47,7 +47,6 @@ export const GameNumpad = ({ availableValuesRefsHandler, onSelectValue }: Props)
 
   const sudoku = engine.Sudoku;
   const { inputMode, selectedCell } = snapshot;
-  const correctValue = sudoku.getCorrectValue(selectedCell);
   const canPress = sudoku.isBlankCell(selectedCell);
   const numpadDigits = keepExhaustedDigits ? GameNumpadDigitsConstant : sudoku.PossibleValues;
   const remainingDigitCounts = gameGetRemainingDigitCounts(snapshot.field);
@@ -69,21 +68,22 @@ export const GameNumpad = ({ availableValuesRefsHandler, onSelectValue }: Props)
 
         return inputMode === "candidate" ? (
           <CandidateInputItem
+            canPress={canPress}
             isExhausted={isExhausted}
             key={`candidate-value-${value}`}
             remaining={remaining}
             value={value}
-            {...(canPress && { onSelect: onSelectValue })}
+            onSelect={onSelectValue}
           />
         ) : (
           <AvailableValuesItem
-            isCorrect={value === correctValue}
+            canPress={canPress}
             key={`possible-value-${value}`}
             progress={valueProgress}
             ref={availableValuesRefsHandler(value)}
             remaining={remaining}
             value={value}
-            {...(canPress && { onSelect: onSelectValue })}
+            onSelect={onSelectValue}
           />
         );
       })}

@@ -5,8 +5,8 @@ import type { ConfettiParticleInterface } from "../interface/confetti-particle.i
 const halfTurnDegrees = 180;
 const radiansPerDegree = Math.PI / halfTurnDegrees;
 const fullTurnRadians = Math.PI * 2;
-const minLaunchAngleDegrees = 45;
-const maxLaunchAngleDegrees = 75;
+const minLaunchAngleDegrees = 82;
+const maxLaunchAngleDegrees = 88;
 const minSpeedRatio = 2.6;
 const maxSpeedRatio = 3.5;
 const minGravityRatio = 1.05;

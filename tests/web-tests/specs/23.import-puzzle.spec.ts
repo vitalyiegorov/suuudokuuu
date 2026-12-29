@@ -172,7 +172,7 @@ test("opens an import link and asks before it replaces a game in progress", asyn
   });
   await bringAppToForeground(page);
   await expect(page.getByTestId(PauseScreenSelectorsEnum.DetailsValue)).toHaveText(
-    /Newbie · 2\.3/u,
+    /Newbie · SE 2\.3/u,
   );
 
   await page.goto(`/import?puzzle=${uniquePuzzle}`);

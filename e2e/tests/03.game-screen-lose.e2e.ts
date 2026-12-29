@@ -28,6 +28,6 @@ test("03 game screen lose", async ({ suuudokuuu }) => {
     await core.expectId(ctx, "ChallengeTryAgainButtonSelectors.Root");
     await core.tapId(ctx, "ChallengeTryAgainButtonSelectors.Root");
     await core.expectId(ctx, "GameScreenSelectors.Root");
-    await game.quitCurrentGame(ctx);
+    await game.quitChallengeRun(ctx);
   });
 });

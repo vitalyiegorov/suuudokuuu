@@ -27,6 +27,8 @@ test("01 home screen", async ({ suuudokuuu }) => {
     await game.quitCurrentGame(ctx);
   });
 
+  await suuudokuuu.start();
+
   await core.phase("rapid start taps open one game", async () => {
     await core.scrollToId(ctx, "HomeScreenSelectors.StartButton");
     await core.scrollDown(ctx);

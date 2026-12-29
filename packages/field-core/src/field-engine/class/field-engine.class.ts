@@ -31,6 +31,7 @@ export class FieldEngine extends FieldStore {
   private readonly hintPages = new FieldHintPages();
   private mistakes: number;
   private stepScript: StepScriptInterface | null = null;
+  private cellSelectedBeforeHint: CellInterface | undefined;
   private hintEliminationStreak = 0;
 
   constructor(options: FieldEngineOptionsInterface) {
@@ -144,6 +145,7 @@ export class FieldEngine extends FieldStore {
   }
 
   startStepScript(script: StepScriptInterface, hintLevel = HintLevelEnum.WALKTHROUGH): void {
+    this.cellSelectedBeforeHint = this.grid.SelectedCell ?? this.cellSelectedBeforeHint;
     this.stepScript = script;
     this.hintPages.start(script, hintLevel);
     this.grid.selectCell();
@@ -202,6 +204,10 @@ export class FieldEngine extends FieldStore {
 
   stopStepScript(): void {
     if (isDefined(this.stepScript)) {
+      if (!isDefined(this.grid.SelectedCell)) {
+        this.grid.selectCell(this.cellSelectedBeforeHint);
+      }
+      this.cellSelectedBeforeHint = undefined;
       this.stepScript = null;
       this.hintPages.clear();
       this.publish();

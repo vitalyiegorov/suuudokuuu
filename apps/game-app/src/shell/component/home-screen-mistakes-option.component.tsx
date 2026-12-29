@@ -1,5 +1,6 @@
+import { CompactMaxFontSizeMultiplierConstant } from "@suuudokuuu/theme";
 import { use } from "react";
-import { Pressable } from "react-native";
+import { Pressable, useWindowDimensions } from "react-native";
 
 import { BlackText } from "../../chrome/component/black-text.component.tsx";
 import { getWebButtonStateProps } from "../../chrome/util/get-web-button-state-props.util.ts";
@@ -17,6 +18,7 @@ interface Props {
 
 export const HomeScreenMistakesOption = ({ description, maxMistakes, title }: Props) => {
   const { theme } = use(ThemeContext);
+  const { fontScale } = useWindowDimensions();
   const { lastGameMaxMistakes } = useSettings();
   const saveSettings = useSaveSettings();
   const { ink, inkText, surface, text } = theme.colors;
@@ -25,7 +27,7 @@ export const HomeScreenMistakesOption = ({ description, maxMistakes, title }: Pr
   const optionStyles = [
     styles.optionCard,
     {
-      backgroundColor: isSelected ? ink : "transparent",
+      backgroundColor: isSelected ? ink : surface.group,
       borderColor: isSelected ? ink : surface.border,
     },
     styles.mistakeOptionCard,
@@ -33,6 +35,7 @@ export const HomeScreenMistakesOption = ({ description, maxMistakes, title }: Pr
   const titleStyles = [styles.optionTitle, { color: isSelected ? inkText : text.primary }];
   const descriptionStyles = [styles.optionDescription, { color: isSelected ? inkText : text.hint }];
 
+  const descriptionLineCount = fontScale > 1 ? 2 : 1;
   const accessibilityState = { selected: isSelected };
 
   const handlePress = () => saveSettings({ lastGameMaxMistakes: maxMistakes });
@@ -47,10 +50,20 @@ export const HomeScreenMistakesOption = ({ description, maxMistakes, title }: Pr
       style={optionStyles}
       testID={`${HomeScreenSelectorsEnum.MistakeOption}.${maxMistakes}`}
     >
-      <BlackText adjustsFontSizeToFit numberOfLines={1} style={titleStyles}>
+      <BlackText
+        adjustsFontSizeToFit
+        maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
+        numberOfLines={1}
+        style={titleStyles}
+      >
         {title}
       </BlackText>
-      <BlackText adjustsFontSizeToFit numberOfLines={1} style={descriptionStyles}>
+      <BlackText
+        adjustsFontSizeToFit
+        maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
+        numberOfLines={descriptionLineCount}
+        style={descriptionStyles}
+      >
         {description}
       </BlackText>
     </Pressable>

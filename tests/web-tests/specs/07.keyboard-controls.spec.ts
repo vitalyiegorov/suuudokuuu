@@ -4,6 +4,7 @@ import {
   CandidateInputItemSelectorsEnum,
   ChallengeResultScreenSelectorsEnum,
   GameScreenSelectorsEnum,
+  HomeScreenSelectorsEnum,
 } from "@suuudokuuu/game-app/selectors";
 
 import { getCellTestId } from "../src/game/util/get-cell-test-id.util.ts";
@@ -36,20 +37,15 @@ test("wins a shared challenge using only the keyboard", async ({ page }) => {
   });
 });
 
-test("escape opens the quit confirmation instead of silently deselecting", async ({ page }) => {
+test("escape goes to the play screen and keeps the run", async ({ page }) => {
   await launchHome(page);
   await startNewGame(page);
 
   await page.keyboard.press("ArrowDown");
 
-  let dialogMessage = "";
-  page.once("dialog", async (dialog) => {
-    dialogMessage = dialog.message();
-    await dialog.dismiss();
-  });
   await page.keyboard.press("Escape");
 
-  await expect.poll(() => dialogMessage).toContain("Stop current run?");
+  await page.getByTestId(HomeScreenSelectorsEnum.ResumeButton).click();
   await expect(page.getByTestId(GameScreenSelectorsEnum.Root)).toBeVisible();
 });
 

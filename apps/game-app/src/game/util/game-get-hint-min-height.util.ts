@@ -11,31 +11,28 @@ import { gameGetHintFooterHeight } from "./game-get-hint-footer-height.util.ts";
 const headerLineHeight = 18;
 const chainLineHeight = 16;
 const narrationLineHeight = 22;
-const footerLineHeight = 18;
 const minimumNarrationLines = 3;
-const shortScreenNarrationLines = 2;
-const maximumHeaderLines = 2;
-const maximumFooterLines = 6;
+const tightNarrationLines = 2;
+const showAnswerRowHeight = 44;
 const panelBorderWidth = 1;
 const compactHeaderHeight = 44;
 
 export const gameGetHintMinHeight = (fontScale: number, screenHeight: number): number => {
+  const isLargeText = fontScale > 1;
   const narrationLines =
-    screenHeight < ShortScreenHeightConstant ? shortScreenNarrationLines : minimumNarrationLines;
+    isLargeText || screenHeight < ShortScreenHeightConstant
+      ? tightNarrationLines
+      : minimumNarrationLines;
   const textScale = Math.min(fontScale, MaxFontSizeMultiplierConstant);
   const compactTextScale = Math.min(fontScale, CompactMaxFontSizeMultiplierConstant);
-  const headerHeight =
-    fontScale > 1
-      ? maximumHeaderLines * (headerLineHeight + chainLineHeight) * compactTextScale
-      : compactHeaderHeight;
+  const headerHeight = Math.max(
+    compactHeaderHeight,
+    (headerLineHeight + chainLineHeight) * compactTextScale,
+  );
   const narrationHeight = narrationLines * narrationLineHeight * textScale;
   const footerHeight =
-    fontScale > 1
-      ? Math.max(
-          gameGetHintFooterHeight(fontScale),
-          maximumFooterLines * footerLineHeight * compactTextScale,
-        )
-      : gameGetHintFooterHeight(fontScale);
+    gameGetHintFooterHeight(fontScale) +
+    (isLargeText ? showAnswerRowHeight + SpacingConstant.sm : 0);
 
   return (
     headerHeight +

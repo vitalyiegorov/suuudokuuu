@@ -35,20 +35,22 @@ interface Props {
 export const DifficultyComplexityRail = ({ difficulty, onChange }: Props) => {
   const { i18n, t } = useLingui();
   const [, hapticImpact] = useVibration();
-  const requestedDifficultyRef = useRef(difficulty);
+  const unstoredDifficultyRef = useRef<DifficultyEnum | null>(null);
   const optionCount = Difficulties.length;
   const isRightToLeft = i18nIsRightToLeftLocale(i18n.locale);
   const selectedIndex = Difficulties.indexOf(difficulty);
   const difficultyStopFraction = (selectedIndex + 0.5) / optionCount;
 
   useEffect(() => {
-    requestedDifficultyRef.current = difficulty;
+    if (unstoredDifficultyRef.current === difficulty) {
+      unstoredDifficultyRef.current = null;
+    }
   }, [difficulty]);
 
   const setSelectedDifficulty = (newDifficulty: DifficultyEnum) => {
-    if (newDifficulty !== requestedDifficultyRef.current) {
+    if (newDifficulty !== (unstoredDifficultyRef.current ?? difficulty)) {
       hapticImpact(ImpactFeedbackStyle.Light);
-      requestedDifficultyRef.current = newDifficulty;
+      unstoredDifficultyRef.current = newDifficulty;
       onChange(newDifficulty);
     }
   };

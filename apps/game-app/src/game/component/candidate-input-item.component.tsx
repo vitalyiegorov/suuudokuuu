@@ -36,11 +36,12 @@ interface Props {
   readonly value: number;
   readonly isExhausted: boolean;
   readonly remaining: number;
-  readonly onSelect?: OnEventFn<number>;
+  readonly canPress: boolean;
+  readonly onSelect: OnEventFn<number>;
 }
 
 export const CandidateInputItem = (props: Props) => {
-  const { value, onSelect, isExhausted, remaining } = props;
+  const { value, onSelect, isExhausted, remaining, canPress } = props;
 
   const { t } = useLingui();
   const { theme } = use(ThemeContext);
@@ -71,7 +72,7 @@ export const CandidateInputItem = (props: Props) => {
   }));
 
   const handlePress = () => {
-    onSelect?.(value);
+    onSelect(value);
   };
 
   const buttonStyles = [
@@ -87,7 +88,6 @@ export const CandidateInputItem = (props: Props) => {
     digitTextStyle,
     { color: isSelected ? theme.colors.candidate.textSelected : theme.colors.candidate.text },
   ];
-  const canPress = isDefined(onSelect);
   const isDisabled = !canPress || isExhausted;
   const noteAccessibilityLabel = t`Note ${value}, ${plural(remaining, { one: "# left to place", other: "# left to place" })}`;
   const noteAccessibilityState = { checked: isSelected, disabled: isDisabled };
@@ -102,7 +102,7 @@ export const CandidateInputItem = (props: Props) => {
         hitSlop={PanelControlConstant.hitSlop}
         style={buttonStyles}
         testID={`${selectors.Button}.${value}`}
-        {...(canPress && !isExhausted && { onPress: handlePress })}
+        onPress={handlePress}
       >
         <Text allowFontScaling={false} style={textStyles}>
           {value}

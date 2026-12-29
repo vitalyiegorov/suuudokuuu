@@ -27,16 +27,21 @@ export const useGameInput = () => {
   const handleSelectValue = (value: number) => {
     const { inputMode, selectedCell: targetCell, stepScript } = engine.getSnapshot();
 
-    if (isDefined(stepScript) || !engine.Sudoku.isBlankCell(targetCell)) {
+    if (
+      isDefined(stepScript) ||
+      !engine.Sudoku.isBlankCell(targetCell) ||
+      !engine.Sudoku.PossibleValues.includes(value)
+    ) {
       return;
     }
-
-    availableValuesRefs.current[value]?.triggerAnimation();
 
     if (inputMode === "candidate") {
       gameToggleCellCandidate(engine, { ...targetCell, value });
       hapticImpact(ImpactFeedbackStyle.Light);
     } else {
+      availableValuesRefs.current[value]?.triggerAnimation(
+        engine.Sudoku.getCorrectValue(targetCell) === value,
+      );
       engine.inputValue(value);
     }
   };

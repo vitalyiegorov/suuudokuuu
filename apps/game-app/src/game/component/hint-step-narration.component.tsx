@@ -1,9 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
 import { StepScriptStepKindEnum } from "@suuudokuuu/field-core";
 import { use, useEffect, useRef } from "react";
-import { AccessibilityInfo, ScrollView, type ScrollViewInstance, View } from "react-native";
-
-import { isDefined } from "@rnw-community/shared";
+import { AccessibilityInfo, ScrollView, type ScrollViewInstance } from "react-native";
 
 import { BlackText } from "../../chrome/component/black-text.component.tsx";
 import { ThemeContext } from "../../theme/context/theme.context.ts";
@@ -14,27 +12,23 @@ import { gameGetStepNarration } from "../util/game-get-step-narration.util.ts";
 
 import { HintChainBlocks } from "./hint-chain-blocks.component.tsx";
 import { HintChainSentence } from "./hint-chain-sentence.component.tsx";
+import { HintCost } from "./hint-cost.component.tsx";
 
 import type { StepScriptStepType } from "@suuudokuuu/field-core";
 
 interface Props {
   readonly step: StepScriptStepType;
   readonly revealedImplicationCount: number;
-  readonly value: number | null | undefined;
 }
 
-export const HintStepNarration = ({ step, revealedImplicationCount, value }: Props) => {
+export const HintStepNarration = ({ step, revealedImplicationCount }: Props) => {
   const { i18n } = useLingui();
   const { theme } = use(ThemeContext);
   const snapshot = useGameSnapshot();
   const narrationScrollRef = useRef<ScrollViewInstance>(null);
   const narrationText = i18n._(gameGetStepNarration(step, i18n, snapshot.stepScript?.steps));
+  const isPlacementPage = snapshot.hintPageIndex === snapshot.hintPageCount - 1;
   const narrationStyles = [styles.narration, { color: theme.colors.surface.raisedText }];
-  const chipStyles = [styles.chip, { backgroundColor: theme.colors.ink }];
-  const chipTextStyles = [styles.chipText, { color: theme.colors.inkText }];
-  const containerStyles = isDefined(value)
-    ? [styles.container, styles.placementContainer]
-    : styles.container;
   const isWitness =
     step.kind === StepScriptStepKindEnum.SHOW_CHAIN ||
     step.kind === StepScriptStepKindEnum.SHOW_BRANCH;
@@ -49,18 +43,13 @@ export const HintStepNarration = ({ step, revealedImplicationCount, value }: Pro
 
   return (
     <ScrollView
-      contentContainerStyle={containerStyles}
+      contentContainerStyle={styles.container}
       onContentSizeChange={handleNarrationContentSizeChange}
       persistentScrollbar
       ref={narrationScrollRef}
       style={styles.narrationScroll}
       testID={HintStepNarrationSelectorsEnum.NARRATION_SCROLL}
     >
-      {isDefined(value) ? (
-        <View style={chipStyles} testID={HintStepNarrationSelectorsEnum.Value}>
-          <BlackText style={chipTextStyles}>{value}</BlackText>
-        </View>
-      ) : null}
       {isWitness ? (
         <>
           <HintChainBlocks revealedImplicationCount={revealedImplicationCount} step={step} />
@@ -79,6 +68,8 @@ export const HintStepNarration = ({ step, revealedImplicationCount, value }: Pro
           {narrationText}
         </BlackText>
       )}
+
+      {isPlacementPage ? <HintCost /> : null}
     </ScrollView>
   );
 };

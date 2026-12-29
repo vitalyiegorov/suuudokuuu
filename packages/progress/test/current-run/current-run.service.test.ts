@@ -23,7 +23,7 @@ import { ProgressTestLayer } from "../@generic/layer/progress-test.layer.ts";
 import type { CurrentRunType } from "../../src/current-run/type/current-run.type.ts";
 
 const startedSudokuString =
-  "530070000600195000098000060800060003400803001700020006060000280000419005000080079";
+  "53..7....6..195....98....6.8...6...34..8.3..17...2...6.6....28....419..5....8..79";
 const millisecondsPerSecond = 1000;
 const dayInMilliseconds = 86_400_000;
 const firstDayMs = 1_728_000_000_000;

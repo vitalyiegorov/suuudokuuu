@@ -305,9 +305,13 @@ describe("hint pages", () => {
 
       engine.startStepScript(script, HintLevelEnum.TECHNIQUE);
 
-      expect(engine.getSnapshot().isNextPageCharged).toBe(true);
+      expect(engine.getSnapshot()).toMatchObject({
+        chargedHintLevelCount: 1,
+        isNextPageCharged: true,
+      });
       expect(engine.hintNext()).toBe(true);
       expect(engine.getSnapshot()).toMatchObject({
+        chargedHintLevelCount: 2,
         hintLevel: HintLevelEnum.PATTERN,
         hintPageIndex: 1,
         isNextPageCharged: true,
@@ -331,6 +335,7 @@ describe("hint pages", () => {
       engine.hintBack();
 
       expect(engine.getSnapshot()).toMatchObject({
+        chargedHintLevelCount: 3,
         hintLevel: HintLevelEnum.TECHNIQUE,
         hintPageIndex: 0,
         isNextPageCharged: false,

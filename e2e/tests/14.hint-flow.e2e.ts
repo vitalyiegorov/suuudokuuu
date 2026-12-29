@@ -47,7 +47,7 @@ test("14 hint flow", async ({ suuudokuuu }) => {
     await core.expectIdText(
       ctx,
       "HintStepNarrationSelectors.Narration",
-      "In box 6, 4 fits only in the highlighted cells, and they all lie in column 7.",
+      "In box 6, the digit 4 fits only in the highlighted cells, and they all lie in column 7.",
     );
     await core.tapId(ctx, "HintPanelSelectors.BackButton");
     await expectProgress(ctx, 1);

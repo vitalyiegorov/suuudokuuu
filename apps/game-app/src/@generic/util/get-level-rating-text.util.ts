@@ -13,5 +13,5 @@ export const getLevelRatingText = (
     return difficultyText;
   }
 
-  return `${difficultyText}${LevelRatingSeparator}${formatSeRatingValue(rating, isCeiling)}`;
+  return `${difficultyText}${LevelRatingSeparator}SE ${formatSeRatingValue(rating, isCeiling)}`;
 };

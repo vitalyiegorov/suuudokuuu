@@ -1,22 +1,25 @@
-import { Plural, useLingui } from "@lingui/react/macro";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { DifficultyEnum } from "@suuudokuuu/generator";
-import { MetricMinimumFontScaleConstant } from "@suuudokuuu/theme";
+import {
+  CompactMaxFontSizeMultiplierConstant,
+  MetricMinimumFontScaleConstant,
+} from "@suuudokuuu/theme";
+import { useAppLayout } from "@suuudokuuu/ui";
 import { useRouter } from "expo-router";
-import LucideChevronLeft from "lucide-react-native/icons/chevron-left";
-import LucideChevronRight from "lucide-react-native/icons/chevron-right";
-import { use } from "react";
 import { Pressable, View } from "react-native";
 
+import { NarrowScreenWidthConstant } from "../../@generic/constant/narrow-screen-width.constant.ts";
+import { useTimerText } from "../../@generic/hook/use-timer-text.hook.ts";
 import { getDifficultyMessage } from "../../@generic/util/get-difficulty-message.util.ts";
 import { getLevelRatingText } from "../../@generic/util/get-level-rating-text.util.ts";
-import { i18nIsRightToLeftLocale } from "../../@generic/util/i18n-is-right-to-left-locale.util.ts";
 import { BlackText } from "../../chrome/component/black-text.component.tsx";
-import { ThemeContext } from "../../theme/context/theme.context.ts";
+import { HistoryMissingValueText } from "../constant/history-missing-value-text.constant.ts";
 import { HistoryDifficultySelectorsEnum } from "../enum/history-difficulty-selectors.enum.ts";
 import { HistoryDifficultyStyles as styles } from "../style/history-difficulty.style.ts";
-import { historyGetWinRate } from "../util/history-get-win-rate.util.ts";
 
 import { HistoryDifficultyMeter } from "./history-difficulty-meter.component.tsx";
+import { HistoryDisclosureChevron } from "./history-disclosure-chevron.component.tsx";
+import { HistoryMetric } from "./history-metric.component.tsx";
 
 import type { DifficultyStatsType } from "@suuudokuuu/progress";
 
@@ -25,29 +28,34 @@ const hardestSolveDifficulties = new Set<DifficultyEnum>([
   DifficultyEnum.Infinity,
 ]);
 
-const HistoryDifficultyChevronSize = 16;
-
 interface Props {
   readonly stats: DifficultyStatsType;
 }
 
 export const HistoryDifficulty = ({ stats }: Props) => {
-  const { theme } = use(ThemeContext);
-  const { i18n, t } = useLingui();
+  const { t } = useLingui();
   const router = useRouter();
-  const { bestRating, difficulty, gamesCompleted, gamesWon, isBestRatingCeiling } = stats;
+  const hasRoomForMeter = useAppLayout().width >= NarrowScreenWidthConstant;
+  const {
+    averageTime,
+    bestRating,
+    bestTime,
+    difficulty,
+    gamesCompleted,
+    gamesWon,
+    isBestRatingCeiling,
+  } = stats;
 
   const difficultyText = t(getDifficultyMessage(difficulty));
   const canComposeHardestTitle = hardestSolveDifficulties.has(difficulty) && bestRating > 0;
   const titleText = canComposeHardestTitle
     ? getLevelRatingText(difficultyText, bestRating, isBestRatingCeiling)
     : difficultyText;
-  const winRate = historyGetWinRate(gamesWon, gamesCompleted);
+  const bestTimeText = useTimerText(bestTime);
+  const averageTimeText = useTimerText(averageTime);
+  const bestTimeValueText = bestTime > 0 ? bestTimeText : HistoryMissingValueText;
+  const averageTimeValueText = averageTime > 0 ? averageTimeText : HistoryMissingValueText;
   const rowStyles = [styles.row, styles.pressableRow];
-  const trackFillStyles = [styles.trackFill, { width: `${winRate}%` as const }];
-  const DisclosureChevron = i18nIsRightToLeftLocale(i18n.locale)
-    ? LucideChevronLeft
-    : LucideChevronRight;
 
   const handlePress = () => {
     router.push({ params: { difficulty }, pathname: "/history/[difficulty]" });
@@ -61,32 +69,36 @@ export const HistoryDifficulty = ({ stats }: Props) => {
       style={rowStyles}
       testID={`${HistoryDifficultySelectorsEnum.Card}.${difficulty}`}
     >
-      <HistoryDifficultyMeter difficulty={difficulty} />
+      {hasRoomForMeter ? <HistoryDifficultyMeter difficulty={difficulty} /> : null}
 
       <View style={styles.titleGroup}>
         <BlackText
           adjustsFontSizeToFit
+          maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
           minimumFontScale={MetricMinimumFontScaleConstant}
           numberOfLines={1}
           style={styles.title}
         >
           {titleText}
         </BlackText>
-        <BlackText numberOfLines={1} style={styles.subtitle}>
-          <Plural value={gamesCompleted} one="# game played" other="# games played" />
+        <BlackText
+          maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
+          numberOfLines={2}
+          style={styles.subtitle}
+        >
+          <Trans>
+            Won {gamesWon} of {gamesCompleted}
+          </Trans>
         </BlackText>
       </View>
 
-      <View style={styles.track}>
-        <View style={trackFillStyles} />
+      <View style={styles.metrics}>
+        <HistoryMetric label={t`Best time`} value={bestTimeValueText} />
+        <HistoryMetric label={t`Average`} value={averageTimeValueText} />
       </View>
 
-      <BlackText numberOfLines={1} style={styles.winRate}>
-        {`${winRate}%`}
-      </BlackText>
-
       <View style={styles.chevronSlot}>
-        <DisclosureChevron color={theme.colors.text.hint} size={HistoryDifficultyChevronSize} />
+        <HistoryDisclosureChevron />
       </View>
     </Pressable>
   );

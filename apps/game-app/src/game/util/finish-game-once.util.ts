@@ -10,13 +10,19 @@ const finishingEngines = new WeakSet<FieldEngine>();
 
 export const finishGameOnce = (
   engine: FieldEngine,
-  persistence: Effect.Effect<void, never, AppServicesType>,
-  openResultScreen: () => void,
+  finishRun: Effect.Effect<void, never, AppServicesType>,
 ) => {
   if (finishingEngines.has(engine)) {
     return;
   }
   finishingEngines.add(engine);
-  appRuntime.runFork(persistence.pipe(Effect.tapCause(logErrorCause)));
-  openResultScreen();
+  appRuntime.runFork(
+    finishRun.pipe(
+      Effect.tapCause((cause) => {
+        finishingEngines.delete(engine);
+
+        return logErrorCause(cause);
+      }),
+    ),
+  );
 };

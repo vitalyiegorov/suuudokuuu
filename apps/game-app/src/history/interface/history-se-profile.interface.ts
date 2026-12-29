@@ -5,5 +5,4 @@ export interface HistorySeProfileInterface {
   readonly hardestSolveIsCeiling: boolean;
   readonly averageRecentSeRating: number;
   readonly mostPlayedDifficulty: DifficultyEnum | null;
-  readonly mostPlayedGamesCompleted: number;
 }

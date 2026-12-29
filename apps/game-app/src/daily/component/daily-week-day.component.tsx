@@ -1,4 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
+import { CompactMaxFontSizeMultiplierConstant } from "@suuudokuuu/theme";
 import { use } from "react";
 import { View } from "react-native";
 
@@ -11,12 +12,9 @@ import { DailyWeekDayStateEnum } from "../enum/daily-week-day-state.enum.ts";
 import { DailyWeekDayStyles as styles } from "../style/daily-week-day.style.ts";
 import { dailyGetDateString } from "../util/daily-get-date-string.util.ts";
 
-import { DailyDifficultyBars } from "./daily-difficulty-bars.component.tsx";
 import { DailyWeekDayCircle } from "./daily-week-day-circle.component.tsx";
 
 import type { DailyWeekDayInterface } from "../interface/daily-week-day.interface.ts";
-
-const DimmedOpacity = 0.45;
 
 interface Props {
   readonly day: DailyWeekDayInterface;
@@ -28,6 +26,7 @@ export const DailyWeekDay = ({ day }: Props) => {
 
   const { hint, primary } = theme.colors.text;
   const stateTextByState: Record<DailyWeekDayStateEnum, string> = {
+    [DailyWeekDayStateEnum.BEFORE_FIRST_GAME]: t`Not solved`,
     [DailyWeekDayStateEnum.SOLVED]: t`Solved`,
     [DailyWeekDayStateEnum.MISSED]: t`Not solved`,
     [DailyWeekDayStateEnum.TODAY]: t`Today`,
@@ -36,8 +35,6 @@ export const DailyWeekDay = ({ day }: Props) => {
   };
   const isToday =
     day.state === DailyWeekDayStateEnum.TODAY || day.state === DailyWeekDayStateEnum.TODAY_SOLVED;
-  const isDimmed =
-    day.state === DailyWeekDayStateEnum.MISSED || day.state === DailyWeekDayStateEnum.UPCOMING;
   const date = new Date(dailyGetDateString(day.dayNumber));
   const dateText = new Intl.DateTimeFormat(i18n.locales, {
     day: "numeric",
@@ -52,7 +49,6 @@ export const DailyWeekDay = ({ day }: Props) => {
     isToday && styles.weekdayToday,
     { color: isToday ? primary : hint },
   ];
-  const barsStyles = { opacity: isDimmed ? DimmedOpacity : 1 };
   const linkToPreviousStyles = [styles.link, styles.linkToPrevious, { backgroundColor: linkColor }];
   const linkToNextStyles = [styles.link, styles.linkToNext, { backgroundColor: linkColor }];
 
@@ -66,18 +62,11 @@ export const DailyWeekDay = ({ day }: Props) => {
       {day.isLinkedToPrevious ? <View style={linkToPreviousStyles} /> : null}
       {day.isLinkedToNext ? <View style={linkToNextStyles} /> : null}
 
-      <BlackText style={weekdayStyles}>
+      <BlackText maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant} style={weekdayStyles}>
         {new Intl.DateTimeFormat(i18n.locales, { timeZone: "UTC", weekday: "short" }).format(date)}
       </BlackText>
 
       <DailyWeekDayCircle dayOfMonth={date.getUTCDate()} isToday={isToday} state={day.state} />
-
-      <View style={barsStyles}>
-        <DailyDifficultyBars
-          color={applyColorAlpha(primary, DailyTintAlpha.bars)}
-          difficulty={day.difficulty}
-        />
-      </View>
     </View>
   );
 };

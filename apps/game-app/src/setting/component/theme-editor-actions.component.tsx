@@ -32,22 +32,26 @@ export const ThemeEditorActions = ({ draftTheme, onLeave }: Props) => {
       Effect.flatMap(CustomThemeService, (customThemeService) =>
         customThemeService.remove(draftTheme.id),
       ).pipe(
-        Effect.tap(() =>
-          Effect.sync(() => {
-            if (activeThemeId === draftTheme.id) {
-              saveSettings({ theme: draftTheme.sourceTheme });
-            }
-            onLeave();
-          }),
-        ),
+        Effect.tap(() => Effect.sync(onLeave)),
         Effect.tapCause(logErrorCause),
       ),
     );
   };
+  const deleteActiveTheme = () => {
+    saveSettings({ theme: draftTheme.sourceTheme }, (isSaved) => {
+      if (isSaved) {
+        deleteTheme();
+      }
+    });
+  };
   const handleDelete = () => {
     Alert(t`Delete theme`, t`This theme will be removed permanently.`, [
       { text: t`Cancel`, style: "cancel" },
-      { text: t`Delete`, style: "destructive", onPress: deleteTheme },
+      {
+        text: t`Delete`,
+        style: "destructive",
+        onPress: activeThemeId === draftTheme.id ? deleteActiveTheme : deleteTheme,
+      },
     ]);
   };
   const handleDuplicate = () => {

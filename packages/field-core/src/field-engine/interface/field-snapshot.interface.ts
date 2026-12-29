@@ -26,5 +26,6 @@ export interface FieldSnapshotInterface {
   readonly hintPageIndex: number;
   readonly hintPageCount: number;
   readonly isNextPageCharged: boolean;
+  readonly chargedHintLevelCount: number;
   readonly hintEliminationStreak: number;
 }

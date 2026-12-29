@@ -1,6 +1,6 @@
 import { StyleSheet } from "react-native-unistyles";
 
-export const CompletedGameResultDetailsStyles = StyleSheet.create((theme) => ({
+export const CompletedGameMetricsStyles = StyleSheet.create((theme) => ({
   item: {
     gap: theme.spacing.xs,
     width: 96,

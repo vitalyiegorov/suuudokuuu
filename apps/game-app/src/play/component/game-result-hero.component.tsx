@@ -1,29 +1,39 @@
-import { CompactMaxFontSizeMultiplierConstant } from "@suuudokuuu/theme";
+import {
+  CompactMaxFontSizeMultiplierConstant,
+  MetricMinimumFontScaleConstant,
+} from "@suuudokuuu/theme";
 import { type ReactNode, use } from "react";
-import { Text, View } from "react-native";
+import { View } from "react-native";
 
+import { BlackText } from "../../chrome/component/black-text.component.tsx";
 import { Header } from "../../chrome/component/header.component.tsx";
 import { ThemeContext } from "../../theme/context/theme.context.ts";
 import { GameResultHeroStyles as styles } from "../style/game-result-hero.style.ts";
 
 interface Props {
   readonly children?: ReactNode;
+  readonly descriptorTestID?: string;
   readonly descriptorText: string;
   readonly icon: ReactNode;
   readonly titleText: string;
 }
 
-export const GameResultHero = ({ children, descriptorText, icon, titleText }: Props) => {
+export const GameResultHero = ({
+  children,
+  descriptorTestID,
+  descriptorText,
+  icon,
+  titleText,
+}: Props) => {
   const { theme } = use(ThemeContext);
   const descriptorPillStyles = [
     styles.descriptorPill,
     { borderColor: theme.colors.surface.border },
   ];
-  const descriptorTextStyles = [styles.descriptorText, { color: theme.colors.text.primary }];
 
   return (
     <View style={styles.container}>
-      {icon}
+      <View style={styles.icon}>{icon}</View>
 
       <Header
         maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
@@ -33,13 +43,16 @@ export const GameResultHero = ({ children, descriptorText, icon, titleText }: Pr
 
       <View style={styles.descriptorRow}>
         <View style={descriptorPillStyles}>
-          <Text
+          <BlackText
+            adjustsFontSizeToFit
             maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
+            minimumFontScale={MetricMinimumFontScaleConstant}
             numberOfLines={1}
-            style={descriptorTextStyles}
+            style={styles.descriptorText}
+            testID={descriptorTestID}
           >
             {descriptorText}
-          </Text>
+          </BlackText>
         </View>
       </View>
 

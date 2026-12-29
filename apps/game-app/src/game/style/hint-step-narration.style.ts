@@ -1,29 +1,11 @@
 import { StyleSheet } from "react-native-unistyles";
 
-const chipSize = 40;
 const narrationLineHeight = 22;
 
 export const HintStepNarrationStyles = StyleSheet.create((theme) => ({
   container: {
     gap: theme.spacing.xs,
     minHeight: 0,
-  },
-  placementContainer: {
-    alignItems: "flex-start",
-    flexDirection: "row",
-    gap: theme.spacing.sm,
-  },
-  chip: {
-    alignItems: "center",
-    borderCurve: "continuous",
-    borderRadius: theme.radius.md,
-    height: chipSize,
-    justifyContent: "center",
-    width: chipSize,
-  },
-  chipText: {
-    fontSize: theme.typography.size.lg,
-    fontWeight: "900",
   },
   narrationScroll: {
     flexGrow: 0,

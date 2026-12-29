@@ -6,13 +6,14 @@ import { GameResultPageStyles as styles } from "../style/game-result-page.style.
 import type { ReactNode } from "react";
 
 interface Props {
+  readonly backdrop?: ReactNode;
   readonly children: ReactNode;
   readonly footer: ReactNode;
   readonly testID: string;
 }
 
-export const GameResultPage = ({ children, footer, testID }: Props): ReactNode => (
-  <ChromeScrollPage footer={footer} testID={testID}>
+export const GameResultPage = ({ backdrop, children, footer, testID }: Props): ReactNode => (
+  <ChromeScrollPage backdrop={backdrop} footer={footer} testID={testID}>
     <View style={styles.content}>{children}</View>
   </ChromeScrollPage>
 );

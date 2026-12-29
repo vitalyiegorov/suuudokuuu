@@ -1,4 +1,4 @@
-import { MaxFontSizeMultiplierConstant } from "@suuudokuuu/theme";
+import { CompactMaxFontSizeMultiplierConstant } from "@suuudokuuu/theme";
 import {
   Pressable,
   type PressableStateCallbackType,
@@ -82,7 +82,7 @@ export const AppButton = ({
             {shouldShowText && (
               <Text
                 adjustsFontSizeToFit
-                maxFontSizeMultiplier={MaxFontSizeMultiplierConstant}
+                maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
                 minimumFontScale={0.72}
                 numberOfLines={2}
                 style={textStyles}

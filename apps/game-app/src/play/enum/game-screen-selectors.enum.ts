@@ -1,6 +1,5 @@
 export enum GameScreenSelectorsEnum {
   Root = "GameScreenSelectors.Root",
-  ShareButton = "GameScreenSelectors.ShareButton",
   SettingsButton = "GameScreenSelectors.SettingsButton",
   QuitButton = "GameScreenSelectors.QuitButton",
   Time = "GameScreenSelectors.Time",

@@ -2,12 +2,12 @@ import * as core from "../support/suuudokuuu/core.ts";
 import * as game from "../support/suuudokuuu/game.ts";
 import { test } from "../support/suuudokuuu/test.ts";
 
-async function loseAndPlayAgain(ctx: core.Ctx, cell: string): Promise<void> {
+async function loseAndStartNew(ctx: core.Ctx, cell: string): Promise<void> {
   await core.tapId(ctx, cell);
   await core.tapId(ctx, "AvailableValueItemSelectors.Button.5");
   await core.expectId(ctx, "loser-screen");
   await core.expectText(ctx, /Hard.*Hardcore/iu);
-  await core.tapId(ctx, "loser-screen-play-again-button");
+  await core.tapId(ctx, "loser-screen-new-puzzle-button");
   await core.expectId(ctx, "GameScreenSelectors.Root", core.WAIT_SLOW);
   await core.expectText(ctx, "0/0");
 }
@@ -25,7 +25,7 @@ test("12 play again setup", async ({ suuudokuuu }) => {
     await core.expectId(ctx, "GameScreenSelectors.PauseButton");
     await core.expectNoId(ctx, "ChallengeRecordHudSelectors.Root");
     await core.expectNoId(ctx, "GameScreenSelectors.Rating");
-    await loseAndPlayAgain(ctx, "CellSelectors.Cell.4-7");
+    await loseAndStartNew(ctx, "CellSelectors.Cell.4-7");
     await core.expectId(ctx, "GameScreenSelectors.PauseButton");
     await core.expectNoId(ctx, "ChallengeRecordHudSelectors.Root");
     await core.expectNoId(ctx, "GameScreenSelectors.Rating");
@@ -40,10 +40,10 @@ test("12 play again setup", async ({ suuudokuuu }) => {
     await core.expectId(ctx, "ChallengeRecordHudSelectors.Root");
     await core.expectNoId(ctx, "GameScreenSelectors.PauseButton");
     await core.expectNoId(ctx, "GameScreenSelectors.Rating");
-    await loseAndPlayAgain(ctx, "CellSelectors.Cell.4-1");
+    await loseAndStartNew(ctx, "CellSelectors.Cell.4-1");
     await core.expectId(ctx, "ChallengeRecordHudSelectors.Root");
     await core.expectNoId(ctx, "GameScreenSelectors.PauseButton");
     await core.expectNoId(ctx, "GameScreenSelectors.Rating");
-    await game.quitCurrentGame(ctx);
+    await game.quitChallengeRun(ctx);
   });
 });

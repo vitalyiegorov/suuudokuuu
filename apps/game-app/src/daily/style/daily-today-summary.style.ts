@@ -4,9 +4,10 @@ export const DailyTodaySummaryStyles = StyleSheet.create((theme) => ({
   chip: {
     alignItems: "center",
     borderRadius: 13,
+    borderWidth: 1,
     flexDirection: "row",
     gap: 6,
-    height: 26,
+    minHeight: 26,
     paddingHorizontal: 10,
   },
   chipText: {
@@ -21,10 +22,10 @@ export const DailyTodaySummaryStyles = StyleSheet.create((theme) => ({
     textAlign: "start",
   },
   eyebrow: {
-    fontSize: 11.5,
+    fontSize: 12,
     fontWeight: "800",
-    letterSpacing: 1.1,
-    lineHeight: 14,
+    letterSpacing: 1,
+    lineHeight: 16,
     textAlign: "start",
     textTransform: "uppercase",
   },

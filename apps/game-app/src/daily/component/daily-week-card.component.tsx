@@ -1,6 +1,5 @@
 import { plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import { findDailyDifficulty } from "@suuudokuuu/puzzle-forge";
 import { use } from "react";
 import { View } from "react-native";
 
@@ -42,19 +41,22 @@ const getDayState = (
 const dailyGetWeekDays = (
   todayDayNumber: number,
   completedDayNumbers: readonly number[],
+  firstGameDayNumber: number,
 ): readonly DailyWeekDayInterface[] => {
   const isSolved = (dayNumber: number) => completedDayNumbers.includes(dayNumber);
 
   return Array.from({ length: DailyWeekLength }, (_unusedValue, offset) => {
     const dayNumber = todayDayNumber - DailyWeekPastDaysCount + offset;
     const isDaySolved = isSolved(dayNumber);
+    const state = getDayState(dayNumber, todayDayNumber, isDaySolved);
+    const isBeforeFirstGame =
+      state === DailyWeekDayStateEnum.MISSED && dayNumber < firstGameDayNumber;
 
     return {
       dayNumber,
-      difficulty: findDailyDifficulty(dayNumber),
       isLinkedToNext: isDaySolved && isSolved(dayNumber + 1),
       isLinkedToPrevious: isDaySolved && isSolved(dayNumber - 1) && offset > 0,
-      state: getDayState(dayNumber, todayDayNumber, isDaySolved),
+      state: isBeforeFirstGame ? DailyWeekDayStateEnum.BEFORE_FIRST_GAME : state,
     };
   });
 };
@@ -62,10 +64,16 @@ const dailyGetWeekDays = (
 interface Props {
   readonly bestStreak: number;
   readonly completedDayNumbers: readonly number[];
+  readonly firstGameDayNumber: number;
   readonly todayDayNumber: number;
 }
 
-export const DailyWeekCard = ({ bestStreak, completedDayNumbers, todayDayNumber }: Props) => {
+export const DailyWeekCard = ({
+  bestStreak,
+  completedDayNumbers,
+  firstGameDayNumber,
+  todayDayNumber,
+}: Props) => {
   const { t } = useLingui();
   const { theme } = use(ThemeContext);
 
@@ -76,23 +84,23 @@ export const DailyWeekCard = ({ bestStreak, completedDayNumbers, todayDayNumber 
       color: theme.colors.text.hint,
     },
   ];
-  const bestStreakLine = isPositiveNumber(bestStreak) ? (
-    <BlackText style={bestStreakStyles} testID={DailyWeekCardSelectorsEnum.BestStreak}>
-      {t({
+  const streakText = isPositiveNumber(bestStreak)
+    ? t({
         message: plural(bestStreak, { one: "Best streak: # day", other: "Best streak: # days" }),
-      })}
-    </BlackText>
-  ) : null;
+      })
+    : t`Solve the daily puzzle every day to build a streak.`;
 
   return (
     <DailyCard>
       <View style={styles.strip} testID={DailyWeekStripSelectorsEnum.Root}>
-        {dailyGetWeekDays(todayDayNumber, completedDayNumbers).map((day) => (
+        {dailyGetWeekDays(todayDayNumber, completedDayNumbers, firstGameDayNumber).map((day) => (
           <DailyWeekDay day={day} key={day.dayNumber} />
         ))}
       </View>
 
-      {bestStreakLine}
+      <BlackText style={bestStreakStyles} testID={DailyWeekCardSelectorsEnum.BestStreak}>
+        {streakText}
+      </BlackText>
     </DailyCard>
   );
 };

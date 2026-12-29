@@ -14,6 +14,7 @@ const titleGutter =
 
 export const CollapsibleChromePageStyles = StyleSheet.create({
   column: {
+    flexGrow: 1,
     maxWidth: CollapsibleChromePageCapWidth,
     paddingHorizontal: PageHorizontalPaddingConstant,
     width: "100%",
@@ -43,6 +44,7 @@ export const CollapsibleChromePageStyles = StyleSheet.create({
   },
   scrollContent: {
     alignItems: "center",
+    flexGrow: 1,
   },
   scrollView: {
     width: "100%",

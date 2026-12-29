@@ -15,14 +15,13 @@ test("15 rated completed game stats", async ({ suuudokuuu }) => {
   await core.phase("rated completed game", async () => {
     await game.openNewbieHistory(ctx);
     await core.expectId(ctx, "HistoryGamesScreenSelectors.Root");
-    await core.expectIdText(ctx, "CompletedGameItemSelectors.DifficultyValue", / · \d+\.\d/u);
+    await core.expectIdText(ctx, "CompletedGameItemSelectors.DifficultyValue", / · SE \d+\.\d/u);
     await core.tapId(ctx, "HeaderBackButtonSelectors.Root");
     await core.expectId(ctx, "HistoryScreenSelectors.Root");
   });
 
   await core.phase("solver profile", async () => {
     await core.scrollToId(ctx, "HistorySolverProfileSelectors.HardestSolve");
-    await core.scrollToId(ctx, "HistorySolverProfileSelectors.Spectrum");
     await core.goHome(ctx);
   });
 });

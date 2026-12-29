@@ -1,4 +1,4 @@
-import { CompactMaxFontSizeMultiplierConstant } from "@suuudokuuu/theme";
+import { DisplayMaxFontSizeMultiplierConstant } from "@suuudokuuu/theme";
 import { use } from "react";
 import { type StyleProp, Text, type TextStyle } from "react-native";
 
@@ -7,24 +7,24 @@ import { GameScreenSelectorsEnum } from "../enum/game-screen-selectors.enum.ts";
 
 interface Props {
   readonly maxMistakes: number;
-  readonly maxMistakesReached: boolean;
+  readonly isLastMistakeLeft: boolean;
   readonly mistakes: number;
   readonly valueStyle: StyleProp<TextStyle>;
 }
 
 export const GameScreenMistakesValue = ({
   maxMistakes,
-  maxMistakesReached,
+  isLastMistakeLeft,
   mistakes,
   valueStyle,
 }: Props) => {
   const { theme } = use(ThemeContext);
-  const mistakesColor = maxMistakesReached ? theme.colors.danger : theme.colors.text.primary;
+  const mistakesColor = isLastMistakeLeft ? theme.colors.danger : theme.colors.text.primary;
   const mistakesTextStyles = [valueStyle, { color: mistakesColor, textAlign: "center" as const }];
 
   return (
     <Text
-      maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
+      maxFontSizeMultiplier={DisplayMaxFontSizeMultiplierConstant}
       numberOfLines={1}
       style={mistakesTextStyles}
     >

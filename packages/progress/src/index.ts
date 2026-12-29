@@ -36,6 +36,7 @@ export type { DailyResultType } from "./completed-game/type/daily-result.type.ts
 export { PlayerStatsService } from "./player-stats/service/player-stats.service.ts";
 export type { PlayerStatsType } from "./player-stats/type/player-stats.type.ts";
 
+export { SudokuScoring } from "./scoring/class/sudoku-scoring.class.ts";
 export { defaultScoringConfig } from "./scoring/constant/default-scoring-config.constant.ts";
 
 export { StoreReviewService } from "./store-review/service/store-review.service.ts";

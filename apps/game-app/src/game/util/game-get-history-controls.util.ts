@@ -6,10 +6,14 @@ import { runCurrentRunCommand } from "./run-current-run-command.util.ts";
 import type { FieldEngine } from "@suuudokuuu/field-core";
 
 export const gameGetHistoryControls = (engine: FieldEngine) => {
-  const isPlayingStepScript = () => isDefined(engine.getSnapshot().stepScript);
+  const canMoveThroughHistory = () => {
+    const { isWon, stepScript } = engine.getSnapshot();
+
+    return !isWon && !isDefined(stepScript);
+  };
 
   const handleUndo = () => {
-    if (!isPlayingStepScript() && engine.undo()) {
+    if (canMoveThroughHistory() && engine.undo()) {
       void runCurrentRunCommand((currentRunService) =>
         currentRunService.undo(gameGetFieldStatePayload(engine)),
       ).catch(emptyFn);
@@ -17,7 +21,7 @@ export const gameGetHistoryControls = (engine: FieldEngine) => {
   };
 
   const handleRedo = () => {
-    if (!isPlayingStepScript() && engine.redo()) {
+    if (canMoveThroughHistory() && engine.redo()) {
       void runCurrentRunCommand((currentRunService) =>
         currentRunService.redo(gameGetFieldStatePayload(engine)),
       ).catch(emptyFn);

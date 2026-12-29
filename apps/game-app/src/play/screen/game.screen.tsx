@@ -19,6 +19,7 @@ import { GameBoardArea } from "../component/game-board-area.component.tsx";
 import { GameEngineEvents } from "../component/game-engine-events.component.ts";
 import { GameNumpad } from "../component/game-numpad.component.tsx";
 import { GameSidePanel } from "../component/game-side-panel.component.tsx";
+import { GameSolvedShield } from "../component/game-solved-shield.component.tsx";
 import { GameTopBar } from "../component/game-top-bar.component.tsx";
 import { GameScreenSelectorsEnum } from "../enum/game-screen-selectors.enum.ts";
 import { useGameExit } from "../hook/use-game-exit.hook.ts";
@@ -108,6 +109,7 @@ export const GameScreen = () => {
           <HintPanel availableHeight={gameRowHeight} controlsTop={controlsTop} />
         ) : null}
       </View>
+      <GameSolvedShield />
     </Pressable>
   );
 };

@@ -15,7 +15,7 @@ const tierColorResolvers: Record<
     [ChallengeTechniqueTierEnum.Guess]: (theme) => theme.colors.danger,
     [ChallengeTechniqueTierEnum.Advanced]: (theme) => theme.colors.accent,
     [ChallengeTechniqueTierEnum.Clever]: (theme) => theme.colors.text.primary,
-    [ChallengeTechniqueTierEnum.Basic]: (theme) => theme.colors.text.hint,
+    [ChallengeTechniqueTierEnum.Basic]: (theme) => theme.colors.candidate.text,
   },
   inverted: {
     [ChallengeTechniqueTierEnum.Guess]: (theme) => theme.colors.danger,

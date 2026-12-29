@@ -76,9 +76,7 @@ export const HintPanel = ({ controlsTop, availableHeight }: Props) => {
     { backgroundColor: theme.colors.background, borderColor: theme.colors.surface.border },
   ];
   const surfaceStyles = [StyleSheet.absoluteFill, { backgroundColor: theme.colors.surface.group }];
-  const isLastPage = hintPageIndex >= hintPageCount - 1;
   const isSinglePage = hintPageCount <= 1;
-  const placementValue = isLastPage ? stepScript.placement?.value : null;
   const panelEnteringAnimation = isMotionReduced ? panelReducedEntering : panelEntering;
 
   return (
@@ -100,7 +98,6 @@ export const HintPanel = ({ controlsTop, availableHeight }: Props) => {
             <HintStepNarration
               revealedImplicationCount={revealedImplicationCount}
               step={currentStep}
-              value={placementValue}
             />
           ) : (
             <HintLevelNarration

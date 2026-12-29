@@ -1,4 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
+import LucideHouse from "lucide-react-native/icons/house";
 import LucidePlay from "lucide-react-native/icons/play";
 import { use } from "react";
 import { type PressableProps } from "react-native";
@@ -10,15 +11,13 @@ import { ScreenActionBar } from "../../chrome/component/screen-action-bar.compon
 import { ThemeContext } from "../../theme/context/theme.context.ts";
 import { PauseScreenSelectorsEnum } from "../enum/pause-screen-selectors.enum.ts";
 
-import { ExitIcon } from "./exit-icon.component.tsx";
-
 interface Props {
-  readonly onQuit: NonNullable<PressableProps["onPress"]>;
+  readonly onHome: NonNullable<PressableProps["onPress"]>;
   readonly onResume: NonNullable<PressableProps["onPress"]>;
   readonly onShare: NonNullable<PressableProps["onPress"]>;
 }
 
-export const PauseScreenActions = ({ onQuit, onResume, onShare }: Props) => {
+export const PauseScreenActions = ({ onHome, onResume, onShare }: Props) => {
   const { t } = useLingui();
   const { theme } = use(ThemeContext);
 
@@ -31,18 +30,18 @@ export const PauseScreenActions = ({ onQuit, onResume, onShare }: Props) => {
       <ShareIconConstant color={theme.colors.surface.raisedText} />
     </GlassIconButton>
   );
-  const quitButton = (
+  const homeButton = (
     <GlassIconButton
-      accessibilityLabel={t`Quit`}
-      onPress={onQuit}
-      testID={PauseScreenSelectorsEnum.QuitButton}
+      accessibilityLabel={t`Home`}
+      onPress={onHome}
+      testID={PauseScreenSelectorsEnum.HomeButton}
     >
-      <ExitIcon color={theme.colors.danger} />
+      <LucideHouse color={theme.colors.surface.raisedText} />
     </GlassIconButton>
   );
 
   return (
-    <ScreenActionBar left={shareButton} right={quitButton}>
+    <ScreenActionBar left={shareButton} right={homeButton}>
       <AppLinkButton
         icon={LucidePlay}
         onPress={onResume}

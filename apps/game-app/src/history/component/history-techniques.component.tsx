@@ -6,7 +6,6 @@ import { Text, View } from "react-native";
 import { isDefined } from "@rnw-community/shared";
 
 import { techniqueLabelsConstant } from "../../@generic/constant/technique-labels.constant.ts";
-import { formatSeRatingValue } from "../../@generic/util/format-se-rating-value.util.ts";
 import { BlackText } from "../../chrome/component/black-text.component.tsx";
 import { ThemeContext } from "../../theme/context/theme.context.ts";
 import { HistoryTechniquesSelectorsEnum } from "../enum/history-techniques-selectors.enum.ts";
@@ -39,7 +38,6 @@ export const HistoryTechniques = ({ techniqueUsageCounts }: Props) => {
     (first, second) => second.count - first.count || second.seValue - first.seValue,
   );
   const bestTechniqueLabel = _(techniqueLabelsConstant[bestTechniqueUsage.technique]);
-  const seValueText = formatSeRatingValue(bestTechniqueUsage.seValue, false);
   const summaryStyles = [styles.summary, { color: theme.colors.text.hint }];
   const summaryNameStyles = [styles.summaryName, { color: theme.colors.text.primary }];
 
@@ -73,8 +71,6 @@ export const HistoryTechniques = ({ techniqueUsageCounts }: Props) => {
           <Trans>Best technique</Trans>
           {" · "}
           <Text style={summaryNameStyles}>{bestTechniqueLabel}</Text>
-          {" · "}
-          <Trans>SE {seValueText}</Trans>
         </BlackText>
       </View>
 

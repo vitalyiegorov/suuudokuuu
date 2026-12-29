@@ -27,6 +27,8 @@ import type { GameSetupInterface } from "../interface/game-setup.interface.ts";
 import type { CurrentRunType } from "@suuudokuuu/progress";
 import type { SerializedPuzzleInterface } from "@suuudokuuu/puzzle-forge";
 
+const boardOpenTimeoutMilliseconds = 1000;
+
 type GameRunSetupType = Pick<
   CurrentRunType,
   "dailyDayNumber" | "difficulty" | "isChallengeRun" | "maxMistakes"
@@ -108,6 +110,7 @@ export const useGameCreation = () => {
     );
 
     router.dismissTo("/game");
+    yield* Effect.sleep(boardOpenTimeoutMilliseconds);
   });
 
   const createFromState = (newState: CurrentRunType) =>

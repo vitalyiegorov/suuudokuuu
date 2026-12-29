@@ -56,8 +56,6 @@ export const ChallengeRaceBadge = ({ events, elapsedTime }: Props) => {
       {...enteringProps}
     >
       <TechniqueGlyph
-        accentColor={theme.colors.danger}
-        dimColor={theme.colors.text.hint}
         gap={GLYPH_GAP}
         litColor={theme.colors.text.primary}
         size={GLYPH_SIZE}

@@ -1,12 +1,12 @@
 import { StyleSheet } from "react-native-unistyles";
 
-export const WinnerResultHeroStyles = StyleSheet.create((theme) => ({
-  personalBestCard: {
+export const GameResultNoteStyles = StyleSheet.create((theme) => ({
+  note: {
     alignItems: "center",
     flexDirection: "row",
-    gap: theme.spacing.md,
+    gap: theme.spacing.sm,
   },
-  personalBestText: {
+  text: {
     flexShrink: 1,
     fontSize: 15,
     fontWeight: "900",

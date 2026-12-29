@@ -38,7 +38,7 @@ const restartRunClock = (run: CurrentRunType, nowMs: number): CurrentRunType =>
   run.isChallengeRun && run.clockCheckpointMs > 0 ? run : { ...run, clockCheckpointMs: nowMs };
 
 const pauseRun = (run: CurrentRunType, shouldShowPauseScreen: boolean): CurrentRunType =>
-  run.isChallengeRun || run.phase === RunPhaseEnum.FINISHED
+  run.isChallengeRun || run.phase === RunPhaseEnum.FINISHED || !run.sudokuString.includes(".")
     ? run
     : { ...run, phase: shouldShowPauseScreen ? RunPhaseEnum.PAUSED : RunPhaseEnum.AWAY };
 

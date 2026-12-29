@@ -7,8 +7,6 @@ import { isDefined } from "@rnw-community/shared";
 import { ThemeContext } from "../../theme/context/theme.context.ts";
 import { ChallengeStatTileStyles as styles } from "../style/challenge-stat-tile.style.ts";
 
-import { ChallengeStatCountBadge } from "./challenge-stat-count-badge.component.tsx";
-
 import type { ReactNode } from "react";
 import type { StyleProp, ViewStyle } from "react-native";
 
@@ -23,18 +21,17 @@ interface Props {
 export const ChallengeStatTile = ({ children, count, label, testID, tileStyle }: Props) => {
   const { theme } = use(ThemeContext);
 
-  const tileStyles = [styles.tile, { backgroundColor: theme.colors.ink }, tileStyle];
+  const tileStyles = [
+    styles.tile,
+    { backgroundColor: theme.colors.surface.group, borderColor: theme.colors.surface.border },
+    tileStyle,
+  ];
   const labelStyle = [styles.label, { color: theme.colors.text.primary }];
-  const countBadge = isDefined(count) ? (
-    <ChallengeStatCountBadge count={count} testID={`${testID}.Count`} />
-  ) : null;
+  const countStyle = [styles.count, { color: theme.colors.text.hint }];
 
   return (
     <View style={styles.column} testID={testID}>
-      <View style={tileStyles}>
-        {children}
-        {countBadge}
-      </View>
+      <View style={tileStyles}>{children}</View>
       <Text
         maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
         numberOfLines={2}
@@ -42,6 +39,15 @@ export const ChallengeStatTile = ({ children, count, label, testID, tileStyle }:
       >
         {label}
       </Text>
+      {isDefined(count) ? (
+        <Text
+          maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
+          style={countStyle}
+          testID={`${testID}.Count`}
+        >
+          {`×${count}`}
+        </Text>
+      ) : null}
     </View>
   );
 };

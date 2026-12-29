@@ -5,8 +5,12 @@ export const HistoryOverviewStyles = StyleSheet.create(() => ({
     gap: 28,
     width: "100%",
   },
+  difficultyCard: {
+    paddingHorizontal: 12,
+    paddingVertical: 4,
+  },
   difficultySection: {
-    gap: 6,
+    gap: 10,
     width: "100%",
   },
 }));

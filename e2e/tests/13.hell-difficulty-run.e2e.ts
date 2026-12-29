@@ -20,7 +20,7 @@ test("13 hell difficulty run", async ({ suuudokuuu }) => {
     await game.startNewGame(ctx);
     await core.expectNoId(ctx, "GameScreenSelectors.Level");
     await game.pauseCurrentGame(ctx);
-    await core.expectIdText(ctx, "PauseScreenSelectors.DetailsValue", /Hell · \d+\.\d/iu);
+    await core.expectIdText(ctx, "PauseScreenSelectors.DetailsValue", /Hell · SE \d+\.\d/iu);
     await core.tapId(ctx, "PauseScreenSelectors.ResumeButton");
     await core.expectId(ctx, "GameScreenSelectors.Root");
     await game.quitCurrentGame(ctx);

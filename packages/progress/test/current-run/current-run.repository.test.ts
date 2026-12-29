@@ -18,7 +18,7 @@ import { trackInvalidations } from "../@generic/util/track-invalidations.util.ts
 import type { CurrentRunType } from "../../src/current-run/type/current-run.type.ts";
 
 const currentRun: CurrentRunType = {
-  sudokuString: "530070000600195000098000060800060003400803001700020006060000280000419005000080079",
+  sudokuString: "53..7....6..195....98....6.8...6...34..8.3..17...2...6.6....28....419..5....8..79",
   difficulty: DifficultyEnum.Medium,
   rating: 2.6,
   isRatingCeiling: false,

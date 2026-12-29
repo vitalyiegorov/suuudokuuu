@@ -1,11 +1,8 @@
-import { StyleSheet } from "react-native-unistyles";
+import { StyleSheet } from "react-native";
 
-export const DailyCardStyles = StyleSheet.create(() => ({
+export const DailyCardStyles = StyleSheet.create({
   card: {
-    borderCurve: "continuous",
-    borderRadius: 22,
-    borderWidth: 1,
-    overflow: "hidden",
-    width: "100%",
+    paddingHorizontal: 0,
+    paddingVertical: 0,
   },
-}));
+});

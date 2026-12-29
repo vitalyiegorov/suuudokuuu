@@ -51,7 +51,11 @@ export const useKeyboardControls = (
   const { engine } = use(GameContext);
   const handleKeyPress = (event: NativeSyntheticEvent<{ readonly key: string }>) => {
     const { key } = event.nativeEvent;
-    const { selectedCell, stepScript } = engine.getSnapshot();
+    const { isWon, selectedCell, stepScript } = engine.getSnapshot();
+
+    if (isWon) {
+      return;
+    }
 
     if (isDefined(stepScript)) {
       if (key === "Escape") {

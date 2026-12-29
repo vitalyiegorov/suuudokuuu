@@ -5,11 +5,6 @@ export const PauseScreenStatsStyles = StyleSheet.create(() => ({
     flex: 1,
     gap: 3,
   },
-  label: {
-    fontSize: 9,
-    letterSpacing: 0.9,
-    lineHeight: 11,
-  },
   separator: {
     marginHorizontal: 1,
   },
@@ -17,9 +12,5 @@ export const PauseScreenStatsStyles = StyleSheet.create(() => ({
     paddingHorizontal: 0,
     paddingVertical: 6,
     width: "100%",
-  },
-  value: {
-    fontSize: 19,
-    lineHeight: 22,
   },
 }));

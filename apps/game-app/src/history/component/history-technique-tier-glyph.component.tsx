@@ -20,10 +20,8 @@ export const HistoryTechniqueTierGlyph = ({ technique, size, gap }: Props) => {
 
   return (
     <TechniqueGlyph
-      accentColor={theme.colors.danger}
-      dimColor={theme.colors.overlayDark}
       gap={gap}
-      litColor={getTechniqueTierColor(tier, theme, "inverted")}
+      litColor={getTechniqueTierColor(tier, theme)}
       size={size}
       technique={technique}
     />

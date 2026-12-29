@@ -1,3 +1,4 @@
+import { CompactMaxFontSizeMultiplierConstant } from "@suuudokuuu/theme";
 import { StyleSheet } from "react-native-unistyles";
 
 const CircleSize = 40;
@@ -6,7 +7,7 @@ const HaloSize = CircleSize + HaloWidth * 2;
 const WeekdayLineHeight = 14;
 const ColumnGap = 7;
 
-export const DailyWeekDayStyles = StyleSheet.create(() => ({
+export const DailyWeekDayStyles = StyleSheet.create((_theme, rt) => ({
   circle: {
     alignItems: "center",
     borderRadius: CircleSize / 2,
@@ -40,7 +41,8 @@ export const DailyWeekDayStyles = StyleSheet.create(() => ({
   link: {
     height: CircleSize,
     position: "absolute",
-    top: WeekdayLineHeight + ColumnGap,
+    top:
+      WeekdayLineHeight * Math.min(rt.fontScale, CompactMaxFontSizeMultiplierConstant) + ColumnGap,
   },
   linkToNext: {
     end: 0,
@@ -50,15 +52,15 @@ export const DailyWeekDayStyles = StyleSheet.create(() => ({
     end: "50%",
     start: 0,
   },
-  missed: {
-    borderStyle: "dashed",
-    borderWidth: 1.5,
+  missedMark: {
+    borderRadius: 1,
+    bottom: 4,
+    height: 2,
+    position: "absolute",
+    width: 10,
   },
   today: {
     borderWidth: 2.5,
-  },
-  upcoming: {
-    borderWidth: 1.5,
   },
   weekday: {
     fontSize: 12,

@@ -71,6 +71,9 @@ export const Field = ({ cellSize, cellMargin, onSelect, ref }: Props) => {
         ),
       }));
     },
+    triggerCellMistake: (cell: CellInterface) => {
+      cellRows[cell.y]?.[cell.x]?.cellRef.current?.triggerMistake();
+    },
     triggerCellSuccess: (cell: CellInterface) => {
       cellRows[cell.y]?.[cell.x]?.cellRef.current?.triggerSuccess();
     },

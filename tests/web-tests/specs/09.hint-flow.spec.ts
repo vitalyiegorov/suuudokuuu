@@ -289,7 +289,7 @@ test("walks a hint from activation through the stepper, applying and a later dis
   const pageCount = await readPageCount(page);
 
   for (let pageNumber = walkthroughFirstPage; pageNumber < pageCount; pageNumber += 1) {
-    await expect(page.getByTestId(HintStepNarrationSelectorsEnum.Value)).toHaveCount(0);
+    await expect(page.getByTestId(HintPanelSelectorsEnum.ApplyButton)).toHaveCount(0);
     await next.click();
     await expect(progress).toHaveAttribute("aria-label", `Step ${pageNumber + 1} of ${pageCount}`);
   }
@@ -297,12 +297,12 @@ test("walks a hint from activation through the stepper, applying and a later dis
   await expect(next).toHaveCount(0);
   await expect(page.getByTestId(HintPanelSelectorsEnum.SHOW_ANSWER_BUTTON)).toHaveCount(0);
 
-  const hintedDigit = await page.getByTestId(HintStepNarrationSelectorsEnum.Value).textContent();
+  await expect(page.getByTestId(HintPanelSelectorsEnum.ApplyButton)).toHaveText(/^Place [1-9]$/u);
 
-  expect(hintedDigit).toMatch(/^[1-9]$/u);
-  await expect(page.getByTestId(HintPanelSelectorsEnum.ApplyButton)).toHaveText(
-    `Place ${hintedDigit ?? ""}`,
-  );
+  const hintedDigit = (
+    await page.getByTestId(HintPanelSelectorsEnum.ApplyButton).textContent()
+  )?.slice(-1);
+
   await page.screenshot({
     scale: "css",
     path: testInfo.outputPath("hint-level-4-placement.png"),
@@ -336,7 +336,7 @@ test("chains a pointing pair into the hidden single it enables and places the di
   const hintPanel = page.getByTestId(HintPanelSelectorsEnum.Root);
   const progress = page.getByTestId(HintPanelSelectorsEnum.Progress);
   const technique = page.getByTestId(HintStepNarrationSelectorsEnum.Technique);
-  const value = page.getByTestId(HintStepNarrationSelectorsEnum.Value);
+  const apply = page.getByTestId(HintPanelSelectorsEnum.ApplyButton);
   const next = page.getByTestId(HintPanelSelectorsEnum.NextButton);
 
   await page.getByTestId(HintButtonSelectorsEnum.Root).click();
@@ -345,7 +345,7 @@ test("chains a pointing pair into the hidden single it enables and places the di
   );
   await next.click();
   await expect(page.getByTestId(HintStepNarrationSelectorsEnum.Narration)).toHaveText(
-    "In box 6, 4 fits only in the highlighted cells, and they all lie in column 7.",
+    "In box 6, the digit 4 fits only in the highlighted cells, and they all lie in column 7.",
   );
   await expect(technique).toHaveText("Pointing Pair");
   await next.click();
@@ -355,16 +355,16 @@ test("chains a pointing pair into the hidden single it enables and places the di
     /^Each marked cell sees all the highlighted cells, so r\dc7 cannot be 4(?:; r\dc7 cannot be 4)*\.$/u,
   );
   await expect(technique).toHaveText("Pointing Pair");
-  await expect(value).toHaveCount(0);
+  await expect(apply).toHaveCount(0);
 
   await next.click();
   await expect(progress).toHaveAttribute("aria-label", "Step 4 of 4");
   await expect(technique).toHaveText("Hidden Single");
   await expect(page.getByTestId(HintStepNarrationSelectorsEnum.Narration)).toHaveText(
-    /^In (?:row|column|box) \d, 4 fits only in the marked cell\.$/u,
+    /^In (?:row|column|box) \d, the digit 4 fits only in the marked cell\.$/u,
   );
-  await expect(value).toHaveText("4");
-  await page.getByTestId(HintPanelSelectorsEnum.ApplyButton).click();
+  await expect(apply).toHaveText("Place 4");
+  await apply.click();
   await expect(hintPanel).not.toBeVisible();
   await expect(page.getByTestId(getCellTestId(2, 1))).toHaveAttribute(
     "aria-label",
@@ -377,7 +377,20 @@ test("chains a pointing pair into the hidden single it enables and places the di
   await expect(technique).toHaveText("Hidden Single");
   await expect(page.getByTestId(HintStepNarrationSelectorsEnum.TECHNIQUE_CHAIN)).toHaveCount(0);
   await next.click();
-  await expect(value).toHaveText("8");
+  await expect(apply).toHaveText("Place 8");
+});
+
+test("selects the cell again after the hint is closed", async ({ page }) => {
+  await openSharedPuzzle(page, SharedLinksConstant.pointingPairHintPuzzle);
+  await page.getByTestId(SharedScreenSelectorsEnum.ConfirmButton).click();
+  const cell = page.getByTestId(getCellTestId(2, 1));
+  await cell.click();
+  await page.getByTestId(HintButtonSelectorsEnum.Root).click();
+  await page.getByTestId(HintPanelSelectorsEnum.DismissButton).click();
+  await expect(page.getByTestId(HintPanelSelectorsEnum.Root)).toHaveCount(0);
+  await page.keyboard.press("4");
+
+  await expect(cell).toHaveAccessibleName("Row 3, column 2, 4");
 });
 
 test("shows a solution reveal as one page with the digit and its placement", async ({
@@ -391,7 +404,6 @@ test("shows a solution reveal as one page with the digit and its placement", asy
   await expect(page.getByTestId(HintPanelSelectorsEnum.Progress)).toHaveCount(0);
   await expect(page.getByTestId(HintPanelSelectorsEnum.NextButton)).toHaveCount(0);
   await expect(page.getByTestId(HintPanelSelectorsEnum.SHOW_ANSWER_BUTTON)).toHaveCount(0);
-  await expect(page.getByTestId(HintStepNarrationSelectorsEnum.Value)).toHaveText("9");
   await expect(page.getByTestId(HintPanelSelectorsEnum.ApplyButton)).toHaveText("Place 9");
   await page.screenshot({
     scale: "css",
@@ -432,10 +444,8 @@ test("replays a reveal hint as a badged Guess and counts it on the history card"
     timeout: winnerScreenTimeoutMilliseconds,
   });
   await expect(page.getByTestId(CompletedGameTechniqueSummarySelectorsEnum.Root)).toBeVisible();
-  await expect(page.getByTestId(CompletedGameTechniqueSummarySelectorsEnum.HintSummary)).toHaveText(
-    "1 reveal",
-  );
-  await expect(page.getByText(/^Solved with hints/u)).toBeVisible();
+  await expect(page.getByTestId(WinnerScreenSelectorsEnum.HintsValue)).toHaveText("1");
+  await expect(page.getByText(/^Completed · /u)).toBeVisible();
   await expect(page.getByText("New personal best")).toHaveCount(0);
   await page.getByTestId(WinnerScreenSelectorsEnum.HomeButton).click();
   await expect(page.getByTestId(HomeScreenSelectorsEnum.Root)).toBeVisible();
@@ -585,7 +595,7 @@ test("teaches the reported Hardcore board a lone pointing pair, then the ALS-XZ 
   await page.getByTestId(HintButtonSelectorsEnum.Root).click();
   await next.click();
   await expect(narration).toHaveText(
-    "In box 8, 5 fits only in the highlighted cells, and they all lie in row 7.",
+    "In box 8, the digit 5 fits only in the highlighted cells, and they all lie in row 7.",
   );
   await page.getByTestId(HintPanelSelectorsEnum.SHOW_ANSWER_BUTTON).click();
   await expect(continueButton).toHaveText("Apply & next");
@@ -762,7 +772,7 @@ for (const bottomInset of [0, mobileBottomInset]) {
     const pageCount = await readPageCount(page);
 
     await expect(back).toBeDisabled();
-    expect(await back.evaluate((element) => getComputedStyle(element).opacity)).toBe("0.4");
+    expect(await back.evaluate((element) => getComputedStyle(element).opacity)).toBe("0.55");
 
     for (let pageNumber = 1; pageNumber <= pageCount; pageNumber += 1) {
       await expect(primaryButton).toHaveCount(1);

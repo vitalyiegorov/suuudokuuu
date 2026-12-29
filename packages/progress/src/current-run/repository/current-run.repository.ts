@@ -43,7 +43,7 @@ export class CurrentRunRepository extends Context.Service<CurrentRunRepository>(
                     SET elapsed_time = elapsed_time + (SELECT total_ms FROM clock) / 1000,
                         elapsed_remainder_ms = (SELECT total_ms FROM clock) % 1000,
                         clock_checkpoint_ms = CAST(${nowMs} AS INTEGER)
-                    WHERE phase = ${RunPhaseEnum.PLAYING} AND clock_checkpoint_ms > 0`.pipe(
+                    WHERE phase = ${RunPhaseEnum.PLAYING} AND clock_checkpoint_ms > 0 AND sudoku_string LIKE '%.%'`.pipe(
             Effect.andThen(sql.afterCommit(reactivity.invalidate([ReactivityKeyEnum.RunClock]))),
             Effect.orDie,
           ),

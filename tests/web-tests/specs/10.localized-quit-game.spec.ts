@@ -16,17 +16,21 @@ const gameScreenTimeoutMilliseconds = 15000;
 
 test.use({ locale: "uk-UA" });
 
-test("quits from the game screen and starts another game when the app language translates OK", async ({
+test("goes home from the game screen and starts another game when the app language translates OK", async ({
   page,
 }) => {
   await launchHome(page);
   await startNewGame(page);
 
   await quitCurrentGame(page);
+  await expect(page.getByTestId(HomeScreenSelectorsEnum.ResumeButton)).toBeVisible();
+  page.once("dialog", (dialog) => void dialog.accept());
   await startNewGame(page);
 });
 
-test("quits from the pause screen when the app language translates OK", async ({ page }) => {
+test("goes home from the pause screen and starts another game when the app language translates OK", async ({
+  page,
+}) => {
   await launchHome(page);
   await startNewGame(page);
 
@@ -36,11 +40,12 @@ test("quits from the pause screen when the app language translates OK", async ({
   });
   await bringAppToForeground(page);
 
-  await quitCurrentGame(page, PauseScreenSelectorsEnum.QuitButton);
+  await quitCurrentGame(page, PauseScreenSelectorsEnum.HomeButton);
+  page.once("dialog", (dialog) => void dialog.accept());
   await startNewGame(page);
 });
 
-test("starts another game without a second question when Start is pressed as soon as the play screen appears", async ({
+test("asks once before it replaces the run when Start is pressed as soon as the play screen appears", async ({
   page,
 }) => {
   const questions: string[] = [];

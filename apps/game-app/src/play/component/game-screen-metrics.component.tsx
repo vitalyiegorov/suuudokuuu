@@ -1,4 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
+import { DisplayMaxFontSizeMultiplierConstant } from "@suuudokuuu/theme";
 import {
   AppMetricStrip,
   AppMetricStripItem,
@@ -14,13 +15,13 @@ import { GameScreenMetricsStyles as styles } from "../style/game-screen-metrics.
 
 import { GameScreenMistakesValue } from "./game-screen-mistakes-value.component.tsx";
 
-const NarrowPhoneMaxWidthConstant = 360;
+const NarrowPhoneMaxWidthConstant = 375;
 
 interface Props {
   readonly elapsedTime: number;
   readonly hasTimer: boolean;
   readonly maxMistakes: number;
-  readonly maxMistakesReached: boolean;
+  readonly isLastMistakeLeft: boolean;
   readonly mistakes: number;
   readonly score: number;
 }
@@ -29,11 +30,11 @@ export const GameScreenMetrics = ({
   elapsedTime,
   hasTimer,
   maxMistakes,
-  maxMistakesReached,
+  isLastMistakeLeft,
   mistakes,
   score,
 }: Props) => {
-  const { t } = useLingui();
+  const { i18n, t } = useLingui();
   const isCalmMode = useSettings().calmMode;
   const { sizeClass, width } = useAppLayout();
   const isWideLayout = sizeClass === "wide";
@@ -42,14 +43,19 @@ export const GameScreenMetrics = ({
   const labelStyle = styles.label(isNarrowPhone);
   const valueStyle = styles.value(isNarrowPhone);
   const elapsedTimeText = useTimerText(elapsedTime);
-  const scoreText = String(score);
+  const scoreText = new Intl.NumberFormat(i18n.locales).format(score);
 
   return (
     <AppMetricStrip style={styles.container(isWideLayout)}>
-      <AppMetricStripItem label={t`Mistakes`} labelStyle={labelStyle} style={itemStyle}>
+      <AppMetricStripItem
+        label={t`Mistakes`}
+        labelStyle={labelStyle}
+        maxFontSizeMultiplier={DisplayMaxFontSizeMultiplierConstant}
+        style={itemStyle}
+      >
         <GameScreenMistakesValue
           maxMistakes={maxMistakes}
-          maxMistakesReached={maxMistakesReached}
+          isLastMistakeLeft={isLastMistakeLeft}
           mistakes={mistakes}
           valueStyle={valueStyle}
         />
@@ -60,6 +66,7 @@ export const GameScreenMetrics = ({
           <AppMetricStripValueItem
             label={t`Time`}
             labelStyle={labelStyle}
+            maxFontSizeMultiplier={DisplayMaxFontSizeMultiplierConstant}
             style={itemStyle}
             testID={GameScreenSelectorsEnum.Time}
             value={elapsedTimeText}
@@ -73,6 +80,7 @@ export const GameScreenMetrics = ({
           <AppMetricStripValueItem
             label={t`Score`}
             labelStyle={labelStyle}
+            maxFontSizeMultiplier={DisplayMaxFontSizeMultiplierConstant}
             style={itemStyle}
             testID={GameScreenSelectorsEnum.Score}
             value={scoreText}

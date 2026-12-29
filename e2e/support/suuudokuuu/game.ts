@@ -43,6 +43,11 @@ export async function startNewGame(ctx: Ctx): Promise<void> {
 }
 
 export async function quitCurrentGame(ctx: Ctx): Promise<void> {
+  await tapId(ctx, "GameScreenSelectors.QuitButton");
+  await expectId(ctx, "HomeScreenSelectors.Root");
+}
+
+export async function quitChallengeRun(ctx: Ctx): Promise<void> {
   const ok = ctx.screen.getByRole("button", { name: OK }).last();
   await tapId(ctx, "GameScreenSelectors.QuitButton");
   await expect(ok).toBeVisible();
@@ -121,11 +126,7 @@ export async function openSharedHandoff(ctx: Ctx, link: string): Promise<void> {
 }
 
 export async function openNewbieHistory(ctx: Ctx): Promise<void> {
-  await ctx.screen.scrollUntilVisible(ctx.screen.getByText(/games? played/iu).first(), {
-    direction: "down",
-    timeout: 20_000,
-  });
-  await scrollDown(ctx);
+  await scrollToId(ctx, "HistoryDifficultySelectors.Card.Newbie");
   await tapId(ctx, "HistoryDifficultySelectors.Card.Newbie");
 }
 

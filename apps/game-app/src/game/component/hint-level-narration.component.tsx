@@ -15,6 +15,8 @@ import { gameFindSubset } from "../util/game-find-subset.util.ts";
 import { gameGetCellName } from "../util/game-get-cell-name.util.ts";
 import { gameGetStepNarration } from "../util/game-get-step-narration.util.ts";
 
+import { HintCost } from "./hint-cost.component.tsx";
+
 import type { I18n, MessageDescriptor } from "@lingui/core";
 import type {
   HintRegionInterface,
@@ -28,11 +30,11 @@ type UnitPatternNarrationType = (value: number, regionNumber: number) => Message
 const hiddenSinglePatternNarrations: Partial<Record<HintRegionKindEnum, UnitPatternNarrationType>> =
   {
     [HintRegionKindEnum.ROW]: (value, regionNumber) =>
-      msg`In row ${regionNumber}, ${value} fits in only one cell.`,
+      msg`In row ${regionNumber}, the digit ${value} fits in only one cell.`,
     [HintRegionKindEnum.COLUMN]: (value, regionNumber) =>
-      msg`In column ${regionNumber}, ${value} fits in only one cell.`,
+      msg`In column ${regionNumber}, the digit ${value} fits in only one cell.`,
     [HintRegionKindEnum.BOX]: (value, regionNumber) =>
-      msg`In box ${regionNumber}, ${value} fits in only one cell.`,
+      msg`In box ${regionNumber}, the digit ${value} fits in only one cell.`,
   };
 
 const fullHousePatternNarrations: Partial<Record<HintRegionKindEnum, UnitPatternNarrationType>> = {
@@ -211,6 +213,8 @@ export const HintLevelNarration = ({ hintLevel, hintRegion, stepScript }: Props)
       >
         {narrationText}
       </BlackText>
+
+      {hintLevel === HintLevelEnum.TECHNIQUE ? <HintCost /> : null}
     </ScrollView>
   );
 };

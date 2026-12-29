@@ -15,7 +15,7 @@ import { makeCompletedGame } from "../@generic/util/make-completed-game.util.ts"
 import type { CurrentRunType } from "../../src/current-run/type/current-run.type.ts";
 
 const startedSudokuString =
-  "530070000600195000098000060800060003400803001700020006060000280000419005000080079";
+  "53..7....6..195....98....6.8...6...34..8.3..17...2...6.6....28....419..5....8..79";
 const placedSudokuString = `534${startedSudokuString.slice(3)}`;
 const placedCell = { x: 2, y: 0, value: 4, group: 0 };
 const cellEvent = { kind: TimelineEventKindEnum.Cell, cellIndex: 2, value: 4, ts: 0 } as const;
