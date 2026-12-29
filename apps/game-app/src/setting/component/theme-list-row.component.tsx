@@ -6,6 +6,7 @@ import Pencil from "lucide-react-native/icons/pencil";
 import { use } from "react";
 import { Pressable, View } from "react-native";
 
+import { getWebButtonStateProps } from "../../chrome/util/get-web-button-state-props.util.ts";
 import { useSaveSettings } from "../../preference/hook/use-save-settings.hook.ts";
 import { useSettings } from "../../preference/hook/use-settings.hook.ts";
 import { ThemeContext } from "../../theme/context/theme.context.ts";
@@ -59,6 +60,7 @@ export const ThemeListRow = ({ description, themeId, title }: Props) => {
       accessibilityLabel={title}
       accessibilityRole="button"
       accessibilityState={accessibilityState}
+      {...getWebButtonStateProps(accessibilityState)}
       onPress={handlePress}
       style={styles.pressable}
     >

@@ -5,6 +5,7 @@ import { Pressable, View } from "react-native";
 import { isNotEmptyString } from "@rnw-community/shared";
 
 import { BlackText } from "../../chrome/component/black-text.component.tsx";
+import { getWebButtonStateProps } from "../../chrome/util/get-web-button-state-props.util.ts";
 import { ThemeContext } from "../../theme/context/theme.context.ts";
 import { SettingsOptionSheetSelectorsEnum } from "../enum/settings-option-sheet-selectors.enum.ts";
 import { SettingsOptionSheetRowStyles as styles } from "../style/settings-option-sheet-row.style.ts";
@@ -40,6 +41,7 @@ export const SettingsOptionSheetRow = ({
       accessibilityLabel={accessibilityLabel}
       accessibilityRole="button"
       accessibilityState={accessibilityState}
+      {...getWebButtonStateProps(accessibilityState)}
       onPress={onPress}
       style={styles.container}
       testID={testID}

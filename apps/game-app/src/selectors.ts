@@ -26,6 +26,7 @@ export { FieldWitnessOverlaySelectorsEnum } from "./game/enum/field-witness-over
 export { HintButtonSelectorsEnum } from "./game/enum/hint-button-selectors.enum.ts";
 export { HintPanelSelectorsEnum } from "./game/enum/hint-panel-selectors.enum.ts";
 export { HintStepNarrationSelectorsEnum } from "./game/enum/hint-step-narration-selectors.enum.ts";
+export { InputModeButtonSelectorsEnum } from "./game/enum/input-mode-button-selectors.enum.ts";
 export { CompletedGameTechniqueSummarySelectorsEnum } from "./history/enum/completed-game-technique-summary-selectors.enum.ts";
 export { CompletedGameItemSelectorsEnum } from "./history/enum/completed-game-item-selectors.enum.ts";
 export { HistoryDifficultySelectorsEnum } from "./history/enum/history-difficulty-selectors.enum.ts";

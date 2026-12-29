@@ -3,6 +3,7 @@ import LucideGrid3x3 from "lucide-react-native/icons/grid-3x3";
 import { use } from "react";
 
 import { AppIconButton } from "../../chrome/component/app-icon-button.component.tsx";
+import { getWebButtonStateProps } from "../../chrome/util/get-web-button-state-props.util.ts";
 import { ThemeContext } from "../../theme/context/theme.context.ts";
 import { GameContext } from "../context/game.context.ts";
 import { AutoCandidatesButtonSelectorsEnum } from "../enum/auto-candidates-button-selectors.enum.ts";
@@ -35,6 +36,7 @@ export const AutoCandidatesButton = ({ sizeStyle }: Props) => {
       accessibilityLabel={t`Show all candidates`}
       accessibilityRole="togglebutton"
       accessibilityState={autoCandidatesAccessibilityState}
+      {...getWebButtonStateProps(autoCandidatesAccessibilityState)}
       onPress={handleCandidates}
       style={sizeStyle}
       testID={AutoCandidatesButtonSelectorsEnum.Root}

@@ -14,6 +14,7 @@ import {
 
 import { cs, isDefined } from "@rnw-community/shared";
 
+import { getWebButtonStateProps } from "../../chrome/util/get-web-button-state-props.util.ts";
 import { useReduceMotion } from "../../preference/hook/use-reduce-motion.hook.ts";
 import { ThemeContext } from "../../theme/context/theme.context.ts";
 import { PanelControlConstant } from "../constant/panel-control.constant.ts";
@@ -97,6 +98,7 @@ export const CandidateInputItem = (props: Props) => {
         accessibilityLabel={noteAccessibilityLabel}
         accessibilityRole="togglebutton"
         accessibilityState={noteAccessibilityState}
+        {...getWebButtonStateProps(noteAccessibilityState)}
         hitSlop={PanelControlConstant.hitSlop}
         style={buttonStyles}
         testID={`${selectors.Button}.${value}`}

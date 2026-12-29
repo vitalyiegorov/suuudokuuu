@@ -284,7 +284,8 @@ The import sheet offers native document scanning, web camera capture, Photos on 
    `ChromeScrollPage` and `CollapsibleChromePage`, which contains every chrome blur layer of that screen; the
    tab bar keeps its own ref on the existing anchor. Do not introduce a new wrapper View inside the tab
    bar for it, which would change tab bar layout.
-5. The web tab bar follows the ARIA tabs pattern in `shell/component/floating-tab-list.component.web.tsx`: one Tab stop on the
+5. `react-native-web` ignores `accessibilityState`. A button with a state spreads `getWebButtonStateProps(accessibilityState)` from `chrome/util`, which is empty on native and on web gives `checked` or `selected` as `aria-pressed` on `role="button"` (`togglebutton` and `aria-selected` are not valid there) and `disabled` as `accessibilityDisabled`, because `Pressable` overwrites `aria-disabled` with its own `disabled` prop. A disabled web button also leaves the tab order. `game-controls-interactions.css` makes the content of a dead digit inert, so that a click on it reaches no ancestor and the selected cell stays selected.
+6. The web tab bar follows the ARIA tabs pattern in `shell/component/floating-tab-list.component.web.tsx`: one Tab stop on the
    selected tab, arrow keys, Home and End move focus, and Enter or Space opens the focused tab.
 
 ## Web Initial Load

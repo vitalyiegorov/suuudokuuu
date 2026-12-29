@@ -70,6 +70,7 @@ export const AppButton = ({
       style={pressableStyles}
       {...restProps}
       accessibilityState={accessibilityState}
+      aria-busy={isLoading}
       disabled={isDisabled}
     >
       <View pointerEvents="none" style={contentStyles}>

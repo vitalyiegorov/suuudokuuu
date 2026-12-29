@@ -16,6 +16,7 @@ import {
 
 import { cs, isDefined } from "@rnw-community/shared";
 
+import { getWebButtonStateProps } from "../../chrome/util/get-web-button-state-props.util.ts";
 import { useReduceMotion } from "../../preference/hook/use-reduce-motion.hook.ts";
 import { ThemeContext } from "../../theme/context/theme.context.ts";
 import { DigitButtonExhaustedProgressConstant } from "../constant/digit-button-exhausted-progress.constant.ts";
@@ -112,11 +113,12 @@ export const AvailableValuesItem = (props: Props) => {
   return (
     <View style={DigitButtonStyles.container} testID={selectors.Root}>
       <ReanimatedPressable
+        key={value}
         accessibilityLabel={digitAccessibilityLabel}
         accessibilityRole="button"
         accessibilityState={digitAccessibilityState}
+        {...getWebButtonStateProps(digitAccessibilityState)}
         hitSlop={PanelControlConstant.hitSlop}
-        key={value}
         style={buttonStyles}
         testID={`${selectors.Button}.${value}`}
         {...(canPress && !isExhausted && { onPress: handlePress })}

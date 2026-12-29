@@ -14,6 +14,7 @@ import { scheduleOnRN } from "react-native-worklets";
 
 import { isDefined } from "@rnw-community/shared";
 
+import { getWebButtonStateProps } from "../../chrome/util/get-web-button-state-props.util.ts";
 import { useReduceMotion } from "../../preference/hook/use-reduce-motion.hook.ts";
 import { animationDurationConstant } from "../constant/animation-duration.constant.ts";
 import { GameContext } from "../context/game.context.ts";
@@ -114,6 +115,7 @@ export const FieldCell = memo(function FieldCell(props: Props) {
       accessibilityLabel={i18n._(gameGetCellAccessibilityLabel(content))}
       accessibilityRole="button"
       accessibilityState={cellAccessibilityState}
+      {...getWebButtonStateProps(cellAccessibilityState)}
       onPress={handlePress}
       style={raisedCellStyle}
       tabIndex={-1}

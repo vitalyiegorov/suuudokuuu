@@ -2,6 +2,7 @@ import { use } from "react";
 import { Pressable } from "react-native";
 
 import { BlackText } from "../../chrome/component/black-text.component.tsx";
+import { getWebButtonStateProps } from "../../chrome/util/get-web-button-state-props.util.ts";
 import { useSaveSettings } from "../../preference/hook/use-save-settings.hook.ts";
 import { useSettings } from "../../preference/hook/use-settings.hook.ts";
 import { ThemeContext } from "../../theme/context/theme.context.ts";
@@ -32,10 +33,16 @@ export const HomeScreenMistakesOption = ({ description, maxMistakes, title }: Pr
   const titleStyles = [styles.optionTitle, { color: isSelected ? inkText : text.primary }];
   const descriptionStyles = [styles.optionDescription, { color: isSelected ? inkText : text.hint }];
 
+  const accessibilityState = { selected: isSelected };
+
   const handlePress = () => saveSettings({ lastGameMaxMistakes: maxMistakes });
 
   return (
     <Pressable
+      accessibilityLabel={`${title}, ${description}`}
+      accessibilityRole="button"
+      accessibilityState={accessibilityState}
+      {...getWebButtonStateProps(accessibilityState)}
       onPress={handlePress}
       style={optionStyles}
       testID={`${HomeScreenSelectorsEnum.MistakeOption}.${maxMistakes}`}

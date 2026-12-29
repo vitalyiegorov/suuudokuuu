@@ -4,6 +4,11 @@
   outline-offset: 2px;
 }
 
+[data-testid^="AvailableValueItemSelectors.Button."]:disabled *,
+[data-testid^="CandidateInputItemSelectors.Button."]:disabled * {
+  pointer-events: none;
+}
+
 [data-testid^="CellSelectors.Cell."],
 [data-testid^="ImportScreenSelectors.Cell."],
 [data-testid="GameScreenSelectors.Root"] {
