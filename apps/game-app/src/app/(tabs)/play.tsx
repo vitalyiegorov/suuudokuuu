@@ -3,7 +3,7 @@ import { DifficultySchema, SettingsService } from "@suuudokuuu/progress";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import { useLocalSearchParams } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect } from "react";
 
 import { emptyFn, isDefined } from "@rnw-community/shared";
@@ -18,6 +18,7 @@ import { appRuntime } from "../../storage/runtime/app.runtime.ts";
 
 export default function PlayPage() {
   const { t } = useLingui();
+  const { setParams } = useRouter();
   const params = useLocalSearchParams<{ difficulty?: string | string[] }>();
   const difficulty = Option.getOrUndefined(
     Schema.decodeUnknownOption(DifficultySchema)(params.difficulty),
@@ -31,11 +32,14 @@ export default function PlayPage() {
     const fiber = appRuntime.runFork(
       Effect.flatMap(SettingsService, (settingsService) =>
         settingsService.update({ lastGameDifficulty: difficulty }),
-      ).pipe(Effect.tapCause(logErrorCause)),
+      ).pipe(
+        Effect.tap(() => Effect.sync(() => setParams({ difficulty: void 0 }))),
+        Effect.tapCause(logErrorCause),
+      ),
     );
 
     return () => fiber.interruptUnsafe();
-  }, [difficulty]);
+  }, [difficulty, setParams]);
 
   return (
     <Page edges={PageHorizontalSafeAreaEdges}>

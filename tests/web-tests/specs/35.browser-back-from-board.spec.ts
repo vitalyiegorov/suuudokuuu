@@ -2,11 +2,13 @@ import { expect, test } from "@playwright/test";
 import {
   ChallengeResultFooterSelectorsEnum,
   DailyScreenSelectorsEnum,
+  DifficultyComplexityOptionSelectorsEnum,
   GameScreenSelectorsEnum,
   HomeScreenSelectorsEnum,
   SharedScreenSelectorsEnum,
 } from "@suuudokuuu/game-app/selectors";
 
+import { getVisibleByTestId } from "../src/browser/util/get-visible-by-test-id.util.ts";
 import { launchHome } from "../src/game/util/launch-home.util.ts";
 import { startNewGame } from "../src/game/util/start-new-game.util.ts";
 import { SharedLinksConstant } from "../src/share/constant/shared-links.constant.ts";
@@ -62,6 +64,21 @@ test("Back shows the play screen after Continue and after a reload of the board"
   await expectBoard(page);
   await page.goBack();
   await expectPlayScreen(page, true);
+});
+
+test("Back keeps the difficulty the player chose after a difficulty link", async ({ page }) => {
+  const startButton = getVisibleByTestId(page, HomeScreenSelectorsEnum.StartButton);
+
+  await page.goto("/play?difficulty=Hard");
+  await expect(startButton).toContainText("Hard");
+  await getVisibleByTestId(page, `${DifficultyComplexityOptionSelectorsEnum.Option}.Easy`).click();
+  await expect(startButton).toContainText("Easy");
+  await startButton.click();
+  await expectBoard(page);
+
+  await page.goBack();
+  await expectPlayScreen(page, true);
+  await expect(startButton).toContainText("Easy");
 });
 
 test("Back returns to the daily screen and Escape still goes to the play screen", async ({
