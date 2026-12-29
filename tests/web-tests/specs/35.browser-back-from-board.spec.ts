@@ -121,7 +121,7 @@ test("a direct visit to the board opens the running game", async ({ page }) => {
   await expectPlayScreen(page, true);
 });
 
-test("Back and Home on a result show the play screen, never the finished board", async ({
+test("Back and Forward on a result show the play screen, never the finished board", async ({
   page,
 }) => {
   await completeWinningSharedChallenge(page, SharedLinksConstant.winningChallenge);
@@ -130,7 +130,9 @@ test("Back and Home on a result show the play screen, never the finished board",
 
   await page.goForward();
   await expectPlayScreen(page, false);
+});
 
+test("Home on a result shows the play screen", async ({ page }) => {
   await completeWinningSharedChallenge(page, SharedLinksConstant.winningChallenge);
   await page.getByTestId(ChallengeResultFooterSelectorsEnum.HomeButton).click();
   await expectPlayScreen(page, false);
