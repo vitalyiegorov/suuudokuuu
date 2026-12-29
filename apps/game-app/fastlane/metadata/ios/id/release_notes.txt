@@ -1,7 +1,8 @@
-Garis lebih tajam, impor lebih baik, permainan tersimpan lebih aman.
+Tanda warna, petunjuk lebih jelas, dan permainan lebih tenang.
 
-• Garis papan tajam di semua pilihan jarak sel.
-• Impor foto mengenali sudoku buram dengan sel yang digambar terpisah.
-• Sudoku yang ditempel dimuat dengan benar meski disertai judul atau solusi.
-• Jika permainan baru gagal dimulai, permainan tersimpanmu tetap ada.
-• Saat Kurangi Gerakan aktif, angka yang diisi tetap diberi konfirmasi yang jelas.
+• Baru: tandai sel dengan empat warna untuk mengikuti sebuah ide.
+• Layar jeda, kemenangan, dan statistik lebih tenang dan mudah dibaca.
+• Petunjuk menyebutkan harganya dulu dan diakhiri dengan alasannya.
+• Angka yang salah langsung terlihat, dan ketukan cepat tidak lagi hilang.
+• Teka-teki yang dibagikan bertanya dulu sebelum mengganti permainan Anda.
+• Impor membaca lebih banyak foto dan teks, dan garis papan tajam.

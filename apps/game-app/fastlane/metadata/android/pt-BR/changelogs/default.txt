@@ -1,7 +1,8 @@
-Linhas mais nítidas, importação melhor e jogos salvos mais seguros.
+Marcas de cor, dicas mais claras e um jogo mais calmo.
 
-• As linhas do tabuleiro ficam nítidas com qualquer espaçamento das células.
-• A importação de fotos encontra sudokus borrados com células desenhadas separadamente.
-• Sudokus colados carregam corretamente, mesmo com título ou solução junto.
-• Se um novo jogo não puder começar, seu jogo salvo continua lá.
-• Links de sudokus compartilhados abrem sem falhas, mesmo enquanto o app inicia.
+• Novo: marque células com quatro cores para seguir uma ideia.
+• As telas de pausa, vitória e estatísticas estão mais calmas e fáceis de ler.
+• As dicas mostram primeiro o custo e terminam com o motivo.
+• Um número errado aparece na hora, e toques rápidos não se perdem mais.
+• Um sudoku compartilhado pergunta antes de substituir seu jogo em andamento.
+• A importação lê mais fotos e textos, e as linhas do tabuleiro estão nítidas.

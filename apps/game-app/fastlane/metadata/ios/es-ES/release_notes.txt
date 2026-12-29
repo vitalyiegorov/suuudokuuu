@@ -1,7 +1,8 @@
-Líneas más limpias, mejor importación y partidas más seguras.
+Marcas de color, sugerencias más claras y un juego más tranquilo.
 
-• Las líneas del tablero se ven nítidas con cualquier separación de celdas.
-• La importación desde foto detecta sudokus borrosos con celdas dibujadas por separado.
-• Los sudokus pegados cargan bien aunque lleven un título o la solución.
-• Si una partida nueva no puede empezar, tu partida guardada se conserva.
-• Con «Reducir movimiento» activado, cada número colocado se sigue confirmando con claridad.
+• Nuevo: marca celdas con cuatro colores para seguir una idea.
+• Pausa, victoria y estadísticas, más tranquilas y legibles.
+• Las sugerencias dicen primero su coste y al final el motivo.
+• Un número equivocado se ve enseguida y los toques rápidos ya no se pierden.
+• Un sudoku compartido pregunta antes de sustituir tu partida en curso.
+• La importación lee más fotos y textos, y las líneas del tablero son nítidas.

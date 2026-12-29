@@ -1,7 +1,8 @@
-Klarere Linien, besserer Import und sicherere Spielstände.
+Farbmarkierungen, klarere Hinweise und ein ruhigeres Spiel.
 
-• Die Linien auf dem Brett sind bei jedem Zellenabstand scharf.
-• Der Fotoimport erkennt auch unscharfe Rätsel mit einzeln gezeichneten Zellen.
-• Eingefügte Rätsel laden richtig, auch mit Titel oder Lösung dabei.
-• Kann ein neues Spiel nicht starten, bleibt dein Spielstand erhalten.
-• Mit „Bewegung reduzieren“ wird eine gesetzte Zahl weiterhin deutlich bestätigt.
+• Neu: Markiere Zellen mit vier Farben, um einer Idee zu folgen.
+• Pause, Sieg und Statistiken sind ruhiger und klarer.
+• Hinweise nennen zuerst ihren Preis und am Ende den Grund.
+• Eine falsche Zahl fällt sofort auf, und schnelles Tippen geht nicht mehr verloren.
+• Ein geteiltes Rätsel fragt, bevor es dein laufendes Spiel ersetzt.
+• Der Import erkennt mehr Fotos und Texte, und die Linien sind scharf.

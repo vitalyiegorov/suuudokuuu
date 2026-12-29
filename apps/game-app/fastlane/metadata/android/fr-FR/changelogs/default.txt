@@ -1,7 +1,8 @@
-Des lignes plus nettes, un meilleur import et des parties mieux protégées.
+Marques de couleur, indices plus clairs et jeu plus calme.
 
-• Les lignes de la grille sont nettes quel que soit l’espacement des cases.
-• L’import photo trouve les grilles floues aux cases dessinées séparément.
-• Les grilles collées se chargent bien, même avec un titre ou la solution.
-• Si une nouvelle partie ne peut pas démarrer, votre partie enregistrée est conservée.
-• Les liens de grille partagés s’ouvrent bien, même au démarrage de l’appli.
+• Nouveau : marquez des cases avec quatre couleurs pour suivre une idée.
+• Pause, victoire et statistiques sont plus calmes et plus lisibles.
+• Les indices annoncent d’abord leur prix et finissent par la raison.
+• Un chiffre faux se voit aussitôt et les touches rapides ne se perdent plus.
+• Une grille partagée demande avant de remplacer votre partie en cours.
+• L’import lit plus de photos et de textes ; les lignes sont nettes.
