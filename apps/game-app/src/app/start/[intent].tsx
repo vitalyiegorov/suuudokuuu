@@ -1,10 +1,10 @@
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import { Redirect, useLocalSearchParams } from "expo-router";
+import { useLocalSearchParams } from "expo-router";
 
 import { isDefined } from "@rnw-community/shared";
 
-import { HomeHrefConstant } from "../../@generic/constant/home-href.constant.ts";
+import { DismissToHome } from "../../chrome/component/dismiss-to-home.component.ts";
 import { StoreIntentSchema } from "../../shell/schema/store-intent.schema.ts";
 import { StoreIntentScreen } from "../../shell/screen/store-intent.screen.ts";
 
@@ -14,9 +14,5 @@ export default function StartPage() {
     Schema.decodeUnknownOption(StoreIntentSchema)(params.intent),
   );
 
-  return isDefined(intent) ? (
-    <StoreIntentScreen intent={intent} />
-  ) : (
-    <Redirect href={HomeHrefConstant} />
-  );
+  return isDefined(intent) ? <StoreIntentScreen intent={intent} /> : <DismissToHome />;
 }

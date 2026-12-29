@@ -4,12 +4,14 @@ import {
   DailyScreenSelectorsEnum,
   GameScreenSelectorsEnum,
   HomeScreenSelectorsEnum,
+  SharedScreenSelectorsEnum,
 } from "@suuudokuuu/game-app/selectors";
 
 import { launchHome } from "../src/game/util/launch-home.util.ts";
 import { startNewGame } from "../src/game/util/start-new-game.util.ts";
 import { SharedLinksConstant } from "../src/share/constant/shared-links.constant.ts";
 import { completeWinningSharedChallenge } from "../src/share/util/complete-winning-shared-challenge.util.ts";
+import { openSharedPuzzle } from "../src/share/util/open-shared-puzzle.util.ts";
 
 import type { Page } from "@playwright/test";
 
@@ -76,6 +78,18 @@ test("Back returns to the daily screen and Escape still goes to the play screen"
   await page.getByTestId(DailyScreenSelectorsEnum.ActionButton).click();
   await expectBoard(page);
   await page.keyboard.press("Escape");
+  await expectPlayScreen(page, true);
+});
+
+test("Back shows the play screen, not a shared puzzle that was cancelled", async ({ page }) => {
+  await launchHome(page);
+  await startNewGame(page);
+  await openSharedPuzzle(page, SharedLinksConstant.revealHintPuzzle);
+  await page.getByTestId(SharedScreenSelectorsEnum.CancelButton).click();
+  await page.getByTestId(HomeScreenSelectorsEnum.ResumeButton).click();
+  await expectBoard(page);
+
+  await page.goBack();
   await expectPlayScreen(page, true);
 });
 

@@ -24,6 +24,13 @@ const puzzle = {
   name: "a shared puzzle",
   openLink: openSharedPuzzle,
 };
+const handoff = {
+  buttonTestId: SharedScreenSelectorsEnum.ConfirmButton,
+  link: SharedLinksConstant.handoffGame,
+  move: { value: 5, x: 0, y: 0 },
+  name: "a handed over game",
+  openLink: openSharedPuzzle,
+};
 const challenge = {
   buttonTestId: ChallengeAcceptScreenSelectorsEnum.AcceptButton,
   link: SharedLinksConstant.losingChallenge,
@@ -46,7 +53,7 @@ const answerDialogs = (page: Page, answers: boolean[]): string[] => {
 
 const openSharedBoard = async (
   page: Page,
-  { buttonTestId, link, openLink }: typeof puzzle | typeof challenge,
+  { buttonTestId, link, openLink }: typeof puzzle | typeof handoff | typeof challenge,
 ): Promise<void> => {
   await openLink(page, link);
   await page.getByTestId(buttonTestId).click();
@@ -55,7 +62,7 @@ const openSharedBoard = async (
 
 const startGameWithMove = async (
   page: Page,
-  game: typeof puzzle | typeof challenge,
+  game: typeof puzzle | typeof handoff | typeof challenge,
 ): Promise<string> => {
   const { value, x, y } = game.move;
 
@@ -74,7 +81,8 @@ const expectContinueOpens = async (page: Page, board: string): Promise<void> => 
 };
 
 for (const [shared, running] of [
-  [puzzle, challenge],
+  [puzzle, handoff],
+  [handoff, challenge],
   [challenge, puzzle],
 ] as const) {
   test(`asks before ${shared.name} replaces the running game`, async ({ page }) => {
