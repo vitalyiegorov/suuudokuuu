@@ -769,6 +769,7 @@ for (const { width, height, textScale } of [
       page.getByTestId(ImportScreenSelectorsEnum.EntryActiveButton),
     ).toHaveAccessibleName("Filled in");
     expect(await readSettledBoxes()).toEqual(boxes);
+    expect(await givenButton.boundingBox()).toEqual(givenButtonBox);
     await page.getByTestId(`${ImportScreenSelectorsEnum.PadValue}.2`).click();
     await expect(entryCell).toHaveAccessibleName(/, 2(, |$)/u);
     await expect(
