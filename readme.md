@@ -56,7 +56,7 @@ Before you open a pull request, run the validation sequence from the repo root:
 bun run format && bun run typecheck && bun run lint
 ```
 
-Also run the unit tests you added or changed, and `bun run i18n:check` when you change user-facing text. The pre-push hook runs Knip and jscpd, and CI runs every suite and build.
+Also run the unit tests you added or changed, and `bun run i18n:check` when you change user-facing text. The pre-push hook runs Knip and jscpd, and CI runs every build and suite except the component catalogue (`bun run --cwd tests/web-tests test:catalogue`).
 
 ## Packages
 

@@ -40,7 +40,7 @@ Council rounds come first: while a code or UI/UX council iterates, nobody runs l
 bun run format && bun run typecheck && bun run lint
 ```
 
-Also run the unit tests you added or changed. CI runs the builds, the E2E tests and every whole suite, so don't run those locally first. Run one only to reproduce a CI failure, or for what CI doesn't cover.
+Also run the unit tests you added or changed. CI runs the builds, the E2E tests and every whole suite, so don't run those locally first. Run one only to reproduce a CI failure, or for what CI doesn't cover (`test:catalogue`).
 
 The `pre-commit` hook only formats and lints the staged files. The `pre-push` hook rejects direct pushes to `main` and version tags, runs `bun run typecheck`, `bun run deadcode` and `bun run cpd`, then uploads Git LFS objects.
 
