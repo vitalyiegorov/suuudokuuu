@@ -12,7 +12,7 @@ export const ImportLegendSampleStyles = StyleSheet.create((theme) => ({
     width: 24,
   },
   entryCell: { backgroundColor: theme.colors.surface.raised },
-  label: { flexShrink: 1 },
+  label: { flexShrink: 1, lineHeight: undefined },
   digit: { color: theme.colors.text.primary, fontSize: 13, fontWeight: "700" },
   entryDigit: { fontWeight: "400" },
   frame: {

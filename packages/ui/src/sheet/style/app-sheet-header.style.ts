@@ -14,6 +14,6 @@ export const AppSheetHeaderStyles = StyleSheet.create((theme) => ({
     _web: { paddingTop: theme.spacing.sm },
   },
   leading: { marginStart: -theme.spacing.md },
-  title: { flex: 1 },
+  title: { flex: 1, lineHeight: undefined },
   trailing: { marginEnd: -theme.spacing.md },
 }));
