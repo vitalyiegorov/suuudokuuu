@@ -6,6 +6,7 @@ export const AppSheetHeaderStyles = StyleSheet.create((theme) => ({
     flexDirection: "row",
     gap: theme.spacing.xs,
     minHeight: theme.control.sm,
+    zIndex: 1,
   },
   header: {
     paddingHorizontal: theme.spacing.lg,
