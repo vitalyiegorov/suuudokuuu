@@ -1,7 +1,7 @@
 import { randomBytes } from "node:crypto";
 
 import { mobile } from "@e2e-dev/mobile";
-import { type SimlockOptions, simlockDevices } from "@mobile-ci/e2e-simlock";
+import { leaseFirst, type SimlockOptions, simlockDevices } from "@mobile-ci/e2e-simlock";
 import { E2E_DROP_APP } from "@mobile-ci/e2e-simlock/exec";
 
 import { BUNDLE_IDS } from "./core.ts";
@@ -26,29 +26,36 @@ type Lease = Pick<
 
 const createTarget =
   (videoTouches: boolean) =>
-  (platform: keyof typeof BUNDLE_IDS, device: string, lease: Lease = {}) => ({
-    name: platform,
-    engine: mobile({
+  (platform: keyof typeof BUNDLE_IDS, device: string, lease: Lease = {}) => {
+    const farm = simlockDevices({
+      url: env("SIMLOCK_URL"),
+      token: env("SIMLOCK_TOKEN"),
       platform,
-      session: process.env.E2E_SESSION,
-      settle: Number(process.env.E2E_SETTLE ?? 400),
-      transition: Number(process.env.E2E_TRANSITION ?? 800),
-      videoTouches,
-      device: simlockDevices({
-        url: env("SIMLOCK_URL"),
-        token: env("SIMLOCK_TOKEN"),
-        platform,
-        device: process.env.SIMLOCK_DEVICE ?? device,
-        tenant: "suuudokuuu",
-        extraApps: platform === "ios" ? [E2E_DROP_APP] : [],
-        ...lease,
-      }),
-    }),
-    app: {
-      bundleId: process.env.E2E_APP_ID ?? BUNDLE_IDS[platform],
-      appPath: env("E2E_APP_PATH"),
-    },
-  });
+      device: process.env.SIMLOCK_DEVICE ?? device,
+      tenant: "suuudokuuu",
+      extraApps: platform === "ios" ? [E2E_DROP_APP] : [],
+      ...lease,
+    });
+
+    return {
+      name: platform,
+      engine: leaseFirst(
+        mobile({
+          platform,
+          session: process.env.E2E_SESSION,
+          settle: Number(process.env.E2E_SETTLE ?? 400),
+          transition: Number(process.env.E2E_TRANSITION ?? 800),
+          videoTouches,
+          device: farm,
+        }),
+        farm,
+      ),
+      app: {
+        bundleId: process.env.E2E_APP_ID ?? BUNDLE_IDS[platform],
+        appPath: env("E2E_APP_PATH"),
+      },
+    };
+  };
 
 export const target = createTarget(true);
 
