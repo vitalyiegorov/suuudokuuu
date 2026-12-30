@@ -1,6 +1,8 @@
 import { expect, test } from "@playwright/test";
 import { SITE_LINKS } from "@suuudokuuu/landing-app/site";
 
+import { fetchPageHtml } from "../../src/website/util/fetch-page-html.util.ts";
+
 const mobileWidth = 390;
 const desktopWidth = 1280;
 const fullCallToActionMargin = "40px";
@@ -48,18 +50,16 @@ test("shares the puzzle currently shown on the daily board", async ({ page }) =>
   await expect(chatGptLink).toHaveAttribute("href", `https://chatgpt.com/?q=${prompt}`);
 });
 
-test("links both plugins from the chat page and the footer", async ({ page }) => {
-  await page.goto("/sudoku-in-chatgpt-and-claude");
-
-  const hero = page.locator(".chat-sudoku__hero");
-  const footer = page.getByRole("contentinfo");
+test("exports the links to both plugins in the hero and the footer", async ({ request }) => {
+  const html = await fetchPageHtml(request, "/sudoku-in-chatgpt-and-claude");
 
   for (const [name, href] of [
     ["ChatGPT", SITE_LINKS.CHATGPT_PLUGIN],
     ["Claude", SITE_LINKS.CLAUDE_PLUGIN],
   ] as const) {
-    await expect(hero.getByRole("link", { name: `Add to ${name}` })).toHaveAttribute("href", href);
-    await expect(footer.getByRole("link", { name, exact: true })).toHaveAttribute("href", href);
+    const linkStart = `href="${href}" rel="noopener noreferrer" target="_blank">`;
+    expect(html).toContain(`${linkStart}Add to ${name}</a>`);
+    expect(html.slice(html.indexOf("<footer"))).toContain(`${linkStart}${name}</a>`);
   }
 });
 
