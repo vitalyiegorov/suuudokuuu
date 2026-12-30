@@ -1097,6 +1097,15 @@ body:has(.story, .page-hero .hero__cta) .site-header__play {
   display: none;
 }
 
+.technique-embed__live .field-step-player__progress {
+  margin: 0;
+  padding: 0;
+}
+
+.technique-embed__live .field-step-player__narration {
+  margin: 0;
+}
+
 .technique-embed__static > .hero__cta {
   display: block;
   width: 100%;
@@ -1149,7 +1158,11 @@ a.technique-embed__action {
   background-color: rgb(77 163 255 / 10%);
 }
 
-.technique-embed__action:focus-visible {
+:is(
+  .technique-embed__action,
+  .technique-embed__back,
+  .technique-embed__static > .hero__cta
+):focus-visible {
   outline: 2px solid var(--landing-accent-color);
   outline-offset: 2px;
 }

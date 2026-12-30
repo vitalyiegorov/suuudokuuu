@@ -6,7 +6,7 @@ import { ArticleSchema } from "../../seo/component/article-schema.component.tsx"
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
 import { PageHeader } from "../../seo/component/page-header.component.tsx";
 import { TechniqueSummary } from "../../technique/component/technique-summary.component.tsx";
-import { TECHNIQUE_PAGE_LADDER } from "../../technique/constant/technique-page-ladder.constant.ts";
+import { TECHNIQUE_LADDER } from "../../rating/constant/technique-ladder.constant.ts";
 import { aicPageMetadata } from "../../technique/metadata/aic-page.metadata.ts";
 import { techniquesPageMetadata } from "../../technique/metadata/techniques-page.metadata.ts";
 import { GlossaryEntry } from "../component/glossary-entry.component.tsx";
@@ -41,10 +41,9 @@ export const GlossaryPage = () => (
     <p>
       Sudoku terms are the grid vocabulary — cell, row, column, box, candidate, given — plus every
       named solving technique, from full house to forcing chain, that justifies a placement or an
-      elimination. This glossary defines all {TECHNIQUE_PAGE_LADDER.length} of those techniques plus
-      the core vocabulary, matching the{" "}
-      <Link href={howToPlayPageMetadata.path}>how to play guide</Link> and the{" "}
-      <Link href={techniquesPageMetadata.path}>technique index</Link>.
+      elimination. This glossary defines all {TECHNIQUE_LADDER.length} of those techniques plus the
+      core vocabulary, matching the <Link href={howToPlayPageMetadata.path}>how to play guide</Link>{" "}
+      and the <Link href={techniquesPageMetadata.path}>technique index</Link>.
     </p>
     <TechniqueSummary>
       <ul>
@@ -264,6 +263,22 @@ export const GlossaryPage = () => (
       <TechniqueGlossaryEntry technique={SolutionTechniqueEnum.RegionForcingChain}>
         Tries every cell where a digit can go in one unit and keeps whatever all of the branches
         agree on.
+      </TechniqueGlossaryEntry>
+    </dl>
+    <h2>Boxes, lines and almost locked sets</h2>
+    <p>Three named patterns to look for before the long chains.</p>
+    <dl className="glossary-list">
+      <TechniqueGlossaryEntry technique={SolutionTechniqueEnum.EmptyRectangle}>
+        In one box a digit fits only one row and one column. A line with two places for it, tied to
+        that cross, rules the digit out in one cell.
+      </TechniqueGlossaryEntry>
+      <TechniqueGlossaryEntry technique={SolutionTechniqueEnum.ALSXZ}>
+        Two groups of cells each hold one digit too many. Only one can keep a shared digit, so their
+        other shared digit is erased from cells that see both.
+      </TechniqueGlossaryEntry>
+      <TechniqueGlossaryEntry technique={SolutionTechniqueEnum.SueDeCoq}>
+        Two cells where a box and a line cross hold four digits. One helper cell in the line and one
+        in the box lock two digits each.
       </TechniqueGlossaryEntry>
     </dl>
     <FaqPage heading="Sudoku glossary FAQ" entries={FAQ_ENTRIES} />

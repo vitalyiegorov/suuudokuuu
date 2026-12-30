@@ -13,5 +13,5 @@ export { ChatHostEnum } from "./product/enum/chat-host.enum.ts";
 export { AI_CRAWLER_USER_AGENTS } from "./seo/constant/ai-crawler-user-agents.constant.ts";
 export { SCHEMA_CONTEXT } from "./seo/constant/schema-context.constant.ts";
 export { resolvePageHeadline } from "./seo/util/resolve-page-headline.util.ts";
-export { TECHNIQUE_PAGE_LADDER } from "./technique/constant/technique-page-ladder.constant.ts";
-export { TECHNIQUE_PAGE_PATHS } from "./technique/constant/technique-page-paths.constant.ts";
+export { TECHNIQUE_LADDER } from "./rating/constant/technique-ladder.constant.ts";
+export { TECHNIQUE_PAGES } from "./technique/constant/technique-pages.constant.ts";

@@ -9,7 +9,7 @@ import { TECHNIQUE_NAMES, CandidateContext, TechniqueManager } from "@suuudokuuu
 
 import { isDefined } from "@rnw-community/shared";
 
-import { TECHNIQUE_PAGE_PATHS } from "../../technique/constant/technique-page-paths.constant.ts";
+import { TECHNIQUE_PAGES } from "../../technique/constant/technique-pages.constant.ts";
 import { renderTechniqueNarration } from "../../technique/util/render-technique-narration.util.ts";
 
 import type { SolvePathInterface } from "../interface/solve-path.interface.ts";
@@ -119,7 +119,7 @@ export class SolvePathBuilder {
       index: this.steps.length,
       technique: script.technique,
       techniqueName,
-      techniquePath: TECHNIQUE_PAGE_PATHS[script.technique],
+      techniquePath: TECHNIQUE_PAGES[script.technique].path,
       narration,
       boardBefore: this.sudoku.toString(),
       eliminatedCandidates: this.eliminated,

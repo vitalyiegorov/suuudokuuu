@@ -1,5 +1,5 @@
 import { TechniqueLink } from "../../technique/component/technique-link.component.tsx";
-import { TECHNIQUE_PAGE_PATHS } from "../../technique/constant/technique-page-paths.constant.ts";
+import { TECHNIQUE_PAGES } from "../../technique/constant/technique-pages.constant.ts";
 
 import { GlossaryEntry } from "./glossary-entry.component.tsx";
 
@@ -13,7 +13,7 @@ interface Props {
 
 export const TechniqueGlossaryEntry = ({ children, technique }: Props) => (
   <GlossaryEntry
-    id={TECHNIQUE_PAGE_PATHS[technique].split("/").at(-1)}
+    id={TECHNIQUE_PAGES[technique].path.split("/").at(-1)}
     term={<TechniqueLink technique={technique} />}
   >
     {children}
