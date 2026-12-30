@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.57.0](https://github.com/vitalyiegorov/suuudokuuu/compare/v2.56.0...v2.57.0) (2026-12-30)
+
+
+### Features
+
+* **game-app:** keep every word and early link on Android, and steady the import review ([#1096](https://github.com/vitalyiegorov/suuudokuuu/issues/1096)) ([7494a50](https://github.com/vitalyiegorov/suuudokuuu/commit/7494a508d9890f8de50716d49bae7cc6c6c49e6d))
+* **landing-app:** add the plugin in ChatGPT or in Claude ([#1097](https://github.com/vitalyiegorov/suuudokuuu/issues/1097)) ([7a16e13](https://github.com/vitalyiegorov/suuudokuuu/commit/7a16e139eb962d53c5784ea4de5c64236c68bdce))
+
 ## [2.56.0](https://github.com/vitalyiegorov/suuudokuuu/compare/v2.55.0...v2.56.0) (2026-12-30)
 
 
