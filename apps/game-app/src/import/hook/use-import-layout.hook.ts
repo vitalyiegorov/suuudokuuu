@@ -48,7 +48,7 @@ export const useImportLayout = (hasBoard: boolean) => {
   const contentInset = isCompact ? SpacingConstant.xs : SpacingConstant.md;
   const statusFontScale = Math.min(fontScale, CompactMaxFontSizeMultiplierConstant);
   const statusHeight =
-    gap + SpacingConstant.sm + ImportStatusLinesHeight * statusFontScale + ControlSizeConstant.sm;
+    gap * 2 + ImportStatusLinesHeight * statusFontScale + ControlSizeConstant.sm;
   const frameSide = Math.min(window.width - SpacingConstant.md * 2, ImportBoardSideMax);
   const frameGeometry = {
     ...ImportBoardGeometryOptions,
