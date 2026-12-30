@@ -86,9 +86,7 @@ test("25 import puzzle", async ({ suuudokuuu }) => {
     await core.scrollToId(ctx, "HomeScreenSelectors.ImportLink");
     await core.scrollDown(ctx);
     await core.tapId(ctx, "HomeScreenSelectors.ImportLink");
-    if (!(await suuudokuuu.importPhoto(BOARD_PHOTO))) {
-      return;
-    }
+    await suuudokuuu.importPhoto(BOARD_PHOTO);
     await status(ctx, /Ready to play/u, core.WAIT_LAUNCH);
     await core.expectIdText(ctx, "ImportScreenSelectors.Cell.0-0", /^Row 1, column 1, 5$/u);
     await core.expectIdText(ctx, "ImportScreenSelectors.Cell.8-1", /^Row 9, column 2, 6$/u);

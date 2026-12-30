@@ -159,7 +159,7 @@ export async function seconds(ctx: Ctx, testId: string): Promise<number> {
 }
 
 interface DeviceState {
-  readonly addPhoto: (api: SimlockApi, lease: string, photo: Buffer) => Promise<boolean>;
+  readonly addPhoto: (api: SimlockApi, lease: string, photo: Buffer) => Promise<void>;
   readonly photoThumbnailId: string;
   readonly prepare: (api: SimlockApi, lease: string) => Promise<void>;
   readonly seed: (api: SimlockApi, lease: string, database?: Buffer) => Promise<void>;
@@ -171,15 +171,7 @@ const DEVICE_STATES: Record<Platform, DeviceState> = {
     addPhoto: async (api, lease, photo) => {
       const path = `${(await mustExec(api, lease, ["get_app_container", bundleId("ios"), "data"])).trim()}/tmp/import-puzzle.jpg`;
       await writeFile(api, lease, path, photo);
-      if ((await exec(api, lease, ["addmedia", path])).exitCode !== 0) {
-        console.log(
-          "[skip] Photos import: a slim simulator has no photo library, lease it with deviceMode 'full'",
-        );
-
-        return false;
-      }
-
-      return true;
+      await mustExec(api, lease, ["addmedia", path]);
     },
     photoThumbnailId: "PXGGridLayout-Info",
     prepare: async (api, lease) => {
@@ -223,8 +215,6 @@ const DEVICE_STATES: Record<Platform, DeviceState> = {
         "-d",
         `file://${path}`,
       ]);
-
-      return true;
     },
     photoThumbnailId: "com.google.android.providers.media.module:id/icon_thumbnail",
     prepare: async (api, lease) => {
@@ -297,15 +287,11 @@ export class Suuudokuuu {
     );
   }
 
-  async importPhoto(file: URL): Promise<boolean> {
+  async importPhoto(file: URL): Promise<void> {
     const state = DEVICE_STATES[this.ctx.device.unstable_raw.platform];
-    if (!(await state.addPhoto(this.api, await this.lease(), readFileSync(file)))) {
-      return false;
-    }
+    await state.addPhoto(this.api, await this.lease(), readFileSync(file));
     await tapId(this.ctx, "ImportScreenSelectors.PhotosButton");
     await this.ctx.screen.getByTestId(state.photoThumbnailId).first().tap();
-
-    return true;
   }
 
   async #prepare(state: DeviceState, lease: string): Promise<void> {

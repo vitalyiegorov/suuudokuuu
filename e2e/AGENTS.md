@@ -6,7 +6,7 @@ It is a standalone npm project, not a Bun workspace member: mobile-ci hashes thi
 
 ## Layout
 
-- `e2e.config.ts`: the `ios` and `android` targets (`--target`), each leasing from the farm with `simlockDevices` from `@mobile-ci/e2e-simlock`, and the app under test (`E2E_APP_PATH`, `E2E_APP_ID`).
+- `e2e.config.ts`: the `ios` and `android` targets (`--target`), each leasing from the farm with `simlockDevices` from `@mobile-ci/e2e-simlock`, and the app under test (`E2E_APP_PATH`, `E2E_APP_ID`). The iOS target leases `deviceMode: 'full'`, because a slimmed simulator has no photo library and `25.import-puzzle` picks a photo. A full simulator runs about 300 processes and a slimmed one about 85, so CI leases four devices, not eight.
 - `@mobile-ci/e2e-simlock` is not in `package.json`: the provider, its steps (`byId`, `scrollTo`) and the iOS exec/E2EDrop helpers ship with mobile-ci, and the e2e jobs install them from the workflow's own tag. Keep the mobile-ci pins in `mobile-e2e.yml` and the `e2e-simlock-install` step in `pr.yml` on one tag.
 - `support/suuudokuuu/core.ts`: locators and assertions, and `Suuudokuuu.start(fixture?)`, which prepares the leased device once (iOS: English, Reduce Motion, the deep-link prompt; Android: root, animations off), removes the app database, installs `tests/app-tests/fixtures/databases/<fixture>.db` (or the database bytes the media capture passes) when given (through the package's exec helper, `simctl` on iOS and `adb` on Android, with E2EDrop for iOS files), and launches to Home.
 - `support/suuudokuuu/game.ts`: the shared game steps.
