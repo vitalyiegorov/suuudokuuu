@@ -2,19 +2,24 @@ import {
   CompactMaxFontSizeMultiplierConstant,
   DisplayMaxFontSizeMultiplierConstant,
   MaxFontSizeMultiplierConstant,
+  TextStylesConstant,
 } from "@suuudokuuu/theme";
+import { use } from "react";
+import { Platform, type TextProps } from "react-native";
 
 import { FitText } from "../../fit-text/component/fit-text.component.tsx";
+import { SystemFontContext } from "../context/system-font.context.ts";
 import { useAppTextStyles } from "../hook/use-app-text-styles.hook.ts";
 import { AppTextStyles as styles } from "../style/app-text.style.ts";
 
 import type { TextVariantType } from "../type/text-variant.type.ts";
-import type { TextProps } from "react-native";
 
 const VariantMaxFontSizeMultipliers: Partial<Record<TextVariantType, number>> = {
   display: DisplayMaxFontSizeMultiplierConstant,
   overline: CompactMaxFontSizeMultiplierConstant,
 };
+
+const SpaceAboveLineRatio = Platform.OS === "android" ? 0.5 : 0;
 
 interface Props extends Omit<TextProps, "ref"> {
   readonly tone?: "danger" | "hint" | "inverse" | "primary";
@@ -23,10 +28,18 @@ interface Props extends Omit<TextProps, "ref"> {
 
 export const AppText = ({ style, tone = "primary", variant = "body", ...props }: Props) => {
   const variantStyles = useAppTextStyles(variant);
+  const hasSystemFont = use(SystemFontContext);
 
   styles.useVariants({ tone });
 
-  const textStyles = [styles.text, variantStyles, style];
+  const spaceAboveLine = TextStylesConstant[variant].fontSize * SpaceAboveLineRatio;
+  const spaceStyle = hasSystemFont &&
+    spaceAboveLine > 0 && {
+      marginBottom: -spaceAboveLine,
+      paddingTop: spaceAboveLine,
+      top: -spaceAboveLine,
+    };
+  const textStyles = [styles.text, variantStyles, spaceStyle, style];
   const maxFontSizeMultiplier =
     VariantMaxFontSizeMultipliers[variant] ?? MaxFontSizeMultiplierConstant;
 

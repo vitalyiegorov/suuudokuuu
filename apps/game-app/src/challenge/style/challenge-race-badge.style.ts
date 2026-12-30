@@ -14,5 +14,5 @@ export const ChallengeRaceBadgeStyles = StyleSheet.create({
     paddingEnd: SpacingConstant.md,
     paddingVertical: SpacingConstant.xs,
   },
-  label: { flexShrink: 1 },
+  label: { flexShrink: 1, marginVertical: -SpacingConstant.xs / 2 },
 });

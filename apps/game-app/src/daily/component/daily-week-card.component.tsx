@@ -86,14 +86,15 @@ export const DailyWeekCard = ({
 
       <AppDivider inset="both" />
 
-      <AppText
-        style={styles.bestStreak}
-        testID={DailyWeekCardSelectorsEnum.BestStreak}
-        tone="hint"
-        variant="captionStrong"
-      >
-        {streakText}
-      </AppText>
+      <View style={styles.bestStreak}>
+        <AppText
+          testID={DailyWeekCardSelectorsEnum.BestStreak}
+          tone="hint"
+          variant="captionStrong"
+        >
+          {streakText}
+        </AppText>
+      </View>
     </AppSection>
   );
 };

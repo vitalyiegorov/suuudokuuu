@@ -1,5 +1,8 @@
 import { useLingui } from "@lingui/react/macro";
-import { CompactMaxFontSizeMultiplierConstant } from "@suuudokuuu/theme";
+import {
+  CompactMaxFontSizeMultiplierConstant,
+  MetricMinimumFontScaleConstant,
+} from "@suuudokuuu/theme";
 import { AppText } from "@suuudokuuu/ui";
 import { use } from "react";
 import { View } from "react-native";
@@ -59,7 +62,10 @@ export const DailyWeekDay = ({ day }: Props) => {
       {day.isLinkedToNext ? <View style={linkToNextStyles} /> : null}
 
       <AppText
+        adjustsFontSizeToFit
         maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
+        minimumFontScale={MetricMinimumFontScaleConstant}
+        numberOfLines={1}
         tone={weekdayTone}
         variant={weekdayVariant}
       >

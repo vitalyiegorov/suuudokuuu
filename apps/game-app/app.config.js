@@ -1,4 +1,9 @@
-import { withAndroidManifest, withPodfile } from "expo/config-plugins";
+import {
+  AndroidConfig,
+  withAndroidManifest,
+  withAndroidStyles,
+  withPodfile,
+} from "expo/config-plugins";
 
 import { brandConfig } from "./brand.config";
 import rootPkg from "./package.json";
@@ -73,6 +78,19 @@ const withPortraitLockedAndroid = (config) =>
     return mod;
   });
 
+const withTextMeasuredAsDrawnOnAndroid = (config) =>
+  withAndroidStyles(config, (mod) => {
+    mod.modResults = AndroidConfig.Styles.assignStylesValue(mod.modResults, {
+      add: true,
+      name: "android:useBoundsForWidth",
+      parent: AndroidConfig.Styles.getAppThemeGroup(),
+      targetApi: "35",
+      value: "false",
+    });
+
+    return mod;
+  });
+
 const StripEmbeddedFrameworksScriptPhase = `
   script_phase name: 'Strip Embedded Frameworks', execution_position: :any, always_out_of_date: '1', script: <<~'SCRIPT'
     if [ "$CONFIGURATION" != "Release" ]; then
@@ -103,7 +121,9 @@ const withStrippedIosFrameworks = (config) =>
   });
 
 const withNativeProjectChanges = (config) =>
-  withStrippedIosFrameworks(withPortraitLockedAndroid(config));
+  withStrippedIosFrameworks(
+    withTextMeasuredAsDrawnOnAndroid(withPortraitLockedAndroid(config)),
+  );
 
 const getExpoDevClientConfig = () => ({
   showMenuAtLaunch: false,

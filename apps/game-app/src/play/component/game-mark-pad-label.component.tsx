@@ -1,14 +1,13 @@
 import { useLingui } from "@lingui/react/macro";
 import { SpacingConstant } from "@suuudokuuu/theme";
 import { AppText } from "@suuudokuuu/ui";
-import { Platform, View, type ViewStyle } from "react-native";
+import { View, type ViewStyle } from "react-native";
 
 import { i18nIsRightToLeftLocale } from "../../@generic/util/i18n-is-right-to-left-locale.util.ts";
 
 import type { ReactNode } from "react";
 
 const lineHeightRatio = 1.25;
-const edgeSpace = Platform.select({ android: "\u00A0", default: "" });
 
 interface Props {
   readonly children?: ReactNode;
@@ -37,9 +36,7 @@ export const GameMarkPadLabel = ({ children, color, size, text }: Props) => {
   return (
     <View style={rowStyle}>
       <AppText allowFontScaling={false} numberOfLines={2} style={textStyle} variant="label">
-        {edgeSpace}
         {text}
-        {edgeSpace}
       </AppText>
       {children}
     </View>

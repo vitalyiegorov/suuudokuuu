@@ -25,6 +25,7 @@ export const DailyWeekDayStyles = StyleSheet.create((theme, rt) => ({
     alignItems: "center",
     flex: 1,
     gap: theme.spacing.sm,
+    paddingHorizontal: theme.spacing.xs / 2,
   },
   dayOfMonth: {
     fontVariant: ["tabular-nums"],
