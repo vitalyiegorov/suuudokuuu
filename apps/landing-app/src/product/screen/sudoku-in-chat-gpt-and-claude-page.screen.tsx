@@ -53,7 +53,8 @@ const FAQ_ENTRIES = [
       <>
         Open the <a href={SITE_LINKS.CHATGPT_PLUGIN}>Suuudokuuu plugin in ChatGPT</a> or the{" "}
         <a href={SITE_LINKS.CLAUDE_PLUGIN}>Suuudokuuu plugin in Claude</a>, sign in if asked, and
-        add it. Then ask for a Sudoku in a chat.
+        add it. In Claude, connect Suuudokuuu under Connectors if it isn’t connected already. Then
+        ask for a Sudoku in a chat.
       </>
     ),
   },
@@ -95,8 +96,8 @@ export const SudokuInChatGptAndClaudePage = () => (
       <div>
         <PageHeader metadata={sudokuInChatGptAndClaudePageMetadata} breadcrumbs={BREADCRUMBS} />
         <p className="chat-sudoku__intro">
-          Ask for a Sudoku, and a board you can play opens in the chat. The Suuudokuuu plugin is
-          available in ChatGPT and in Claude.
+          Ask for a Sudoku, and a playable board opens in the chat. Pick one of seven levels, play
+          today’s daily puzzle or bring your own grid.
         </p>
         <div className="chat-play-buttons">
           <div className="chat-play-buttons__action">
@@ -142,7 +143,7 @@ export const SudokuInChatGptAndClaudePage = () => (
             , sign in if asked, and add it.
           </li>
           <li>
-            Start a chat and ask: <q>Use Suuudokuuu to give me a Hard Sudoku I can play here.</q>
+            Start a chat and ask: <q>Use Suuudokuuu to give me an Easy Sudoku I can play here.</q>
           </li>
         </ol>
         <p>
@@ -158,17 +159,17 @@ export const SudokuInChatGptAndClaudePage = () => (
             <a href={SITE_LINKS.CLAUDE_PLUGIN} rel="noopener noreferrer" target="_blank">
               Suuudokuuu plugin in Claude
             </a>
-            , sign in if asked, and press <strong>Add</strong>. If Suuudokuuu shows as not connected
-            under Connectors, connect it there.
+            , sign in if asked, and press <strong>Add</strong>. Under Connectors, add or connect
+            Suuudokuuu if it isn’t connected already.
           </li>
           <li>
-            Start a chat and ask: <q>Use Suuudokuuu to open today’s daily Sudoku.</q>
+            Start a chat and ask: <q>Use Suuudokuuu to give me a Medium Sudoku I can play here.</q>
           </li>
         </ol>
         <p>
-          The board opens in the chat, on the web, on desktop and on mobile. You can add the plugin
-          on the Free plan and on paid plans. On Team and Enterprise plans, an Owner has to allow
-          the plugin and add its connector.
+          Add the plugin on claude.ai or in the desktop app, on the Free plan or a paid plan. The
+          board then opens on the web, on desktop and on mobile. On Team and Enterprise plans, an
+          Owner allows the plugin and adds its connector.
         </p>
       </section>
     </div>

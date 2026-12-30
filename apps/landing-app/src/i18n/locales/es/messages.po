@@ -1944,7 +1944,7 @@ msgid "Yes. This site places no restriction on printing or redistributing the PD
 msgstr "Sí. Este sitio no impone ninguna restricción para imprimir ni redistribuir los PDF, incluso para repartirlos en una clase, en una tutoría o en un paquete de fichas."
 
 #: src/home/screen/home-page.screen.tsx
-msgid "You can also play in a chat. Add the <0>{SITE_NAME} plugin in ChatGPT or in Claude</0>, ask for a puzzle, and a board you can play opens in the conversation."
+msgid "You can also play in a chat. Add the <0>{SITE_NAME} plugin in ChatGPT or in Claude</0>, ask for a puzzle, and a playable board opens in the conversation."
 msgstr "También puedes jugar en un chat. Añade el <0>plugin de {SITE_NAME} en ChatGPT o en Claude</0>, pide un sudoku y se abrirá en la conversación un tablero en el que puedes jugar."
 
 #: src/home/screen/home-page.screen.tsx

@@ -1944,7 +1944,7 @@ msgid "Yes. This site places no restriction on printing or redistributing the PD
 msgstr "可以。本站对打印或再分发这些 PDF 没有任何限制，包括在课堂、辅导课或练习册中发放。"
 
 #: src/home/screen/home-page.screen.tsx
-msgid "You can also play in a chat. Add the <0>{SITE_NAME} plugin in ChatGPT or in Claude</0>, ask for a puzzle, and a board you can play opens in the conversation."
+msgid "You can also play in a chat. Add the <0>{SITE_NAME} plugin in ChatGPT or in Claude</0>, ask for a puzzle, and a playable board opens in the conversation."
 msgstr "你也可以在聊天中玩。<0>在 ChatGPT 或 Claude 中添加 {SITE_NAME} 插件</0>，说你想要一道题，对话中就会打开一个可以直接玩的盘面。"
 
 #: src/home/screen/home-page.screen.tsx

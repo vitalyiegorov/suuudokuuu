@@ -174,7 +174,7 @@ export const HomePage = ({ locale }: Props) => {
                 <Link href={buildLocalizedPagePath(sudokuInChatGptAndClaudePageMetadata)}>
                   {SITE_NAME} plugin in ChatGPT or in Claude
                 </Link>
-                , ask for a puzzle, and a board you can play opens in the conversation.
+                , ask for a puzzle, and a playable board opens in the conversation.
               </Trans>
             </p>
             <ChatPlayButtons
