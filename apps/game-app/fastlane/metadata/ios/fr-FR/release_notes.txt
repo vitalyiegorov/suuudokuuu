@@ -1,8 +1,8 @@
-Marques de couleur, indices plus clairs et jeu plus calme.
+Repères de couleur, un design clair et un jeu plus calme.
 
 • Nouveau : marquez des cases avec quatre couleurs pour suivre une idée.
-• Pause, victoire et statistiques sont plus calmes et plus lisibles.
+• Tous les écrans partagent un même design, plus lisible.
 • Les indices annoncent leur coût en points, puis la raison.
-• Un chiffre faux se voit aussitôt et les appuis rapides ne se perdent plus.
-• Une grille partagée demande avant de remplacer votre partie en cours.
-• L’import lit plus de photos et de textes ; les lignes sont nettes.
+• Un chiffre faux se voit aussitôt et les appuis rapides comptent tous.
+• Une grille partagée demande avant de remplacer votre partie.
+• L’import lit plus de photos et de textes ; sa grille tient sur les petits écrans et avec un grand texte.
