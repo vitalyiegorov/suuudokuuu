@@ -1026,7 +1026,10 @@
         "apps/landing-app/src/famous-puzzle/{component,screen}/*.tsx",
         "apps/landing-app/src/rating/component/*.tsx",
         "apps/landing-app/src/rating/screen/sudoku-difficulty-rating-page.screen.tsx",
-        "apps/landing-app/src/technique/component/technique-link-list.component.tsx",
+        "apps/landing-app/src/seo/component/sources.component.tsx",
+        "apps/landing-app/src/technique/component/technique-{example-solver-output,link-list,navigation,page-header,worked-example}.component.tsx",
+        "apps/landing-app/src/technique/screen/{box-line-reduction,full-house,hidden-pair,hidden-single,naked-pair,naked-single,pointing-pair,x-wing}-page.screen.tsx",
+        "apps/landing-app/src/technique/util/build-{cell-list,elimination-list,technique-narrations}.util.ts",
         "apps/landing-app/src/difficulty/constant/difficulty-name-messages.constant.ts",
         "apps/landing-app/src/lesson/component/how-to-play-faq.component.tsx",
         "apps/landing-app/src/lesson/screen/how-to-play-page.screen.tsx",
@@ -1045,8 +1048,14 @@
                   "pattern": "className",
                   "flags": "i"
                 }
+              },
+              {
+                "regex": {
+                  "pattern": "^(?:publisher|work)$"
+                }
               }
-            ]
+            ],
+            "ignoreFunctions": ["Error"]
           }
         ]
       }
@@ -1506,7 +1515,7 @@
         "apps/landing-app/src/indexing/constant/page-metadata-registry.constant.ts",
         "apps/landing-app/src/story/class/story-stage.class.ts",
         "apps/landing-app/src/story/class/story-tiles.class.ts",
-        "apps/landing-app/src/technique/constant/technique-page-paths.constant.ts",
+        "apps/landing-app/src/technique/constant/technique-pages.constant.ts",
         "packages/progress/test/database/migration.test.ts"
       ],
       "plugins": ["import"],

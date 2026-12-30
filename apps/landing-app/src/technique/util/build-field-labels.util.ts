@@ -1,6 +1,8 @@
 import { msg } from "@lingui/core/macro";
 import { defaultSudokuConfig } from "@suuudokuuu/generator";
 
+import { isNotEmptyArray } from "@rnw-community/shared";
+
 import { formatCellLabel } from "./format-cell-label.util.ts";
 
 import type { I18n } from "@lingui/core";
@@ -11,12 +13,18 @@ const BLANK_CELL_VALUE = defaultSudokuConfig.blankCellValue;
 export const buildFieldLabels = (i18n: I18n): FieldGameLabelsInterface => ({
   board: {
     board: i18n._(msg`Interactive Sudoku board`),
-    cell: (cell) => {
+    cell: (cell, { candidates }) => {
       const cellLabel = formatCellLabel(cell);
 
-      return cell.value === BLANK_CELL_VALUE
-        ? i18n._(msg`${cellLabel}, empty`)
-        : `${cellLabel}, ${cell.value}`;
+      if (cell.value !== BLANK_CELL_VALUE) {
+        return `${cellLabel}, ${cell.value}`;
+      }
+
+      const digits = candidates.join(", ");
+
+      return isNotEmptyArray(candidates)
+        ? i18n._(msg`${cellLabel}, notes ${digits}`)
+        : i18n._(msg`${cellLabel}, empty`);
     },
   },
   numberPad: {

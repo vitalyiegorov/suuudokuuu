@@ -349,8 +349,8 @@ msgid "Are these 17-clue puzzles?"
 msgstr "Apakah ini sudoku 17 angka awal?"
 
 #: src/difficulty/screen/infinity-sudoku-page.screen.tsx
-msgid "Arto Inkala’s Everest (2012), 21 givens, published at SE 11.9."
-msgstr "Everest karya Arto Inkala (2012), 21 angka awal, dipublikasikan dengan SE 11,9."
+msgid "Arto Inkala’s Everest (2012), 21 givens, published at SE 10.7."
+msgstr "Everest karya Arto Inkala (2012), 21 angka awal, dipublikasikan dengan SE 10,7."
 
 #: src/printable/screen/printable-medium-sudoku-page.screen.tsx
 msgid "At {clueCount} clues out of 81 cells, this booklet is the first one worth solving with a pencil. Singles carry a Medium grid part of the way, but every puzzle in it provably stalls on them — that is the test each board had to fail to be printed here — until you spot a <0>pointing pair</0> or a <1>box-line reduction</1>, an intersection between a box and a line that only eliminates candidates, never places a digit outright. Some grids need a naked or hidden subset instead. Nothing in the booklet needs a fish, a wing or a chain."
@@ -575,6 +575,10 @@ msgstr "Mudah tetap berada dalam logika teknik tunggal saja, jadi masih ramah pe
 msgid "Easy Sudoku FAQ"
 msgstr "FAQ Sudoku Mudah"
 
+#: src/chrome/component/site-footer-nav.component.tsx
+msgid "Editorial policy"
+msgstr "Kebijakan editorial"
+
 #: src/difficulty/screen/infinity-sudoku-page.screen.tsx
 msgid "Every board is checked for exactly one solution by two independent solving algorithms."
 msgstr "Setiap sudoku diperiksa memiliki tepat satu solusi oleh dua algoritma penyelesaian yang independen."
@@ -782,6 +786,7 @@ msgstr "FAQ Sudoku Neraka"
 #: src/printable/screen/printable-newbie-sudoku-page.screen.tsx
 #: src/printable/screen/printable-nightmare-sudoku-page.screen.tsx
 #: src/printable/screen/printable-sudoku-page.screen.tsx
+#: src/technique/component/technique-page-header.component.tsx
 msgid "Home"
 msgstr "Beranda"
 
@@ -914,12 +919,12 @@ msgid "In short"
 msgstr "Ringkasan singkat"
 
 #: src/difficulty/screen/infinity-sudoku-page.screen.tsx
-msgid "Includes Everest (SE 11.9), Platinum Blonde (SE 10.9) and <0>AI Escargot</0> (SE 10.6)."
-msgstr "Termasuk Everest (SE 11,9), Platinum Blonde (SE 10,9), dan <0>AI Escargot</0> (SE 10,6)."
+msgid "Includes Everest (SE 10.7), Platinum Blonde (SE 10.6) and <0>AI Escargot</0> (SE 10.5)."
+msgstr "Termasuk Everest (SE 10,7), Platinum Blonde (SE 10,6), dan <0>AI Escargot</0> (SE 10,5)."
 
 #: src/printable/screen/printable-infinity-sudoku-page.screen.tsx
-msgid "Includes Everest (SE 11.9), Platinum Blonde (SE 10.9) and AI Escargot (SE 10.6)."
-msgstr "Termasuk Everest (SE 11,9), Platinum Blonde (SE 10,9), dan AI Escargot (SE 10,6)."
+msgid "Includes Everest (SE 10.7), Platinum Blonde (SE 10.6) and AI Escargot (SE 10.5)."
+msgstr "Termasuk Everest (SE 10,7), Platinum Blonde (SE 10,6), dan AI Escargot (SE 10,5)."
 
 #: src/difficulty/screen/infinity-sudoku-page.screen.tsx
 #: src/printable/screen/printable-infinity-sudoku-page.screen.tsx
@@ -1573,6 +1578,7 @@ msgid "Sudoku solver"
 msgstr "Pemecah sudoku"
 
 #: src/chrome/component/site-footer-nav.component.tsx
+#: src/technique/component/technique-page-header.component.tsx
 msgid "Sudoku techniques"
 msgstr "Teknik sudoku"
 

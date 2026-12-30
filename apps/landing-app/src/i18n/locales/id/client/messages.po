@@ -12,6 +12,10 @@ msgid "{cellLabel}, empty"
 msgstr "{cellLabel}, kosong"
 
 #: src/technique/util/build-field-labels.util.ts
+msgid "{cellLabel}, notes {digits}"
+msgstr "{cellLabel}, catatan {digits}"
+
+#: src/technique/util/build-field-labels.util.ts
 msgid "Apply to the board"
 msgstr "Terapkan ke papan"
 

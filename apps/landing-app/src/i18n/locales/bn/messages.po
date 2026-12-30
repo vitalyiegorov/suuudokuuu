@@ -349,8 +349,8 @@ msgid "Are these 17-clue puzzles?"
 msgstr "এগুলো কি ১৭-সূত্রের ধাঁধা?"
 
 #: src/difficulty/screen/infinity-sudoku-page.screen.tsx
-msgid "Arto Inkala’s Everest (2012), 21 givens, published at SE 11.9."
-msgstr "Arto Inkala-র Everest (২০১২), ২১টি গিভেন, SE 11.9 রেটিংয়ে প্রকাশিত।"
+msgid "Arto Inkala’s Everest (2012), 21 givens, published at SE 10.7."
+msgstr "Arto Inkala-র Everest (২০১২), ২১টি গিভেন, SE 10.7 রেটিংয়ে প্রকাশিত।"
 
 #: src/printable/screen/printable-medium-sudoku-page.screen.tsx
 msgid "At {clueCount} clues out of 81 cells, this booklet is the first one worth solving with a pencil. Singles carry a Medium grid part of the way, but every puzzle in it provably stalls on them — that is the test each board had to fail to be printed here — until you spot a <0>pointing pair</0> or a <1>box-line reduction</1>, an intersection between a box and a line that only eliminates candidates, never places a digit outright. Some grids need a naked or hidden subset instead. Nothing in the booklet needs a fish, a wing or a chain."
@@ -575,6 +575,10 @@ msgstr "সহজ কেবল একক-ভিত্তিক যুক্ত�
 msgid "Easy Sudoku FAQ"
 msgstr "সহজ সুডোকু সম্পর্কে সাধারণ প্রশ্ন"
 
+#: src/chrome/component/site-footer-nav.component.tsx
+msgid "Editorial policy"
+msgstr "সম্পাদকীয় নীতি"
+
 #: src/difficulty/screen/infinity-sudoku-page.screen.tsx
 msgid "Every board is checked for exactly one solution by two independent solving algorithms."
 msgstr "প্রতিটি বোর্ড দুটি স্বতন্ত্র সমাধান অ্যালগরিদম দিয়ে যাচাই করা হয় যে তার ঠিক একটিই সমাধান আছে।"
@@ -782,6 +786,7 @@ msgstr "নরক সুডোকু সম্পর্কে সাধারণ
 #: src/printable/screen/printable-newbie-sudoku-page.screen.tsx
 #: src/printable/screen/printable-nightmare-sudoku-page.screen.tsx
 #: src/printable/screen/printable-sudoku-page.screen.tsx
+#: src/technique/component/technique-page-header.component.tsx
 msgid "Home"
 msgstr "হোম"
 
@@ -914,12 +919,12 @@ msgid "In short"
 msgstr "সংক্ষেপে"
 
 #: src/difficulty/screen/infinity-sudoku-page.screen.tsx
-msgid "Includes Everest (SE 11.9), Platinum Blonde (SE 10.9) and <0>AI Escargot</0> (SE 10.6)."
-msgstr "Everest (SE 11.9), Platinum Blonde (SE 10.9) ও <0>AI Escargot</0> (SE 10.6) এতে আছে।"
+msgid "Includes Everest (SE 10.7), Platinum Blonde (SE 10.6) and <0>AI Escargot</0> (SE 10.5)."
+msgstr "Everest (SE 10.7), Platinum Blonde (SE 10.6) ও <0>AI Escargot</0> (SE 10.5) এতে আছে।"
 
 #: src/printable/screen/printable-infinity-sudoku-page.screen.tsx
-msgid "Includes Everest (SE 11.9), Platinum Blonde (SE 10.9) and AI Escargot (SE 10.6)."
-msgstr "Everest (SE 11.9), Platinum Blonde (SE 10.9) ও AI Escargot (SE 10.6) এতে আছে।"
+msgid "Includes Everest (SE 10.7), Platinum Blonde (SE 10.6) and AI Escargot (SE 10.5)."
+msgstr "Everest (SE 10.7), Platinum Blonde (SE 10.6) ও AI Escargot (SE 10.5) এতে আছে।"
 
 #: src/difficulty/screen/infinity-sudoku-page.screen.tsx
 #: src/printable/screen/printable-infinity-sudoku-page.screen.tsx
@@ -1573,6 +1578,7 @@ msgid "Sudoku solver"
 msgstr "সুডোকু সলভার"
 
 #: src/chrome/component/site-footer-nav.component.tsx
+#: src/technique/component/technique-page-header.component.tsx
 msgid "Sudoku techniques"
 msgstr "সুডোকু কৌশল"
 

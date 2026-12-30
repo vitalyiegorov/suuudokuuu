@@ -1,0 +1,16 @@
+export const TECHNIQUE_MESSAGE_SOURCES = [
+  "<rootDir>/src/technique/component/technique-example-solver-output.component.tsx",
+  "<rootDir>/src/technique/component/technique-navigation.component.tsx",
+  "<rootDir>/src/technique/component/technique-worked-example.component.tsx",
+  "<rootDir>/src/technique/screen/box-line-reduction-page.screen.tsx",
+  "<rootDir>/src/technique/screen/full-house-page.screen.tsx",
+  "<rootDir>/src/technique/screen/hidden-pair-page.screen.tsx",
+  "<rootDir>/src/technique/screen/hidden-single-page.screen.tsx",
+  "<rootDir>/src/technique/screen/naked-pair-page.screen.tsx",
+  "<rootDir>/src/technique/screen/naked-single-page.screen.tsx",
+  "<rootDir>/src/technique/screen/pointing-pair-page.screen.tsx",
+  "<rootDir>/src/technique/screen/x-wing-page.screen.tsx",
+  "<rootDir>/src/technique/util/build-cell-list.util.ts",
+  "<rootDir>/src/technique/util/build-elimination-list.util.ts",
+  "<rootDir>/src/technique/util/build-technique-narrations.util.ts",
+];

@@ -5,7 +5,8 @@ import dynamic from "next/dynamic";
 import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
 
-import type { SolutionTechniqueEnum } from "@suuudokuuu/techniques";
+import type { TechniqueBoardLabelsInterface } from "../interface/technique-board-labels.interface.ts";
+import type { StepScriptInterface } from "@suuudokuuu/field-core";
 import type { ReactNode } from "react";
 
 const TechniqueLiveBoard = dynamic(
@@ -17,12 +18,21 @@ const TechniqueLiveBoard = dynamic(
 
 interface Props {
   board: string;
-  technique: SolutionTechniqueEnum;
+  labels: TechniqueBoardLabelsInterface;
+  narrations: readonly string[];
+  script: StepScriptInterface;
   techniqueName: string;
   children: ReactNode;
 }
 
-export const TechniquePlayableBoard = ({ board, children, technique, techniqueName }: Props) => {
+export const TechniquePlayableBoard = ({
+  board,
+  children,
+  labels,
+  narrations,
+  script,
+  techniqueName,
+}: Props) => {
   const [isLive, setIsLive] = useState(false);
   const hasOpenedRef = useRef(false);
   const startButtonRef = useRef<HTMLButtonElement>(null);
@@ -44,7 +54,13 @@ export const TechniquePlayableBoard = ({ board, children, technique, techniqueNa
   return (
     <div className="technique-embed">
       {isLive ? (
-        <TechniqueLiveBoard board={board} onClose={handleShowStatic} technique={technique} />
+        <TechniqueLiveBoard
+          board={board}
+          labels={labels}
+          narrations={narrations}
+          onClose={handleShowStatic}
+          script={script}
+        />
       ) : null}
       <div className="technique-embed__static">
         {children}
@@ -55,7 +71,7 @@ export const TechniquePlayableBoard = ({ board, children, technique, techniqueNa
           ref={startButtonRef}
           type="button"
         >
-          Show me step by step
+          {labels.start}
         </button>
       </div>
     </div>

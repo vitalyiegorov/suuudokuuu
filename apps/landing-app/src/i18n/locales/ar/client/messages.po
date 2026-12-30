@@ -12,6 +12,10 @@ msgid "{cellLabel}, empty"
 msgstr "{cellLabel}، فارغة"
 
 #: src/technique/util/build-field-labels.util.ts
+msgid "{cellLabel}, notes {digits}"
+msgstr "{cellLabel}، ملاحظات {digits}"
+
+#: src/technique/util/build-field-labels.util.ts
 msgid "Apply to the board"
 msgstr "طبّق على اللوحة"
 
@@ -21,7 +25,7 @@ msgstr "سهل"
 
 #: src/technique/util/build-field-labels.util.ts
 msgid "Enter {value}, {remaining} still missing"
-msgstr "أدخل {value}، وما زال {remaining} ناقصًا"
+msgstr "أدخل {value}، المتبقي {remaining}"
 
 #: src/technique/util/build-field-labels.util.ts
 msgid "Erase"
