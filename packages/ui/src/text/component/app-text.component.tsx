@@ -32,7 +32,13 @@ interface Props extends Omit<TextProps, "ref"> {
   readonly variant?: TextVariantType;
 }
 
-export const AppText = ({ style, tone = "primary", variant = "body", ...props }: Props) => {
+export const AppText = ({
+  style,
+  tone = "primary",
+  variant = "body",
+  maxFontSizeMultiplier = VariantMaxFontSizeMultipliers[variant] ?? MaxFontSizeMultiplierConstant,
+  ...props
+}: Props) => {
   const variantStyles = useAppTextStyles(variant);
   const hasSystemFont = use(SystemFontContext);
   const { fontScale } = useWindowDimensions();
@@ -42,7 +48,7 @@ export const AppText = ({ style, tone = "primary", variant = "body", ...props }:
   const roomAroundLine = PixelRatio.roundToNearestPixel(
     TextStylesConstant[variant].fontSize *
       RoomAroundLineRatio *
-      Math.min(fontScale, MaxFontSizeMultiplierConstant),
+      Math.min(fontScale, maxFontSizeMultiplier ?? fontScale),
   );
   const uncutStyle: TextStyle | false = hasSystemFont &&
     Platform.OS !== "web" && {
@@ -52,8 +58,6 @@ export const AppText = ({ style, tone = "primary", variant = "body", ...props }:
       top: -roomAroundLine,
     };
   const textStyles = [styles.text, variantStyles, uncutStyle, style];
-  const maxFontSizeMultiplier =
-    VariantMaxFontSizeMultipliers[variant] ?? MaxFontSizeMultiplierConstant;
 
-  return <FitText maxFontSizeMultiplier={maxFontSizeMultiplier} {...props} style={textStyles} />;
+  return <FitText {...props} maxFontSizeMultiplier={maxFontSizeMultiplier} style={textStyles} />;
 };

@@ -29,6 +29,7 @@ export const AppFitText = ({
       {...props}
       adjustsFontSizeToFit
       allowFontScaling={false}
+      maxFontSizeMultiplier={maximumScale}
       numberOfLines={numberOfLines}
       style={textStyles}
       variant={variant}
