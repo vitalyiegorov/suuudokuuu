@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "test:catalogue": "bun --bun playwright test --config=catalogue.config.ts",
     "test:e2e": "bun --bun playwright test",
     "typecheck": "bun check --no-script -p ."
   },

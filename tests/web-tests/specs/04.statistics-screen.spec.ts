@@ -11,7 +11,6 @@ import {
   HistorySolverProfileSelectorsEnum,
   HistoryTechniquesSelectorsEnum,
   HomeScreenSelectorsEnum,
-  ReplayActionsSelectorsEnum,
   ReplayControlsSelectorsEnum,
   ReplayHeaderSelectorsEnum,
   ReplayScrubberSelectorsEnum,
@@ -51,7 +50,7 @@ test("reviews and replays a completed game from statistics", async ({ page }) =>
   await expect(historyGamesScreen.getByText("Time", { exact: true })).toBeVisible();
   await expect(historyGamesScreen.getByText("Mistakes", { exact: true })).toBeVisible();
   await expect(
-    historyGamesScreen.getByTestId(CompletedGameItemSelectorsEnum.DifficultyValue),
+    historyGamesScreen.getByTestId(CompletedGameItemSelectorsEnum.LevelValue),
   ).toHaveText(noRatingSuffixPattern);
   await expect(page.getByTestId(CompletedGameTechniqueSummarySelectorsEnum.Root)).toBeVisible();
 
@@ -84,7 +83,7 @@ test("reviews and replays a completed game from statistics", async ({ page }) =>
 
   await expect(page.getByTestId(ReplayShareActionSelectorsEnum.Button)).toBeVisible();
 
-  await page.getByTestId(ReplayActionsSelectorsEnum.BackButton).click();
+  await page.getByTestId(ReplayHeaderSelectorsEnum.BackButton).click();
   await expect(page.getByTestId(HistoryGamesScreenSelectorsEnum.Root)).toBeVisible();
 
   await getVisibleByTestId(page, HeaderBackButtonSelectorsEnum.Root).click();
@@ -125,7 +124,7 @@ test("shows the hardest solve without a one-bar chart and the best-technique ars
   const historyGamesScreen = page.getByTestId(HistoryGamesScreenSelectorsEnum.Root);
   await expect(historyGamesScreen).toBeVisible();
   await expect(
-    historyGamesScreen.getByTestId(CompletedGameItemSelectorsEnum.DifficultyValue),
+    historyGamesScreen.getByTestId(CompletedGameItemSelectorsEnum.LevelValue),
   ).not.toHaveText(noRatingSuffixPattern);
 });
 

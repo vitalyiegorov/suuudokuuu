@@ -5,7 +5,7 @@ import {
   SettingsAppFooterSelectorsEnum,
   SettingsOptionSheetSelectorsEnum,
   SettingsScreenSelectorsEnum,
-  SheetFrameSelectorsEnum,
+  SheetHeaderSelectorsEnum,
 } from "@suuudokuuu/game-app/selectors";
 
 import { getVisibleByTestId } from "../src/browser/util/get-visible-by-test-id.util.ts";
@@ -17,7 +17,7 @@ const backdropPosition = { x: 5, y: 5 };
 
 const sheetDismissals = [
   {
-    dismiss: (page: Page) => page.getByTestId(SheetFrameSelectorsEnum.CloseButton).click(),
+    dismiss: (page: Page) => page.getByTestId(SheetHeaderSelectorsEnum.CloseButton).click(),
     name: "the close button",
   },
   { dismiss: (page: Page) => page.keyboard.press("Escape"), name: "Escape" },
@@ -115,6 +115,8 @@ test("the rating scale scrolls with the keyboard on a short screen", async ({ pa
   const scale = page.getByRole("region", { name: "The SE difficulty scale" });
 
   await expect(scale).toBeVisible();
+  await page.keyboard.press("Tab");
+  await expect(page.getByTestId(SheetHeaderSelectorsEnum.CloseButton)).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(scale).toBeFocused();
   await page.keyboard.press("PageDown");

@@ -49,6 +49,22 @@ test("starts the difficulty the player tapped last when two taps land together",
   await expect(page.getByTestId(PauseScreenSelectorsEnum.Root)).toContainText("Easy");
 });
 
+test("starts with the mistake limit the player tapped last when two taps land together", async ({
+  page,
+}) => {
+  await launchHome(page);
+
+  await page.evaluate(
+    (optionTestIds) =>
+      optionTestIds.forEach((testId) => {
+        document.querySelector<HTMLElement>(`[data-testid="${testId}"]`)?.click();
+      }),
+    [0, 3].map((maxMistakes) => `${HomeScreenSelectorsEnum.MistakeOption}.${maxMistakes}`),
+  );
+  await startNewGame(page);
+  await expect(page.getByTestId(GameScreenSelectorsEnum.Root)).toContainText("0/3");
+});
+
 for (const { badgeName, locale } of [
   { badgeName: "Ukraine unterstützen", locale: "de-DE" },
   { badgeName: "دعم أوكرانيا", locale: "ar" },

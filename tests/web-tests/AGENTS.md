@@ -191,6 +191,16 @@ The winner screen shows the saved result, so it waits until the finished game is
 
 Let the database go idle, with no query unanswered, before the last digit and again before reading the count: on a slow machine it is still busy with earlier work. Never assert elapsed time in this suite.
 
+## Catalogue Specs
+
+`specs/catalogue` compares the design catalogue with the pictures in `specs/catalogue/reference`: every section in light and dark, left-to-right and right-to-left. It has its own config, because the catalogue is not part of the shipped export; `36.catalogue-not-shipped.spec.ts` proves that.
+
+```bash
+bun run --cwd tests/web-tests test:catalogue
+```
+
+The test server exports the app with the catalogue into `apps/game-app/dist-catalogue` first. After an intended change of a component, add `--update-snapshots` and review the new pictures in the PR.
+
 ## Landing Specs
 
 `specs/landing/**` is the whole `landing-chromium` scope: the static Next.js export in

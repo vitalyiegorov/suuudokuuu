@@ -161,7 +161,7 @@ export async function runOutOfMistakes(ctx: Ctx): Promise<void> {
 }
 
 export async function leaveReplayForHome(ctx: Ctx): Promise<void> {
-  await tapId(ctx, "ReplayActionsSelectors.BackButton");
+  await tapId(ctx, "ReplayHeaderSelectors.BackButton");
   await expectId(ctx, "HistoryGamesScreenSelectors.Root");
   await tapId(ctx, "HeaderBackButtonSelectors.Root");
   await expectId(ctx, "HistoryScreenSelectors.Root");

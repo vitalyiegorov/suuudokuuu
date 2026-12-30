@@ -138,7 +138,7 @@ test("reports the chosen option, theme, mistakes limit and import cell to screen
   const standard = page.getByTestId(`${HomeScreenSelectorsEnum.MistakeOption}.3`);
   const hardcore = page.getByTestId(`${HomeScreenSelectorsEnum.MistakeOption}.0`);
 
-  await expect(standard).toHaveAccessibleName("Standard, Three mistakes");
+  await expect(standard).toHaveAccessibleName("Standard, 3 mistakes");
   await expectPressed(standard, true);
   await expectPressed(hardcore, false);
   await hardcore.click();
