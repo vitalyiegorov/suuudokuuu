@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.56.0](https://github.com/vitalyiegorov/suuudokuuu/compare/v2.55.0...v2.56.0) (2026-12-30)
+
+
+### Features
+
+* **landing-app:** new technique guides, sources and three guide languages ([#1093](https://github.com/vitalyiegorov/suuudokuuu/issues/1093)) ([7711ec0](https://github.com/vitalyiegorov/suuudokuuu/commit/7711ec09b2aec7571bf50450cd40a742443af1a3))
+
 ## [2.55.0](https://github.com/vitalyiegorov/suuudokuuu/compare/v2.54.0...v2.55.0) (2026-12-30)
 
 
