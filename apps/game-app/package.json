@@ -1,6 +1,6 @@
 {
   "name": "@suuudokuuu/game-app",
-  "version": "2.56.0",
+  "version": "2.57.0",
   "private": true,
   "main": "index.ts",
   "exports": {
