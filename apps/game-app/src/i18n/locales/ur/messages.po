@@ -77,7 +77,7 @@ msgstr "{draftThemeName} (کاپی)"
 
 #: src/import/component/import-review-guidance.component.tsx
 msgid "{droppedCount, plural, one {Play clears # wrong digit in red} other {Play clears # wrong digits in red}}"
-msgstr "{droppedCount, plural, one {کھیلنے پر سرخ رنگ کا # غلط ہندسہ مٹ جائے گا} other {کھیلنے پر سرخ رنگ کے # غلط ہندسے مٹ جائیں گے}}"
+msgstr "{droppedCount, plural, one {کھیلنے پر # سرخ غلط ہندسہ مٹ جائے گا} other {کھیلنے پر # سرخ غلط ہندسے مٹ جائیں گے}}"
 
 #: src/challenge/hook/use-challenge-result-margin-text.hook.ts
 msgid "{durationText} faster"
@@ -707,7 +707,7 @@ msgstr "تضاد، لہٰذا {cell}، {value} نہیں ہے۔"
 
 #: src/import/component/import-status.component.tsx
 msgid "Copy a puzzle link or 81 digits, then paste again"
-msgstr "پہیلی کا لنک یا 81 ہندسے کاپی کریں، پھر دوبارہ پیسٹ کریں"
+msgstr "پہیلی کا لنک یا 81 ہندسے کاپی کر کے پیسٹ کریں"
 
 #: src/game/component/hint-cost.component.tsx
 msgid "Cost: {stepCost, plural, one {# point so far} other {# points so far}}, {fullCost} with the final move."

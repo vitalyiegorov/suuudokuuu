@@ -1,7 +1,8 @@
 import { plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
 import { getMatchingEntryCellIndexes, isImportedPuzzleCompleted } from "@suuudokuuu/puzzle-forge";
-import { AppText } from "@suuudokuuu/ui";
+import { CompactMaxFontSizeMultiplierConstant } from "@suuudokuuu/theme";
+import { AppText, useCappedTextStyle } from "@suuudokuuu/ui";
 
 import { isDefined, isNotEmptyString } from "@rnw-community/shared";
 
@@ -19,6 +20,7 @@ interface Props {
 
 export const ImportReviewGuidance = ({ clueString, entryString, lead, assessment }: Props) => {
   const { t } = useLingui();
+  const textStyle = useCappedTextStyle("caption", CompactMaxFontSizeMultiplierConstant);
   const solutionString = assessment?.solutionString ?? null;
   const entryCount = Array.from(entryString).filter((digit) => /[1-9]/u.test(digit)).length;
   const keptCount = isDefined(solutionString)
@@ -48,15 +50,17 @@ export const ImportReviewGuidance = ({ clueString, entryString, lead, assessment
   const entriesText = isCompleted
     ? t`Play starts from the printed clues`
     : (droppedText ?? keptText);
+  const textStyles = [styles.guidance, textStyle];
   const guidance = [lead, entriesText].filter(isNotEmptyString).join(" · ");
 
   return guidance.length > 0 ? (
     <AppText
       accessibilityLiveRegion="polite"
       adjustsFontSizeToFit
+      allowFontScaling={false}
       minimumFontScale={0.5}
       numberOfLines={1}
-      style={styles.guidance}
+      style={textStyles}
       testID={ImportScreenSelectorsEnum.Guidance}
       tone="hint"
       variant="caption"

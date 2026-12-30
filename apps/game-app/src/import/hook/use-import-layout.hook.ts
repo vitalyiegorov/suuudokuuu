@@ -1,5 +1,6 @@
 import { defaultSudokuConfig } from "@suuudokuuu/generator";
 import {
+  CompactMaxFontSizeMultiplierConstant,
   ControlSizeConstant,
   MaxFontSizeMultiplierConstant,
   SpacingConstant,
@@ -45,8 +46,9 @@ export const useImportLayout = (hasBoard: boolean) => {
   const gap = isCompact ? SpacingConstant.sm : SpacingConstant.md;
   const headerHeight = ImportHeaderHeightConstant - (isCompact ? SpacingConstant.sm : 0);
   const contentInset = isCompact ? SpacingConstant.xs : SpacingConstant.md;
+  const statusFontScale = Math.min(fontScale, CompactMaxFontSizeMultiplierConstant);
   const statusHeight =
-    gap + SpacingConstant.sm + ImportStatusLinesHeight * fontScale + ControlSizeConstant.sm;
+    gap + SpacingConstant.sm + ImportStatusLinesHeight * statusFontScale + ControlSizeConstant.sm;
   const frameSide = Math.min(window.width - SpacingConstant.md * 2, ImportBoardSideMax);
   const frameGeometry = {
     ...ImportBoardGeometryOptions,
@@ -60,7 +62,11 @@ export const useImportLayout = (hasBoard: boolean) => {
   const sourcesHeight =
     headerHeight + ImportSourcesHeight * fontScale + SpacingConstant.lg * 2 + SpacingConstant.md;
   const maximumSheetHeight = Platform.OS === "web" ? window.height : window.height - rt.insets.top;
-  const calculatedSheetHeight = Math.min(contentHeight, maximumSheetHeight * ImportDetent);
+  const fullSheetHeight = maximumSheetHeight * ImportDetent;
+  const isPhoneSheet = Platform.OS !== "web" && frameSide < ImportBoardSideMax;
+  const calculatedSheetHeight = isPhoneSheet
+    ? fullSheetHeight
+    : Math.min(contentHeight, fullSheetHeight);
   const sheetHeight = Math.min(calculatedSheetHeight, measuredSheetHeight ?? calculatedSheetHeight);
   const areaHeight = sheetHeight - headerHeight - dockHeight - contentInset * 2;
   const boardSide = Math.floor(
