@@ -41,8 +41,7 @@ Store images and videos under `apps/game-app/fastlane/` are Git LFS objects: ins
 - `apps/game-app/fastlane/metadata/ios/<locale>/` - 12 App Store locales: ar-SA,
   de-DE, en-US, es-ES, es-MX, fr-FR, hi, id, pt-BR, sv, uk, zh-Hans (no bn/ur, Apple
   does not support them). Files: name, subtitle, keywords, promotional_text,
-  description, release_notes, support_url, marketing_url, privacy_url (+ root
-  `copyright.txt`). Categories and age-rating config are not present yet.
+  description, release_notes, support_url, marketing_url, privacy_url. Categories and age-rating config are not present yet.
 - `apps/game-app/fastlane/metadata/android/<locale>/` - 13 Play locales: ar,
   bn-BD, de-DE, en-US, es-ES, fr-FR, hi-IN, id, pt-BR, sv-SE, uk, ur, zh-CN.
   Files: title, short_description, full_description, changelogs, and
@@ -176,8 +175,9 @@ Screenshots, end to end:
   any build has been uploaded for the platform". The only correction is to fix
   `package.json` and re-run the lane: `deliver`'s `ensure_version!` renames the
   editable version in place.
-- **Copyright must carry the current year** or precheck flags it. `store_preflight`
-  guards it, so a January rollover fails in seconds instead of at review time.
+- **Copyright must carry the current year** or precheck flags it. The
+  `ios_metadata` lane writes the year at upload time, so there is no
+  `copyright.txt` to keep current.
 - **Support URL is per locale.** Setting only `en-US` leaves every other locale
   empty and precheck flags each one. Every field under `metadata/ios/<locale>/`
   must exist for all 12 App Store locales.

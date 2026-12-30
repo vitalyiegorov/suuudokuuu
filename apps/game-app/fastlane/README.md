@@ -227,10 +227,11 @@ refuses to delete any version once a build exists for the platform, so the only
 correction is to fix `package.json` and re-run the lane, which makes
 `ensure_version!` rename the editable version in place.
 
-**Per-version and per-locale fields.** `copyright.txt` must carry the current
-year or precheck fails; `store_preflight` guards it. `support_url.txt` is a
-localised field, so it must exist for every configured App Store locale - setting only
-`en-US` leaves the rest empty and precheck flags each one.
+**Per-version and per-locale fields.** App Store precheck wants the current year
+in the copyright, so `ios_metadata` writes it at upload time and there is no
+`copyright.txt`. `support_url.txt` is a localised field, so it must exist for
+every configured App Store locale - setting only `en-US` leaves the rest empty
+and precheck flags each one.
 
 **Screenshots.** `deliver` assigns App Store slots by image resolution, so a set
 captured at the wrong size lands in its own slot and leaves the current store
