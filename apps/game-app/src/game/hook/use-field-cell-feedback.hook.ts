@@ -1,4 +1,5 @@
 import { type Ref, useImperativeHandle, useState } from "react";
+import { Platform } from "react-native";
 import {
   Easing,
   interpolate,
@@ -14,6 +15,7 @@ import { animationDurationConstant } from "../constant/animation-duration.consta
 
 import type { FieldCellRefInterface } from "../interface/field-cell-ref.interface.ts";
 
+const isAndroid = Platform.OS === "android";
 const instantAnimationConfig = { duration: 0 };
 const successAnimationConfig = {
   duration: 3 * animationDurationConstant,
@@ -38,17 +40,21 @@ export const useFieldCellFeedback = (ref: Ref<FieldCellRefInterface>) => {
 
   const mistakeAnimation = useSharedValue(0);
 
-  const cellStyle = useAnimatedStyle(() => ({
-    transform: [
-      {
-        translateX:
-          Math.sin(mistakeAnimation.value * MistakeShakeAngle) *
-          (1 - mistakeAnimation.value) *
-          MistakeShakeDistance,
-      },
-    ],
-    zIndex: successAnimation.value > 0 || mistakeAnimation.value > 0 ? 2 : 0,
-  }));
+  const cellStyle = useAnimatedStyle(() => {
+    const raisedLevel = successAnimation.value > 0 || mistakeAnimation.value > 0 ? 2 : 0;
+
+    return {
+      transform: [
+        {
+          translateX:
+            Math.sin(mistakeAnimation.value * MistakeShakeAngle) *
+            (1 - mistakeAnimation.value) *
+            MistakeShakeDistance,
+        },
+      ],
+      ...(isAndroid ? { elevation: raisedLevel } : { zIndex: raisedLevel }),
+    };
+  });
   const digitPopStyle = useAnimatedStyle(() => ({
     transform: [
       {

@@ -32,7 +32,7 @@ export const ImportCellPad = ({ isDisabled, onInput }: Props) => {
   ];
 
   return (
-    <View style={padStyles}>
+    <View collapsable={false} style={padStyles}>
       <View style={styles.row}>
         {padValues.slice(0, 5).map((value) => (
           <ImportCellPadButton
