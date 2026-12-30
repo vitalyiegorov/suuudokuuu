@@ -16,6 +16,7 @@ export { AppTile } from "./tile/component/app-tile.component.tsx";
 export { AppTileGrid } from "./tile/component/app-tile-grid.component.tsx";
 export { AppText } from "./text/component/app-text.component.tsx";
 export { useAppTextStyles } from "./text/hook/use-app-text-styles.hook.ts";
+export { useCappedTextStyle } from "./text/hook/use-capped-text-style.hook.ts";
 export { SystemFontContext } from "./text/context/system-font.context.ts";
 export { AppMetricStrip } from "./metric-strip/component/app-metric-strip.component.tsx";
 export { AppMetricStripSeparator } from "./metric-strip/component/app-metric-strip-separator.component.tsx";

@@ -22,7 +22,6 @@ const ImportBoardSideMax = 480;
 const ImportBoardCellSizeMin = 25;
 const ImportBoardSideMin = defaultSudokuConfig.fieldSize * ImportBoardCellSizeMin;
 const ImportStatusLinesHeight = 44;
-const ImportStatusWrapHeight = 18;
 const ImportPadRowKeyCount = 5;
 const ImportSourceRowCount = 3;
 const ImportSourcesHeight =
@@ -46,9 +45,8 @@ export const useImportLayout = (hasBoard: boolean) => {
   const gap = isCompact ? SpacingConstant.sm : SpacingConstant.md;
   const headerHeight = ImportHeaderHeightConstant - (isCompact ? SpacingConstant.sm : 0);
   const contentInset = isCompact ? SpacingConstant.xs : SpacingConstant.md;
-  const statusLinesHeight = ImportStatusLinesHeight + (isCompact ? 0 : ImportStatusWrapHeight);
   const statusHeight =
-    gap + SpacingConstant.sm + statusLinesHeight * fontScale + ControlSizeConstant.sm;
+    gap + SpacingConstant.sm + ImportStatusLinesHeight * fontScale + ControlSizeConstant.sm;
   const frameSide = Math.min(window.width - SpacingConstant.md * 2, ImportBoardSideMax);
   const frameGeometry = {
     ...ImportBoardGeometryOptions,

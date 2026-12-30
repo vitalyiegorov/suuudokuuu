@@ -4,12 +4,11 @@ import { ImportedPuzzleAssessmentKindEnum } from "@suuudokuuu/puzzle-forge";
 import { AppText } from "@suuudokuuu/ui";
 import LucideCircleExclamationPoint from "lucide-react-native/icons/circle-exclamation-point";
 import { use } from "react";
-import { ActivityIndicator, View, useWindowDimensions } from "react-native";
+import { ActivityIndicator, View } from "react-native";
 import { interpolateColor } from "react-native-reanimated";
 
 import { isDefined } from "@rnw-community/shared";
 
-import { ShortScreenHeightConstant } from "../../@generic/constant/short-screen-height.constant.ts";
 import { ThemeContext } from "../../theme/context/theme.context.ts";
 import { ImportScreenSelectorsEnum } from "../enum/import-screen-selectors.enum.ts";
 import { useImportBoardText } from "../hook/use-import-board-text.hook.ts";
@@ -61,7 +60,6 @@ const isEditHintVisible = (
   !digitPattern.test(review.entryString);
 
 const errorForegroundBlend = 0.25;
-const minimumStatusScale = 0.5;
 
 interface Props {
   readonly assessment: Pick<
@@ -86,7 +84,6 @@ export const ImportStatus = ({ assessment, puzzleString, review }: Props) => {
   const uncertainCellCount = review.uncertainCellIndexes.length;
   const { t } = useLingui();
   const { theme } = use(ThemeContext);
-  const { height } = useWindowDimensions();
 
   const sourceMessage = getSourceMessage(review);
   const sourceDetailMessage = getSourceDetailMessage(review);
@@ -124,7 +121,6 @@ export const ImportStatus = ({ assessment, puzzleString, review }: Props) => {
   );
   const color = isError ? errorColor : theme.colors.text.primary;
   const textStyles = [styles.status, { color }];
-  const lineCount = height < ShortScreenHeightConstant ? 1 : 2;
 
   return (
     <>
@@ -143,8 +139,8 @@ export const ImportStatus = ({ assessment, puzzleString, review }: Props) => {
         {isRecognizing ? <ActivityIndicator color={color} size={20} style={styles.icon} /> : null}
         <AppText
           adjustsFontSizeToFit
-          minimumFontScale={minimumStatusScale}
-          numberOfLines={lineCount}
+          minimumFontScale={0.5}
+          numberOfLines={1}
           style={textStyles}
           variant="label"
         >

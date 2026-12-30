@@ -2265,7 +2265,7 @@ msgstr "आँकड़े"
 #: src/shell/component/floating-tab-layout.component.tsx
 #: src/shell/component/native-tab-layout.component.tsx
 msgid "Stats"
-msgstr "आंकड़े"
+msgstr "आँकड़े"
 
 #: src/challenge/component/challenge-run-stats.component.tsx
 msgid "Stayed in app"

@@ -1,9 +1,9 @@
 import { useLingui } from "@lingui/react/macro";
 import {
-  CompactMaxFontSizeMultiplierConstant,
+  DisplayMaxFontSizeMultiplierConstant,
   MetricMinimumFontScaleConstant,
 } from "@suuudokuuu/theme";
-import { AppText } from "@suuudokuuu/ui";
+import { AppText, useCappedTextStyle } from "@suuudokuuu/ui";
 import { use } from "react";
 import { View } from "react-native";
 
@@ -48,6 +48,7 @@ export const DailyWeekDay = ({ day }: Props) => {
   const linkColor = applyColorAlpha(theme.colors.accent, DailyTintAlpha.link);
   const weekdayTone = isToday ? "primary" : "hint";
   const weekdayVariant = isToday ? "captionStrong" : "caption";
+  const weekdayStyle = useCappedTextStyle(weekdayVariant, DisplayMaxFontSizeMultiplierConstant);
   const linkToPreviousStyles = [styles.link, styles.linkToPrevious, { backgroundColor: linkColor }];
   const linkToNextStyles = [styles.link, styles.linkToNext, { backgroundColor: linkColor }];
 
@@ -63,9 +64,10 @@ export const DailyWeekDay = ({ day }: Props) => {
 
       <AppText
         adjustsFontSizeToFit
-        maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
+        allowFontScaling={false}
         minimumFontScale={MetricMinimumFontScaleConstant}
         numberOfLines={1}
+        style={weekdayStyle}
         tone={weekdayTone}
         variant={weekdayVariant}
       >

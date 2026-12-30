@@ -19,7 +19,7 @@ const VariantMaxFontSizeMultipliers: Partial<Record<TextVariantType, number>> = 
   overline: CompactMaxFontSizeMultiplierConstant,
 };
 
-const SpaceAboveLineRatio = Platform.OS === "android" ? 0.5 : 0;
+const SpaceAroundLineRatio = Platform.OS === "android" ? 0.5 : 0;
 
 interface Props extends Omit<TextProps, "ref"> {
   readonly tone?: "danger" | "hint" | "inverse" | "primary";
@@ -32,12 +32,12 @@ export const AppText = ({ style, tone = "primary", variant = "body", ...props }:
 
   styles.useVariants({ tone });
 
-  const spaceAboveLine = TextStylesConstant[variant].fontSize * SpaceAboveLineRatio;
+  const spaceAroundLine = TextStylesConstant[variant].fontSize * SpaceAroundLineRatio;
   const spaceStyle = hasSystemFont &&
-    spaceAboveLine > 0 && {
-      marginBottom: -spaceAboveLine,
-      paddingTop: spaceAboveLine,
-      top: -spaceAboveLine,
+    spaceAroundLine > 0 && {
+      marginBottom: -2 * spaceAroundLine,
+      paddingVertical: spaceAroundLine,
+      top: -spaceAroundLine,
     };
   const textStyles = [styles.text, variantStyles, spaceStyle, style];
   const maxFontSizeMultiplier =
