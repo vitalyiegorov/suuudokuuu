@@ -200,8 +200,8 @@ export const SudokuInChatGptAndClaudePage = () => (
       <section>
         <h3>Bring your own grid</h3>
         <p>
-          Paste a grid from a book, a newspaper or another app and play it on the board. Use zeros
-          or dots for blank cells.
+          Type or paste a grid from a book, a newspaper or another app and play it on the board. Use
+          zeros or dots for blank cells.
         </p>
         <p>
           <q>
