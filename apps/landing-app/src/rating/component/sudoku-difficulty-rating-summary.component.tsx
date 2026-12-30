@@ -28,7 +28,7 @@ export const SudokuDifficultyRatingSummary = () => (
           Record-puzzle landmarks are figures their publishers and the sudoku-solving community
           report, not our own measurement:{" "}
           <Link href={buildLocalizedPagePath(aiEscargotPageMetadata)}>AI Escargot</Link> near SE
-          10.6, Platinum Blonde near SE 10.9, Arto Inkala’s Everest near SE 11.9.
+          10.5, Platinum Blonde near SE 10.6, Arto Inkala’s Everest near SE 10.7.
         </Trans>
       </li>
       <li>

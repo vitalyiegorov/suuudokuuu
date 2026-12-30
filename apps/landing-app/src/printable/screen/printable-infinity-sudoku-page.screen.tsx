@@ -115,7 +115,7 @@ export const PrintableInfinitySudokuPage = ({ locale }: Props) => {
           </li>
           <li>
             <Trans>
-              Includes Everest (SE 11.9), Platinum Blonde (SE 10.9) and AI Escargot (SE 10.6).
+              Includes Everest (SE 10.7), Platinum Blonde (SE 10.6) and AI Escargot (SE 10.5).
             </Trans>
           </li>
           <li>

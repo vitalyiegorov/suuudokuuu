@@ -12,9 +12,18 @@ import { getInfinityCorpusPuzzle } from "../../src/corpus/util/get-infinity-corp
 const NEGATIVE_INDEX = -1;
 const NON_INTEGER_INDEX = 1.5;
 const MAXIMUM_BUNDLE_SIZE_BYTES = 4096;
-const EVEREST_RATING = 11.9;
-const AI_ESCARGOT_RATING = 10.6;
-const PLATINUM_BLONDE_RATING = 10.9;
+const EVEREST = {
+  puzzle: "800000000003600000070090200050007000000045700000100030001000068008500010090000400",
+  rating: 10.7,
+};
+const AI_ESCARGOT = {
+  puzzle: "100007090030020008009600500005300900010080002600004000300000010040000007007000300",
+  rating: 10.5,
+};
+const PLATINUM_BLONDE = {
+  puzzle: "000000012000000003002300400001800005060070800000009000008500000900040500470006000",
+  rating: 10.6,
+};
 
 const allIndices = Array.from({ length: INFINITY_CORPUS_SIZE }, (_, index) => index);
 
@@ -33,11 +42,11 @@ describe("getInfinityCorpusPuzzle", () => {
   });
 
   it("includes known world-record anchors with their published ratings", () => {
-    const ratings = allIndices.map((index) => getInfinityCorpusPuzzle(index).rating);
+    const puzzles = allIndices.map((index) => getInfinityCorpusPuzzle(index));
 
-    expect(ratings).toContain(EVEREST_RATING);
-    expect(ratings).toContain(AI_ESCARGOT_RATING);
-    expect(ratings).toContain(PLATINUM_BLONDE_RATING);
+    for (const { puzzle, rating } of [EVEREST, AI_ESCARGOT, PLATINUM_BLONDE]) {
+      expect(puzzles.find((entry) => entry.puzzle === puzzle)?.rating).toBe(rating);
+    }
   });
 
   it("keeps the generated corpus constant well under a documented bundle-size ceiling", () => {

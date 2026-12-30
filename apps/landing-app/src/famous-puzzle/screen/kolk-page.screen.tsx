@@ -4,6 +4,7 @@ import Link from "next/link";
 import { infinitySudokuPageMetadata } from "../../difficulty/metadata/infinity-sudoku-page.metadata.ts";
 import { activateLocale } from "../../i18n/util/activate-locale.util.ts";
 import { PageHero } from "../../seo/component/page-hero.component.tsx";
+import { Sources } from "../../seo/component/sources.component.tsx";
 import { buildLocalizedPagePath } from "../../seo/util/build-localized-page-path.util.ts";
 import { FamousPuzzleBoard } from "../component/famous-puzzle-board.component.tsx";
 import { FamousPuzzleFacts } from "../component/famous-puzzle-facts.component.tsx";
@@ -17,6 +18,19 @@ import { silverPlatePageMetadata } from "../metadata/silver-plate-page.metadata.
 
 import type { LocaleType } from "../../i18n/type/locale.type.ts";
 
+const SOURCES = [
+  {
+    work: "The hardest sudokus (new thread)",
+    publisher: "Sudoku Players’ Forum",
+    url: "http://forum.enjoysudoku.com/the-hardest-sudokus-new-thread-t6539.html",
+  },
+  {
+    work: "The hardest sudokus (new thread), named puzzles",
+    publisher: "Sudoku Players’ Forum",
+    url: "http://forum.enjoysudoku.com/the-hardest-sudokus-new-thread-t6539-1545.html",
+  },
+];
+
 interface Props {
   locale: LocaleType;
 }
@@ -27,7 +41,7 @@ export const KolkPage = ({ locale }: Props) => {
   return (
     <main>
       <PageHero>
-        <FamousPuzzlePageHeader metadata={kolkPageMetadata} />
+        <FamousPuzzlePageHeader metadata={kolkPageMetadata} sources={SOURCES} />
         <FamousPuzzleBoard puzzle={FAMOUS_PUZZLES.KOLK}>
           <Trans>Kolk, 22 givens, as listed on the Sudoku Players’ Forum.</Trans>
         </FamousPuzzleBoard>
@@ -59,11 +73,7 @@ export const KolkPage = ({ locale }: Props) => {
       </p>
       <p>
         <Trans>
-          Source:{" "}
-          <a href="http://forum.enjoysudoku.com/the-hardest-sudokus-new-thread-t6539.html">
-            Sudoku Players’ Forum, “The hardest sudokus (new thread)”
-          </a>
-          . Compare it with{" "}
+          Compare it with{" "}
           <Link href={buildLocalizedPagePath(silverPlatePageMetadata)}>Silver Plate</Link> from the
           same list, or browse every record grid on the{" "}
           <Link href={buildLocalizedPagePath(hardestSudokuPuzzlesPageMetadata)}>
@@ -76,6 +86,7 @@ export const KolkPage = ({ locale }: Props) => {
         <Trans>The Kolk solution, step by step</Trans>
       </h2>
       <FamousPuzzleWalkthrough puzzle={FAMOUS_PUZZLES.KOLK} />
+      <Sources entries={SOURCES} />
     </main>
   );
 };
