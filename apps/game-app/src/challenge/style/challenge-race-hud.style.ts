@@ -1,23 +1,21 @@
 import { appLayoutScreenIsWide } from "@suuudokuuu/ui";
 import { StyleSheet } from "react-native-unistyles";
 
-const CompactContainerHorizontalPadding = 16;
-
-export const ChallengeRaceHudStyles = StyleSheet.create((_theme, rt) => ({
+export const ChallengeRaceHudStyles = StyleSheet.create((theme, rt) => ({
   card: {
-    gap: 9,
-    paddingVertical: 4,
+    gap: theme.spacing.sm,
+    paddingVertical: theme.spacing.xs,
     width: "100%",
   },
   container: {
-    marginBottom: 10,
-    paddingHorizontal: appLayoutScreenIsWide(rt.screen) ? 0 : CompactContainerHorizontalPadding,
+    marginBottom: theme.spacing.sm + theme.spacing.xs / 2,
+    paddingHorizontal: appLayoutScreenIsWide(rt.screen) ? 0 : theme.spacing.inset,
     width: "100%",
   },
   header: {
     alignItems: "center",
     flexDirection: "row",
-    gap: 10,
+    gap: theme.spacing.sm + theme.spacing.xs / 2,
     justifyContent: "space-between",
     minHeight: 30,
   },

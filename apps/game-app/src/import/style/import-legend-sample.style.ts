@@ -21,5 +21,4 @@ export const ImportLegendSampleStyles = StyleSheet.create((theme) => ({
     borderWidth: 2,
     margin: 1,
   },
-  label: { color: theme.colors.text.hint, fontSize: theme.typography.size.sm },
 }));

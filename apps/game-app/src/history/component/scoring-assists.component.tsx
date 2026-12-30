@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 import { defaultScoringConfig } from "@suuudokuuu/progress";
-import { Text } from "react-native";
+import { AppText } from "@suuudokuuu/ui";
 
 import { ScoringScreenStyles as styles } from "../style/scoring-screen.style.ts";
 
@@ -13,23 +13,27 @@ export const ScoringAssists = () => {
 
   return (
     <ScoringSection title={t`Assists`}>
-      <Text style={styles.text}>
+      <AppText>
         <Trans>
           An assist is charged once, as a fraction of one plain placement at your difficulty and
           mistake limit:
         </Trans>
-      </Text>
+      </AppText>
       <ScoringListItem>
-        • <Trans>Each hint level you reveal</Trans>:{" "}
-        <Text style={styles.value}>×{defaultScoringConfig.hintCoefficient}</Text>{" "}
+        <Trans>Each hint level you reveal</Trans>:{" "}
+        <AppText style={styles.value} variant="label">
+          ×{defaultScoringConfig.hintCoefficient}
+        </AppText>{" "}
         <Trans>of one placement</Trans> (<Trans>minimum {minimumHintPenalty} points</Trans>)
       </ScoringListItem>
       <ScoringListItem>
-        • <Trans>Undoing a placement</Trans>:{" "}
-        <Text style={styles.value}>×{defaultScoringConfig.undoCoefficient}</Text>{" "}
+        <Trans>Undoing a placement</Trans>:{" "}
+        <AppText style={styles.value} variant="label">
+          ×{defaultScoringConfig.undoCoefficient}
+        </AppText>{" "}
         <Trans>of one placement</Trans>
       </ScoringListItem>
-      <Text style={styles.text}>
+      <AppText>
         <Trans>
           Undo also returns the points that the undone placement earned, so replaying the same cell
           can never earn them twice. A hint has up to four levels: the technique and region, the
@@ -37,10 +41,10 @@ export const ScoringAssists = () => {
           reveal it, so dismissing a hint keeps only the levels you already saw. Undoing a pencil
           mark is always free.
         </Trans>
-      </Text>
-      <Text style={styles.text}>
+      </AppText>
+      <AppText>
         <Trans>A direct Reveal costs one level only when you apply it.</Trans>
-      </Text>
+      </AppText>
     </ScoringSection>
   );
 };

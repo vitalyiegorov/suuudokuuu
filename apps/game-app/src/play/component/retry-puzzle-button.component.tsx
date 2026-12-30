@@ -1,9 +1,9 @@
 import { useLingui } from "@lingui/react/macro";
 import { initialCurrentRun } from "@suuudokuuu/progress";
+import { AppButton } from "@suuudokuuu/ui";
 import * as Struct from "effect/Struct";
 import { use } from "react";
 
-import { AppLinkButton } from "../../chrome/component/app-link-button.component.tsx";
 import { GameContext } from "../../game/context/game.context.ts";
 import { getReplayTimeline } from "../../history/util/get-replay-timeline.util.ts";
 
@@ -32,12 +32,12 @@ export const RetryPuzzleButton = ({ gameState, testID }: Props) => {
     });
 
   return (
-    <AppLinkButton
+    <AppButton
       isLoading={isCreatingGame}
       onPress={handlePress}
       testID={testID}
       text={t`Try this puzzle again`}
-      variant="ghost"
+      variant="secondary"
     />
   );
 };

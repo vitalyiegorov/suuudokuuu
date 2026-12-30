@@ -14,6 +14,7 @@ msgstr ""
 #. placeholder {0}: 0
 #. placeholder {0}: 3
 #: src/history/component/scoring-mistakes-bonus.component.tsx
+#: src/shell/component/home-screen-mistakes.component.tsx
 msgid "{0, plural, one {# mistake} other {# mistakes}}"
 msgstr "{0, plural, one {# kesalahan} other {# kesalahan}}"
 
@@ -118,7 +119,7 @@ msgstr "{leadingItems} atau {lastItem}"
 msgid "{minutes, plural, one {# min} other {# min}}"
 msgstr "{minutes, plural, one {# mnt} other {# mnt}}"
 
-#: src/challenge/component/challenge-result-margin-card.component.tsx
+#: src/challenge/component/challenge-result-margin.component.tsx
 msgid "{mistakes, plural, one {# mistake} other {# mistakes}}"
 msgstr "{mistakes, plural, one {# kesalahan} other {# kesalahan}}"
 
@@ -227,10 +228,6 @@ msgstr "Mahir"
 msgid "AIC"
 msgstr "AIC"
 
-#: src/history/component/history-difficulty-filter.component.tsx
-msgid "All"
-msgstr "Semua"
-
 #: src/play/hook/use-clear-marks.hook.ts
 msgid "all color marks cleared"
 msgstr "semua tanda warna dihapus"
@@ -298,6 +295,7 @@ msgstr "Setidaknya satu ujung rantai ini harus benar."
 msgid "Attempts to load the latest development build again"
 msgstr "Mencoba memuat kembali build pengembangan terbaru"
 
+#: src/history/component/history-difficulties.component.tsx
 #: src/history/component/history-difficulty.component.tsx
 #: src/history/component/history-games-summary-band.component.tsx
 msgid "Average"
@@ -313,7 +311,6 @@ msgstr "Hindari kesalahan: itu mengurangi poin."
 
 #: src/chrome/component/header-back-button.component.tsx
 #: src/game/component/hint-stepper-back.component.tsx
-#: src/history/component/replay-actions.component.tsx
 #: src/import/component/import-header.component.tsx
 msgid "Back"
 msgstr "Kembali"
@@ -376,6 +373,7 @@ msgstr "Skor terbaik dan waktu terbaik hanya ditentukan berdasarkan kemenangan t
 msgid "Best technique"
 msgstr "Teknik terbaik"
 
+#: src/history/component/history-difficulties.component.tsx
 #: src/history/component/history-difficulty.component.tsx
 #: src/history/component/history-games-summary-band.component.tsx
 msgid "Best time"
@@ -452,7 +450,6 @@ msgstr "Permainan tenang"
 #: src/play/hook/use-game-exit.hook.ts
 #: src/setting/component/settings-backup-import-row.component.tsx
 #: src/setting/component/theme-editor-actions.component.tsx
-#: src/setting/component/theme-editor-color-sheet.component.tsx
 #: src/setting/screen/theme-editor.screen.tsx
 msgid "Cancel"
 msgstr "Batal"
@@ -553,10 +550,6 @@ msgstr "Pilih bahasa untuk menu dan teks permainan"
 msgid "Classic"
 msgstr "Klasik"
 
-#: src/history/component/history-games-summary-band.component.tsx
-msgid "Clean"
-msgstr "Tanpa salah"
-
 #: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Clean black-and-white board"
 msgstr "Papan hitam-putih yang bersih"
@@ -565,6 +558,7 @@ msgstr "Papan hitam-putih yang bersih"
 msgid "Clean win"
 msgstr "Kemenangan bersih"
 
+#: src/history/component/history-games-summary-band.component.tsx
 #: src/history/component/history-progress-box.component.tsx
 msgid "Clean wins"
 msgstr "Menang tanpa salah"
@@ -620,12 +614,11 @@ msgstr "Hapus semua segitiga kuning"
 msgid "Clear all yellow triangles?"
 msgstr "Hapus semua segitiga kuning?"
 
-#: src/import/component/import-cell-pad.component.tsx
+#: src/import/component/import-cell-pad-button.component.tsx
 msgid "Clear cell"
 msgstr "Kosongkan sel"
 
-#: src/chrome/component/sheet-frame.component.web.tsx
-#: src/history/screen/rating-explainer-sheet.screen.tsx
+#: src/chrome/component/sheet-header.component.tsx
 msgid "Close"
 msgstr "Tutup"
 
@@ -799,11 +792,11 @@ msgstr "Build pengembangan tidak tersedia"
 msgid "Development builds"
 msgstr "Build pengembangan"
 
-#: src/challenge/component/challenge-result-margin-card.component.tsx
+#: src/challenge/component/challenge-result-margin.component.tsx
 msgid "Did not finish the board"
 msgstr "Papan belum selesai"
 
-#: src/history/component/history-overview.component.tsx
+#: src/history/component/history-difficulties.component.tsx
 #: src/shell/component/difficulty-complexity-rail.component.tsx
 #: src/shell/component/difficulty-complexity-slider.component.tsx
 msgid "Difficulty"
@@ -962,10 +955,6 @@ msgstr "Skor akhir"
 msgid "Finding a hint"
 msgstr "Mencari petunjuk"
 
-#: src/history/component/history-empty-state.component.tsx
-msgid "Finish a puzzle and it will appear here."
-msgstr "Selesaikan Sudoku dan akan muncul di sini."
-
 #: src/@generic/constant/technique-labels.constant.ts
 msgid "Finned Swordfish"
 msgstr "Finned Swordfish"
@@ -1073,12 +1062,12 @@ msgid "Hard is set. Replay finished puzzles move by move from History and see th
 msgstr "Sulit dipilih. Putar ulang teka-teki yang selesai, langkah demi langkah, dari Riwayat dan lihat teknik yang digunakan."
 
 #: src/@generic/util/get-mistakes-type-text.util.ts
-#: src/history/component/history-games-summary-band.component.tsx
 #: src/history/component/scoring-mistakes-bonus.component.tsx
 #: src/shell/component/home-screen-mistakes.component.tsx
 msgid "Hardcore"
 msgstr "Hardcore"
 
+#: src/history/component/history-games-summary-band.component.tsx
 #: src/history/component/history-progress-box.component.tsx
 msgid "Hardcore wins"
 msgstr "Menang hardcore"
@@ -1469,8 +1458,7 @@ msgid "Minimum score"
 msgstr "Skor minimum"
 
 #: src/daily/component/daily-today-result-stats.component.tsx
-#: src/history/component/completed-game-item.component.tsx
-#: src/history/component/replay-header.component.tsx
+#: src/history/component/completed-game-metrics.component.tsx
 #: src/history/component/scoring-penalties.component.tsx
 #: src/play/component/completed-game-metrics.component.tsx
 #: src/play/component/game-screen-metrics.component.tsx
@@ -1715,7 +1703,6 @@ msgid "orange squares cleared"
 msgstr "persegi oranye dihapus"
 
 #: src/challenge/component/challenge-result-headline.component.tsx
-#: src/challenge/component/challenge-result-margin-card.component.tsx
 #: src/play/component/loser-screen-result-hero.component.tsx
 msgid "Out of mistakes"
 msgstr "Kesalahan sudah habis"
@@ -1949,7 +1936,7 @@ msgstr "Laporkan bug"
 msgid "Reset"
 msgstr "Atur ulang"
 
-#: src/challenge/component/challenge-result-margin-card.component.tsx
+#: src/challenge/component/challenge-result-margin.component.tsx
 msgid "Result"
 msgstr "Hasil"
 
@@ -1974,7 +1961,7 @@ msgid "Reveals more of the hint"
 msgstr "Menampilkan lebih banyak petunjuk"
 
 #: src/challenge/component/challenge-race-status.component.tsx
-#: src/challenge/component/challenge-result-margin-card.component.tsx
+#: src/challenge/component/challenge-result-times.component.tsx
 msgid "Rival"
 msgstr "Lawan"
 
@@ -1990,7 +1977,7 @@ msgstr "Senjata lawan"
 msgid "Rival's run"
 msgstr "Permainan lawan"
 
-#: src/challenge/component/challenge-result-rival-time-card.component.tsx
+#: src/challenge/screen/challenge-result.screen.tsx
 msgid "Rival's time to beat"
 msgstr "Waktu lawan yang harus dikalahkan"
 
@@ -2059,8 +2046,7 @@ msgid "Scan a puzzle"
 msgstr "Pindai sudoku"
 
 #: src/daily/component/daily-today-result-stats.component.tsx
-#: src/history/component/completed-game-item.component.tsx
-#: src/history/component/replay-header.component.tsx
+#: src/history/component/completed-game-metrics.component.tsx
 #: src/play/component/game-screen-metrics.component.tsx
 #: src/play/component/pause-screen-stats.component.tsx
 #: src/shell/component/home-screen-best-run.component.tsx
@@ -2463,17 +2449,17 @@ msgstr "Sel yang ditandai melihat semua angka yang disorot kecuali {value}."
 msgid "The marked cells either see both colors or carry a color that contradicts itself, so {eliminationList}."
 msgstr "Sel yang ditandai melihat kedua warna atau membawa warna yang bertentangan dengan dirinya sendiri, sehingga {eliminationList}."
 
-#: src/history/component/rating-explainer.component.tsx
 #: src/history/screen/rating-explainer-sheet.screen.tsx
 msgid "The SE difficulty scale"
 msgstr "Skala kesulitan SE"
 
-#: src/challenge/component/challenge-accept-time-block.component.tsx
+#: src/challenge/screen/challenge-accept.screen.tsx
 msgid "Their time to beat"
 msgstr "Waktu mereka yang harus dikalahkan"
 
 #: src/app/settings/themes/index.tsx
 #: src/setting/component/settings-display-section.component.tsx
+#: src/setting/component/theme-editor-variant-switch.component.tsx
 #: src/setting/screen/themes.screen.tsx
 msgid "Theme"
 msgstr "Tema"
@@ -2519,17 +2505,12 @@ msgstr "Tema ini akan dihapus secara permanen."
 msgid "This value is multiplied by the difficulty coefficient:"
 msgstr "Nilai ini dikalikan dengan koefisien tingkat kesulitan:"
 
-#: src/shell/component/home-screen-mistakes.component.tsx
-msgid "Three mistakes"
-msgstr "Tiga kesalahan"
-
 #: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Tight"
 msgstr "Rapat"
 
 #: src/daily/component/daily-today-result-stats.component.tsx
-#: src/history/component/completed-game-item.component.tsx
-#: src/history/component/replay-header.component.tsx
+#: src/history/component/completed-game-metrics.component.tsx
 #: src/history/component/scoring-penalties.component.tsx
 #: src/play/component/completed-game-metrics.component.tsx
 #: src/play/component/game-screen-metrics.component.tsx
@@ -2538,7 +2519,7 @@ msgstr "Rapat"
 msgid "Time"
 msgstr "Waktu"
 
-#: src/challenge/component/challenge-result-margin-card.component.tsx
+#: src/challenge/component/challenge-result-margin.component.tsx
 msgid "Time behind"
 msgstr "Selisih waktu"
 
@@ -2575,14 +2556,11 @@ msgstr "Pantau sudoku yang sudah kamu selesaikan, waktu terbaik, dan skor di sem
 msgid "Try a closer, straighter photo"
 msgstr "Ambil foto lebih dekat dan lurus"
 
+#: src/challenge/component/challenge-try-again-button.component.tsx
 #: src/shell/component/beta-error-status.component.tsx
 #: src/shell/component/boot-failure.component.tsx
 #: src/shell/component/boot-failure.component.web.tsx
 msgid "Try again"
-msgstr "Coba lagi"
-
-#: src/challenge/component/challenge-try-again-button.component.tsx
-msgid "Try Again"
 msgstr "Coba lagi"
 
 #: src/game/component/hint-level-narration.component.tsx
@@ -2730,7 +2708,7 @@ msgstr "Jarak lebih lebar agar lebih mudah diketuk"
 #: src/history/component/history-games-summary-band.component.tsx
 #: src/history/component/history-progress-box.component.tsx
 msgid "Win rate"
-msgstr "Menang"
+msgstr "% menang"
 
 #: src/play/component/winner-result-hero.component.tsx
 msgid "Winner, winner!"
@@ -2740,7 +2718,7 @@ msgstr "Menang telak!"
 msgid "Winners-winner, chicken dinner!"
 msgstr "Menang! Saatnya merayakan!"
 
-#: src/challenge/component/challenge-result-margin-card.component.tsx
+#: src/challenge/component/challenge-result-margin.component.tsx
 msgid "Winning margin"
 msgstr "Margin kemenangan"
 
@@ -2792,7 +2770,7 @@ msgstr "segitiga kuning"
 msgid "yellow triangles cleared"
 msgstr "segitiga kuning dihapus"
 
-#: src/challenge/component/challenge-result-margin-card.component.tsx
+#: src/challenge/component/challenge-result-times.component.tsx
 msgid "You"
 msgstr "Kamu"
 
@@ -2860,10 +2838,6 @@ msgstr "Statistikmu akan bertambah saat kamu menyelesaikan Sudoku."
 #: src/app/(tabs)/history.tsx
 msgid "Your Sudoku Stats — Suuudokuuu"
 msgstr "Statistik Sudokumu — Suuudokuuu"
-
-#: src/shell/component/home-screen-mistakes.component.tsx
-msgid "Zero mistakes"
-msgstr "Nol kesalahan"
 
 #: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Українська"

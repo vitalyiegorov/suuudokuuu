@@ -1,6 +1,6 @@
-import { StyleSheet } from "react-native";
+import { StyleSheet } from "react-native-unistyles";
 
-export const BetaInstallActionsStyles = StyleSheet.create({
+export const BetaInstallActionsStyles = StyleSheet.create((theme) => ({
   button: {
     flex: 1,
     minWidth: 220,
@@ -8,7 +8,7 @@ export const BetaInstallActionsStyles = StyleSheet.create({
   container: {
     flexDirection: "row",
     flexWrap: "wrap",
-    gap: 12,
+    gap: theme.spacing.md,
     width: "100%",
   },
-});
+}));

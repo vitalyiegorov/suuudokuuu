@@ -5,6 +5,8 @@ import { View } from "react-native";
 import { applyColorAlpha } from "../../@generic/util/apply-color-alpha.util.ts";
 import { ThemeContext } from "../../theme/context/theme.context.ts";
 import { TechniqueGlyphStyles as styles } from "../style/technique-glyph.style.ts";
+import { getTechniqueTierColor } from "../util/get-technique-tier-color.util.ts";
+import { getTechniqueTier } from "../util/get-technique-tier.util.ts";
 
 import type { ViewStyle } from "react-native";
 
@@ -58,15 +60,15 @@ const TechniqueGlyphCells: Record<
 
 interface Props {
   readonly technique: SolutionTechniqueEnum;
-  readonly litColor: string;
   readonly size: number;
   readonly gap?: number;
 }
 
-export const TechniqueGlyph = ({ technique, litColor, size, gap = DEFAULT_GAP }: Props) => {
+export const TechniqueGlyph = ({ technique, size, gap = DEFAULT_GAP }: Props) => {
   const { theme } = use(ThemeContext);
   const { primary, accent } = TechniqueGlyphCells[technique];
 
+  const litColor = getTechniqueTierColor(getTechniqueTier(technique), theme);
   const accentColor = applyColorAlpha(theme.colors.text.primary, AccentCellAlpha);
   const dimColor = applyColorAlpha(theme.colors.text.primary, DimCellAlpha);
 

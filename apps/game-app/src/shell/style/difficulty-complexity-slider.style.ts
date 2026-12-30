@@ -1,16 +1,11 @@
 import { StyleSheet } from "react-native-unistyles";
 
-const DifficultyComplexitySliderStaticStyles = {
-  description: {
-    flexShrink: 1,
-    fontSize: 13,
-    lineHeight: 18,
-    textAlign: "end",
-  },
+export const DifficultyComplexitySliderStyles = StyleSheet.create((theme) => ({
+  description: { flexShrink: 1, textAlign: "end" },
   header: {
     alignItems: "flex-start",
     flexDirection: "row",
-    gap: 14,
+    gap: theme.spacing.md,
     justifyContent: "space-between",
     width: "100%",
   },
@@ -18,47 +13,11 @@ const DifficultyComplexitySliderStaticStyles = {
     height: 24,
     width: "100%",
   },
-  optionLabel: {
-    fontSize: 11,
-    fontWeight: "700",
-    lineHeight: 14,
-    textAlign: "center",
-  },
-  panel: {
-    gap: 11,
+  optionLabel: { textAlign: "center" },
+  panel: (isShortScreen: boolean) => ({
+    gap: isShortScreen ? theme.spacing.xs : theme.spacing.md,
     width: "100%",
-  },
-  sliderRail: {
-    height: 40,
-    justifyContent: "center",
-    width: "100%",
-  },
-  sliderStop: (positionPercent: number) => ({
-    borderRadius: 1,
-    height: 12,
-    left: `${positionPercent}%` as const,
-    marginLeft: -1,
-    position: "absolute" as const,
-    top: 14,
-    width: 2,
   }),
-  sliderThumb: {
-    borderRadius: 13,
-    height: 26,
-    left: 0,
-    position: "absolute",
-    padding: 4,
-    top: 7,
-    width: 26,
-  },
-  sliderThumbCore: {
-    borderRadius: 9,
-    flex: 1,
-  },
-} as const;
-
-export const DifficultyComplexitySliderStyles = StyleSheet.create((theme) => ({
-  ...DifficultyComplexitySliderStaticStyles,
   sliderFill: (insetPercent: number, isRightToLeft: boolean) => ({
     borderRadius: theme.radius.pill,
     height: 4,
@@ -68,25 +27,45 @@ export const DifficultyComplexitySliderStyles = StyleSheet.create((theme) => ({
       ? { right: `${insetPercent}%` as const }
       : { left: `${insetPercent}%` as const }),
   }),
+  sliderRail: {
+    height: 40,
+    justifyContent: "center",
+    width: "100%",
+  },
+  sliderStop: (positionPercent: number) => ({
+    borderRadius: theme.radius.pill,
+    height: 12,
+    left: `${positionPercent}%` as const,
+    position: "absolute" as const,
+    top: 14,
+    transform: [{ translateX: -1 }],
+    width: 2,
+  }),
+  sliderThumb: {
+    borderRadius: theme.radius.pill,
+    height: 26,
+    left: 0,
+    position: "absolute",
+    padding: theme.spacing.xs,
+    top: 7,
+    width: 26,
+  },
+  sliderThumbCore: {
+    borderRadius: theme.radius.pill,
+    flex: 1,
+  },
   sliderTrack: (insetPercent: number) => ({
+    backgroundColor: theme.colors.text.primary,
     borderRadius: theme.radius.pill,
     height: 4,
     left: `${insetPercent}%` as const,
-    opacity: 0.35,
+    opacity: theme.state.disabledOpacity,
     position: "absolute",
     right: `${insetPercent}%` as const,
     top: 18,
   }),
   sliderWrap: {
     direction: "ltr",
-    gap: theme.spacing.xs,
     width: "100%",
-  },
-  title: {
-    fontSize: theme.typography.size.sm,
-    fontWeight: "800",
-    letterSpacing: 0,
-    lineHeight: 18,
-    textAlign: "start",
   },
 }));

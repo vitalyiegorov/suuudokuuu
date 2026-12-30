@@ -1,17 +1,15 @@
 import { plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
 import { findDailyDifficulty } from "@suuudokuuu/puzzle-forge";
+import { AppText } from "@suuudokuuu/ui";
 import LucideClock from "lucide-react-native/icons/clock";
 import { use } from "react";
 import { View } from "react-native";
 
 import { TimeConstant } from "../../@generic/constant/time.constant.ts";
-import { applyColorAlpha } from "../../@generic/util/apply-color-alpha.util.ts";
 import { getDifficultyMessage } from "../../@generic/util/get-difficulty-message.util.ts";
-import { BlackText } from "../../chrome/component/black-text.component.tsx";
 import { HistoryDifficultyMeter } from "../../history/component/history-difficulty-meter.component.tsx";
 import { ThemeContext } from "../../theme/context/theme.context.ts";
-import { DailyTintAlpha } from "../constant/daily-tint-alpha.constant.ts";
 import { DailyNextPuzzleBarSelectorsEnum } from "../enum/daily-next-puzzle-bar-selectors.enum.ts";
 import { DailyNextPuzzleBarStyles as styles } from "../style/daily-next-puzzle-bar.style.ts";
 
@@ -29,7 +27,6 @@ export const DailyNextPuzzleBar = ({ children, nowMs, todayDayNumber }: Props) =
   const { t } = useLingui();
   const { theme } = use(ThemeContext);
 
-  const { hint, primary } = theme.colors.text;
   const tomorrowDifficulty = findDailyDifficulty(todayDayNumber + 1);
   const secondsUntilTomorrow = Math.max(
     0,
@@ -42,37 +39,29 @@ export const DailyNextPuzzleBar = ({ children, nowMs, todayDayNumber }: Props) =
   );
   const hoursText = t({ message: plural(hours, { one: "# hr", other: "# hr" }) });
   const minutesText = t({ message: plural(minutes, { one: "# min", other: "# min" }) });
-  const rootStyles = [
-    styles.root,
-    {
-      backgroundColor: applyColorAlpha(primary, DailyTintAlpha.divider),
-      borderColor: applyColorAlpha(primary, DailyTintAlpha.outline),
-    },
-  ];
-  const countdownStyles = [styles.countdown, { color: primary }];
-  const tomorrowTextStyles = [styles.tomorrowText, { color: hint }];
 
   return (
-    <View style={rootStyles} testID={DailyNextPuzzleBarSelectorsEnum.Root}>
-      <LucideClock color={hint} size={ClockIconSize} />
+    <View style={styles.root} testID={DailyNextPuzzleBarSelectorsEnum.Root}>
+      <LucideClock color={theme.colors.text.hint} size={ClockIconSize} />
 
       <View style={styles.texts}>
-        <BlackText
+        <AppText
           numberOfLines={2}
-          style={countdownStyles}
+          style={styles.countdown}
           testID={DailyNextPuzzleBarSelectorsEnum.Countdown}
+          variant="label"
         >
           {t`New puzzle in ${hoursText} ${minutesText}`}
-        </BlackText>
+        </AppText>
 
         <View style={styles.tomorrow}>
-          <BlackText style={tomorrowTextStyles}>{t`Tomorrow:`}</BlackText>
+          <AppText tone="hint" variant="caption">{t`Tomorrow:`}</AppText>
 
           <HistoryDifficultyMeter difficulty={tomorrowDifficulty} />
 
-          <BlackText style={tomorrowTextStyles}>
+          <AppText tone="hint" variant="caption">
             {t(getDifficultyMessage(tomorrowDifficulty))}
-          </BlackText>
+          </AppText>
         </View>
       </View>
 

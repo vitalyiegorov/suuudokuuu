@@ -1,10 +1,10 @@
 import { CompactMaxFontSizeMultiplierConstant } from "@suuudokuuu/theme";
+import { AppText } from "@suuudokuuu/ui";
 import LucideCheck from "lucide-react-native/icons/check";
 import { use } from "react";
 import { View } from "react-native";
 
 import { applyColorAlpha } from "../../@generic/util/apply-color-alpha.util.ts";
-import { BlackText } from "../../chrome/component/black-text.component.tsx";
 import { ThemeContext } from "../../theme/context/theme.context.ts";
 import { DailyTintAlpha } from "../constant/daily-tint-alpha.constant.ts";
 import { DailyWeekDayStateEnum } from "../enum/daily-week-day-state.enum.ts";
@@ -51,11 +51,7 @@ export const DailyWeekDayCircle = ({ dayOfMonth, isToday, state }: Props) => {
   const haloStyles = [styles.halo, { borderColor: haloColor }];
   const circleStyles = [styles.circle, circleStyleByState[state]];
   const missedMarkStyles = [styles.missedMark, { backgroundColor: hint }];
-  const dayOfMonthStyles = [
-    styles.dayOfMonth,
-    isToday && styles.dayOfMonthToday,
-    { color: contentColor },
-  ];
+  const dayOfMonthStyles = [styles.dayOfMonth, { color: contentColor }];
 
   return (
     <View style={haloStyles}>
@@ -63,12 +59,13 @@ export const DailyWeekDayCircle = ({ dayOfMonth, isToday, state }: Props) => {
         {isSolved ? (
           <LucideCheck color={contentColor} size={CheckIconSize} strokeWidth={CheckStrokeWidth} />
         ) : (
-          <BlackText
+          <AppText
             maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
             style={dayOfMonthStyles}
+            variant="label"
           >
             {dayOfMonth}
-          </BlackText>
+          </AppText>
         )}
         {state === DailyWeekDayStateEnum.MISSED ? <View style={missedMarkStyles} /> : null}
       </View>

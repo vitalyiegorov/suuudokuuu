@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 import { defaultScoringConfig } from "@suuudokuuu/progress";
-import { Text } from "react-native";
+import { AppText } from "@suuudokuuu/ui";
 
 import { ScoringScreenStyles as styles } from "../style/scoring-screen.style.ts";
 
@@ -12,27 +12,35 @@ export const ScoringCompletionBonuses = () => {
 
   return (
     <ScoringSection title={t`Completion bonuses`}>
-      <Text style={styles.text}>
+      <AppText>
         <Trans>Extra points are awarded when your placement completes:</Trans>
-      </Text>
+      </AppText>
       <ScoringListItem>
-        • <Trans>Row</Trans>:{" "}
-        <Text style={styles.value}>×{defaultScoringConfig.lastInRowCoefficientConstant}</Text>{" "}
+        <Trans>Row</Trans>:{" "}
+        <AppText style={styles.value} variant="label">
+          ×{defaultScoringConfig.lastInRowCoefficientConstant}
+        </AppText>{" "}
         <Trans>of current score</Trans>
       </ScoringListItem>
       <ScoringListItem>
-        • <Trans>Column</Trans>:{" "}
-        <Text style={styles.value}>×{defaultScoringConfig.lastInColCoefficientConstant}</Text>{" "}
+        <Trans>Column</Trans>:{" "}
+        <AppText style={styles.value} variant="label">
+          ×{defaultScoringConfig.lastInColCoefficientConstant}
+        </AppText>{" "}
         <Trans>of current score</Trans>
       </ScoringListItem>
       <ScoringListItem>
-        • <Trans>Box (3×3 cells)</Trans>:{" "}
-        <Text style={styles.value}>×{defaultScoringConfig.lastInGroupCoefficientConstant}</Text>{" "}
+        <Trans>Box (3×3 cells)</Trans>:{" "}
+        <AppText style={styles.value} variant="label">
+          ×{defaultScoringConfig.lastInGroupCoefficientConstant}
+        </AppText>{" "}
         <Trans>of current score</Trans>
       </ScoringListItem>
       <ScoringListItem>
-        • <Trans>All of a number (1-9)</Trans>:{" "}
-        <Text style={styles.value}>×{defaultScoringConfig.lastValueCoefficient}</Text>{" "}
+        <Trans>All of a number (1-9)</Trans>:{" "}
+        <AppText style={styles.value} variant="label">
+          ×{defaultScoringConfig.lastValueCoefficient}
+        </AppText>{" "}
         <Trans>of current score</Trans>
       </ScoringListItem>
     </ScoringSection>

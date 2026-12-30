@@ -1,7 +1,4 @@
-import { use } from "react";
-
-import { AppIconButton } from "../../chrome/component/app-icon-button.component.tsx";
-import { ThemeContext } from "../../theme/context/theme.context.ts";
+import { AppIconButton } from "@suuudokuuu/ui";
 
 import type { LucideIcon } from "lucide-react-native";
 import type { StyleProp, ViewStyle } from "react-native";
@@ -17,27 +14,19 @@ interface Props {
 
 export const GameHistoryButton = ({
   accessibilityLabel,
-  icon: Icon,
+  icon,
   isDisabled,
   onPress,
   sizeStyle,
   testID,
-}: Props) => {
-  const { theme } = use(ThemeContext);
-
-  const iconColor = isDisabled ? theme.colors.text.hint : theme.colors.surface.raisedText;
-
-  return (
-    <AppIconButton
-      accessibilityLabel={accessibilityLabel}
-      disabled={isDisabled}
-      hitSlop={10}
-      onPress={onPress}
-      style={sizeStyle}
-      testID={testID}
-      variant="inverted"
-    >
-      <Icon color={iconColor} />
-    </AppIconButton>
-  );
-};
+}: Props) => (
+  <AppIconButton
+    accessibilityLabel={accessibilityLabel}
+    disabled={isDisabled}
+    hitSlop={10}
+    icon={icon}
+    onPress={onPress}
+    style={sizeStyle}
+    testID={testID}
+  />
+);

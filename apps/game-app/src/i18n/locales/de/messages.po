@@ -16,6 +16,7 @@ msgstr ""
 #. placeholder {0}: 0
 #. placeholder {0}: 3
 #: src/history/component/scoring-mistakes-bonus.component.tsx
+#: src/shell/component/home-screen-mistakes.component.tsx
 msgid "{0, plural, one {# mistake} other {# mistakes}}"
 msgstr "{0, plural, one {# Fehler} other {# Fehler}}"
 
@@ -120,7 +121,7 @@ msgstr "{leadingItems} oder {lastItem}"
 msgid "{minutes, plural, one {# min} other {# min}}"
 msgstr "{minutes, plural, one {# Min.} other {# Min.}}"
 
-#: src/challenge/component/challenge-result-margin-card.component.tsx
+#: src/challenge/component/challenge-result-margin.component.tsx
 msgid "{mistakes, plural, one {# mistake} other {# mistakes}}"
 msgstr "{mistakes, plural, one {# Fehler} other {# Fehler}}"
 
@@ -229,10 +230,6 @@ msgstr "Fortgeschritten"
 msgid "AIC"
 msgstr "AIC"
 
-#: src/history/component/history-difficulty-filter.component.tsx
-msgid "All"
-msgstr "Alle"
-
 #: src/play/hook/use-clear-marks.hook.ts
 msgid "all color marks cleared"
 msgstr "alle Farbmarkierungen gelöscht"
@@ -300,10 +297,11 @@ msgstr "Mindestens ein Ende dieser Kette muss wahr sein."
 msgid "Attempts to load the latest development build again"
 msgstr "Versucht, den neuesten Entwicklungs-Build erneut zu laden"
 
+#: src/history/component/history-difficulties.component.tsx
 #: src/history/component/history-difficulty.component.tsx
 #: src/history/component/history-games-summary-band.component.tsx
 msgid "Average"
-msgstr "Durchschnitt"
+msgstr "Schnitt"
 
 #: src/history/component/history-solver-profile-subtitle.component.tsx
 msgid "Avg recent {averageRecentSeText} · Most played {mostPlayedDifficultyText}"
@@ -315,7 +313,6 @@ msgstr "Vermeide Fehler - sie kosten dich Punkte!"
 
 #: src/chrome/component/header-back-button.component.tsx
 #: src/game/component/hint-stepper-back.component.tsx
-#: src/history/component/replay-actions.component.tsx
 #: src/import/component/import-header.component.tsx
 msgid "Back"
 msgstr "Zurück"
@@ -378,6 +375,7 @@ msgstr "Für Highscore und Bestzeit zählen nur Siege ohne Hinweise. Für die Du
 msgid "Best technique"
 msgstr "Beste Technik"
 
+#: src/history/component/history-difficulties.component.tsx
 #: src/history/component/history-difficulty.component.tsx
 #: src/history/component/history-games-summary-band.component.tsx
 msgid "Best time"
@@ -454,7 +452,6 @@ msgstr "Ruhiges Spiel"
 #: src/play/hook/use-game-exit.hook.ts
 #: src/setting/component/settings-backup-import-row.component.tsx
 #: src/setting/component/theme-editor-actions.component.tsx
-#: src/setting/component/theme-editor-color-sheet.component.tsx
 #: src/setting/screen/theme-editor.screen.tsx
 msgid "Cancel"
 msgstr "Abbrechen"
@@ -555,10 +552,6 @@ msgstr "Wähle die Sprache für Menüs und Spieltexte"
 msgid "Classic"
 msgstr "Klassisch"
 
-#: src/history/component/history-games-summary-band.component.tsx
-msgid "Clean"
-msgstr "Fehlerfrei"
-
 #: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Clean black-and-white board"
 msgstr "Klares Schwarz-Weiß-Brett"
@@ -567,6 +560,7 @@ msgstr "Klares Schwarz-Weiß-Brett"
 msgid "Clean win"
 msgstr "Sauberer Sieg"
 
+#: src/history/component/history-games-summary-band.component.tsx
 #: src/history/component/history-progress-box.component.tsx
 msgid "Clean wins"
 msgstr "Fehlerfreie Siege"
@@ -622,12 +616,11 @@ msgstr "Alle gelben Dreiecke löschen"
 msgid "Clear all yellow triangles?"
 msgstr "Alle gelben Dreiecke löschen?"
 
-#: src/import/component/import-cell-pad.component.tsx
+#: src/import/component/import-cell-pad-button.component.tsx
 msgid "Clear cell"
 msgstr "Zelle leeren"
 
-#: src/chrome/component/sheet-frame.component.web.tsx
-#: src/history/screen/rating-explainer-sheet.screen.tsx
+#: src/chrome/component/sheet-header.component.tsx
 msgid "Close"
 msgstr "Schließen"
 
@@ -801,11 +794,11 @@ msgstr "Entwicklungs-Build nicht verfügbar"
 msgid "Development builds"
 msgstr "Entwicklungs-Builds"
 
-#: src/challenge/component/challenge-result-margin-card.component.tsx
+#: src/challenge/component/challenge-result-margin.component.tsx
 msgid "Did not finish the board"
 msgstr "Feld nicht vollendet"
 
-#: src/history/component/history-overview.component.tsx
+#: src/history/component/history-difficulties.component.tsx
 #: src/shell/component/difficulty-complexity-rail.component.tsx
 #: src/shell/component/difficulty-complexity-slider.component.tsx
 msgid "Difficulty"
@@ -964,10 +957,6 @@ msgstr "Endpunktzahl"
 msgid "Finding a hint"
 msgstr "Hinweis wird gesucht"
 
-#: src/history/component/history-empty-state.component.tsx
-msgid "Finish a puzzle and it will appear here."
-msgstr "Beende ein Sudoku, dann erscheint es hier."
-
 #: src/@generic/constant/technique-labels.constant.ts
 msgid "Finned Swordfish"
 msgstr "Finned Swordfish"
@@ -1075,12 +1064,12 @@ msgid "Hard is set. Replay finished puzzles move by move from History and see th
 msgstr "Schwer ist eingestellt. Spiele abgeschlossene Rätsel im Verlauf Zug für Zug erneut ab und entdecke die verwendeten Techniken."
 
 #: src/@generic/util/get-mistakes-type-text.util.ts
-#: src/history/component/history-games-summary-band.component.tsx
 #: src/history/component/scoring-mistakes-bonus.component.tsx
 #: src/shell/component/home-screen-mistakes.component.tsx
 msgid "Hardcore"
 msgstr "Hardcore"
 
+#: src/history/component/history-games-summary-band.component.tsx
 #: src/history/component/history-progress-box.component.tsx
 msgid "Hardcore wins"
 msgstr "Hardcore-Siege"
@@ -1471,8 +1460,7 @@ msgid "Minimum score"
 msgstr "Mindestpunktzahl"
 
 #: src/daily/component/daily-today-result-stats.component.tsx
-#: src/history/component/completed-game-item.component.tsx
-#: src/history/component/replay-header.component.tsx
+#: src/history/component/completed-game-metrics.component.tsx
 #: src/history/component/scoring-penalties.component.tsx
 #: src/play/component/completed-game-metrics.component.tsx
 #: src/play/component/game-screen-metrics.component.tsx
@@ -1717,7 +1705,6 @@ msgid "orange squares cleared"
 msgstr "orange Quadrate gelöscht"
 
 #: src/challenge/component/challenge-result-headline.component.tsx
-#: src/challenge/component/challenge-result-margin-card.component.tsx
 #: src/play/component/loser-screen-result-hero.component.tsx
 msgid "Out of mistakes"
 msgstr "Fehlerlimit erreicht"
@@ -1951,7 +1938,7 @@ msgstr "Fehler melden"
 msgid "Reset"
 msgstr "Zurücksetzen"
 
-#: src/challenge/component/challenge-result-margin-card.component.tsx
+#: src/challenge/component/challenge-result-margin.component.tsx
 msgid "Result"
 msgstr "Ergebnis"
 
@@ -1976,7 +1963,7 @@ msgid "Reveals more of the hint"
 msgstr "Zeigt mehr vom Hinweis"
 
 #: src/challenge/component/challenge-race-status.component.tsx
-#: src/challenge/component/challenge-result-margin-card.component.tsx
+#: src/challenge/component/challenge-result-times.component.tsx
 msgid "Rival"
 msgstr "Rivale"
 
@@ -1990,9 +1977,9 @@ msgstr "Arsenal des Rivalen"
 
 #: src/challenge/screen/challenge-result.screen.tsx
 msgid "Rival's run"
-msgstr "Runde des Duellpartners"
+msgstr "Runde des Rivalen"
 
-#: src/challenge/component/challenge-result-rival-time-card.component.tsx
+#: src/challenge/screen/challenge-result.screen.tsx
 msgid "Rival's time to beat"
 msgstr "Zeit des Rivalen, die es zu schlagen gilt"
 
@@ -2061,8 +2048,7 @@ msgid "Scan a puzzle"
 msgstr "Sudoku scannen"
 
 #: src/daily/component/daily-today-result-stats.component.tsx
-#: src/history/component/completed-game-item.component.tsx
-#: src/history/component/replay-header.component.tsx
+#: src/history/component/completed-game-metrics.component.tsx
 #: src/play/component/game-screen-metrics.component.tsx
 #: src/play/component/pause-screen-stats.component.tsx
 #: src/shell/component/home-screen-best-run.component.tsx
@@ -2465,17 +2451,17 @@ msgstr "Die markierte Zelle sieht alle markierten Ziffern außer {value}."
 msgid "The marked cells either see both colors or carry a color that contradicts itself, so {eliminationList}."
 msgstr "Die markierten Zellen sehen entweder beide Farben oder tragen eine Farbe, die sich selbst widerspricht, daher gilt: {eliminationList}."
 
-#: src/history/component/rating-explainer.component.tsx
 #: src/history/screen/rating-explainer-sheet.screen.tsx
 msgid "The SE difficulty scale"
 msgstr "Die SE-Schwierigkeitsskala"
 
-#: src/challenge/component/challenge-accept-time-block.component.tsx
+#: src/challenge/screen/challenge-accept.screen.tsx
 msgid "Their time to beat"
 msgstr "Zeit, die du schlagen musst"
 
 #: src/app/settings/themes/index.tsx
 #: src/setting/component/settings-display-section.component.tsx
+#: src/setting/component/theme-editor-variant-switch.component.tsx
 #: src/setting/screen/themes.screen.tsx
 msgid "Theme"
 msgstr "Thema"
@@ -2521,17 +2507,12 @@ msgstr "Dieses Thema wird endgültig gelöscht."
 msgid "This value is multiplied by the difficulty coefficient:"
 msgstr "Dieser Wert wird mit dem Schwierigkeitskoeffizienten multipliziert:"
 
-#: src/shell/component/home-screen-mistakes.component.tsx
-msgid "Three mistakes"
-msgstr "Drei Fehler"
-
 #: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Tight"
 msgstr "Eng"
 
 #: src/daily/component/daily-today-result-stats.component.tsx
-#: src/history/component/completed-game-item.component.tsx
-#: src/history/component/replay-header.component.tsx
+#: src/history/component/completed-game-metrics.component.tsx
 #: src/history/component/scoring-penalties.component.tsx
 #: src/play/component/completed-game-metrics.component.tsx
 #: src/play/component/game-screen-metrics.component.tsx
@@ -2540,7 +2521,7 @@ msgstr "Eng"
 msgid "Time"
 msgstr "Zeit"
 
-#: src/challenge/component/challenge-result-margin-card.component.tsx
+#: src/challenge/component/challenge-result-margin.component.tsx
 msgid "Time behind"
 msgstr "Zeitverlust"
 
@@ -2577,14 +2558,11 @@ msgstr "Verfolge deine gelösten Sudokus, Bestzeiten und Punktzahlen über alle 
 msgid "Try a closer, straighter photo"
 msgstr "Fotografiere es näher und gerader"
 
+#: src/challenge/component/challenge-try-again-button.component.tsx
 #: src/shell/component/beta-error-status.component.tsx
 #: src/shell/component/boot-failure.component.tsx
 #: src/shell/component/boot-failure.component.web.tsx
 msgid "Try again"
-msgstr "Erneut versuchen"
-
-#: src/challenge/component/challenge-try-again-button.component.tsx
-msgid "Try Again"
 msgstr "Erneut versuchen"
 
 #: src/game/component/hint-level-narration.component.tsx
@@ -2742,7 +2720,7 @@ msgstr "Gewonnen!"
 msgid "Winners-winner, chicken dinner!"
 msgstr "Gewonnen, gewonnen - heute gibt's Hähnchen!"
 
-#: src/challenge/component/challenge-result-margin-card.component.tsx
+#: src/challenge/component/challenge-result-margin.component.tsx
 msgid "Winning margin"
 msgstr "Siegvorsprung"
 
@@ -2794,7 +2772,7 @@ msgstr "gelbes Dreieck"
 msgid "yellow triangles cleared"
 msgstr "gelbe Dreiecke gelöscht"
 
-#: src/challenge/component/challenge-result-margin-card.component.tsx
+#: src/challenge/component/challenge-result-times.component.tsx
 msgid "You"
 msgstr "Du"
 
@@ -2862,10 +2840,6 @@ msgstr "Deine Statistiken wachsen, sobald du Sudokus beendest."
 #: src/app/(tabs)/history.tsx
 msgid "Your Sudoku Stats — Suuudokuuu"
 msgstr "Deine Sudoku-Statistik — Suuudokuuu"
-
-#: src/shell/component/home-screen-mistakes.component.tsx
-msgid "Zero mistakes"
-msgstr "Keine Fehler"
 
 #: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Українська"

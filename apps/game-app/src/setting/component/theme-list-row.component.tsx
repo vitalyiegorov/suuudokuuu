@@ -1,15 +1,13 @@
 import { useLingui } from "@lingui/react/macro";
-import { AppButton, AppSettingsRow } from "@suuudokuuu/ui";
+import { AppIconButton, AppPressable, AppRow } from "@suuudokuuu/ui";
 import { router } from "expo-router";
-import Check from "lucide-react-native/icons/check";
 import Pencil from "lucide-react-native/icons/pencil";
-import { use } from "react";
-import { Pressable, View } from "react-native";
+import { View } from "react-native";
 
+import { SelectedCheck } from "../../chrome/component/selected-check.component.tsx";
 import { getWebButtonStateProps } from "../../chrome/util/get-web-button-state-props.util.ts";
 import { useSaveSettings } from "../../preference/hook/use-save-settings.hook.ts";
 import { useSettings } from "../../preference/hook/use-settings.hook.ts";
-import { ThemeContext } from "../../theme/context/theme.context.ts";
 import { isCustomThemeId } from "../../theme/type-guard/is-custom-theme-id.type-guard.ts";
 import { ThemeListRowStyles as styles } from "../style/theme-list-row.style.ts";
 
@@ -23,7 +21,6 @@ interface Props {
 
 export const ThemeListRow = ({ description, themeId, title }: Props) => {
   const { t } = useLingui();
-  const { theme } = use(ThemeContext);
   const saveSettings = useSaveSettings();
   const isSelected = useSettings().theme === themeId;
   const isCustom = isCustomThemeId(themeId);
@@ -39,32 +36,22 @@ export const ThemeListRow = ({ description, themeId, title }: Props) => {
   const accessibilityState = { selected: isSelected };
 
   const trailing = (
-    <View style={styles.trailing}>
-      <View style={styles.checkSlot}>
-        {isSelected && (
-          <Check color={theme.colors.text.primary} height={22} strokeWidth={2.25} width={22} />
-        )}
-      </View>
-      <AppButton
-        accessibilityLabel={editLabel}
-        icon={Pencil}
-        onPress={handleEdit}
-        size="compact"
-        variant="secondary"
-      />
-    </View>
+    <>
+      <View style={styles.checkSlot}>{isSelected && <SelectedCheck />}</View>
+      <AppIconButton accessibilityLabel={editLabel} icon={Pencil} onPress={handleEdit} size="sm" />
+    </>
   );
 
   return (
-    <Pressable
+    <AppPressable
       accessibilityLabel={title}
       accessibilityRole="button"
       accessibilityState={accessibilityState}
       {...getWebButtonStateProps(accessibilityState)}
+      focusRing="inside"
       onPress={handlePress}
-      style={styles.pressable}
     >
-      <AppSettingsRow description={description} title={title} trailing={trailing} />
-    </Pressable>
+      <AppRow description={description} isSelected={isSelected} title={title} trailing={trailing} />
+    </AppPressable>
   );
 };

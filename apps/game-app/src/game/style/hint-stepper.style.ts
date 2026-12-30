@@ -1,21 +1,17 @@
 import { StyleSheet } from "react-native-unistyles";
 
-import { gameGetHintFooterHeight } from "../util/game-get-hint-footer-height.util.ts";
-
-const hintStepperButtonMinWidth = 80;
+const hintStepperButtonMinWidth = 72;
 
 export const HintStepperStyles = StyleSheet.create((theme, rt) => ({
   stepperButton: {
-    borderRadius: theme.radius.pill,
-    height: gameGetHintFooterHeight(rt.fontScale),
     minWidth: hintStepperButtonMinWidth,
+    paddingVertical: 0,
     ...(rt.fontScale > 1 && { flex: 1 }),
   },
-  disabledButton: { opacity: 0.55 },
   stepperControls: {
     alignItems: "center",
     flexDirection: "row",
-    gap: theme.spacing.sm,
+    gap: theme.spacing.xs,
     justifyContent: "space-between",
   },
 }));

@@ -1,5 +1,6 @@
 import { ColorSchemaEnum, ThemeEnum } from "@suuudokuuu/progress";
-import { ReduceMotionContext } from "@suuudokuuu/ui";
+import { PressFeedbackContext, ReduceMotionContext } from "@suuudokuuu/ui";
+import { ImpactFeedbackStyle } from "expo-haptics";
 import { DarkTheme, DefaultTheme, ThemeProvider as NavigationThemeProvider } from "expo-router";
 import { useEffect } from "react";
 import { Appearance, Platform } from "react-native";
@@ -9,6 +10,7 @@ import { isDefined } from "@rnw-community/shared";
 
 import { useReduceMotion } from "../../preference/hook/use-reduce-motion.hook.ts";
 import { useSettings } from "../../preference/hook/use-settings.hook.ts";
+import { useVibration } from "../../preference/hook/use-vibration.hook.ts";
 import { ThemeContext } from "../context/theme.context.ts";
 import { useCustomThemes } from "../hook/use-custom-themes.hook.ts";
 import { isCustomThemeId } from "../type-guard/is-custom-theme-id.type-guard.ts";
@@ -43,6 +45,7 @@ export const ThemeProvider = ({ children }: Props) => {
   const { isDarkColorSchema, theme: selectedTheme } = useSettings();
   const customThemes = useCustomThemes();
   const isMotionReduced = useReduceMotion();
+  const [, hapticImpact] = useVibration();
 
   const colorScheme = isDarkColorSchema ? ColorSchemaEnum.Dark : ColorSchemaEnum.Light;
   const unistylesThemeName = getUnistylesThemeName(selectedTheme, colorScheme);
@@ -86,11 +89,14 @@ export const ThemeProvider = ({ children }: Props) => {
     },
   };
   const value = { colorScheme, theme };
+  const handlePressFeedback = () => hapticImpact(ImpactFeedbackStyle.Light);
 
   return (
     <ThemeContext value={value}>
       <NavigationThemeProvider value={fullNavigationTheme}>
-        <ReduceMotionContext value={isMotionReduced}>{children}</ReduceMotionContext>
+        <ReduceMotionContext value={isMotionReduced}>
+          <PressFeedbackContext value={handlePressFeedback}>{children}</PressFeedbackContext>
+        </ReduceMotionContext>
       </NavigationThemeProvider>
     </ThemeContext>
   );

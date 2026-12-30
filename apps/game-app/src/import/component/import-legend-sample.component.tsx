@@ -1,10 +1,10 @@
 import { CompactMaxFontSizeMultiplierConstant } from "@suuudokuuu/theme";
+import { AppText } from "@suuudokuuu/ui";
 import { use } from "react";
 import { Text, View } from "react-native";
 import { interpolateColor } from "react-native-reanimated";
 
 import { applyColorAlpha } from "../../@generic/util/apply-color-alpha.util.ts";
-import { BlackText } from "../../chrome/component/black-text.component.tsx";
 import { ThemeContext } from "../../theme/context/theme.context.ts";
 import { ImportCellToneEnum } from "../enum/import-cell-tone.enum.ts";
 import { ImportLegendSampleStyles as styles } from "../style/import-legend-sample.style.ts";
@@ -41,9 +41,13 @@ export const ImportLegendSample = ({ tone, text }: Props) => {
         </Text>
         {tone === ImportCellToneEnum.UNCERTAIN ? <View style={styles.frame} /> : null}
       </View>
-      <BlackText maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant} style={styles.label}>
+      <AppText
+        maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
+        tone="hint"
+        variant="caption"
+      >
         {text}
-      </BlackText>
+      </AppText>
     </View>
   );
 };

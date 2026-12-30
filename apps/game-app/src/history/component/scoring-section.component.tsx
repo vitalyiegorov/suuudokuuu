@@ -1,4 +1,5 @@
-import { Text, View } from "react-native";
+import { AppSection } from "@suuudokuuu/ui";
+import { View } from "react-native";
 
 import { ScoringScreenStyles as styles } from "../style/scoring-screen.style.ts";
 
@@ -10,8 +11,7 @@ interface Props {
 }
 
 export const ScoringSection = ({ children, title }: Props) => (
-  <View style={styles.section}>
-    <Text style={styles.heading}>{title}</Text>
-    {children}
-  </View>
+  <AppSection title={title}>
+    <View style={styles.section}>{children}</View>
+  </AppSection>
 );

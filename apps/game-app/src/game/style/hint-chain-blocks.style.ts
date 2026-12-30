@@ -28,13 +28,7 @@ export const HintChainBlocksStyles = StyleSheet.create((theme) => ({
   },
   blockText: {
     color: theme.colors.surface.subtleText,
-    fontSize: theme.typography.size.sm,
     fontVariant: ["tabular-nums"],
-    fontWeight: "700",
-  },
-  arrow: {
-    color: theme.colors.text.hint,
-    fontSize: theme.typography.size.sm,
   },
   earlierBlock: {
     borderColor: theme.colors.surface.border,
@@ -49,7 +43,5 @@ export const HintChainBlocksStyles = StyleSheet.create((theme) => ({
   },
   contradictionText: {
     color: theme.colors.dangerText,
-    fontSize: theme.typography.size.sm,
-    fontWeight: "700",
   },
 }));

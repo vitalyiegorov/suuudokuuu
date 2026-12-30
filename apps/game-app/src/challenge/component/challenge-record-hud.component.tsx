@@ -1,8 +1,8 @@
 import { useLingui } from "@lingui/react/macro";
+import { AppText } from "@suuudokuuu/ui";
 import { View } from "react-native";
 import { useUnistyles } from "react-native-unistyles";
 
-import { BlackText } from "../../chrome/component/black-text.component.tsx";
 import { useCurrentRun } from "../../game/hook/use-current-run.hook.ts";
 import { useElapsedTime } from "../../game/hook/use-elapsed-time.hook.ts";
 import { ChallengeTimelineTickCount } from "../constant/challenge-timeline-tick-count.constant.ts";
@@ -31,7 +31,6 @@ export const ChallengeRecordHud = () => {
     styles.recordDot,
     { backgroundColor: theme.colors.danger, opacity: dotOpacity },
   ];
-  const badgeStyles = [styles.badge, { color: theme.colors.text.primary }];
   const safeElapsedTime = Math.max(Math.trunc(elapsedTime), 0);
   const secondsPerSlot = Math.floor(safeElapsedTime / ChallengeTimelineTickCount);
   const axisTime =
@@ -47,7 +46,7 @@ export const ChallengeRecordHud = () => {
       <View style={styles.header}>
         <View style={dotStyles} />
 
-        <BlackText style={badgeStyles}>{t`Recording`}</BlackText>
+        <AppText variant="overline">{t`Recording`}</AppText>
 
         <View style={styles.badgeSlot}>
           <ChallengeRaceBadge elapsedTime={badgeElapsedTime} events={techniqueEvents} />

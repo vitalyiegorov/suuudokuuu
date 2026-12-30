@@ -1,25 +1,18 @@
+import { RadiusConstant, SpacingConstant } from "@suuudokuuu/theme";
 import { StyleSheet } from "react-native";
 
 export const ChallengeRaceBadgeStyles = StyleSheet.create({
   badge: {
     alignItems: "center",
     borderCurve: "continuous",
-    borderRadius: 999,
+    borderRadius: RadiusConstant.pill,
     borderWidth: 1,
     flexDirection: "row",
-    gap: 7,
+    gap: SpacingConstant.sm,
     maxWidth: "100%",
-    paddingStart: 6,
-    paddingEnd: 11,
-    paddingVertical: 4,
+    paddingStart: SpacingConstant.xs + SpacingConstant.xs / 2,
+    paddingEnd: SpacingConstant.md,
+    paddingVertical: SpacingConstant.xs,
   },
-  count: {
-    fontFamily: "Inter_700Bold",
-    fontSize: 11,
-  },
-  label: {
-    flexShrink: 1,
-    fontFamily: "Inter_700Bold",
-    fontSize: 12.5,
-  },
+  label: { flexShrink: 1 },
 });

@@ -24,6 +24,14 @@ const findPlatformFile = (originModulePath, modulePath, platform) =>
     path.resolve(path.dirname(originModulePath), `${modulePath}.${platform}${extension}`),
   ).find((filePath) => existsSync(filePath));
 
+const CatalogueRoute = /[/\\]src[/\\]app[/\\]catalogue\.tsx$/u;
+
+if (process.env.CATALOGUE !== "true") {
+  const blockList = [config.resolver.blockList].flat();
+
+  config.resolver.blockList = [...blockList, new RegExp(CatalogueRoute.source, blockList[0].flags)];
+}
+
 config.resolver.assetExts.push("wasm");
 
 config.resolver.resolveRequest = (context, moduleName, platform) => {

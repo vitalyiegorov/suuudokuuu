@@ -1,10 +1,9 @@
 import { useLingui } from "@lingui/react/macro";
+import { AppIconButton } from "@suuudokuuu/ui";
 import LucideGrid3x3 from "lucide-react-native/icons/grid-3x3";
 import { use } from "react";
 
-import { AppIconButton } from "../../chrome/component/app-icon-button.component.tsx";
 import { getWebButtonStateProps } from "../../chrome/util/get-web-button-state-props.util.ts";
-import { ThemeContext } from "../../theme/context/theme.context.ts";
 import { GameContext } from "../context/game.context.ts";
 import { AutoCandidatesButtonSelectorsEnum } from "../enum/auto-candidates-button-selectors.enum.ts";
 import { useGameSnapshot } from "../hook/use-game-snapshot.hook.ts";
@@ -18,7 +17,6 @@ interface Props {
 
 export const AutoCandidatesButton = ({ sizeStyle }: Props) => {
   const { t } = useLingui();
-  const { theme } = use(ThemeContext);
   const { engine } = use(GameContext);
   const snapshot = useGameSnapshot();
 
@@ -26,9 +24,7 @@ export const AutoCandidatesButton = ({ sizeStyle }: Props) => {
     gameToggleAutoCandidates(engine);
   };
 
-  const isActive = !snapshot.showAutoCandidates;
-  const buttonVariant = isActive ? "inverted" : "primary";
-  const iconColor = isActive ? theme.colors.surface.raisedText : theme.colors.inkText;
+  const buttonVariant = snapshot.showAutoCandidates ? "primary" : "secondary";
   const autoCandidatesAccessibilityState = { checked: snapshot.showAutoCandidates };
 
   return (
@@ -37,12 +33,11 @@ export const AutoCandidatesButton = ({ sizeStyle }: Props) => {
       accessibilityRole="togglebutton"
       accessibilityState={autoCandidatesAccessibilityState}
       {...getWebButtonStateProps(autoCandidatesAccessibilityState)}
+      icon={LucideGrid3x3}
       onPress={handleCandidates}
       style={sizeStyle}
       testID={AutoCandidatesButtonSelectorsEnum.Root}
       variant={buttonVariant}
-    >
-      <LucideGrid3x3 color={iconColor} />
-    </AppIconButton>
+    />
   );
 };

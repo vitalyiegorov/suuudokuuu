@@ -1,6 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
 import { SharedPayloadKindEnum, TimelineEventKindEnum } from "@suuudokuuu/encoder";
 import { gameStateToString, getDayStreak, isHintFreeRun } from "@suuudokuuu/progress";
+import { AppCard } from "@suuudokuuu/ui";
 
 import { isPositiveNumber } from "@rnw-community/shared";
 
@@ -60,11 +61,13 @@ export const WinnerScreen = () => {
   ) : null;
   const footer = <WinnerScreenActions gameState={gameState} retrySetup={retrySetup} />;
   const runSummary = isChallengeRecording(gameState) ? (
-    <ChallengeRunSummary
-      label={t`Your recording`}
-      summary={getChallengeRecordingSummary(gameState.timelineEvents, gameState.elapsedTime)}
-      totalTime={gameState.elapsedTime}
-    />
+    <AppCard>
+      <ChallengeRunSummary
+        label={t`Your recording`}
+        summary={getChallengeRecordingSummary(gameState.timelineEvents, gameState.elapsedTime)}
+        totalTime={gameState.elapsedTime}
+      />
+    </AppCard>
   ) : (
     <CompletedGameTechniqueSummary
       variant="result"

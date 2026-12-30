@@ -1,6 +1,11 @@
-import { StyleSheet } from "react-native";
+import { StyleSheet } from "react-native-unistyles";
 
-export const ThemeEditorColorRowStyles = StyleSheet.create({
-  pressable: { width: "100%" },
-  swatch: { borderRadius: 6, borderWidth: 1, height: 30, width: 46 },
-});
+export const ThemeEditorColorRowStyles = StyleSheet.create((theme) => ({
+  swatch: {
+    borderColor: theme.colors.surface.border,
+    borderRadius: theme.radius.sm,
+    borderWidth: 1,
+    height: 30,
+    width: 46,
+  },
+}));

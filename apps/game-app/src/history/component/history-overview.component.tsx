@@ -1,5 +1,5 @@
-import { Trans, useLingui } from "@lingui/react/macro";
-import { AppSurfaceCard } from "@suuudokuuu/ui";
+import { useLingui } from "@lingui/react/macro";
+import { AppStatus } from "@suuudokuuu/ui";
 import { View } from "react-native";
 
 import { isDefined, isNotEmptyArray, isPositiveNumber } from "@rnw-community/shared";
@@ -8,10 +8,8 @@ import { Difficulties } from "../../@generic/constant/difficulties.constant.ts";
 import { HistoryOverviewStyles as styles } from "../style/history-overview.style.ts";
 import { historyGetBestRating } from "../util/history-get-best-rating.util.ts";
 
-import { HistoryDifficulty } from "./history-difficulty.component.tsx";
-import { HistoryEmptyState } from "./history-empty-state.component.tsx";
+import { HistoryDifficulties } from "./history-difficulties.component.tsx";
 import { HistoryProgressBox } from "./history-progress-box.component.tsx";
-import { HistorySectionTitle } from "./history-section-title.component.tsx";
 import { HistorySolverProfile } from "./history-solver-profile.component.tsx";
 import { HistoryTechniques } from "./history-techniques.component.tsx";
 
@@ -67,32 +65,23 @@ export const HistoryOverview = ({
 
   if (playedStats.length === 0) {
     return (
-      <HistoryEmptyState
-        message={t`Your stats will build as you finish puzzles.`}
+      <AppStatus
+        description={t`Your stats will build as you finish puzzles.`}
         title={t`No stats yet`}
       />
     );
   }
 
   const seProfile = historyGetSeProfile(difficultyStats, completedGames);
+  const difficultyRows = Difficulties.map((difficulty) =>
+    playedStats.find((played) => played.difficulty === difficulty),
+  ).filter(isDefined);
 
   return (
     <View style={styles.container}>
       <HistoryProgressBox difficultyStats={difficultyStats} playedDayNumbers={playedDayNumbers} />
 
-      <View style={styles.difficultySection}>
-        <HistorySectionTitle>
-          <Trans>Difficulty</Trans>
-        </HistorySectionTitle>
-
-        <AppSurfaceCard style={styles.difficultyCard}>
-          {Difficulties.map((difficulty) => {
-            const stats = playedStats.find((played) => played.difficulty === difficulty);
-
-            return isDefined(stats) ? <HistoryDifficulty key={difficulty} stats={stats} /> : null;
-          })}
-        </AppSurfaceCard>
-      </View>
+      <HistoryDifficulties difficultyStats={difficultyRows} />
 
       <HistorySolverProfile completedGames={completedGames} profile={seProfile} />
 

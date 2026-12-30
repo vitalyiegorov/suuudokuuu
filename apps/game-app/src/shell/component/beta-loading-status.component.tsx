@@ -1,26 +1,24 @@
-import { Trans, useLingui } from "@lingui/react/macro";
+import { useLingui } from "@lingui/react/macro";
+import { AppStatus } from "@suuudokuuu/ui";
 import { use } from "react";
-import { ActivityIndicator, Text, View } from "react-native";
+import { ActivityIndicator, View } from "react-native";
 
 import { ThemeContext } from "../../theme/context/theme.context.ts";
-import { BetaStatusStyles as styles } from "../style/beta-status.style.ts";
 
 export const BetaLoadingStatus = () => {
   const { t } = useLingui();
   const { theme } = use(ThemeContext);
-  const messageStyle = [styles.message, { color: theme.colors.text.primary }];
 
   return (
-    <View accessibilityLiveRegion="polite" style={styles.container}>
-      <ActivityIndicator
-        accessibilityLabel={t`Loading development build`}
-        accessibilityRole="progressbar"
-        color={theme.colors.accent}
-        size="large"
-      />
-      <Text selectable style={messageStyle}>
-        <Trans>Loading the latest development build…</Trans>
-      </Text>
+    <View accessibilityLiveRegion="polite">
+      <AppStatus title={t`Loading the latest development build…`}>
+        <ActivityIndicator
+          accessibilityLabel={t`Loading development build`}
+          accessibilityRole="progressbar"
+          color={theme.colors.accent}
+          size="large"
+        />
+      </AppStatus>
     </View>
   );
 };

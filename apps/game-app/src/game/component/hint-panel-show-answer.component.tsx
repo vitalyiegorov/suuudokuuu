@@ -1,18 +1,17 @@
-import { Trans } from "@lingui/react/macro";
-import { CompactMaxFontSizeMultiplierConstant } from "@suuudokuuu/theme";
+import { useLingui } from "@lingui/react/macro";
+import { AppButton } from "@suuudokuuu/ui";
 import * as Effect from "effect/Effect";
 import { use } from "react";
-import { Pressable } from "react-native";
 
 import { emptyFn } from "@rnw-community/shared";
 
-import { BlackText } from "../../chrome/component/black-text.component.tsx";
 import { GameContext } from "../context/game.context.ts";
 import { HintPanelSelectorsEnum } from "../enum/hint-panel-selectors.enum.ts";
 import { HintPanelShowAnswerStyles as styles } from "../style/hint-panel-show-answer.style.ts";
 import { runCurrentRunCommand } from "../util/run-current-run-command.util.ts";
 
 export const HintPanelShowAnswer = () => {
+  const { t } = useLingui();
   const { engine } = use(GameContext);
 
   const handleShowAnswer = () => {
@@ -28,15 +27,13 @@ export const HintPanelShowAnswer = () => {
   };
 
   return (
-    <Pressable
-      accessibilityRole="button"
+    <AppButton
       onPress={handleShowAnswer}
+      size="sm"
       style={styles.button}
       testID={HintPanelSelectorsEnum.SHOW_ANSWER_BUTTON}
-    >
-      <BlackText maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant} style={styles.text}>
-        <Trans>Show answer</Trans>
-      </BlackText>
-    </Pressable>
+      text={t`Show answer`}
+      variant="plain"
+    />
   );
 };

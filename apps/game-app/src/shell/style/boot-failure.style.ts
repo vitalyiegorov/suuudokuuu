@@ -1,13 +1,11 @@
-import { StyleSheet } from "react-native";
+import { StyleSheet } from "react-native-unistyles";
 
-export const BootFailureStyles = StyleSheet.create({
+export const BootFailureStyles = StyleSheet.create((theme) => ({
   container: {
     alignItems: "center",
-    backgroundColor: "#FFFFFF",
+    backgroundColor: theme.colors.background,
     flex: 1,
-    gap: 16,
     justifyContent: "center",
-    padding: 24,
+    padding: theme.spacing.lg,
   },
-  message: { color: "#111111", fontSize: 18, textAlign: "center" },
-});
+}));

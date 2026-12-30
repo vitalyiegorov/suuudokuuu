@@ -1,9 +1,9 @@
+import { AppText } from "@suuudokuuu/ui";
 import { use } from "react";
-import { Text, View } from "react-native";
+import { View } from "react-native";
 
 import { isPositiveNumber } from "@rnw-community/shared";
 
-import { BlackText } from "../../chrome/component/black-text.component.tsx";
 import { ThemeContext } from "../../theme/context/theme.context.ts";
 import { HistoryRatingBandSegmentStyles as styles } from "../style/history-rating-band-segment.style.ts";
 
@@ -27,7 +27,6 @@ export const HistoryRatingBandSegment = ({ band, count, maxCount, testID }: Prop
   const barHeight = hasCount
     ? Math.max((count / maxCount) * MaxBarHeight, MinFilledHeight)
     : ThinTrackHeight;
-  const countStyles = [styles.count, { color: theme.colors.text.primary }];
   const barStyles = [
     styles.bar,
     {
@@ -35,23 +34,28 @@ export const HistoryRatingBandSegment = ({ band, count, maxCount, testID }: Prop
       height: barHeight,
     },
   ];
-  const labelStyles = [styles.label, { color: theme.colors.text.hint }];
 
   return (
     <View style={styles.segment} testID={testID}>
       <View style={styles.barBlock}>
         {hasCount ? (
-          <Text allowFontScaling={false} style={countStyles}>
+          <AppText allowFontScaling={false} style={styles.count} variant="overline">
             {count}
-          </Text>
+          </AppText>
         ) : null}
 
         <View style={barStyles} />
       </View>
 
-      <BlackText numberOfLines={1} style={labelStyles}>
+      <AppText
+        adjustsFontSizeToFit
+        numberOfLines={1}
+        style={styles.label}
+        tone="hint"
+        variant="overline"
+      >
         {band.label}
-      </BlackText>
+      </AppText>
     </View>
   );
 };

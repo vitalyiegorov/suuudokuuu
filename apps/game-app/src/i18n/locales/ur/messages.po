@@ -14,6 +14,7 @@ msgstr ""
 #. placeholder {0}: 0
 #. placeholder {0}: 3
 #: src/history/component/scoring-mistakes-bonus.component.tsx
+#: src/shell/component/home-screen-mistakes.component.tsx
 msgid "{0, plural, one {# mistake} other {# mistakes}}"
 msgstr "{0, plural, one {# غلطی} other {# غلطیاں}}"
 
@@ -118,7 +119,7 @@ msgstr "{leadingItems} یا {lastItem}"
 msgid "{minutes, plural, one {# min} other {# min}}"
 msgstr "{minutes, plural, one {# منٹ} other {# منٹ}}"
 
-#: src/challenge/component/challenge-result-margin-card.component.tsx
+#: src/challenge/component/challenge-result-margin.component.tsx
 msgid "{mistakes, plural, one {# mistake} other {# mistakes}}"
 msgstr "{mistakes, plural, one {# غلطی} other {# غلطیاں}}"
 
@@ -227,10 +228,6 @@ msgstr "اعلیٰ"
 msgid "AIC"
 msgstr "AIC"
 
-#: src/history/component/history-difficulty-filter.component.tsx
-msgid "All"
-msgstr "سب"
-
 #: src/play/hook/use-clear-marks.hook.ts
 msgid "all color marks cleared"
 msgstr "تمام رنگین نشان مٹا دیے گئے"
@@ -298,6 +295,7 @@ msgstr "اس سلسلے کا کم از کم ایک سرا درست ہونا چا
 msgid "Attempts to load the latest development build again"
 msgstr "تازہ ترین ڈیولپمنٹ بِلڈ دوبارہ لوڈ کرنے کی کوشش کرتا ہے"
 
+#: src/history/component/history-difficulties.component.tsx
 #: src/history/component/history-difficulty.component.tsx
 #: src/history/component/history-games-summary-band.component.tsx
 msgid "Average"
@@ -313,7 +311,6 @@ msgstr "غلطیوں سے بچیں: یہ آپ کے پوائنٹس کم کرتی 
 
 #: src/chrome/component/header-back-button.component.tsx
 #: src/game/component/hint-stepper-back.component.tsx
-#: src/history/component/replay-actions.component.tsx
 #: src/import/component/import-header.component.tsx
 msgid "Back"
 msgstr "واپس"
@@ -376,6 +373,7 @@ msgstr "بہترین اسکور اور بہترین وقت کا تعین صرف 
 msgid "Best technique"
 msgstr "بہترین تکنیک"
 
+#: src/history/component/history-difficulties.component.tsx
 #: src/history/component/history-difficulty.component.tsx
 #: src/history/component/history-games-summary-band.component.tsx
 msgid "Best time"
@@ -452,7 +450,6 @@ msgstr "پُرسکون کھیل"
 #: src/play/hook/use-game-exit.hook.ts
 #: src/setting/component/settings-backup-import-row.component.tsx
 #: src/setting/component/theme-editor-actions.component.tsx
-#: src/setting/component/theme-editor-color-sheet.component.tsx
 #: src/setting/screen/theme-editor.screen.tsx
 msgid "Cancel"
 msgstr "منسوخ کریں"
@@ -553,10 +550,6 @@ msgstr "مینو اور گیم متن کی زبان منتخب کریں"
 msgid "Classic"
 msgstr "کلاسک"
 
-#: src/history/component/history-games-summary-band.component.tsx
-msgid "Clean"
-msgstr "بغیر غلطی"
-
 #: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Clean black-and-white board"
 msgstr "صاف سیاہ و سفید بورڈ"
@@ -565,6 +558,7 @@ msgstr "صاف سیاہ و سفید بورڈ"
 msgid "Clean win"
 msgstr "شاندار جیت"
 
+#: src/history/component/history-games-summary-band.component.tsx
 #: src/history/component/history-progress-box.component.tsx
 msgid "Clean wins"
 msgstr "بغیر غلطی جیت"
@@ -620,12 +614,11 @@ msgstr "تمام پیلی مثلثیں مٹائیں"
 msgid "Clear all yellow triangles?"
 msgstr "تمام پیلی مثلثیں مٹائیں؟"
 
-#: src/import/component/import-cell-pad.component.tsx
+#: src/import/component/import-cell-pad-button.component.tsx
 msgid "Clear cell"
 msgstr "خانہ صاف کریں"
 
-#: src/chrome/component/sheet-frame.component.web.tsx
-#: src/history/screen/rating-explainer-sheet.screen.tsx
+#: src/chrome/component/sheet-header.component.tsx
 msgid "Close"
 msgstr "بند کریں"
 
@@ -799,11 +792,11 @@ msgstr "ڈیولپمنٹ بِلڈ دستیاب نہیں"
 msgid "Development builds"
 msgstr "ڈیولپمنٹ بِلڈز"
 
-#: src/challenge/component/challenge-result-margin-card.component.tsx
+#: src/challenge/component/challenge-result-margin.component.tsx
 msgid "Did not finish the board"
 msgstr "بورڈ مکمل نہیں ہوا"
 
-#: src/history/component/history-overview.component.tsx
+#: src/history/component/history-difficulties.component.tsx
 #: src/shell/component/difficulty-complexity-rail.component.tsx
 #: src/shell/component/difficulty-complexity-slider.component.tsx
 msgid "Difficulty"
@@ -962,10 +955,6 @@ msgstr "حتمی اسکور"
 msgid "Finding a hint"
 msgstr "اشارہ تلاش کیا جا رہا ہے"
 
-#: src/history/component/history-empty-state.component.tsx
-msgid "Finish a puzzle and it will appear here."
-msgstr "ایک سوڈوکو مکمل کریں، یہ یہاں دکھائی دے گا۔"
-
 #: src/@generic/constant/technique-labels.constant.ts
 msgid "Finned Swordfish"
 msgstr "Finned Swordfish"
@@ -1073,12 +1062,12 @@ msgid "Hard is set. Replay finished puzzles move by move from History and see th
 msgstr "مشکل منتخب ہے۔ تاریخ سے مکمل شدہ پہیلیاں چال بہ چال دوبارہ چلائیں اور استعمال شدہ تکنیکیں دیکھیں۔"
 
 #: src/@generic/util/get-mistakes-type-text.util.ts
-#: src/history/component/history-games-summary-band.component.tsx
 #: src/history/component/scoring-mistakes-bonus.component.tsx
 #: src/shell/component/home-screen-mistakes.component.tsx
 msgid "Hardcore"
 msgstr "ہارڈکور"
 
+#: src/history/component/history-games-summary-band.component.tsx
 #: src/history/component/history-progress-box.component.tsx
 msgid "Hardcore wins"
 msgstr "ہارڈکور جیت"
@@ -1469,8 +1458,7 @@ msgid "Minimum score"
 msgstr "کم از کم اسکور"
 
 #: src/daily/component/daily-today-result-stats.component.tsx
-#: src/history/component/completed-game-item.component.tsx
-#: src/history/component/replay-header.component.tsx
+#: src/history/component/completed-game-metrics.component.tsx
 #: src/history/component/scoring-penalties.component.tsx
 #: src/play/component/completed-game-metrics.component.tsx
 #: src/play/component/game-screen-metrics.component.tsx
@@ -1715,7 +1703,6 @@ msgid "orange squares cleared"
 msgstr "نارنجی مربعے مٹا دیے گئے"
 
 #: src/challenge/component/challenge-result-headline.component.tsx
-#: src/challenge/component/challenge-result-margin-card.component.tsx
 #: src/play/component/loser-screen-result-hero.component.tsx
 msgid "Out of mistakes"
 msgstr "غلطیوں کی حد ختم"
@@ -1949,7 +1936,7 @@ msgstr "بگ رپورٹ کریں"
 msgid "Reset"
 msgstr "ری سیٹ کریں"
 
-#: src/challenge/component/challenge-result-margin-card.component.tsx
+#: src/challenge/component/challenge-result-margin.component.tsx
 msgid "Result"
 msgstr "نتیجہ"
 
@@ -1974,7 +1961,7 @@ msgid "Reveals more of the hint"
 msgstr "اشارے کا مزید حصہ دکھاتا ہے"
 
 #: src/challenge/component/challenge-race-status.component.tsx
-#: src/challenge/component/challenge-result-margin-card.component.tsx
+#: src/challenge/component/challenge-result-times.component.tsx
 msgid "Rival"
 msgstr "حریف"
 
@@ -1990,7 +1977,7 @@ msgstr "حریف کا ہتھیار خانہ"
 msgid "Rival's run"
 msgstr "مخالف کا گیم"
 
-#: src/challenge/component/challenge-result-rival-time-card.component.tsx
+#: src/challenge/screen/challenge-result.screen.tsx
 msgid "Rival's time to beat"
 msgstr "حریف کا وقت جسے پیچھے چھوڑنا ہے"
 
@@ -2059,8 +2046,7 @@ msgid "Scan a puzzle"
 msgstr "سڈوکو اسکین کریں"
 
 #: src/daily/component/daily-today-result-stats.component.tsx
-#: src/history/component/completed-game-item.component.tsx
-#: src/history/component/replay-header.component.tsx
+#: src/history/component/completed-game-metrics.component.tsx
 #: src/play/component/game-screen-metrics.component.tsx
 #: src/play/component/pause-screen-stats.component.tsx
 #: src/shell/component/home-screen-best-run.component.tsx
@@ -2463,17 +2449,17 @@ msgstr "نشان زدہ خانہ {value} کے سوا تمام نمایاں ہن�
 msgid "The marked cells either see both colors or carry a color that contradicts itself, so {eliminationList}."
 msgstr "نشان زدہ خانے یا تو دونوں رنگ دیکھتے ہیں یا ایسا رنگ رکھتے ہیں جو خود اپنی تردید کرتا ہے، اس لیے {eliminationList}۔"
 
-#: src/history/component/rating-explainer.component.tsx
 #: src/history/screen/rating-explainer-sheet.screen.tsx
 msgid "The SE difficulty scale"
 msgstr "SE مشکل کا پیمانہ"
 
-#: src/challenge/component/challenge-accept-time-block.component.tsx
+#: src/challenge/screen/challenge-accept.screen.tsx
 msgid "Their time to beat"
 msgstr "ان کا وقت جسے پیچھے چھوڑنا ہے"
 
 #: src/app/settings/themes/index.tsx
 #: src/setting/component/settings-display-section.component.tsx
+#: src/setting/component/theme-editor-variant-switch.component.tsx
 #: src/setting/screen/themes.screen.tsx
 msgid "Theme"
 msgstr "تھیم"
@@ -2519,17 +2505,12 @@ msgstr "یہ تھیم مستقل طور پر ہٹا دی جائے گی۔"
 msgid "This value is multiplied by the difficulty coefficient:"
 msgstr "یہ قدر مشکل سطح کے کوفیشنٹ سے ضرب ہوتی ہے:"
 
-#: src/shell/component/home-screen-mistakes.component.tsx
-msgid "Three mistakes"
-msgstr "تین غلطیاں"
-
 #: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Tight"
 msgstr "تنگ"
 
 #: src/daily/component/daily-today-result-stats.component.tsx
-#: src/history/component/completed-game-item.component.tsx
-#: src/history/component/replay-header.component.tsx
+#: src/history/component/completed-game-metrics.component.tsx
 #: src/history/component/scoring-penalties.component.tsx
 #: src/play/component/completed-game-metrics.component.tsx
 #: src/play/component/game-screen-metrics.component.tsx
@@ -2538,7 +2519,7 @@ msgstr "تنگ"
 msgid "Time"
 msgstr "وقت"
 
-#: src/challenge/component/challenge-result-margin-card.component.tsx
+#: src/challenge/component/challenge-result-margin.component.tsx
 msgid "Time behind"
 msgstr "وقت کا فرق"
 
@@ -2575,14 +2556,11 @@ msgstr "ہر مشکل درجے پر اپنے حل کیے گئے سوڈوکو، �
 msgid "Try a closer, straighter photo"
 msgstr "قریب سے سیدھی تصویر لیں"
 
+#: src/challenge/component/challenge-try-again-button.component.tsx
 #: src/shell/component/beta-error-status.component.tsx
 #: src/shell/component/boot-failure.component.tsx
 #: src/shell/component/boot-failure.component.web.tsx
 msgid "Try again"
-msgstr "دوبارہ کوشش کریں"
-
-#: src/challenge/component/challenge-try-again-button.component.tsx
-msgid "Try Again"
 msgstr "دوبارہ کوشش کریں"
 
 #: src/game/component/hint-level-narration.component.tsx
@@ -2740,7 +2718,7 @@ msgstr "آپ جیت گئے!"
 msgid "Winners-winner, chicken dinner!"
 msgstr "جیت گئے! جشن منائیں!"
 
-#: src/challenge/component/challenge-result-margin-card.component.tsx
+#: src/challenge/component/challenge-result-margin.component.tsx
 msgid "Winning margin"
 msgstr "جیت کا فرق"
 
@@ -2792,7 +2770,7 @@ msgstr "پیلی مثلث"
 msgid "yellow triangles cleared"
 msgstr "پیلی مثلثیں مٹا دی گئیں"
 
-#: src/challenge/component/challenge-result-margin-card.component.tsx
+#: src/challenge/component/challenge-result-times.component.tsx
 msgid "You"
 msgstr "آپ"
 
@@ -2860,10 +2838,6 @@ msgstr "سوڈوکو مکمل کرنے پر آپ کے اعداد و شمار ب�
 #: src/app/(tabs)/history.tsx
 msgid "Your Sudoku Stats — Suuudokuuu"
 msgstr "آپ کے سوڈوکو اعدادوشمار — Suuudokuuu"
-
-#: src/shell/component/home-screen-mistakes.component.tsx
-msgid "Zero mistakes"
-msgstr "صفر غلطیاں"
 
 #: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Українська"

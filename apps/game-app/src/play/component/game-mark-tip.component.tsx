@@ -1,6 +1,6 @@
 import { Trans } from "@lingui/react/macro";
 import { CompactMaxFontSizeMultiplierConstant } from "@suuudokuuu/theme";
-import { FitText } from "@suuudokuuu/ui";
+import { AppText } from "@suuudokuuu/ui";
 import { use } from "react";
 
 import { ChallengeRaceBadgeFrame } from "../../challenge/component/challenge-race-badge-frame.component.tsx";
@@ -17,23 +17,20 @@ export const GameMarkTip = () => {
   const { theme } = use(ThemeContext);
   const { activeMark } = useGameSnapshot();
 
-  const labelStyle = [
-    ChallengeRaceBadgeStyles.label,
-    styles.tipLabel,
-    { color: theme.colors.text.primary },
-  ];
+  const labelStyle = [ChallengeRaceBadgeStyles.label, styles.tipLabel];
 
   return (
     <ChallengeRaceBadgeFrame testID={GameMarkPadSelectorsEnum.Tip}>
       <CellMarkShape mark={activeMark} outlineColor={theme.colors.text.primary} size={shapeSize} />
-      <FitText
+      <AppText
         adjustsFontSizeToFit
         maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
         numberOfLines={1}
         style={labelStyle}
+        variant="captionStrong"
       >
         <Trans>Tap cells to mark them</Trans>
-      </FitText>
+      </AppText>
     </ChallengeRaceBadgeFrame>
   );
 };

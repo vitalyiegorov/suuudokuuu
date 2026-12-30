@@ -1,18 +1,17 @@
+import { ControlSizeConstant, SpacingConstant } from "@suuudokuuu/theme";
 import { StyleSheet } from "react-native";
 
 import { PageHorizontalPaddingConstant } from "../../@generic/constant/page-horizontal-padding.constant.ts";
 import { AppScreenChromeLayoutConfig } from "../constant/app-screen-chrome-layout-config.constant.ts";
 import { CollapsibleChromePageCapWidth } from "../constant/collapsible-chrome-page-cap-width.constant.ts";
 
-const CollapsibleHeaderRowHorizontalPadding = 16;
-const CollapsibleHeaderSlotWidth = 44;
-
-const rowGutter =
-  AppScreenChromeLayoutConfig.contentHorizontalPadding - CollapsibleHeaderRowHorizontalPadding;
-const titleGutter =
-  AppScreenChromeLayoutConfig.contentHorizontalPadding + CollapsibleHeaderSlotWidth;
+const rowGutter = AppScreenChromeLayoutConfig.contentHorizontalPadding - SpacingConstant.inset;
+const titleGutter = AppScreenChromeLayoutConfig.contentHorizontalPadding + ControlSizeConstant.sm;
 
 export const CollapsibleChromePageStyles = StyleSheet.create({
+  backButton: {
+    marginStart: -SpacingConstant.xl,
+  },
   column: {
     flexGrow: 1,
     maxWidth: CollapsibleChromePageCapWidth,
@@ -32,12 +31,6 @@ export const CollapsibleChromePageStyles = StyleSheet.create({
   frame: {
     flex: 1,
   },
-  largeTitle: {
-    fontSize: 31,
-    marginBottom: 0,
-    textAlign: "start",
-    transform: [{ translateY: 2 }],
-  },
   persistentLayer: {
     paddingHorizontal: rowGutter,
     paddingTop: AppScreenChromeLayoutConfig.headerTopInset,
@@ -49,13 +42,8 @@ export const CollapsibleChromePageStyles = StyleSheet.create({
   scrollView: {
     width: "100%",
   },
-  smallTitle: {
-    fontSize: 17,
-    marginBottom: 0,
-    transform: [{ translateY: 3 }],
-  },
   staticRow: {
-    gap: 14,
+    gap: SpacingConstant.md,
     paddingHorizontal: AppScreenChromeLayoutConfig.contentHorizontalPadding,
     paddingTop: AppScreenChromeLayoutConfig.headerTopInset,
   },

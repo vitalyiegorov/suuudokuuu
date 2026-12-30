@@ -1,3 +1,7 @@
+import {
+  CompactMaxFontSizeMultiplierConstant,
+  MaxFontSizeMultiplierConstant,
+} from "@suuudokuuu/theme";
 import { Redirect, router, useLocalSearchParams } from "expo-router";
 import { useEffect } from "react";
 import { useWindowDimensions } from "react-native";
@@ -9,23 +13,26 @@ import { SheetFrame } from "../../chrome/component/sheet-frame.component.tsx";
 import { SettingsOptionSheet } from "../component/settings-option-sheet.component.tsx";
 import { useSettingsOptionSheetConfig } from "../hook/use-settings-option-sheet-config.hook.ts";
 
-const BaseContentHeight = 147;
+const BaseContentHeight = 124;
 const CompactMaxOptionCount = 4;
 const DetentPrecision = 100;
 const ExpandedDetent = 0.88;
 const MaxInitialDetent = 0.64;
 const MinInitialDetent = 0.32;
 const MinimumScreenHeight = 1;
-const RowMinHeight = 68;
+const RowMinHeight = 66;
 
-const getAllowedDetents = (optionCount: number, screenHeight: number) => {
-  const contentHeight = BaseContentHeight + RowMinHeight * optionCount;
+const getAllowedDetents = (optionCount: number, screenHeight: number, fontScale: number) => {
+  const textScale = Math.min(Math.max(fontScale, 1), MaxFontSizeMultiplierConstant);
+  const contentHeight = (BaseContentHeight + RowMinHeight * optionCount) * textScale;
   const measuredScreenHeight = Math.max(screenHeight, MinimumScreenHeight);
   const unclampedDetent = contentHeight / measuredScreenHeight;
-  const boundedDetent = Math.min(Math.max(unclampedDetent, MinInitialDetent), MaxInitialDetent);
+  const maximumDetent =
+    textScale > CompactMaxFontSizeMultiplierConstant ? ExpandedDetent : MaxInitialDetent;
+  const boundedDetent = Math.min(Math.max(unclampedDetent, MinInitialDetent), maximumDetent);
   const initialDetent = Math.ceil(boundedDetent * DetentPrecision) / DetentPrecision;
 
-  if (optionCount <= CompactMaxOptionCount) {
+  if (optionCount <= CompactMaxOptionCount || initialDetent === ExpandedDetent) {
     return [initialDetent];
   }
 
@@ -33,7 +40,7 @@ const getAllowedDetents = (optionCount: number, screenHeight: number) => {
 };
 
 export const SettingsOptionSheetScreen = () => {
-  const { height } = useWindowDimensions();
+  const { fontScale, height } = useWindowDimensions();
   const params = useLocalSearchParams<{ setting?: string | string[] }>();
   const setting = Array.isArray(params.setting) ? null : (params.setting ?? null);
   const config = useSettingsOptionSheetConfig(setting);
@@ -53,7 +60,7 @@ export const SettingsOptionSheetScreen = () => {
   return (
     <SheetFrame
       accessibilityLabel={config.title}
-      detents={getAllowedDetents(config.items.length, height)}
+      detents={getAllowedDetents(config.items.length, height, fontScale)}
       isContentSized
     >
       <SettingsOptionSheet

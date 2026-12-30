@@ -1,6 +1,6 @@
 import { HintLevelEnum, buildStepScriptState } from "@suuudokuuu/field-core";
-import { use } from "react";
-import { Platform, StyleSheet, View } from "react-native";
+import { AppCard } from "@suuudokuuu/ui";
+import { Platform, View } from "react-native";
 import Animated, {
   Easing,
   FadeIn,
@@ -14,7 +14,6 @@ import { isDefined } from "@rnw-community/shared";
 
 import { animationEaseOutCurveConstant } from "../../@generic/constant/animation-ease-out-curve.constant.ts";
 import { useReduceMotion } from "../../preference/hook/use-reduce-motion.hook.ts";
-import { ThemeContext } from "../../theme/context/theme.context.ts";
 import { HintPanelEnterDurationMillisecondsConstant } from "../constant/hint-panel-enter-duration-milliseconds.constant.ts";
 import { HintPanelSelectorsEnum } from "../enum/hint-panel-selectors.enum.ts";
 import { useGameSnapshot } from "../hook/use-game-snapshot.hook.ts";
@@ -49,7 +48,6 @@ interface Props {
 }
 
 export const HintPanel = ({ controlsTop, availableHeight }: Props) => {
-  const { theme } = use(ThemeContext);
   const snapshot = useGameSnapshot();
 
   const insets = useSafeAreaInsets();
@@ -71,11 +69,6 @@ export const HintPanel = ({ controlsTop, availableHeight }: Props) => {
   }
 
   const { hintRegion } = buildStepScriptState(stepScript, stepIndex, hintLevel);
-  const containerStyles = [
-    styles.container,
-    { backgroundColor: theme.colors.background, borderColor: theme.colors.surface.border },
-  ];
-  const surfaceStyles = [StyleSheet.absoluteFill, { backgroundColor: theme.colors.surface.group }];
   const isSinglePage = hintPageCount <= 1;
   const panelEnteringAnimation = isMotionReduced ? panelReducedEntering : panelEntering;
 
@@ -87,33 +80,34 @@ export const HintPanel = ({ controlsTop, availableHeight }: Props) => {
       style={styles.region(controlsTop, availableHeight, insets)}
     >
       <Animated.View
-        style={containerStyles}
+        style={styles.container}
         testID={HintPanelSelectorsEnum.Root}
         {...(!isMotionReduced && { layout: panelLayout })}
       >
-        <View style={surfaceStyles} />
-        <HintPanelHeader />
-        <Animated.View entering={pageEntering} key={hintPageIndex} style={styles.page}>
-          {hintLevel === HintLevelEnum.WALKTHROUGH ? (
-            <HintStepNarration
-              revealedImplicationCount={revealedImplicationCount}
-              step={currentStep}
-            />
+        <AppCard style={styles.card}>
+          <HintPanelHeader />
+          <Animated.View entering={pageEntering} key={hintPageIndex} style={styles.page}>
+            {hintLevel === HintLevelEnum.WALKTHROUGH ? (
+              <HintStepNarration
+                revealedImplicationCount={revealedImplicationCount}
+                step={currentStep}
+              />
+            ) : (
+              <HintLevelNarration
+                hintLevel={hintLevel}
+                hintRegion={hintRegion}
+                stepScript={stepScript}
+              />
+            )}
+          </Animated.View>
+          {isSinglePage ? (
+            <View style={styles.actions} testID={HintPanelSelectorsEnum.FOOTER}>
+              <HintPanelApplyButton />
+            </View>
           ) : (
-            <HintLevelNarration
-              hintLevel={hintLevel}
-              hintRegion={hintRegion}
-              stepScript={stepScript}
-            />
+            <HintStepper />
           )}
-        </Animated.View>
-        {isSinglePage ? (
-          <View style={styles.actions} testID={HintPanelSelectorsEnum.FOOTER}>
-            <HintPanelApplyButton style={styles.footerButton} />
-          </View>
-        ) : (
-          <HintStepper />
-        )}
+        </AppCard>
       </Animated.View>
     </Animated.View>
   );

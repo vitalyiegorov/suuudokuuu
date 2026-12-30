@@ -1,11 +1,9 @@
 import { plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
-import { use } from "react";
+import { AppText } from "@suuudokuuu/ui";
 import { View } from "react-native";
 
 import { useTimerText } from "../../@generic/hook/use-timer-text.hook.ts";
-import { BlackText } from "../../chrome/component/black-text.component.tsx";
-import { ThemeContext } from "../../theme/context/theme.context.ts";
 import { DailyRecentSolveResultStyles as styles } from "../style/daily-recent-solve-result.style.ts";
 
 import type { DailyResultType } from "@suuudokuuu/progress";
@@ -16,20 +14,19 @@ interface Props {
 
 export const DailyRecentSolveResult = ({ result }: Props) => {
   const { t } = useLingui();
-  const { theme } = use(ThemeContext);
   const elapsedTimeText = useTimerText(result.elapsedTime);
 
   const { score } = result;
-  const timeStyles = [styles.time, { color: theme.colors.text.primary }];
-  const pointsStyles = [styles.points, { color: theme.colors.text.hint }];
 
   return (
     <View style={styles.root}>
-      <BlackText style={timeStyles}>{elapsedTimeText}</BlackText>
+      <AppText style={styles.value} variant="label">
+        {elapsedTimeText}
+      </AppText>
 
-      <BlackText style={pointsStyles}>
+      <AppText style={styles.value} tone="hint" variant="caption">
         {t({ message: plural(score, { one: "# point", other: "# points" }) })}
-      </BlackText>
+      </AppText>
     </View>
   );
 };

@@ -1,10 +1,9 @@
 import { useLingui } from "@lingui/react/macro";
 import { StepScriptStepKindEnum } from "@suuudokuuu/field-core";
-import { use, useEffect, useRef } from "react";
+import { AppText } from "@suuudokuuu/ui";
+import { useEffect, useRef } from "react";
 import { AccessibilityInfo, ScrollView, type ScrollViewInstance } from "react-native";
 
-import { BlackText } from "../../chrome/component/black-text.component.tsx";
-import { ThemeContext } from "../../theme/context/theme.context.ts";
 import { HintStepNarrationSelectorsEnum } from "../enum/hint-step-narration-selectors.enum.ts";
 import { useGameSnapshot } from "../hook/use-game-snapshot.hook.ts";
 import { HintStepNarrationStyles as styles } from "../style/hint-step-narration.style.ts";
@@ -23,12 +22,10 @@ interface Props {
 
 export const HintStepNarration = ({ step, revealedImplicationCount }: Props) => {
   const { i18n } = useLingui();
-  const { theme } = use(ThemeContext);
   const snapshot = useGameSnapshot();
   const narrationScrollRef = useRef<ScrollViewInstance>(null);
   const narrationText = i18n._(gameGetStepNarration(step, i18n, snapshot.stepScript?.steps));
   const isPlacementPage = snapshot.hintPageIndex === snapshot.hintPageCount - 1;
-  const narrationStyles = [styles.narration, { color: theme.colors.surface.raisedText }];
   const isWitness =
     step.kind === StepScriptStepKindEnum.SHOW_CHAIN ||
     step.kind === StepScriptStepKindEnum.SHOW_BRANCH;
@@ -60,13 +57,14 @@ export const HintStepNarration = ({ step, revealedImplicationCount }: Props) => 
           />
         </>
       ) : (
-        <BlackText
+        <AppText
           accessibilityLiveRegion="polite"
-          style={narrationStyles}
+          style={styles.narration}
           testID={HintStepNarrationSelectorsEnum.Narration}
+          variant="label"
         >
           {narrationText}
-        </BlackText>
+        </AppText>
       )}
 
       {isPlacementPage ? <HintCost /> : null}

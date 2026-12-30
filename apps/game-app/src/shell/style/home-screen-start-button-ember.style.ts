@@ -1,8 +1,5 @@
-import { StyleSheet } from "react-native-unistyles";
+import { StyleSheet } from "react-native";
 
-export const HomeScreenStartButtonEmberStyles = StyleSheet.create(() => ({
-  emberWrapper: {
-    borderRadius: 999,
-    width: "100%",
-  },
-}));
+export const HomeScreenStartButtonEmberStyles = StyleSheet.create({
+  emberWrapper: { width: "100%" },
+});

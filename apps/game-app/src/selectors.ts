@@ -1,7 +1,8 @@
+export { CatalogueSelectorsEnum } from "./catalogue/enum/catalogue-selectors.enum.ts";
 export { HeaderBackButtonSelectorsEnum } from "./chrome/enum/header-back-button-selectors.enum.ts";
 export { MainTabLayoutSelectorsEnum } from "./shell/enum/main-tab-layout-selectors.enum.ts";
 export { RatingExplainerSelectorsEnum } from "./history/enum/rating-explainer-selectors.enum.ts";
-export { SheetFrameSelectorsEnum } from "./chrome/enum/sheet-frame-selectors.enum.ts";
+export { SheetHeaderSelectorsEnum } from "./chrome/enum/sheet-header-selectors.enum.ts";
 export { ChallengeAcceptScreenSelectorsEnum } from "./challenge/enum/challenge-accept-screen-selectors.enum.ts";
 export { ChallengeModeSwitchSelectorsEnum } from "./challenge/enum/challenge-mode-switch-selectors.enum.ts";
 export { ChallengeRaceBadgeSelectorsEnum } from "./challenge/enum/challenge-race-badge-selectors.enum.ts";
@@ -35,7 +36,6 @@ export { HistoryDifficultySelectorsEnum } from "./history/enum/history-difficult
 export { HistoryGamesSummaryBandSelectorsEnum } from "./history/enum/history-games-summary-band-selectors.enum.ts";
 export { HistorySolverProfileSelectorsEnum } from "./history/enum/history-solver-profile-selectors.enum.ts";
 export { HistoryTechniquesSelectorsEnum } from "./history/enum/history-techniques-selectors.enum.ts";
-export { ReplayActionsSelectorsEnum } from "./history/enum/replay-actions-selectors.enum.ts";
 export { ReplayControlsSelectorsEnum } from "./history/enum/replay-controls-selectors.enum.ts";
 export { ReplayHeaderSelectorsEnum } from "./history/enum/replay-header-selectors.enum.ts";
 export { ReplayScrubberSelectorsEnum } from "./history/enum/replay-scrubber-selectors.enum.ts";

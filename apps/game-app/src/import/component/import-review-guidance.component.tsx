@@ -1,12 +1,12 @@
 import { plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
 import { getMatchingEntryCellIndexes, isImportedPuzzleCompleted } from "@suuudokuuu/puzzle-forge";
+import { AppText } from "@suuudokuuu/ui";
 import { useWindowDimensions } from "react-native";
 
 import { isDefined, isNotEmptyString } from "@rnw-community/shared";
 
 import { ShortScreenHeightConstant } from "../../@generic/constant/short-screen-height.constant.ts";
-import { BlackText } from "../../chrome/component/black-text.component.tsx";
 import { ImportScreenSelectorsEnum } from "../enum/import-screen-selectors.enum.ts";
 import { ImportReviewGuidanceStyles as styles } from "../style/import-review-guidance.style.ts";
 
@@ -55,15 +55,17 @@ export const ImportReviewGuidance = ({ clueString, entryString, lead, assessment
   const guidance = [lead, entriesText].filter(isNotEmptyString).join(" · ");
 
   return guidance.length > 0 ? (
-    <BlackText
+    <AppText
       accessibilityLiveRegion="polite"
       adjustsFontSizeToFit
       minimumFontScale={0.85}
       numberOfLines={lineCount}
       style={styles.guidance}
       testID={ImportScreenSelectorsEnum.Guidance}
+      tone="hint"
+      variant="caption"
     >
       {guidance}
-    </BlackText>
+    </AppText>
   ) : null;
 };

@@ -4,11 +4,10 @@ import LucideCheck from "lucide-react-native/icons/check";
 import { use } from "react";
 
 import { CelebrationPulse } from "../../chrome/component/celebration-pulse.component.tsx";
+import { ResultHeroValue } from "../../chrome/component/result-hero-value.component.tsx";
+import { ResultHero } from "../../chrome/component/result-hero.component.tsx";
+import { ResultHeroIconSize } from "../../chrome/constant/result-hero-icon-size.constant.ts";
 import { ThemeContext } from "../../theme/context/theme.context.ts";
-import { GameResultHeroIconSize } from "../constant/game-result-hero-icon-size.constant.ts";
-
-import { GameResultHeroValue } from "./game-result-hero-value.component.tsx";
-import { GameResultHero } from "./game-result-hero.component.tsx";
 
 const HeroPulseSize = 72;
 
@@ -24,20 +23,20 @@ export const WinnerCalmResultHero = ({ descriptorText, moveCount }: Props) => {
   const moveCountText = t({ message: plural(moveCount, { one: "# move", other: "# moves" }) });
 
   return (
-    <GameResultHero
+    <ResultHero
       descriptorText={descriptorText}
       icon={
         <CelebrationPulse color={theme.colors.text.primary} size={HeroPulseSize}>
           <LucideCheck
             color={theme.colors.text.primary}
-            size={GameResultHeroIconSize}
+            size={ResultHeroIconSize}
             strokeWidth={2.2}
           />
         </CelebrationPulse>
       }
       titleText={t`Puzzle complete`}
     >
-      <GameResultHeroValue eyebrowText={t`Solved in`} valueText={moveCountText} />
-    </GameResultHero>
+      <ResultHeroValue eyebrowText={t`Solved in`} valueText={moveCountText} />
+    </ResultHero>
   );
 };

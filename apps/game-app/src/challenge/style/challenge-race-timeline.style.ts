@@ -1,16 +1,7 @@
+import { RadiusConstant } from "@suuudokuuu/theme";
 import { StyleSheet } from "react-native";
 
 export const ChallengeRaceTimelineStyles = StyleSheet.create({
-  baseline: {
-    borderRadius: 1,
-    height: 1.5,
-    left: 0,
-    marginTop: -0.75,
-    opacity: 0.13,
-    position: "absolute",
-    right: 0,
-    top: "50%",
-  },
   baselineLayer: {
     bottom: 0,
     left: 8,
@@ -19,7 +10,7 @@ export const ChallengeRaceTimelineStyles = StyleSheet.create({
     top: 0,
   },
   fill: {
-    borderRadius: 2,
+    borderRadius: RadiusConstant.pill,
     height: 2,
     left: 0,
     marginTop: -1,
@@ -28,7 +19,7 @@ export const ChallengeRaceTimelineStyles = StyleSheet.create({
     top: "50%",
   },
   gap: {
-    borderRadius: 2,
+    borderRadius: RadiusConstant.pill,
     height: 3,
     marginTop: -1.5,
     opacity: 0.85,
@@ -43,7 +34,7 @@ export const ChallengeRaceTimelineStyles = StyleSheet.create({
     top: 0,
   },
   playerDot: {
-    borderRadius: 6.5,
+    borderRadius: RadiusConstant.pill,
     borderWidth: 2.5,
     height: 13,
     marginLeft: -6.5,
@@ -51,18 +42,5 @@ export const ChallengeRaceTimelineStyles = StyleSheet.create({
     position: "absolute",
     top: "50%",
     width: 13,
-  },
-  tick: {
-    borderRadius: 2,
-    flex: 1,
-  },
-  track: {
-    alignItems: "center",
-    flexDirection: "row",
-    gap: 2,
-    height: 28,
-    paddingHorizontal: 8,
-    position: "relative",
-    width: "100%",
   },
 });

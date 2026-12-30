@@ -1,14 +1,12 @@
 import { useLingui } from "@lingui/react/macro";
 import { DifficultyEnum } from "@suuudokuuu/generator";
 import { DisplayMaxFontSizeMultiplierConstant } from "@suuudokuuu/theme";
-import { resolveUnistyleForAnimated } from "@suuudokuuu/ui";
+import { AppPressable, resolveUnistyleForAnimated, useAppTextStyles } from "@suuudokuuu/ui";
 import { use } from "react";
-import { Pressable } from "react-native";
 import Animated, { useAnimatedStyle } from "react-native-reanimated";
 
 import { getDifficultyMessage } from "../../@generic/util/get-difficulty-message.util.ts";
 import { useIridescentColor } from "../../chrome/hook/use-iridescent-color.hook.ts";
-import { BlackTextStyles } from "../../chrome/style/black-text.style.ts";
 import { ThemeContext } from "../../theme/context/theme.context.ts";
 import { DifficultyComplexityOptionSelectorsEnum } from "../enum/difficulty-complexity-option-selectors.enum.ts";
 import { DifficultyComplexitySliderStyles as styles } from "../style/difficulty-complexity-slider.style.ts";
@@ -34,14 +32,13 @@ export const DifficultyComplexityRailInfinityOption = ({ isSelected, onPress, st
   const animatedLabelStyle = useAnimatedStyle(() => ({
     color: isSelected ? iridescentColor.value : restingLabelColor,
   }));
-  const labelStyles = [
-    resolveUnistyleForAnimated(BlackTextStyles.text),
-    resolveUnistyleForAnimated(styles.optionLabel),
-    animatedLabelStyle,
-  ];
+  const textStyles = [...useAppTextStyles("captionStrong"), styles.optionLabel].map((textStyle) =>
+    resolveUnistyleForAnimated(textStyle),
+  );
+  const labelStyles = [textStyles, animatedLabelStyle];
 
   return (
-    <Pressable
+    <AppPressable
       accessibilityRole="button"
       onPress={onPress}
       style={style}
@@ -55,6 +52,6 @@ export const DifficultyComplexityRailInfinityOption = ({ isSelected, onPress, st
       >
         {t(getDifficultyMessage(DifficultyEnum.Infinity))}
       </Animated.Text>
-    </Pressable>
+    </AppPressable>
   );
 };

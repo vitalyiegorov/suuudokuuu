@@ -1,8 +1,8 @@
 import { useLingui } from "@lingui/react/macro";
 import { ForcingOutcomeKindEnum } from "@suuudokuuu/techniques";
+import { AppText } from "@suuudokuuu/ui";
 import { View } from "react-native";
 
-import { BlackText } from "../../chrome/component/black-text.component.tsx";
 import { HintStepNarrationSelectorsEnum } from "../enum/hint-step-narration-selectors.enum.ts";
 import { HintChainBlocksStyles as styles } from "../style/hint-chain-blocks.style.ts";
 import { gameGetCellName } from "../util/game-get-cell-name.util.ts";
@@ -29,7 +29,9 @@ export const HintChainContradiction = ({ outcome }: Props) => {
 
   return (
     <View style={styles.contradiction} testID={HintStepNarrationSelectorsEnum.CONTRADICTION}>
-      <BlackText style={styles.contradictionText}>{text}</BlackText>
+      <AppText style={styles.contradictionText} variant="captionStrong">
+        {text}
+      </AppText>
     </View>
   );
 };

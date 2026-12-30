@@ -1,11 +1,11 @@
 import { Trans } from "@lingui/react/macro";
 import { StepScriptStepKindEnum } from "@suuudokuuu/field-core";
 import { ChainLinkEnum } from "@suuudokuuu/techniques";
+import { AppText } from "@suuudokuuu/ui";
 import { View } from "react-native";
 
 import { isDefined } from "@rnw-community/shared";
 
-import { BlackText } from "../../chrome/component/black-text.component.tsx";
 import { HintVisibleLinkCountConstant } from "../constant/hint-visible-link-count.constant.ts";
 import { HintStepNarrationSelectorsEnum } from "../enum/hint-step-narration-selectors.enum.ts";
 import { HintChainBlocksStyles as styles } from "../style/hint-chain-blocks.style.ts";
@@ -48,14 +48,16 @@ export const HintChainBlocks = ({ step, revealedImplicationCount }: Props) => {
   return (
     <View style={styles.container} testID={HintStepNarrationSelectorsEnum.CHAIN_BLOCKS}>
       {isLinkProgressVisible ? (
-        <BlackText
+        <AppText
           style={narrationStyles.linkProgress}
           testID={HintStepNarrationSelectorsEnum.LINK_PROGRESS}
+          tone="hint"
+          variant="captionStrong"
         >
           <Trans>
             Link {revealedLinkCount} of {linkCount}
           </Trans>
-        </BlackText>
+        </AppText>
       ) : null}
       <View style={styles.chain}>
         {visibleCandidates.map((candidate, index) => {

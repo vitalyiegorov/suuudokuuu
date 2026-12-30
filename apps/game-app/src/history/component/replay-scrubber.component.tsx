@@ -1,12 +1,10 @@
 import { useLingui } from "@lingui/react/macro";
-import { use } from "react";
 import { View } from "react-native";
 import { GestureDetector } from "react-native-gesture-handler";
 
 import { isPositiveNumber } from "@rnw-community/shared";
 
 import { ChallengeAwayBands } from "../../challenge/component/challenge-away-bands.component.tsx";
-import { ThemeContext } from "../../theme/context/theme.context.ts";
 import { ReplayScrubberSelectorsEnum } from "../enum/replay-scrubber-selectors.enum.ts";
 import { useReplayScrubberGesture } from "../hook/use-replay-scrubber-gesture.hook.ts";
 import { ReplayScrubberStyles as styles } from "../style/replay-scrubber.style.ts";
@@ -34,7 +32,6 @@ interface Props {
 
 export const ReplayScrubber = ({ awayRanges, currentStep, onScrubStep, totalSteps }: Props) => {
   const { t } = useLingui();
-  const { theme } = use(ThemeContext);
 
   const { handleRailLayout, scrubberGesture } = useReplayScrubberGesture({
     onScrubStep,
@@ -53,16 +50,8 @@ export const ReplayScrubber = ({ awayRanges, currentStep, onScrubStep, totalStep
 
   const stepProgress = replayGetStepProgress(currentStep, totalSteps);
   const stepProgressPercent: `${number}%` = `${stepProgress * 100}%`;
-  const railStyles = [styles.rail, { backgroundColor: theme.colors.overlayLight }];
-  const fillStyles = [
-    styles.fill,
-    { backgroundColor: theme.colors.ink, width: stepProgressPercent },
-  ];
-  const thumbStyles = [
-    styles.thumb,
-    { backgroundColor: theme.colors.background, left: stepProgressPercent },
-  ];
-  const thumbCoreStyles = [styles.thumbCore, { backgroundColor: theme.colors.ink }];
+  const fillStyles = [styles.fill, { width: stepProgressPercent }];
+  const thumbStyles = [styles.thumb, { left: stepProgressPercent }];
   const accessibilityActions = [{ name: "increment" }, { name: "decrement" }];
 
   return (
@@ -79,12 +68,12 @@ export const ReplayScrubber = ({ awayRanges, currentStep, onScrubStep, totalStep
         style={styles.hitArea}
         testID={ReplayScrubberSelectorsEnum.Root}
       >
-        <View style={railStyles} />
+        <View style={styles.rail} />
         <View onLayout={handleRailLayout} style={styles.track}>
           <View style={fillStyles} />
           <ChallengeAwayBands ranges={awayRanges} variant="default" />
           <View style={thumbStyles}>
-            <View style={thumbCoreStyles} />
+            <View style={styles.thumbCore} />
           </View>
         </View>
       </View>

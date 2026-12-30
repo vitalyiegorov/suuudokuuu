@@ -2,14 +2,11 @@ import { MaxFontSizeMultiplierConstant } from "@suuudokuuu/theme";
 import { appLayoutScreenIsWide } from "@suuudokuuu/ui";
 import { StyleSheet } from "react-native-unistyles";
 
-import { AppIconButtonSize } from "../../chrome/constant/app-icon-button-size.constant.ts";
-import { gameGetHintFooterHeight } from "../util/game-get-hint-footer-height.util.ts";
 import { gameGetHintMinHeight } from "../util/game-get-hint-min-height.util.ts";
 
 import type { EdgeInsets } from "react-native-safe-area-context";
 
 const hintPanelMaxWidth = 480;
-const hintPanelControlSize = 44;
 const hintPanelWideNarrationMinHeight = 66;
 
 const getWideNarrationMinHeight = (fontScale: number): number =>
@@ -20,7 +17,7 @@ export const HintPanelStyles = StyleSheet.create((theme, rt) => ({
     const isWideLayout = appLayoutScreenIsWide(rt.screen);
 
     const bottom = isWideLayout
-      ? AppIconButtonSize + theme.spacing.md
+      ? theme.control.md + theme.spacing.md
       : Math.max(insets.bottom, theme.spacing.md) +
         theme.spacing.md -
         (Math.max(rt.insets.bottom, theme.spacing.sm) + theme.spacing.xs);
@@ -40,6 +37,13 @@ export const HintPanelStyles = StyleSheet.create((theme, rt) => ({
       zIndex: 10,
     };
   },
+  card: {
+    flexGrow: 1,
+    flexShrink: 1,
+    gap: theme.spacing.xs,
+    minHeight: 0,
+    padding: theme.spacing.md,
+  },
   container: {
     alignSelf: "center",
     flexGrow: appLayoutScreenIsWide(rt.screen) ? 0 : 1,
@@ -47,13 +51,11 @@ export const HintPanelStyles = StyleSheet.create((theme, rt) => ({
     minHeight: 0,
     borderCurve: "continuous",
     borderRadius: theme.radius.lg,
-    borderWidth: 1,
-    gap: theme.spacing.xs,
     maxWidth: hintPanelMaxWidth,
-    padding: theme.spacing.md,
-    width: "100%",
     overflow: "hidden",
+    width: "100%",
   },
+  dismiss: { marginEnd: -theme.spacing.md },
   page: {
     flexGrow: 1,
     flexShrink: 1,
@@ -61,37 +63,17 @@ export const HintPanelStyles = StyleSheet.create((theme, rt) => ({
     minHeight: appLayoutScreenIsWide(rt.screen) ? getWideNarrationMinHeight(rt.fontScale) : 0,
   },
   header: { alignItems: "center", flexDirection: "row", flexShrink: 0, gap: theme.spacing.sm },
-  dismissButton: { height: hintPanelControlSize, width: hintPanelControlSize },
   progress: {
-    color: theme.colors.text.hint,
-    fontSize: theme.typography.size.sm,
     fontVariant: ["tabular-nums"],
-    fontWeight: "700",
     maxWidth: "40%",
     textAlign: "end",
   },
   titles: { flex: 1 },
-  technique: {
-    color: theme.colors.text.hint,
-    fontSize: theme.typography.size.sm,
-    fontWeight: "800",
-    textAlign: "start",
-  },
-  techniqueChain: {
-    color: theme.colors.text.hint,
-    fontSize: theme.typography.size.xs,
-    fontWeight: "600",
-    textAlign: "start",
-  },
   actions: {
     alignItems: "stretch",
     flexDirection: "column",
     flexShrink: 0,
     gap: theme.spacing.sm,
     marginTop: appLayoutScreenIsWide(rt.screen) ? theme.spacing.md : theme.spacing.xs,
-  },
-  footerButton: {
-    borderRadius: theme.radius.pill,
-    height: gameGetHintFooterHeight(rt.fontScale),
   },
 }));

@@ -1,5 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
-import { AppSettingsDivider, AppSettingsSection } from "@suuudokuuu/ui";
+import { AppDivider, AppSection } from "@suuudokuuu/ui";
 
 import { useSettings } from "../../preference/hook/use-settings.hook.ts";
 import { SettingsScreenSelectorsEnum } from "../enum/settings-screen-selectors.enum.ts";
@@ -14,21 +14,21 @@ export const SettingsGameSection = () => {
   const { getCellMarginLabel, getFontSizeLabel, getLanguageLabel } = useSettingsOptionLabels();
 
   return (
-    <AppSettingsSection title={t`Game`}>
+    <AppSection title={t`Game`}>
       <SettingsOptionLink
         description={t`Menus, settings, and game text`}
         href="/settings/language"
         title={t`Language`}
         value={getLanguageLabel(language)}
       />
-      <AppSettingsDivider />
+      <AppDivider />
       <SettingsOptionLink
         description={t`Adjust the digits on the Sudoku board`}
         href="/settings/font-size"
         title={t`Number size`}
         value={getFontSizeLabel(fontSize)}
       />
-      <AppSettingsDivider />
+      <AppDivider />
       <SettingsOptionLink
         description={t`Space between Sudoku cells`}
         href="/settings/cell-margin"
@@ -36,12 +36,12 @@ export const SettingsGameSection = () => {
         title={t`Cell spacing`}
         value={getCellMarginLabel(cellMargin)}
       />
-      <AppSettingsDivider />
+      <AppDivider />
       <SettingsSwitch
         description={t`Dim a completed digit in the numpad instead of removing it`}
         setting="keepExhaustedDigits"
         title={t`Keep completed digits`}
       />
-    </AppSettingsSection>
+    </AppSection>
   );
 };

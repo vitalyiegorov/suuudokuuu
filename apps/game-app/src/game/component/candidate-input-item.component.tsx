@@ -3,30 +3,24 @@ import { useLingui } from "@lingui/react/macro";
 import { getCellKey } from "@suuudokuuu/field-core";
 import { resolveUnistyleForAnimated } from "@suuudokuuu/ui";
 import { use } from "react";
-import { Pressable, Text, View } from "react-native";
 import {
-  createAnimatedComponent,
   interpolateColor,
   useAnimatedStyle,
   useDerivedValue,
   withTiming,
 } from "react-native-reanimated";
 
-import { cs, isDefined } from "@rnw-community/shared";
+import { isDefined } from "@rnw-community/shared";
 
-import { getWebButtonStateProps } from "../../chrome/util/get-web-button-state-props.util.ts";
 import { useReduceMotion } from "../../preference/hook/use-reduce-motion.hook.ts";
 import { ThemeContext } from "../../theme/context/theme.context.ts";
-import { PanelControlConstant } from "../constant/panel-control.constant.ts";
 import { CandidateInputItemSelectorsEnum as selectors } from "../enum/candidate-input-item-selectors.enum.ts";
-import { useDigitTextStyle } from "../hook/use-digit-text-style.hook.ts";
 import { useGameSnapshot } from "../hook/use-game-snapshot.hook.ts";
 import { CandidateInputItemStyles as styles } from "../style/candidate-input-item.style.ts";
-import { DigitButtonStyles } from "../style/digit-button.style.ts";
+
+import { DigitKey } from "./digit-key.component.tsx";
 
 import type { OnEventFn } from "@rnw-community/shared";
-
-const ReanimatedPressable = createAnimatedComponent(Pressable);
 
 const selectionFillAnimationDurationMs = 90;
 const selectionReleaseAnimationDurationMs = 40;
@@ -48,7 +42,6 @@ export const CandidateInputItem = (props: Props) => {
   const { candidates, selectedCell } = useGameSnapshot();
 
   const isMotionReduced = useReduceMotion();
-  const digitTextStyle = useDigitTextStyle();
 
   const isSelected =
     isDefined(selectedCell) && (candidates[getCellKey(selectedCell)] ?? []).includes(value);
@@ -76,38 +69,29 @@ export const CandidateInputItem = (props: Props) => {
   };
 
   const buttonStyles = [
-    resolveUnistyleForAnimated(DigitButtonStyles.button),
     resolveUnistyleForAnimated(styles.button),
     {
       borderColor: isSelected ? theme.colors.candidate.borderSelected : theme.colors.surface.border,
     },
     animatedStyles,
-    cs(isExhausted, resolveUnistyleForAnimated(DigitButtonStyles.exhausted)),
   ];
-  const textStyles = [
-    digitTextStyle,
-    { color: isSelected ? theme.colors.candidate.textSelected : theme.colors.candidate.text },
-  ];
+  const textColor = isSelected ? theme.colors.candidate.textSelected : theme.colors.candidate.text;
   const isDisabled = !canPress || isExhausted;
   const noteAccessibilityLabel = t`Note ${value}, ${plural(remaining, { one: "# left to place", other: "# left to place" })}`;
   const noteAccessibilityState = { checked: isSelected, disabled: isDisabled };
 
   return (
-    <View style={DigitButtonStyles.container} testID={selectors.Root}>
-      <ReanimatedPressable
-        accessibilityLabel={noteAccessibilityLabel}
-        accessibilityRole="togglebutton"
-        accessibilityState={noteAccessibilityState}
-        {...getWebButtonStateProps(noteAccessibilityState)}
-        hitSlop={PanelControlConstant.hitSlop}
-        style={buttonStyles}
-        testID={`${selectors.Button}.${value}`}
-        onPress={handlePress}
-      >
-        <Text allowFontScaling={false} style={textStyles}>
-          {value}
-        </Text>
-      </ReanimatedPressable>
-    </View>
+    <DigitKey
+      accessibilityLabel={noteAccessibilityLabel}
+      accessibilityRole="togglebutton"
+      accessibilityState={noteAccessibilityState}
+      containerTestID={selectors.Root}
+      isDimmed={isExhausted}
+      label={value}
+      onPress={handlePress}
+      style={buttonStyles}
+      testID={`${selectors.Button}.${value}`}
+      textColor={textColor}
+    />
   );
 };

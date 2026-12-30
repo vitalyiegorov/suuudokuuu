@@ -17,24 +17,15 @@ export const PauseScreenProgressCardStyles = StyleSheet.create((theme) => ({
     justifyContent: "center",
   },
   label: {
-    fontSize: 12,
-    fontWeight: "800",
-    letterSpacing: 1,
-    lineHeight: 16,
     textAlign: "center",
-    textTransform: "uppercase",
   },
   progress: {
-    marginTop: 10,
+    marginTop: theme.spacing.sm,
     width: "100%",
   },
   value: {
-    fontSize: 34,
     fontVariant: ["tabular-nums"],
-    fontWeight: "900",
-    letterSpacing: -1,
-    lineHeight: 38,
-    marginTop: 3,
+    marginTop: theme.spacing.xs,
     textAlign: "center",
   },
 }));

@@ -27,7 +27,7 @@ export const HintStepperNext = () => {
     <AppButton
       accessibilityRole="button"
       onPress={handleNext}
-      size="compact"
+      size="sm"
       style={styles.stepperButton}
       testID={HintPanelSelectorsEnum.NextButton}
       text={t`Next`}

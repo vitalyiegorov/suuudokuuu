@@ -1,4 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
+import { AppText } from "@suuudokuuu/ui";
 import LucideCheck from "lucide-react-native/icons/check";
 import { use } from "react";
 import { View } from "react-native";
@@ -7,7 +8,6 @@ import { isDefined } from "@rnw-community/shared";
 
 import { applyColorAlpha } from "../../@generic/util/apply-color-alpha.util.ts";
 import { getDifficultyMessage } from "../../@generic/util/get-difficulty-message.util.ts";
-import { BlackText } from "../../chrome/component/black-text.component.tsx";
 import { ThemeContext } from "../../theme/context/theme.context.ts";
 import { DailyTodayResultSelectorsEnum } from "../enum/daily-today-result-selectors.enum.ts";
 import { DailyTodayResultStyles as styles } from "../style/daily-today-result.style.ts";
@@ -29,9 +29,8 @@ export const DailyTodayResult = ({ difficulty, result }: Props) => {
   const { t } = useLingui();
   const { theme } = use(ThemeContext);
 
-  const difficultyLabel = t(getDifficultyMessage(difficulty));
   const tickStyles = [styles.tick, { backgroundColor: applyColorAlpha(theme.colors.accent, 1) }];
-  const titleStyles = [styles.title, { color: theme.colors.text.primary }];
+  const difficultyLabel = t(getDifficultyMessage(difficulty));
 
   return (
     <View style={styles.root} testID={DailyTodayResultSelectorsEnum.Root}>
@@ -44,9 +43,9 @@ export const DailyTodayResult = ({ difficulty, result }: Props) => {
           />
         </View>
 
-        <BlackText numberOfLines={1} style={titleStyles}>
+        <AppText numberOfLines={1} style={styles.title} variant="label">
           {t`Solved today · ${difficultyLabel}`}
-        </BlackText>
+        </AppText>
       </View>
 
       {isDefined(result) ? <DailyTodayResultStats result={result} /> : null}

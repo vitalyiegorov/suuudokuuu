@@ -1,7 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
 import { findDailyDifficulty } from "@suuudokuuu/puzzle-forge";
-import { AppButton } from "@suuudokuuu/ui";
-import { View } from "react-native";
+import { AppButton, AppCard } from "@suuudokuuu/ui";
 
 import { isDefined, isNotEmptyArray } from "@rnw-community/shared";
 
@@ -9,7 +8,6 @@ import { CollapsibleChromePage } from "../../chrome/component/collapsible-chrome
 import { ScreenChromeWashAlphaContext } from "../../chrome/context/screen-chrome-wash-alpha.context.ts";
 import { useConfirmRunReplacement } from "../../game/hook/use-confirm-run-replacement.hook.ts";
 import { useResumeGame } from "../../game/hook/use-resume-game.hook.ts";
-import { DailyCard } from "../component/daily-card.component.tsx";
 import { DailyNextPuzzleBar } from "../component/daily-next-puzzle-bar.component.tsx";
 import { DailyRecentSolves } from "../component/daily-recent-solves.component.tsx";
 import { DailyShareButton } from "../component/daily-share-button.component.tsx";
@@ -91,7 +89,6 @@ export const DailyScreen = () => {
     <AppButton
       isLoading={isCreatingGame}
       onPress={handleActionPress}
-      style={styles.actionButton}
       testID={DailyScreenSelectorsEnum.ActionButton}
       text={actionText}
       variant="primary"
@@ -106,11 +103,10 @@ export const DailyScreen = () => {
         title={t`Daily`}
         trailing={streakPill}
       >
-        <DailyCard>
+        <AppCard style={styles.todayCard}>
           {todayContent}
-
-          <View style={styles.todayAction}>{action}</View>
-        </DailyCard>
+          {action}
+        </AppCard>
 
         <DailyWeekCard
           bestStreak={bestStreak}

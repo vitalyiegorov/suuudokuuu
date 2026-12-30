@@ -1,4 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
+import { useAppLayout } from "@suuudokuuu/ui";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 import { useLocalSearchParams } from "expo-router";
@@ -6,6 +7,7 @@ import { View } from "react-native";
 
 import { isDefined, isNotEmptyString } from "@rnw-community/shared";
 
+import { ShortScreenHeightConstant } from "../../@generic/constant/short-screen-height.constant.ts";
 import { getBrand } from "../../@generic/util/get-brand.util.ts";
 import { getDifficultyMessage } from "../../@generic/util/get-difficulty-message.util.ts";
 import { getMistakesTypeText } from "../../@generic/util/get-mistakes-type-text.util.ts";
@@ -34,6 +36,7 @@ export const HomeScreen = () => {
     intentVisit?: string | string[];
   }>();
   const isGameStarted = useIsGameStarted();
+  const isShortScreen = useAppLayout().height < ShortScreenHeightConstant;
   const {
     lastGameChallengeMode: isChallengeMode,
     lastGameDifficulty: difficulty,
@@ -44,13 +47,11 @@ export const HomeScreen = () => {
     Schema.decodeUnknownOption(StoreIntentSchema)(params.intent),
   );
   const hasStoreIntent = isDefined(intent);
+  const isBestRunLast = hasStoreIntent || isShortScreen;
   const pageKey = isNotEmptyString(params.intentVisit) ? params.intentVisit : "home";
   const difficultyLabel = t(getDifficultyMessage(difficulty));
   const mistakesTitle = t(getMistakesTypeText(maxMistakes));
   const challengeSummarySuffix = isChallengeMode ? ` · ${t`Challenge`}` : "";
-  const contentStackStyles = hasStoreIntent
-    ? [styles.contentStack, styles.intentContentStack]
-    : styles.contentStack;
   const playActions = (
     <HomeScreenPlayActions
       setupSummary={`${difficultyLabel} · ${mistakesTitle}${challengeSummarySuffix}`}
@@ -60,14 +61,14 @@ export const HomeScreen = () => {
   return (
     <ScreenChromeWashAlphaContext value={1}>
       <CollapsibleChromePage
-        contentContainerStyle={contentStackStyles}
+        contentContainerStyle={styles.contentStack}
         key={pageKey}
         testID={HomeScreenSelectorsEnum.Root}
         title={getBrand().appName}
         trailing={<SupportUkrainePill />}
       >
         {isGameStarted ? <HomeScreenContinueRow /> : null}
-        <HomeScreenBestRun />
+        {isBestRunLast ? null : <HomeScreenBestRun />}
 
         <View style={styles.setupSection}>
           {hasStoreIntent ? (
@@ -95,6 +96,8 @@ export const HomeScreen = () => {
             </>
           )}
         </View>
+
+        {isBestRunLast ? <HomeScreenBestRun /> : null}
       </CollapsibleChromePage>
     </ScreenChromeWashAlphaContext>
   );

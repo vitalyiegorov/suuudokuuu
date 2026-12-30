@@ -2,10 +2,9 @@ import { useLingui } from "@lingui/react/macro";
 import LucidePause from "lucide-react-native/icons/pause";
 import { use } from "react";
 
+import { ResultHero } from "../../chrome/component/result-hero.component.tsx";
+import { ResultHeroIconSize } from "../../chrome/constant/result-hero-icon-size.constant.ts";
 import { ThemeContext } from "../../theme/context/theme.context.ts";
-import { GameResultHeroIconSize } from "../constant/game-result-hero-icon-size.constant.ts";
-
-import { GameResultHero } from "./game-result-hero.component.tsx";
 
 interface Props {
   readonly detailsText: string;
@@ -17,13 +16,13 @@ export const PauseScreenHeader = ({ detailsText, testID }: Props) => {
   const { theme } = use(ThemeContext);
 
   return (
-    <GameResultHero
+    <ResultHero
       descriptorTestID={testID}
       descriptorText={detailsText}
       icon={
         <LucidePause
           color={theme.colors.text.primary}
-          size={GameResultHeroIconSize}
+          size={ResultHeroIconSize}
           strokeWidth={2.2}
         />
       }

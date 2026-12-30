@@ -1,14 +1,15 @@
+import { RadiusConstant } from "@suuudokuuu/theme";
 import { StyleSheet } from "react-native";
 
 export const ChallengeRaceRunnerStyles = StyleSheet.create({
   core: {
-    borderRadius: 7,
+    borderRadius: RadiusConstant.pill,
     borderWidth: 2.5,
     height: 13,
     width: 13,
   },
   halo: {
-    borderRadius: 8,
+    borderRadius: RadiusConstant.pill,
     height: 16,
     position: "absolute",
     width: 16,

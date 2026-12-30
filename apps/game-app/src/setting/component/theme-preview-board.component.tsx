@@ -1,4 +1,5 @@
-import { Text, View } from "react-native";
+import { AppText } from "@suuudokuuu/ui";
+import { View } from "react-native";
 
 import { ThemePreviewBoardStyles as styles } from "../style/theme-preview-board.style.ts";
 
@@ -39,25 +40,30 @@ export const ThemePreviewBoard = ({ colors, testID }: Props) => {
             styles.cell,
             { backgroundColor: cell.backgroundColor, borderColor: colors.surface.border },
           ];
-          const cellTextStyles = [styles.cellText, { color: cell.color }];
+          const cellTextStyles = { color: cell.color };
 
           return (
             <View key={`cell-${cell.value}-${cellIndex}`} style={cellStyles}>
-              <Text allowFontScaling={false} style={cellTextStyles}>
+              <AppText maxFontSizeMultiplier={1} style={cellTextStyles}>
                 {cell.value}
-              </Text>
+              </AppText>
             </View>
           );
         })}
         <View style={candidateCellStyles}>
           <View style={styles.candidateGrid}>
             {["1", "4", "9"].map((candidate) => {
-              const candidateTextStyles = [styles.candidateText, { color: colors.candidate.text }];
+              const candidateTextStyles = { color: colors.candidate.text };
 
               return (
-                <Text allowFontScaling={false} key={candidate} style={candidateTextStyles}>
+                <AppText
+                  key={candidate}
+                  maxFontSizeMultiplier={1}
+                  style={candidateTextStyles}
+                  variant="overline"
+                >
                   {candidate}
-                </Text>
+                </AppText>
               );
             })}
           </View>
@@ -70,13 +76,13 @@ export const ThemePreviewBoard = ({ colors, testID }: Props) => {
             styles.numpadChip,
             { backgroundColor: chip.backgroundColor, borderColor: colors.surface.border },
           ];
-          const chipTextStyles = [styles.cellText, { color: chip.color }];
+          const chipTextStyles = { color: chip.color };
 
           return (
             <View key={`chip-${chip.value}`} style={chipStyles}>
-              <Text allowFontScaling={false} style={chipTextStyles}>
+              <AppText maxFontSizeMultiplier={1} style={chipTextStyles}>
                 {chip.value}
-              </Text>
+              </AppText>
             </View>
           );
         })}

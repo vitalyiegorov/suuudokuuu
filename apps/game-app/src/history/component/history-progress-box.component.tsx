@@ -1,15 +1,13 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 import { getDayNumber, getDayStreak } from "@suuudokuuu/progress";
-import { AppSurfaceCard } from "@suuudokuuu/ui";
+import { AppSection, AppText } from "@suuudokuuu/ui";
 import { View } from "react-native";
 
-import { BlackText } from "../../chrome/component/black-text.component.tsx";
 import { HistoryMissingValueText } from "../constant/history-missing-value-text.constant.ts";
 import { HistoryProgressBoxStyles as styles } from "../style/history-progress-box.style.ts";
 import { historyGetWinRate } from "../util/history-get-win-rate.util.ts";
 
-import { HistoryProgressBoxCell } from "./history-progress-box-cell.component.tsx";
-import { HistorySectionTitle } from "./history-section-title.component.tsx";
+import { HistoryMetricGrid } from "./history-metric-grid.component.tsx";
 
 import type { DifficultyStatsType } from "@suuudokuuu/progress";
 
@@ -67,27 +65,16 @@ export const HistoryProgressBox = ({ difficultyStats, playedDayNumbers }: Props)
 
   return (
     <View style={styles.container}>
-      <HistorySectionTitle>
-        <Trans>Your progress</Trans>
-      </HistorySectionTitle>
-
-      <AppSurfaceCard style={styles.box}>
-        {cells.map((cell, index) => (
-          <HistoryProgressBoxCell
-            index={index}
-            key={cell.label}
-            label={cell.label}
-            value={cell.value}
-          />
-        ))}
-      </AppSurfaceCard>
+      <AppSection title={t`Your progress`}>
+        <HistoryMetricGrid cells={cells} />
+      </AppSection>
 
       {totals.hasHintedWins ? (
-        <BlackText style={styles.note}>
+        <AppText tone="hint" variant="caption">
           <Trans>
             Best score and best time count only wins without hints. Averages count every win.
           </Trans>
-        </BlackText>
+        </AppText>
       ) : null}
     </View>
   );

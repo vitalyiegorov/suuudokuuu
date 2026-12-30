@@ -1,23 +1,18 @@
-import { Trans, useLingui } from "@lingui/react/macro";
-import { AppMetricStrip, AppMetricStripSeparator } from "@suuudokuuu/ui";
+import { useLingui } from "@lingui/react/macro";
+import { AppButton, AppCard, AppText } from "@suuudokuuu/ui";
+import { Link } from "expo-router";
 import LucidePlay from "lucide-react-native/icons/play";
-import { use } from "react";
-import { Text, View } from "react-native";
+import { View } from "react-native";
 
 import { isNotEmptyString } from "@rnw-community/shared";
 
-import { useTimerText } from "../../@generic/hook/use-timer-text.hook.ts";
 import { getDifficultyMessage } from "../../@generic/util/get-difficulty-message.util.ts";
 import { getLevelRatingText } from "../../@generic/util/get-level-rating-text.util.ts";
-import { getMistakesValueText } from "../../@generic/util/get-mistakes-value-text.util.ts";
-import { AppLinkButton } from "../../chrome/component/app-link-button.component.tsx";
-import { BlackText } from "../../chrome/component/black-text.component.tsx";
-import { ThemeContext } from "../../theme/context/theme.context.ts";
 import { CompletedGameItemSelectorsEnum } from "../enum/completed-game-item-selectors.enum.ts";
 import { CompletedGameItemStyles as styles } from "../style/completed-game-item.style.ts";
 
+import { CompletedGameMetrics } from "./completed-game-metrics.component.tsx";
 import { CompletedGameTechniqueSummary } from "./completed-game-technique-summary.component.tsx";
-import { HistoryMetric } from "./history-metric.component.tsx";
 
 import type { CompletedGameType } from "@suuudokuuu/progress";
 
@@ -26,25 +21,13 @@ interface Props {
 }
 
 export const CompletedGameItem = ({ game }: Props) => {
-  const { theme } = use(ThemeContext);
   const { i18n, t } = useLingui();
 
-  const containerStyles = [
-    styles.container,
-    { backgroundColor: theme.colors.surface.group, borderColor: theme.colors.surface.border },
-  ];
-  const eyebrowStyles = [styles.eyebrow, { color: theme.colors.text.hint }];
-  const difficultyStyles = [styles.difficulty, { color: theme.colors.text.primary }];
-  const replayButtonStyles = [styles.replayButton, { backgroundColor: theme.colors.ink }];
-  const iconColor = theme.colors.inkText;
-  const replayTextStyles = [styles.replayText, { color: iconColor }];
   const completedDateText = new Intl.DateTimeFormat(i18n.locales, {
     day: "numeric",
     month: "short",
     year: "numeric",
   }).format(new Date(game.completedAt));
-  const mistakesValue = getMistakesValueText(game.mistakes, game.maxMistakes);
-  const elapsedTimeText = useTimerText(game.elapsedTime);
   const isReplayable = isNotEmptyString(game.encodedState);
   const levelText = getLevelRatingText(
     t(getDifficultyMessage(game.difficulty)),
@@ -53,44 +36,40 @@ export const CompletedGameItem = ({ game }: Props) => {
   );
 
   return (
-    <View style={containerStyles}>
+    <AppCard style={styles.card}>
       <View style={styles.header}>
         <View style={styles.titleGroup}>
-          <BlackText style={eyebrowStyles}>{completedDateText}</BlackText>
-          <BlackText
-            style={difficultyStyles}
-            testID={CompletedGameItemSelectorsEnum.DifficultyValue}
+          <AppText
+            adjustsFontSizeToFit
+            numberOfLines={1}
+            testID={CompletedGameItemSelectorsEnum.LevelValue}
+            tone="hint"
+            variant="captionStrong"
           >
             {levelText}
-          </BlackText>
+          </AppText>
+          <AppText adjustsFontSizeToFit numberOfLines={1} variant="heading">
+            {completedDateText}
+          </AppText>
         </View>
 
         {isReplayable ? (
-          <AppLinkButton
-            href={`/history/${game.difficulty}/${game.completedAt}`}
-            style={replayButtonStyles}
-            testID={CompletedGameItemSelectorsEnum.ReplayButton}
-          >
-            <LucidePlay color={iconColor} size={18} fill={iconColor} />
-            <Text style={replayTextStyles}>
-              <Trans>Replay</Trans>
-            </Text>
-          </AppLinkButton>
+          <Link asChild href={`/history/${game.difficulty}/${game.completedAt}`}>
+            <AppButton
+              accessibilityRole="link"
+              icon={LucidePlay}
+              size="sm"
+              testID={CompletedGameItemSelectorsEnum.ReplayButton}
+              text={t`Replay`}
+              variant="secondary"
+            />
+          </Link>
         ) : null}
       </View>
 
-      <AppMetricStrip style={styles.metrics}>
-        <HistoryMetric label={t`Mistakes`} value={mistakesValue} />
-        <AppMetricStripSeparator />
-        <HistoryMetric label={t`Time`} value={elapsedTimeText} />
-        <AppMetricStripSeparator />
-        <HistoryMetric
-          label={t`Score`}
-          value={new Intl.NumberFormat(i18n.locales).format(game.score)}
-        />
-      </AppMetricStrip>
+      <CompletedGameMetrics game={game} />
 
       <CompletedGameTechniqueSummary encodedState={game.encodedState} />
-    </View>
+    </AppCard>
   );
 };

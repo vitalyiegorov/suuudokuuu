@@ -1,21 +1,28 @@
 import { useLingui } from "@lingui/react/macro";
-import { useRouter } from "expo-router";
+import { AppIconButton } from "@suuudokuuu/ui";
+import { type Href, useRouter } from "expo-router";
 import ChevronLeft from "lucide-react-native/icons/chevron-left";
 import ChevronRight from "lucide-react-native/icons/chevron-right";
-import { use } from "react";
-import { Pressable } from "react-native";
 
 import { HomeHrefConstant } from "../../@generic/constant/home-href.constant.ts";
 import { i18nIsRightToLeftLocale } from "../../@generic/util/i18n-is-right-to-left-locale.util.ts";
-import { ThemeContext } from "../../theme/context/theme.context.ts";
-import { HeaderBackButtonGlyphSize } from "../constant/header-back-button-glyph-size.constant.ts";
 import { HeaderBackButtonSelectorsEnum } from "../enum/header-back-button-selectors.enum.ts";
-import { HeaderBackButtonStyles as styles } from "../style/header-back-button.style.ts";
 
-export const HeaderBackButton = () => {
+import type { StyleProp, ViewStyle } from "react-native";
+
+interface Props {
+  readonly fallbackHref?: Href;
+  readonly style?: StyleProp<ViewStyle>;
+  readonly testID?: string;
+}
+
+export const HeaderBackButton = ({
+  fallbackHref = HomeHrefConstant,
+  style,
+  testID = HeaderBackButtonSelectorsEnum.Root,
+}: Props) => {
   const { i18n, t } = useLingui();
   const router = useRouter();
-  const { theme } = use(ThemeContext);
 
   const handlePress = () => {
     if (router.canGoBack()) {
@@ -24,24 +31,20 @@ export const HeaderBackButton = () => {
       return;
     }
 
-    router.replace(HomeHrefConstant);
+    router.replace(fallbackHref);
   };
 
   const BackChevron = i18nIsRightToLeftLocale(i18n.locale) ? ChevronRight : ChevronLeft;
 
   return (
-    <Pressable
+    <AppIconButton
       accessibilityLabel={t`Back`}
-      accessibilityRole="button"
+      icon={BackChevron}
       onPress={handlePress}
-      style={styles.container}
-      testID={HeaderBackButtonSelectorsEnum.Root}
-    >
-      <BackChevron
-        color={theme.colors.text.primary}
-        size={HeaderBackButtonGlyphSize}
-        strokeWidth={2.5}
-      />
-    </Pressable>
+      size="sm"
+      style={style}
+      testID={testID}
+      variant="plain"
+    />
   );
 };

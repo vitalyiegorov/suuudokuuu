@@ -1,31 +1,11 @@
-import { StyleSheet } from "react-native";
+import { StyleSheet } from "react-native-unistyles";
 
-export const BetaPlatformInstructionsStyles = StyleSheet.create({
-  card: {
-    gap: 7,
-    width: "100%",
-  },
-  code: {
-    fontFamily: "monospace",
-    fontWeight: "800",
-  },
-  heading: {
-    fontSize: 19,
-    fontWeight: "800",
-    lineHeight: 25,
-  },
-  text: {
-    fontSize: 15,
-    lineHeight: 22,
-  },
+export const BetaPlatformInstructionsStyles = StyleSheet.create((theme) => ({
+  card: { gap: theme.spacing.sm },
   warning: {
+    borderStartColor: theme.colors.danger,
     borderStartWidth: 4,
-    gap: 7,
-    paddingStart: 14,
+    gap: theme.spacing.sm,
+    paddingStart: theme.spacing.md,
   },
-  warningHeading: {
-    fontSize: 16,
-    fontWeight: "900",
-    lineHeight: 22,
-  },
-});
+}));

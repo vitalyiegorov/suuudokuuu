@@ -1,4 +1,6 @@
 import { useLingui } from "@lingui/react";
+import { Breakpoints } from "@suuudokuuu/theme";
+import { useAppLayout } from "@suuudokuuu/ui";
 import { View } from "react-native";
 
 import { Difficulties } from "../../@generic/constant/difficulties.constant.ts";
@@ -18,18 +20,42 @@ interface Props {
 
 const OptionCount = Difficulties.length;
 const LastOptionIndex = OptionCount - 1;
+const EdgeSlotSpan = 1.5;
+const SlotWidth = `${(2 / OptionCount) * 100}%` as const;
+const EdgeSlotStyle = {
+  maxWidth: SlotWidth,
+  minWidth: `${(EdgeSlotSpan / OptionCount) * 100}%`,
+} as const;
 
-const getLabelSlotStyle = (difficulty: DifficultyEnum, isRightToLeft: boolean): ViewStyle => {
+const getLabelSlotAlignment = (visualIndex: number, hasRoom: boolean): ViewStyle => {
+  if (!hasRoom && visualIndex === 0) {
+    return { ...EdgeSlotStyle, alignItems: "flex-start", left: 0 };
+  }
+
+  if (!hasRoom && visualIndex === LastOptionIndex) {
+    return { ...EdgeSlotStyle, alignItems: "flex-end", right: 0 };
+  }
+
+  return {
+    alignItems: "center",
+    left: `${((visualIndex + 0.5) / OptionCount) * 100}%`,
+    transform: [{ translateX: "-50%" }],
+    width: SlotWidth,
+  };
+};
+
+const getLabelSlotStyle = (
+  difficulty: DifficultyEnum,
+  isRightToLeft: boolean,
+  hasRoom: boolean,
+): ViewStyle => {
   const index = Difficulties.indexOf(difficulty);
   const visualIndex = isRightToLeft ? LastOptionIndex - index : index;
 
   return {
-    alignItems: "center",
+    ...getLabelSlotAlignment(visualIndex, hasRoom),
     justifyContent: "center",
-    left: `${((visualIndex + 0.5) / OptionCount) * 100}%`,
     position: "absolute",
-    transform: [{ translateX: "-50%" }],
-    width: `${(2 / OptionCount) * 100}%`,
     ...(index % 2 === 1 ? { bottom: 0 } : { top: 0 }),
   };
 };
@@ -41,6 +67,7 @@ export const DifficultyComplexityRailLabelRow = ({
 }: Props) => {
   const { i18n } = useLingui();
   const isRightToLeft = i18nIsRightToLeftLocale(i18n.locale);
+  const hasRoom = useAppLayout().width >= Breakpoints.sm;
   const handlePress = (difficulty: DifficultyEnum) => () => {
     onPressDifficulty(difficulty);
   };
@@ -53,7 +80,7 @@ export const DifficultyComplexityRailLabelRow = ({
           key={difficulty}
           onPress={handlePress(difficulty)}
           selectedDifficulty={selectedDifficulty}
-          style={getLabelSlotStyle(difficulty, isRightToLeft)}
+          style={getLabelSlotStyle(difficulty, isRightToLeft, hasRoom)}
         />
       ))}
     </View>

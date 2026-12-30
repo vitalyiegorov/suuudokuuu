@@ -1,3 +1,4 @@
+import { SpacingConstant } from "@suuudokuuu/theme";
 import { View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -18,7 +19,11 @@ interface Props {
 export const StickyFooterBand = ({ children, contentStyle, edgeFadeProps }: Props) => {
   const { bottom } = useSafeAreaInsets();
 
-  const contentStyles = [styles.content, { paddingBottom: bottom }, contentStyle];
+  const contentStyles = [
+    styles.content,
+    { paddingBottom: Math.max(bottom, SpacingConstant.md) },
+    contentStyle,
+  ];
 
   return (
     <View pointerEvents="box-none" style={styles.container}>

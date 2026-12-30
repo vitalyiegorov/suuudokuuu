@@ -1,5 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
-import { AppSettingsDivider, AppSettingsSection } from "@suuudokuuu/ui";
+import { AppDivider, AppSection } from "@suuudokuuu/ui";
 
 import { SettingsScreenSelectorsEnum } from "../enum/settings-screen-selectors.enum.ts";
 
@@ -9,25 +9,25 @@ export const SettingsFeedbackSection = () => {
   const { t } = useLingui();
 
   return (
-    <AppSettingsSection title={t`Feedback`}>
+    <AppSection title={t`Feedback`}>
       <SettingsSwitch
         description={t`Show elapsed time while you play`}
         setting="hasTimer"
         title={t`Timer`}
       />
-      <AppSettingsDivider />
+      <AppDivider />
       <SettingsSwitch
         description={t`Vibrate on taps and game actions`}
         setting="hasVibration"
         title={t`Vibration`}
       />
-      <AppSettingsDivider />
+      <AppDivider />
       <SettingsSwitch
         description={t`Hide the score and finish with a calm summary instead`}
         setting="calmMode"
         testID={SettingsScreenSelectorsEnum.CalmModeSwitch}
         title={t`Calm play`}
       />
-    </AppSettingsSection>
+    </AppSection>
   );
 };

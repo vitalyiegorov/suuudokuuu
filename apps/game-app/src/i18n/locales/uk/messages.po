@@ -16,6 +16,7 @@ msgstr ""
 #. placeholder {0}: 0
 #. placeholder {0}: 3
 #: src/history/component/scoring-mistakes-bonus.component.tsx
+#: src/shell/component/home-screen-mistakes.component.tsx
 msgid "{0, plural, one {# mistake} other {# mistakes}}"
 msgstr "{0, plural, one {# помилка} few {# помилки} many {# помилок} other {# помилки}}"
 
@@ -120,7 +121,7 @@ msgstr "{leadingItems} або {lastItem}"
 msgid "{minutes, plural, one {# min} other {# min}}"
 msgstr "{minutes, plural, one {# хв} few {# хв} many {# хв} other {# хв}}"
 
-#: src/challenge/component/challenge-result-margin-card.component.tsx
+#: src/challenge/component/challenge-result-margin.component.tsx
 msgid "{mistakes, plural, one {# mistake} other {# mistakes}}"
 msgstr "{mistakes, plural, one {# помилка} few {# помилки} many {# помилок} other {# помилки}}"
 
@@ -229,10 +230,6 @@ msgstr "Просунутий"
 msgid "AIC"
 msgstr "AIC"
 
-#: src/history/component/history-difficulty-filter.component.tsx
-msgid "All"
-msgstr "Усі"
-
 #: src/play/hook/use-clear-marks.hook.ts
 msgid "all color marks cleared"
 msgstr "усі кольорові позначки стерто"
@@ -300,6 +297,7 @@ msgstr "Принаймні один кінець цього ланцюжка м�
 msgid "Attempts to load the latest development build again"
 msgstr "Намагається знову завантажити найновішу збірку для розробки"
 
+#: src/history/component/history-difficulties.component.tsx
 #: src/history/component/history-difficulty.component.tsx
 #: src/history/component/history-games-summary-band.component.tsx
 msgid "Average"
@@ -315,7 +313,6 @@ msgstr "Уникайте помилок: вони знімають бали."
 
 #: src/chrome/component/header-back-button.component.tsx
 #: src/game/component/hint-stepper-back.component.tsx
-#: src/history/component/replay-actions.component.tsx
 #: src/import/component/import-header.component.tsx
 msgid "Back"
 msgstr "Назад"
@@ -378,6 +375,7 @@ msgstr "Для визначення рекорду й найкращого ча�
 msgid "Best technique"
 msgstr "Найкраща техніка"
 
+#: src/history/component/history-difficulties.component.tsx
 #: src/history/component/history-difficulty.component.tsx
 #: src/history/component/history-games-summary-band.component.tsx
 msgid "Best time"
@@ -454,7 +452,6 @@ msgstr "Спокійна гра"
 #: src/play/hook/use-game-exit.hook.ts
 #: src/setting/component/settings-backup-import-row.component.tsx
 #: src/setting/component/theme-editor-actions.component.tsx
-#: src/setting/component/theme-editor-color-sheet.component.tsx
 #: src/setting/screen/theme-editor.screen.tsx
 msgid "Cancel"
 msgstr "Скасувати"
@@ -555,10 +552,6 @@ msgstr "Виберіть мову меню та тексту гри"
 msgid "Classic"
 msgstr "Класична"
 
-#: src/history/component/history-games-summary-band.component.tsx
-msgid "Clean"
-msgstr "Без помилок"
-
 #: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Clean black-and-white board"
 msgstr "Чиста чорно-біла дошка"
@@ -567,6 +560,7 @@ msgstr "Чиста чорно-біла дошка"
 msgid "Clean win"
 msgstr "Чиста перемога"
 
+#: src/history/component/history-games-summary-band.component.tsx
 #: src/history/component/history-progress-box.component.tsx
 msgid "Clean wins"
 msgstr "Без помилок"
@@ -622,12 +616,11 @@ msgstr "Стерти всі жовті трикутники"
 msgid "Clear all yellow triangles?"
 msgstr "Стерти всі жовті трикутники?"
 
-#: src/import/component/import-cell-pad.component.tsx
+#: src/import/component/import-cell-pad-button.component.tsx
 msgid "Clear cell"
 msgstr "Очистити клітинку"
 
-#: src/chrome/component/sheet-frame.component.web.tsx
-#: src/history/screen/rating-explainer-sheet.screen.tsx
+#: src/chrome/component/sheet-header.component.tsx
 msgid "Close"
 msgstr "Закрити"
 
@@ -801,11 +794,11 @@ msgstr "Збірка для розробки недоступна"
 msgid "Development builds"
 msgstr "Збірки для розробки"
 
-#: src/challenge/component/challenge-result-margin-card.component.tsx
+#: src/challenge/component/challenge-result-margin.component.tsx
 msgid "Did not finish the board"
 msgstr "Дошку не завершено"
 
-#: src/history/component/history-overview.component.tsx
+#: src/history/component/history-difficulties.component.tsx
 #: src/shell/component/difficulty-complexity-rail.component.tsx
 #: src/shell/component/difficulty-complexity-slider.component.tsx
 msgid "Difficulty"
@@ -964,10 +957,6 @@ msgstr "Підсумкові бали"
 msgid "Finding a hint"
 msgstr "Пошук підказки"
 
-#: src/history/component/history-empty-state.component.tsx
-msgid "Finish a puzzle and it will appear here."
-msgstr "Завершіть судоку, і воно з’явиться тут."
-
 #: src/@generic/constant/technique-labels.constant.ts
 msgid "Finned Swordfish"
 msgstr "Finned Swordfish"
@@ -1075,12 +1064,12 @@ msgid "Hard is set. Replay finished puzzles move by move from History and see th
 msgstr "Вибрано «Важкий». Переглядайте завершені головоломки хід за ходом в історії та дізнавайтеся, які прийоми використано."
 
 #: src/@generic/util/get-mistakes-type-text.util.ts
-#: src/history/component/history-games-summary-band.component.tsx
 #: src/history/component/scoring-mistakes-bonus.component.tsx
 #: src/shell/component/home-screen-mistakes.component.tsx
 msgid "Hardcore"
 msgstr "Хардкор"
 
+#: src/history/component/history-games-summary-band.component.tsx
 #: src/history/component/history-progress-box.component.tsx
 msgid "Hardcore wins"
 msgstr "Хардкор-перемоги"
@@ -1471,8 +1460,7 @@ msgid "Minimum score"
 msgstr "Мінімальні бали"
 
 #: src/daily/component/daily-today-result-stats.component.tsx
-#: src/history/component/completed-game-item.component.tsx
-#: src/history/component/replay-header.component.tsx
+#: src/history/component/completed-game-metrics.component.tsx
 #: src/history/component/scoring-penalties.component.tsx
 #: src/play/component/completed-game-metrics.component.tsx
 #: src/play/component/game-screen-metrics.component.tsx
@@ -1717,7 +1705,6 @@ msgid "orange squares cleared"
 msgstr "помаранчеві квадрати стерто"
 
 #: src/challenge/component/challenge-result-headline.component.tsx
-#: src/challenge/component/challenge-result-margin-card.component.tsx
 #: src/play/component/loser-screen-result-hero.component.tsx
 msgid "Out of mistakes"
 msgstr "Вичерпано ліміт помилок"
@@ -1951,7 +1938,7 @@ msgstr "Повідомити про помилку"
 msgid "Reset"
 msgstr "Скинути"
 
-#: src/challenge/component/challenge-result-margin-card.component.tsx
+#: src/challenge/component/challenge-result-margin.component.tsx
 msgid "Result"
 msgstr "Результат"
 
@@ -1976,7 +1963,7 @@ msgid "Reveals more of the hint"
 msgstr "Показує більше підказки"
 
 #: src/challenge/component/challenge-race-status.component.tsx
-#: src/challenge/component/challenge-result-margin-card.component.tsx
+#: src/challenge/component/challenge-result-times.component.tsx
 msgid "Rival"
 msgstr "Суперник"
 
@@ -1992,7 +1979,7 @@ msgstr "Арсенал суперника"
 msgid "Rival's run"
 msgstr "Партія суперника"
 
-#: src/challenge/component/challenge-result-rival-time-card.component.tsx
+#: src/challenge/screen/challenge-result.screen.tsx
 msgid "Rival's time to beat"
 msgstr "Час суперника, який треба побити"
 
@@ -2061,8 +2048,7 @@ msgid "Scan a puzzle"
 msgstr "Сканувати судоку"
 
 #: src/daily/component/daily-today-result-stats.component.tsx
-#: src/history/component/completed-game-item.component.tsx
-#: src/history/component/replay-header.component.tsx
+#: src/history/component/completed-game-metrics.component.tsx
 #: src/play/component/game-screen-metrics.component.tsx
 #: src/play/component/pause-screen-stats.component.tsx
 #: src/shell/component/home-screen-best-run.component.tsx
@@ -2465,17 +2451,17 @@ msgstr "Позначена клітинка бачить усі підсвіче
 msgid "The marked cells either see both colors or carry a color that contradicts itself, so {eliminationList}."
 msgstr "Позначені клітинки або бачать обидва кольори, або мають колір, що суперечить сам собі, тож {eliminationList}."
 
-#: src/history/component/rating-explainer.component.tsx
 #: src/history/screen/rating-explainer-sheet.screen.tsx
 msgid "The SE difficulty scale"
 msgstr "Шкала складності SE"
 
-#: src/challenge/component/challenge-accept-time-block.component.tsx
+#: src/challenge/screen/challenge-accept.screen.tsx
 msgid "Their time to beat"
 msgstr "Їхній час, який треба побити"
 
 #: src/app/settings/themes/index.tsx
 #: src/setting/component/settings-display-section.component.tsx
+#: src/setting/component/theme-editor-variant-switch.component.tsx
 #: src/setting/screen/themes.screen.tsx
 msgid "Theme"
 msgstr "Тема"
@@ -2521,17 +2507,12 @@ msgstr "Цю тему буде видалено назавжди."
 msgid "This value is multiplied by the difficulty coefficient:"
 msgstr "Це значення множиться на коефіцієнт складності:"
 
-#: src/shell/component/home-screen-mistakes.component.tsx
-msgid "Three mistakes"
-msgstr "Три помилки"
-
 #: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Tight"
 msgstr "Щільний"
 
 #: src/daily/component/daily-today-result-stats.component.tsx
-#: src/history/component/completed-game-item.component.tsx
-#: src/history/component/replay-header.component.tsx
+#: src/history/component/completed-game-metrics.component.tsx
 #: src/history/component/scoring-penalties.component.tsx
 #: src/play/component/completed-game-metrics.component.tsx
 #: src/play/component/game-screen-metrics.component.tsx
@@ -2540,7 +2521,7 @@ msgstr "Щільний"
 msgid "Time"
 msgstr "Час"
 
-#: src/challenge/component/challenge-result-margin-card.component.tsx
+#: src/challenge/component/challenge-result-margin.component.tsx
 msgid "Time behind"
 msgstr "Відставання в часі"
 
@@ -2577,14 +2558,11 @@ msgstr "Стежте за розв’язаними судоку, найкращ
 msgid "Try a closer, straighter photo"
 msgstr "Сфотографуйте ближче й рівніше"
 
+#: src/challenge/component/challenge-try-again-button.component.tsx
 #: src/shell/component/beta-error-status.component.tsx
 #: src/shell/component/boot-failure.component.tsx
 #: src/shell/component/boot-failure.component.web.tsx
 msgid "Try again"
-msgstr "Спробувати ще раз"
-
-#: src/challenge/component/challenge-try-again-button.component.tsx
-msgid "Try Again"
 msgstr "Спробувати ще раз"
 
 #: src/game/component/hint-level-narration.component.tsx
@@ -2742,7 +2720,7 @@ msgstr "Перемога!"
 msgid "Winners-winner, chicken dinner!"
 msgstr "Перемога! Можна святкувати!"
 
-#: src/challenge/component/challenge-result-margin-card.component.tsx
+#: src/challenge/component/challenge-result-margin.component.tsx
 msgid "Winning margin"
 msgstr "Перевага в часі"
 
@@ -2794,7 +2772,7 @@ msgstr "жовтий трикутник"
 msgid "yellow triangles cleared"
 msgstr "жовті трикутники стерто"
 
-#: src/challenge/component/challenge-result-margin-card.component.tsx
+#: src/challenge/component/challenge-result-times.component.tsx
 msgid "You"
 msgstr "Ви"
 
@@ -2862,10 +2840,6 @@ msgstr "Статистика з’являтиметься, коли ви зав
 #: src/app/(tabs)/history.tsx
 msgid "Your Sudoku Stats — Suuudokuuu"
 msgstr "Ваша статистика судоку — Suuudokuuu"
-
-#: src/shell/component/home-screen-mistakes.component.tsx
-msgid "Zero mistakes"
-msgstr "Нуль помилок"
 
 #: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Українська"

@@ -1,9 +1,8 @@
 import { useLingui } from "@lingui/react/macro";
 import { DisplayMaxFontSizeMultiplierConstant } from "@suuudokuuu/theme";
-import { Pressable } from "react-native";
+import { AppPressable, AppText } from "@suuudokuuu/ui";
 
 import { getDifficultyMessage } from "../../@generic/util/get-difficulty-message.util.ts";
-import { BlackText } from "../../chrome/component/black-text.component.tsx";
 import { DifficultyComplexityOptionSelectorsEnum } from "../enum/difficulty-complexity-option-selectors.enum.ts";
 
 import type { DifficultyEnum } from "@suuudokuuu/generator";
@@ -20,19 +19,20 @@ export const DifficultyComplexityOption = ({ difficulty, labelStyle, onPress, st
   const { t } = useLingui();
 
   return (
-    <Pressable
+    <AppPressable
       accessibilityRole="button"
       onPress={onPress}
       style={style}
       testID={`${DifficultyComplexityOptionSelectorsEnum.Option}.${difficulty}`}
     >
-      <BlackText
+      <AppText
         maxFontSizeMultiplier={DisplayMaxFontSizeMultiplierConstant}
         numberOfLines={1}
         style={labelStyle}
+        variant="captionStrong"
       >
         {t(getDifficultyMessage(difficulty))}
-      </BlackText>
-    </Pressable>
+      </AppText>
+    </AppPressable>
   );
 };

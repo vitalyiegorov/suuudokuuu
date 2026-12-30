@@ -75,7 +75,7 @@ export const useSettingsOptionSheetConfig = (
     return {
       description: t`Choose the language used for menus and game text`,
       items: Languages.map((language) => ({
-        description: getLanguageDescription(language),
+        accessibilityLabel: `${getLanguageLabel(language)}, ${getLanguageDescription(language)}`,
         isSelected: language === settings.language,
         label: getLanguageLabel(language),
         onPress: () => selectSetting({ language }),

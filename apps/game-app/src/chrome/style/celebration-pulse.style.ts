@@ -1,3 +1,4 @@
+import { RadiusConstant } from "@suuudokuuu/theme";
 import { StyleSheet } from "react-native";
 
 export const CelebrationPulseStyles = StyleSheet.create({
@@ -6,7 +7,7 @@ export const CelebrationPulseStyles = StyleSheet.create({
     justifyContent: "center",
   },
   ring: {
-    borderRadius: 999,
+    borderRadius: RadiusConstant.pill,
     position: "absolute",
   },
   wrap: {

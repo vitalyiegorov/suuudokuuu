@@ -1,8 +1,8 @@
 import { useLingui } from "@lingui/react/macro";
 import { MarkColorsConstant, getMarkTints, getReadableColor } from "@suuudokuuu/theme";
+import { AppPressable } from "@suuudokuuu/ui";
 import { use } from "react";
 
-import { AppLinkButton } from "../../chrome/component/app-link-button.component.tsx";
 import { getWebButtonStateProps } from "../../chrome/util/get-web-button-state-props.util.ts";
 import { CellMarkShape } from "../../game/component/cell-mark-shape.component.tsx";
 import { CellMarkColorNamesConstant } from "../../game/constant/cell-mark-color-names.constant.ts";
@@ -14,6 +14,7 @@ import { gameGetTooltipRef } from "../../game/util/game-get-tooltip-ref.util.ts"
 import { gameSelectMark } from "../../game/util/game-select-mark.util.ts";
 import { ThemeContext } from "../../theme/context/theme.context.ts";
 import { GameMarkPadSelectorsEnum } from "../../game/enum/game-mark-pad-selectors.enum.ts";
+import { GameMarkPadStyles as styles } from "../style/game-mark-pad.style.ts";
 
 import type { GameMarkPadLayoutInterface } from "../interface/game-mark-pad-layout.interface.ts";
 import type { CellMarkEnum } from "@suuudokuuu/generator";
@@ -56,28 +57,31 @@ export const GameMarkSwatch = ({ isActive, layout, mark }: Props) => {
     borderRadius: buttonHeight / 2,
     borderWidth: isActive ? 3 : 1,
     height: buttonHeight,
-    paddingHorizontal: 0,
     width: swatchWidth,
   };
 
+  const swatchStyles = [styles.frame, swatchStyle];
+
+  const tooltipRef = gameGetTooltipRef(`${label} (${shortcut})`);
+
   return (
-    <AppLinkButton
+    <AppPressable
       accessibilityLabel={label}
+      accessibilityRole="button"
       accessibilityState={accessibilityState}
       {...getWebButtonStateProps(accessibilityState)}
       aria-keyshortcuts={String(shortcut)}
       hitSlop={PanelControlConstant.hitSlop}
       onPress={handleSelect}
-      ref={gameGetTooltipRef(`${label} (${shortcut})`)}
-      style={swatchStyle}
+      ref={tooltipRef}
+      style={swatchStyles}
       testID={`${GameMarkPadSelectorsEnum.Swatch}.${mark}`}
-      variant="inverted"
     >
       <CellMarkShape
         mark={mark}
         outlineColor={theme.colors.surface.raisedText}
         size={Math.round(buttonHeight * shapeSizeRatio)}
       />
-    </AppLinkButton>
+    </AppPressable>
   );
 };

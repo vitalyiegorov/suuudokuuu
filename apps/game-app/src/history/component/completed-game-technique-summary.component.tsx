@@ -2,6 +2,7 @@ import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { TimelineEventKindEnum } from "@suuudokuuu/encoder";
 import { SolutionTechniqueEnum } from "@suuudokuuu/techniques";
+import { AppText } from "@suuudokuuu/ui";
 import * as Effect from "effect/Effect";
 import { useEffect, useState } from "react";
 import { View } from "react-native";
@@ -10,7 +11,6 @@ import { isNotEmptyArray, isNotEmptyString } from "@rnw-community/shared";
 
 import { logErrorCause } from "../../@generic/util/log-error-cause.util.ts";
 import { getRunTechniqueEvents } from "../../challenge/util/get-run-technique-events.util.ts";
-import { BlackText } from "../../chrome/component/black-text.component.tsx";
 import { decodeSharedGameState } from "../../game/util/decode-shared-game-state.util.ts";
 import { appRuntime } from "../../storage/runtime/app.runtime.ts";
 import { CompletedGameTechniqueSummarySelectorsEnum } from "../enum/completed-game-technique-summary-selectors.enum.ts";
@@ -67,8 +67,8 @@ export const CompletedGameTechniqueSummary = ({ encodedState, variant = "list" }
     "",
     emptySummary,
   ]);
-  const { techniqueUsageList, hintCount, revealCount } =
-    summary[0] === encodedState ? summary[1] : emptySummary;
+  const isPending = summary[0] !== encodedState;
+  const { techniqueUsageList, hintCount, revealCount } = isPending ? emptySummary : summary[1];
 
   useEffect(() => {
     const fiber = appRuntime.runFork(
@@ -86,6 +86,7 @@ export const CompletedGameTechniqueSummary = ({ encodedState, variant = "list" }
   }, [encodedState]);
 
   const isResult = variant === "result";
+  const hasTechniqueRow = isNotEmptyArray(techniqueUsageList) || (isResult && isPending);
   const hintSummaryText = [
     hintCount > 0 && t({ message: plural(hintCount, { one: "# hint", other: "# hints" }) }),
     revealCount > 0 && t({ message: plural(revealCount, { one: "# reveal", other: "# reveals" }) }),
@@ -95,12 +96,12 @@ export const CompletedGameTechniqueSummary = ({ encodedState, variant = "list" }
 
   return (
     <>
-      {isResult || isNotEmptyArray(techniqueUsageList) ? (
+      {hasTechniqueRow ? (
         <View style={styles.row} testID={CompletedGameTechniqueSummarySelectorsEnum.Root}>
           {isResult && isNotEmptyArray(techniqueUsageList) ? (
-            <BlackText style={styles.caption}>
+            <AppText tone="hint" variant="captionStrong">
               <Trans>Best technique</Trans>
-            </BlackText>
+            </AppText>
           ) : null}
           {techniqueUsageList.slice(0, CompletedGameTechniqueLimit[variant]).map((usage) => (
             <HistoryTechniqueChip
@@ -113,12 +114,13 @@ export const CompletedGameTechniqueSummary = ({ encodedState, variant = "list" }
         </View>
       ) : null}
       {!isResult && isNotEmptyString(hintSummaryText) ? (
-        <BlackText
-          style={styles.hintSummary}
+        <AppText
           testID={CompletedGameTechniqueSummarySelectorsEnum.HintSummary}
+          tone="hint"
+          variant="captionStrong"
         >
           {hintSummaryText}
-        </BlackText>
+        </AppText>
       ) : null}
     </>
   );

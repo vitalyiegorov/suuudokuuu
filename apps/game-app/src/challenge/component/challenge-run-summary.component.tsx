@@ -1,10 +1,11 @@
+import { AppText } from "@suuudokuuu/ui";
 import { View } from "react-native";
 
 import { ChallengeRunSummarySelectorsEnum } from "../enum/challenge-run-summary-selectors.enum.ts";
 import { ChallengeRunSummaryStyles as styles } from "../style/challenge-run-summary.style.ts";
 
 import { ChallengeRunStats } from "./challenge-run-stats.component.tsx";
-import { ChallengeRunTape } from "./challenge-run-tape.component.tsx";
+import { ChallengeTechniquePreview } from "./challenge-technique-preview.component.tsx";
 
 import type { ChallengeRunSummaryInterface } from "../interface/challenge-run-summary.interface.ts";
 
@@ -24,11 +25,14 @@ export const ChallengeRunSummary = ({
   const { awayRanges, techniqueEvents } = summary;
 
   return (
-    <View style={styles.container} testID={testID}>
-      <ChallengeRunTape
+    <View style={styles.summary} testID={testID}>
+      <AppText tone="hint" variant="overline">
+        {label}
+      </AppText>
+
+      <ChallengeTechniquePreview
         awayRanges={awayRanges}
         events={techniqueEvents}
-        label={label}
         totalTime={totalTime}
       />
 

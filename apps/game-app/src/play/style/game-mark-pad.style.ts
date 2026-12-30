@@ -2,9 +2,19 @@ import { StyleSheet } from "react-native-unistyles";
 
 import type { GameMarkPadLayoutInterface } from "../interface/game-mark-pad-layout.interface.ts";
 
-const disabledOpacity = 0.35;
-
 export const GameMarkPadStyles = StyleSheet.create((theme) => ({
+  frame: {
+    alignItems: "center",
+    backgroundColor: theme.colors.surface.raised,
+    borderColor: theme.colors.surface.border,
+    borderCurve: "continuous",
+    borderWidth: 1,
+    flexDirection: "row",
+    gap: theme.spacing.sm,
+    justifyContent: "center",
+    minHeight: theme.control.sm,
+    overflow: "hidden",
+  },
   pad: (
     { groupGap, hasDoneRow, height, isSingleRow, width }: GameMarkPadLayoutInterface,
     isPadHidden: boolean,
@@ -42,8 +52,4 @@ export const GameMarkPadStyles = StyleSheet.create((theme) => ({
   doneButton: ({ hasDoneRow }: GameMarkPadLayoutInterface) => ({
     flexBasis: hasDoneRow ? "100%" : "auto",
   }),
-  disabledButton: {
-    _web: { _hover: { opacity: disabledOpacity } },
-    opacity: disabledOpacity,
-  },
 }));

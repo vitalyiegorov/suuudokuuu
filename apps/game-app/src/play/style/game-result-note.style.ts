@@ -8,8 +8,6 @@ export const GameResultNoteStyles = StyleSheet.create((theme) => ({
   },
   text: {
     flexShrink: 1,
-    fontSize: 15,
-    fontWeight: "900",
-    lineHeight: 20,
+    textAlign: "center",
   },
 }));

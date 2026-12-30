@@ -1,4 +1,4 @@
 export enum CompletedGameItemSelectorsEnum {
-  DifficultyValue = "CompletedGameItemSelectors.DifficultyValue",
+  LevelValue = "CompletedGameItemSelectors.LevelValue",
   ReplayButton = "CompletedGameItemSelectors.ReplayButton",
 }

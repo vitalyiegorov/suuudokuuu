@@ -1,8 +1,6 @@
-import { FitText } from "@suuudokuuu/ui";
-import { use } from "react";
+import { AppText } from "@suuudokuuu/ui";
 import { type StyleProp, Text, type TextStyle } from "react-native";
 
-import { ThemeContext } from "../../theme/context/theme.context.ts";
 import { GameScreenSelectorsEnum } from "../enum/game-screen-selectors.enum.ts";
 
 interface Props {
@@ -20,19 +18,19 @@ export const GameScreenMistakesValue = ({
   mistakes,
   valueStyle,
 }: Props) => {
-  const { theme } = use(ThemeContext);
-  const mistakesColor = isLastMistakeLeft ? theme.colors.danger : theme.colors.text.primary;
-  const mistakesTextStyles = [valueStyle, { color: mistakesColor, textAlign: "center" as const }];
+  const tone = isLastMistakeLeft ? "danger" : "primary";
 
   return (
-    <FitText
+    <AppText
       maxFontSizeMultiplier={maxFontSizeMultiplier}
       numberOfLines={1}
-      style={mistakesTextStyles}
+      style={valueStyle}
+      tone={tone}
+      variant="label"
     >
       <Text testID={GameScreenSelectorsEnum.MistakesCount}>{mistakes}</Text>
       <Text>/</Text>
       <Text testID={GameScreenSelectorsEnum.MaxMistakesAllowed}>{maxMistakes}</Text>
-    </FitText>
+    </AppText>
   );
 };

@@ -1,13 +1,10 @@
 import { useLingui } from "@lingui/react";
 import { CompactMaxFontSizeMultiplierConstant } from "@suuudokuuu/theme";
-import { FitText } from "@suuudokuuu/ui";
-import { use } from "react";
-import { Text } from "react-native";
+import { AppText } from "@suuudokuuu/ui";
 
 import { isDefined } from "@rnw-community/shared";
 
 import { techniqueLabelsConstant } from "../../@generic/constant/technique-labels.constant.ts";
-import { ThemeContext } from "../../theme/context/theme.context.ts";
 import { ChallengeRaceBadgeSelectorsEnum } from "../enum/challenge-race-badge-selectors.enum.ts";
 import { ChallengeRaceBadgeStyles as styles } from "../style/challenge-race-badge.style.ts";
 
@@ -26,7 +23,6 @@ interface Props {
 
 export const ChallengeRaceBadge = ({ events, elapsedTime }: Props) => {
   const { _ } = useLingui();
-  const { theme } = use(ThemeContext);
 
   const passedEvents = events.filter((event) => event.cumulativeTime < elapsedTime);
   const latestEvent = passedEvents.at(-1);
@@ -40,32 +36,22 @@ export const ChallengeRaceBadge = ({ events, elapsedTime }: Props) => {
   ).length;
   const techniqueLabel = _(techniqueLabelsConstant[latestEvent.technique]);
 
-  const labelStyle = [styles.label, { color: theme.colors.text.primary }];
-  const countStyle = [styles.count, { color: theme.colors.text.primary }];
-
   return (
     <ChallengeRaceBadgeFrame
       key={`${latestEvent.technique}-${techniqueCount}`}
       testID={ChallengeRaceBadgeSelectorsEnum.Root}
     >
-      <TechniqueGlyph
-        gap={GLYPH_GAP}
-        litColor={theme.colors.text.primary}
-        size={GLYPH_SIZE}
-        technique={latestEvent.technique}
-      />
-      <FitText
+      <TechniqueGlyph gap={GLYPH_GAP} size={GLYPH_SIZE} technique={latestEvent.technique} />
+      <AppText
         adjustsFontSizeToFit
         maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
         numberOfLines={1}
-        style={labelStyle}
+        style={styles.label}
+        variant="captionStrong"
       >
         {techniqueLabel}
-      </FitText>
-      <Text
-        maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
-        style={countStyle}
-      >{`×${techniqueCount}`}</Text>
+      </AppText>
+      <AppText variant="overline">{`×${techniqueCount}`}</AppText>
     </ChallengeRaceBadgeFrame>
   );
 };

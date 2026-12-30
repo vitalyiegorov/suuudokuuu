@@ -1,18 +1,9 @@
 import { StyleSheet } from "react-native-unistyles";
 
-export const HistoryTechniqueChipStyles = StyleSheet.create({
+export const HistoryTechniqueChipStyles = StyleSheet.create((theme) => ({
   chip: {
     alignItems: "center",
     flexDirection: "row",
-    gap: 6,
+    gap: theme.spacing.sm,
   },
-  label: {
-    fontWeight: "700",
-    variants: {
-      variant: {
-        list: { fontSize: 11 },
-        result: { fontSize: 15 },
-      },
-    },
-  },
-});
+}));

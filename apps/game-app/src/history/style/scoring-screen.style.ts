@@ -3,29 +3,18 @@ import { StyleSheet } from "react-native-unistyles";
 export const ScoringScreenStyles = StyleSheet.create((theme) => ({
   scrollViewContent: {
     flexDirection: "column",
-    gap: theme.spacing.sm,
+    gap: theme.spacing.lg,
   },
   section: {
-    marginBottom: 16,
-    width: "100%",
+    gap: theme.spacing.sm,
+    padding: theme.spacing.inset,
   },
   listItem: {
-    marginStart: 12,
-    marginVertical: 4,
+    flexDirection: "row",
+    gap: theme.spacing.sm,
   },
-  heading: {
-    color: theme.colors.text.primary,
-    fontSize: 16,
-    fontWeight: "bold",
-    marginBottom: 8,
-    marginTop: 16,
-  },
-  text: {
-    color: theme.colors.text.primary,
-  },
+  listItemText: { flex: 1 },
   value: {
-    color: theme.colors.text.primary,
     fontVariant: ["tabular-nums"],
-    fontWeight: "bold",
   },
 }));

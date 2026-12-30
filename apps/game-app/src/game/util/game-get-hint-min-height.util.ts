@@ -8,8 +8,8 @@ import { ShortScreenHeightConstant } from "../../@generic/constant/short-screen-
 
 import { gameGetHintFooterHeight } from "./game-get-hint-footer-height.util.ts";
 
-const headerLineHeight = 18;
-const chainLineHeight = 16;
+const headerLineHeight = 22;
+const chainLineHeight = 18;
 const narrationLineHeight = 22;
 const minimumNarrationLines = 3;
 const tightNarrationLines = 2;

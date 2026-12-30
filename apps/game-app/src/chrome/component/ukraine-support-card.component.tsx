@@ -1,15 +1,11 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { MaxFontSizeMultiplierConstant } from "@suuudokuuu/theme";
-import { AppSurfaceCard } from "@suuudokuuu/ui";
-import { use } from "react";
-import { Text, View } from "react-native";
+import { AppButton, AppCard, AppText } from "@suuudokuuu/ui";
+import { Link } from "expo-router";
+import { View } from "react-native";
 
 import { donationLinkConstant } from "../../@generic/constant/donation-link.constant.ts";
-import { ThemeContext } from "../../theme/context/theme.context.ts";
 import { UkraineSupportCardStyles as styles } from "../style/ukraine-support-card.style.ts";
 
-import { AppLinkButton } from "./app-link-button.component.tsx";
-import { BlackText } from "./black-text.component.tsx";
 import { UkraineFlagIcon } from "./ukraine-flag-icon.component.tsx";
 
 interface Props {
@@ -17,42 +13,30 @@ interface Props {
 }
 
 export const UkraineSupportCard = ({ testID }: Props) => {
-  const { theme } = use(ThemeContext);
   const { t } = useLingui();
-  const titleStyles = [styles.title, { color: theme.colors.text.primary }];
-  const descriptionStyles = [styles.description, { color: theme.colors.text.primary }];
 
   return (
-    <AppSurfaceCard>
+    <AppCard style={styles.card}>
       <View style={styles.titleRow}>
-        <View style={styles.flag}>
-          <UkraineFlagIcon />
-        </View>
+        <UkraineFlagIcon />
 
-        <BlackText
-          adjustsFontSizeToFit
-          minimumFontScale={0.68}
-          numberOfLines={1}
-          style={titleStyles}
-        >
+        <AppText style={styles.title} variant="label">
           <Trans>Ukraine keeps fighting</Trans>
-        </BlackText>
+        </AppText>
       </View>
 
-      <Text maxFontSizeMultiplier={MaxFontSizeMultiplierConstant} style={descriptionStyles}>
+      <AppText tone="hint" variant="caption">
         <Trans>The fight for freedom in Ukraine continues. Every $1 makes a difference.</Trans>
-      </Text>
+      </AppText>
 
-      <AppLinkButton
-        accessibilityRole="link"
-        href={donationLinkConstant}
-        size="regular"
-        style={styles.button}
-        testID={testID}
-        text={t`Help Ukraine win`}
-        textStyle={styles.buttonText}
-        variant="inverted"
-      />
-    </AppSurfaceCard>
+      <Link asChild href={donationLinkConstant}>
+        <AppButton
+          accessibilityRole="link"
+          testID={testID}
+          text={t`Help Ukraine win`}
+          variant="secondary"
+        />
+      </Link>
+    </AppCard>
   );
 };
