@@ -59,6 +59,14 @@ jobs:
           BING_WEBMASTER_API_KEY: ${{ secrets.BING_WEBMASTER_API_KEY }}
         run: bun run --cwd apps/landing-app seo:report
 
+      - name: Count one day of requests from the Vercel logs
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          REPORT_PATH: ${{ steps.report.outputs.report_path }}
+        run: bun run --cwd apps/landing-app seo:requests
+
       - name: Commit the snapshot
         run: |
           set -euo pipefail
