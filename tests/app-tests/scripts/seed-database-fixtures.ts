@@ -172,7 +172,7 @@ const fixtures = new Map<string, Effect.Effect<void, never, Layer.Success<typeof
       sudokuString:
         "800000000003600000070090200050007000000045700000100030001000068008500010090000400",
       difficulty: DifficultyEnum.Infinity,
-      rating: 11.9,
+      rating: 10.7,
       elapsedTime: 12,
       candidates: { "4-4": [2, 5, 8] },
       timelineEvents: [
