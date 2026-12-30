@@ -4,6 +4,7 @@ import Link from "next/link";
 import { activateLocale } from "../../i18n/util/activate-locale.util.ts";
 import { PageHero } from "../../seo/component/page-hero.component.tsx";
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
+import { Sources } from "../../seo/component/sources.component.tsx";
 import { buildLocalizedPagePath } from "../../seo/util/build-localized-page-path.util.ts";
 import { solverPageMetadata } from "../../solver/metadata/solver-page.metadata.ts";
 import { FamousPuzzleBoard } from "../component/famous-puzzle-board.component.tsx";
@@ -15,6 +16,19 @@ import { easterMonsterPageMetadata } from "../metadata/easter-monster-page.metad
 import { hardestSudokuPuzzlesPageMetadata } from "../metadata/hardest-sudoku-puzzles-page.metadata.ts";
 
 import type { LocaleType } from "../../i18n/type/locale.type.ts";
+
+const SOURCES = [
+  {
+    work: "Easter Monster",
+    publisher: "Bob Hanson and Dave Marans",
+    url: "https://www.stolaf.edu/people/hansonr/sudoku/easter_monster.htm",
+  },
+  {
+    work: "A General Sudoku Logic",
+    publisher: "SudokuOne",
+    url: "https://www.sudokuone.com/sweb/extra/easter/a_em.htm",
+  },
+];
 
 interface Props {
   locale: LocaleType;
@@ -47,7 +61,7 @@ export const EasterMonsterPage = ({ locale }: Props) => {
   return (
     <main>
       <PageHero>
-        <FamousPuzzlePageHeader metadata={easterMonsterPageMetadata} />
+        <FamousPuzzlePageHeader metadata={easterMonsterPageMetadata} sources={SOURCES} />
         <FamousPuzzleBoard puzzle={FAMOUS_PUZZLES.EASTER_MONSTER}>
           <Trans>Easter Monster as published by Hanson and Marans (2008), 21 givens.</Trans>
         </FamousPuzzleBoard>
@@ -75,15 +89,7 @@ export const EasterMonsterPage = ({ locale }: Props) => {
       </p>
       <p>
         <Trans>
-          Sources:{" "}
-          <a href="https://www.stolaf.edu/people/hansonr/sudoku/easter_monster.htm">
-            Hanson and Marans, “Easter Monster”
-          </a>{" "}
-          and{" "}
-          <a href="https://www.sudokuone.com/sweb/extra/easter/a_em.htm">
-            SudokuOne, “A General Sudoku Logic”
-          </a>
-          . The other record grids are on the{" "}
+          The other record grids are on the{" "}
           <Link href={buildLocalizedPagePath(hardestSudokuPuzzlesPageMetadata)}>
             hardest sudoku puzzles
           </Link>{" "}
@@ -104,6 +110,7 @@ export const EasterMonsterPage = ({ locale }: Props) => {
         </Trans>
       </p>
       <FaqPage heading={<Trans>Easter Monster sudoku FAQ</Trans>} entries={faqEntries} />
+      <Sources entries={SOURCES} />
     </main>
   );
 };

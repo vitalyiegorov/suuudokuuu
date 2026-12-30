@@ -33,7 +33,6 @@ export const HardestSudokuPuzzlesTable = () => (
         </tr>
       </thead>
       <tbody>
-        <HardestSudokuPuzzleRow metadata={everestPageMetadata} puzzle={FAMOUS_PUZZLES.EVEREST} />
         <HardestSudokuPuzzleRow
           metadata={goldenNuggetPageMetadata}
           puzzle={FAMOUS_PUZZLES.GOLDEN_NUGGET}
@@ -43,6 +42,7 @@ export const HardestSudokuPuzzlesTable = () => (
           metadata={silverPlatePageMetadata}
           puzzle={FAMOUS_PUZZLES.SILVER_PLATE}
         />
+        <HardestSudokuPuzzleRow metadata={everestPageMetadata} puzzle={FAMOUS_PUZZLES.EVEREST} />
         <HardestSudokuPuzzleRow
           metadata={platinumBlondePageMetadata}
           puzzle={FAMOUS_PUZZLES.PLATINUM_BLONDE}

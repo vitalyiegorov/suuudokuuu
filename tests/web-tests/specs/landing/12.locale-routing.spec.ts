@@ -7,7 +7,7 @@ import { readJsonLdSchema } from "../../src/website/util/read-json-ld-schema.uti
 import type { Page } from "@playwright/test";
 
 const spanishHomePath = "/es";
-const englishOnlyPagePath = "/techniques/x-wing";
+const englishOnlyPagePath = "/techniques/swordfish";
 const narrowViewportWidth = 320;
 const phoneViewportWidth = 390;
 const tabletViewportWidth = 768;

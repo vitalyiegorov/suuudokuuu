@@ -63,7 +63,7 @@ test("plays the Hard board in place after the reader asks for it", async ({ page
   await expect(liveBoard.getByRole("gridcell")).toHaveCount(sudokuCellCount);
   await expect(staticBoard).toBeHidden();
 
-  const blankCell = liveBoard.getByRole("gridcell", { name: `${blankLabel}, empty` });
+  const blankCell = liveBoard.getByRole("gridcell", { name: new RegExp(`^${blankLabel},`, "u") });
   const entryButton = page.getByRole("button", { name: new RegExp(`^Enter ${blankValue},`, "u") });
   await blankCell.click();
   const rejectedDigit = blankValue === "1" ? "2" : "1";

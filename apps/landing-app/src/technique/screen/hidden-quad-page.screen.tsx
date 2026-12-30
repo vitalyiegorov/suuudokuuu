@@ -3,6 +3,7 @@ import { SolutionTechniqueEnum } from "@suuudokuuu/techniques";
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
 import { HowTo } from "../../seo/component/how-to.component.tsx";
 import { PageHero } from "../../seo/component/page-hero.component.tsx";
+import { Sources } from "../../seo/component/sources.component.tsx";
 import { TechniqueLink } from "../component/technique-link.component.tsx";
 import { TechniqueNavigation } from "../component/technique-navigation.component.tsx";
 import { TechniquePageHeader } from "../component/technique-page-header.component.tsx";
@@ -54,10 +55,23 @@ const FAQ_ENTRIES = [
   },
 ];
 
+const SOURCES = [
+  {
+    work: "Hidden Quadruple",
+    publisher: "HoDoKu",
+    url: "https://hodoku.sourceforge.net/en/tech_hidden.php#h4",
+  },
+  {
+    work: "Hidden Candidates: Hidden Quads",
+    publisher: "SudokuWiki",
+    url: "https://www.sudokuwiki.org/Hidden_Candidates#HQ",
+  },
+];
+
 export const HiddenQuadPage = () => (
   <main>
     <PageHero>
-      <TechniquePageHeader metadata={hiddenQuadPageMetadata} />
+      <TechniquePageHeader metadata={hiddenQuadPageMetadata} sources={SOURCES} />
       <p className="page-hero__lead">
         Four digits fit only the same four cells of a line or box. Erase all others there.
       </p>
@@ -138,6 +152,7 @@ export const HiddenQuadPage = () => (
       <TechniqueLink technique={SolutionTechniqueEnum.NakedQuad} />.
     </p>
     <FaqPage heading="Hidden quad FAQ" entries={FAQ_ENTRIES} />
+    <Sources entries={SOURCES} />
     <TechniqueNavigation technique={SolutionTechniqueEnum.HiddenQuad} />
   </main>
 );

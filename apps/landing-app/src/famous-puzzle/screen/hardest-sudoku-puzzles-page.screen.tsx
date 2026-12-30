@@ -9,9 +9,12 @@ import { ArticleSchema } from "../../seo/component/article-schema.component.tsx"
 import { PuzzleBoardTable } from "../../puzzle/component/puzzle-board-table.component.tsx";
 import { PageHeader } from "../../seo/component/page-header.component.tsx";
 import { PageHero } from "../../seo/component/page-hero.component.tsx";
+import { Sources } from "../../seo/component/sources.component.tsx";
 import { buildLocalizedPagePath } from "../../seo/util/build-localized-page-path.util.ts";
 import { FamousPuzzleBoard } from "../component/famous-puzzle-board.component.tsx";
+import { FamousPuzzleRatingSource } from "../component/famous-puzzle-rating-source.component.tsx";
 import { HardestSudokuPuzzlesFaq } from "../component/hardest-sudoku-puzzles-faq.component.tsx";
+import { HardestSudokuPuzzlesMore } from "../component/hardest-sudoku-puzzles-more.component.tsx";
 import { HardestSudokuPuzzlesReasoning } from "../component/hardest-sudoku-puzzles-reasoning.component.tsx";
 import { HardestSudokuPuzzlesSummary } from "../component/hardest-sudoku-puzzles-summary.component.tsx";
 import { HardestSudokuPuzzlesTable } from "../component/hardest-sudoku-puzzles-table.component.tsx";
@@ -21,11 +24,67 @@ import { easterMonsterPageMetadata } from "../metadata/easter-monster-page.metad
 import { everestPageMetadata } from "../metadata/everest-page.metadata.ts";
 import { goldenNuggetPageMetadata } from "../metadata/golden-nugget-page.metadata.ts";
 import { hardestSudokuPuzzlesPageMetadata } from "../metadata/hardest-sudoku-puzzles-page.metadata.ts";
-import { kolkPageMetadata } from "../metadata/kolk-page.metadata.ts";
 import { platinumBlondePageMetadata } from "../metadata/platinum-blonde-page.metadata.ts";
-import { silverPlatePageMetadata } from "../metadata/silver-plate-page.metadata.ts";
 
 import type { LocaleType } from "../../i18n/type/locale.type.ts";
+
+const SOURCES = [
+  {
+    work: "AI Escargot",
+    publisher: "SudokuWiki",
+    url: "https://www.sudokuwiki.org/Escargot",
+  },
+  {
+    work: "Arto Inkala Sudoku",
+    publisher: "SudokuWiki",
+    url: "https://www.sudokuwiki.org/Arto_Inkala_Sudoku",
+  },
+  {
+    work: "Easter Monster",
+    publisher: "Bob Hanson and Dave Marans",
+    url: "https://www.stolaf.edu/people/hansonr/sudoku/easter_monster.htm",
+  },
+  {
+    work: "A General Sudoku Logic",
+    publisher: "SudokuOne",
+    url: "https://www.sudokuone.com/sweb/extra/easter/a_em.htm",
+  },
+  {
+    work: "Golden Nugget challenge",
+    publisher: "Sudoku Players’ Forum",
+    url: "http://forum.enjoysudoku.com/golden-nugget-challenge-t35955.html",
+  },
+  {
+    work: "Platinum Blonde",
+    publisher: "sci.math",
+    url: "https://groups.google.com/g/sci.math/c/HXZfuNub7Cs",
+  },
+  {
+    work: "The hardest sudokus (new thread)",
+    publisher: "Sudoku Players’ Forum",
+    url: "http://forum.enjoysudoku.com/the-hardest-sudokus-new-thread-t6539.html",
+  },
+  {
+    work: "The hardest sudokus (new thread), July 2012",
+    publisher: "Sudoku Players’ Forum",
+    url: "http://forum.enjoysudoku.com/the-hardest-sudokus-new-thread-t6539-420.html",
+  },
+  {
+    work: "The hardest sudokus",
+    publisher: "Sudoku Players’ Forum",
+    url: "http://forum.enjoysudoku.com/the-hardest-sudokus-t4212.html",
+  },
+  {
+    work: "Hardest sudoku database, June 2011 (copy on GitHub)",
+    publisher: "Sudoku Players’ Forum",
+    url: "https://github.com/alexdej/hodoku-py/blob/8ba1922d42409ba524270f35f0480facc3d7091c/tests/testdata/HardestDatabase110626.txt",
+  },
+  {
+    work: "The Chaos Within Sudoku",
+    publisher: "Scientific Reports",
+    url: "https://www.nature.com/articles/srep00725",
+  },
+];
 
 interface Props {
   locale: LocaleType;
@@ -41,14 +100,14 @@ export const HardestSudokuPuzzlesPage = ({ locale }: Props) => {
 
   return (
     <main>
-      <ArticleSchema metadata={hardestSudokuPuzzlesPageMetadata} />
+      <ArticleSchema metadata={hardestSudokuPuzzlesPageMetadata} sources={SOURCES} />
       <PageHero>
         <PageHeader metadata={hardestSudokuPuzzlesPageMetadata} breadcrumbs={breadcrumbs} />
         <p className="page-hero__lead">
-          <Trans>Everest, Golden Nugget and Kolk are the hardest, each rated 11.9 out of 12.</Trans>
+          <Trans>Golden Nugget and Kolk are the hardest, each rated 11.9 out of 12.</Trans>
         </p>
-        <FamousPuzzleBoard puzzle={FAMOUS_PUZZLES.EVEREST}>
-          <Trans>Arto Inkala’s “Everest” (2012), 21 givens, commonly rated around SE 11.9.</Trans>
+        <FamousPuzzleBoard puzzle={FAMOUS_PUZZLES.GOLDEN_NUGGET}>
+          <Trans>Golden Nugget, 21 givens, as posted to the Sudoku Players’ Forum.</Trans>
         </FamousPuzzleBoard>
         <div className="page-hero__details">
           <HardestSudokuPuzzlesTable />
@@ -104,12 +163,13 @@ export const HardestSudokuPuzzlesPage = ({ locale }: Props) => {
         <Trans>
           Finnish mathematician Arto Inkala published AI Escargot in late 2006 and called it the
           world’s hardest sudoku. The 23 givens trace a spiral across the grid, which is where the
-          name comes from — “escargot” is French for snail. Rated at roughly SE 10.6, it needs
+          name comes from — “escargot” is French for snail. Rated at roughly SE 10.5, it needs
           chains and forcing logic well beyond the fish and wing patterns that finish most “expert”
           puzzles, and it remains the puzzle most people mean when they first ask about the hardest
           sudoku ever made. Source:{" "}
           <a href="https://www.sudokuwiki.org/Escargot">SudokuWiki, “AI Escargot”</a>.
-        </Trans>
+        </Trans>{" "}
+        <FamousPuzzleRatingSource url="http://forum.enjoysudoku.com/the-hardest-sudokus-t4212.html" />
       </p>
       <p>
         <Trans>
@@ -150,18 +210,12 @@ export const HardestSudokuPuzzlesPage = ({ locale }: Props) => {
         </Trans>
       </p>
       <h3>{FAMOUS_PUZZLES.GOLDEN_NUGGET.name}</h3>
-      <div className="famous-puzzle-thumbnail">
-        <PuzzleBoardTable
-          givens={FAMOUS_PUZZLES.GOLDEN_NUGGET.givens}
-          label={FAMOUS_PUZZLES.GOLDEN_NUGGET.name}
-        />
-      </div>
       <p>
         <Trans>
           Golden Nugget is an extreme puzzle posted to the Sudoku Players’ Forum as an open
           challenge, built for maximum resistance to logical solving. It is commonly cited at SE
-          11.9, level with Everest at the top of the scale, though — as with every puzzle at this
-          end — the exact figure moves depending on which rater produced it. Source:{" "}
+          11.9, level with Kolk at the top of the scale, though — as with every puzzle at this end —
+          the exact figure moves depending on which rater produced it. Source:{" "}
           <a href="http://forum.enjoysudoku.com/golden-nugget-challenge-t35955.html">
             Sudoku Players’ Forum, “Golden Nugget challenge”
           </a>
@@ -186,7 +240,7 @@ export const HardestSudokuPuzzlesPage = ({ locale }: Props) => {
       <p>
         <Trans>
           Platinum Blonde is a computer-generated puzzle built specifically to push the SE scale,
-          commonly cited at roughly SE 10.9. Its 21 givens run in a band from the top-right corner
+          commonly cited at roughly SE 10.6. Its 21 givens run in a band from the top-right corner
           to the bottom-left, so the opening looks deceptively open — the difficulty only shows up
           once ordinary subset and fish techniques run out and the solve has to fall back on chains
           and coloring nets that span the whole board at once. Source:{" "}
@@ -194,7 +248,8 @@ export const HardestSudokuPuzzlesPage = ({ locale }: Props) => {
             sci.math, “Platinum Blonde”
           </a>
           .
-        </Trans>
+        </Trans>{" "}
+        <FamousPuzzleRatingSource url="https://github.com/alexdej/hodoku-py/blob/8ba1922d42409ba524270f35f0480facc3d7091c/tests/testdata/HardestDatabase110626.txt" />
       </p>
       <p>
         <Trans>
@@ -207,18 +262,24 @@ export const HardestSudokuPuzzlesPage = ({ locale }: Props) => {
       <h3>
         <Trans>Inkala’s Everest (2012)</Trans>
       </h3>
+      <div className="famous-puzzle-thumbnail">
+        <PuzzleBoardTable
+          givens={FAMOUS_PUZZLES.EVEREST.givens}
+          label={FAMOUS_PUZZLES.EVEREST.name}
+        />
+      </div>
       <p>
         <Trans>
           Arto Inkala followed AI Escargot with a second puzzle in 2012, again promoted as the
-          world’s hardest sudoku. The solving community nicknamed it “Everest,” and independent
-          raters place it at roughly SE 11.9 — noticeably higher than AI Escargot, and high enough
-          that different SE implementations disagree by several tenths depending on which chain
-          types they model. Source:{" "}
+          world’s hardest sudoku. The solving community nicknamed it “Everest,” and the Sudoku
+          Players’ Forum rates it SE 10.7 — a little above AI Escargot, and well below Golden Nugget
+          and Kolk at 11.9. Source:{" "}
           <a href="https://www.sudokuwiki.org/Arto_Inkala_Sudoku">
             SudokuWiki, “Arto Inkala Sudoku”
           </a>
           .
-        </Trans>
+        </Trans>{" "}
+        <FamousPuzzleRatingSource url="http://forum.enjoysudoku.com/the-hardest-sudokus-new-thread-t6539-420.html" />
       </p>
       <p>
         <Trans>
@@ -228,21 +289,10 @@ export const HardestSudokuPuzzlesPage = ({ locale }: Props) => {
           .
         </Trans>
       </p>
-      <h3>
-        <Trans>More record puzzles: Kolk and Silver Plate</Trans>
-      </h3>
-      <p>
-        <Trans>
-          Two more named grids from the Sudoku Players’ Forum list of the hardest known puzzles have
-          their own pages, each playable, printable and solved step by step by the same engine as
-          the five above: <Link href={buildLocalizedPagePath(kolkPageMetadata)}>Kolk</Link>, rated
-          SE 11.9 on that list, and{" "}
-          <Link href={buildLocalizedPagePath(silverPlatePageMetadata)}>Silver Plate</Link>, rated SE
-          11.5.
-        </Trans>
-      </p>
+      <HardestSudokuPuzzlesMore />
       <HardestSudokuPuzzlesReasoning />
       <HardestSudokuPuzzlesFaq />
+      <Sources entries={SOURCES} />
     </main>
   );
 };

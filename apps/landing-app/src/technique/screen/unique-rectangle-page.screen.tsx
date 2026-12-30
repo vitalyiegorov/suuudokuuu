@@ -3,6 +3,7 @@ import { SolutionTechniqueEnum } from "@suuudokuuu/techniques";
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
 import { HowTo } from "../../seo/component/how-to.component.tsx";
 import { PageHero } from "../../seo/component/page-hero.component.tsx";
+import { Sources } from "../../seo/component/sources.component.tsx";
 import { TechniqueLink } from "../component/technique-link.component.tsx";
 import { TechniqueNavigation } from "../component/technique-navigation.component.tsx";
 import { TechniquePageHeader } from "../component/technique-page-header.component.tsx";
@@ -50,14 +51,27 @@ const FAQ_ENTRIES = [
   {
     question: "Why does the Unique Rectangle come after AIC in this list?",
     answer:
-      "The list follows the order the solver tries techniques. Uniqueness techniques come after the chain family because they rely on the one-solution guarantee rather than on the rules of the grid alone.",
+      "The list groups techniques by idea, not by rating. Uniqueness techniques come after the chain family because they rely on the one-solution guarantee rather than on the rules of the grid alone.",
+  },
+];
+
+const SOURCES = [
+  {
+    work: "Uniqueness: Unique Rectangle",
+    publisher: "HoDoKu",
+    url: "https://hodoku.sourceforge.net/en/tech_ur.php#u1",
+  },
+  {
+    work: "Unique Rectangles",
+    publisher: "SudokuWiki",
+    url: "https://www.sudokuwiki.org/Unique_Rectangles",
   },
 ];
 
 export const UniqueRectanglePage = () => (
   <main>
     <PageHero>
-      <TechniquePageHeader metadata={uniqueRectanglePageMetadata} />
+      <TechniquePageHeader metadata={uniqueRectanglePageMetadata} sources={SOURCES} />
       <p className="page-hero__lead">
         Three corners of a two-box rectangle hold the same two digits. The fourth takes neither.
       </p>
@@ -144,6 +158,7 @@ export const UniqueRectanglePage = () => (
       with a single solution.
     </p>
     <FaqPage heading="Unique Rectangle FAQ" entries={FAQ_ENTRIES} />
+    <Sources entries={SOURCES} />
     <TechniqueNavigation technique={SolutionTechniqueEnum.UniqueRectangle} />
   </main>
 );

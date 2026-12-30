@@ -4,6 +4,7 @@ import Link from "next/link";
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
 import { HowTo } from "../../seo/component/how-to.component.tsx";
 import { PageHero } from "../../seo/component/page-hero.component.tsx";
+import { Sources } from "../../seo/component/sources.component.tsx";
 import { TechniquePageHeader } from "../component/technique-page-header.component.tsx";
 import { TechniqueWorkedExample } from "../component/technique-worked-example.component.tsx";
 import { simpleColoringPageMetadata } from "../metadata/simple-coloring-page.metadata.ts";
@@ -44,10 +45,23 @@ const FAQ_ENTRIES = [
   },
 ];
 
+const SOURCES = [
+  {
+    work: "Single Digit Patterns: Turbot Fish",
+    publisher: "HoDoKu",
+    url: "https://hodoku.sourceforge.net/en/tech_sdp.php#tf",
+  },
+  {
+    work: "Turbot Fish",
+    publisher: "Sudopedia",
+    url: "http://sudopedia.enjoysudoku.com/Turbot_Fish.html",
+  },
+];
+
 export const TurbotFishPage = () => (
   <main>
     <PageHero>
-      <TechniquePageHeader metadata={turbotFishPageMetadata} />
+      <TechniquePageHeader metadata={turbotFishPageMetadata} sources={SOURCES} />
       <p className="page-hero__lead">
         A four-cell chain on one digit. A cell that sees both ends cannot hold that digit.
       </p>
@@ -111,5 +125,6 @@ export const TurbotFishPage = () => (
       <Link href={techniquesPageMetadata.path}>technique index</Link>.
     </p>
     <FaqPage heading="Turbot Fish FAQ" entries={FAQ_ENTRIES} />
+    <Sources entries={SOURCES} />
   </main>
 );

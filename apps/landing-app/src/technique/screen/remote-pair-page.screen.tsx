@@ -4,6 +4,7 @@ import Link from "next/link";
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
 import { HowTo } from "../../seo/component/how-to.component.tsx";
 import { PageHero } from "../../seo/component/page-hero.component.tsx";
+import { Sources } from "../../seo/component/sources.component.tsx";
 import { TechniquePageHeader } from "../component/technique-page-header.component.tsx";
 import { TechniqueWorkedExample } from "../component/technique-worked-example.component.tsx";
 import { nakedPairPageMetadata } from "../metadata/naked-pair-page.metadata.ts";
@@ -47,10 +48,23 @@ const FAQ_ENTRIES = [
   },
 ];
 
+const SOURCES = [
+  {
+    work: "Chains and Loops: Remote Pair",
+    publisher: "HoDoKu",
+    url: "https://hodoku.sourceforge.net/en/tech_chains.php#rp",
+  },
+  {
+    work: "Remote Pairs",
+    publisher: "Sudopedia",
+    url: "http://sudopedia.enjoysudoku.com/Remote_Pairs.html",
+  },
+];
+
 export const RemotePairPage = () => (
   <main>
     <PageHero>
-      <TechniquePageHeader metadata={remotePairPageMetadata} />
+      <TechniquePageHeader metadata={remotePairPageMetadata} sources={SOURCES} />
       <p className="page-hero__lead">
         An even chain of cells with the same two digits. Cells that see both ends hold neither.
       </p>
@@ -117,5 +131,6 @@ export const RemotePairPage = () => (
       the <Link href={techniquesPageMetadata.path}>technique index</Link>.
     </p>
     <FaqPage heading="Remote Pair FAQ" entries={FAQ_ENTRIES} />
+    <Sources entries={SOURCES} />
   </main>
 );

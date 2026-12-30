@@ -2,20 +2,20 @@
   {
     "name": "Everest",
     "grid": "800000000003600000070090200050007000000045700000100030001000068008500010090000400",
-    "rating": 11.9,
-    "source": "https://www.sudokuwiki.org/Arto_Inkala_Sudoku"
+    "rating": 10.7,
+    "source": "http://forum.enjoysudoku.com/the-hardest-sudokus-new-thread-t6539-420.html"
   },
   {
     "name": "AI Escargot",
     "grid": "100007090030020008009600500005300900010080002600004000300000010040000007007000300",
-    "rating": 10.6,
-    "source": "https://www.sudokuwiki.org/Escargot"
+    "rating": 10.5,
+    "source": "http://forum.enjoysudoku.com/the-hardest-sudokus-t4212.html"
   },
   {
     "name": "Platinum Blonde",
     "grid": "000000012000000003002300400001800005060070800000009000008500000900040500470006000",
-    "rating": 10.9,
-    "source": "https://groups.google.com/g/sci.math/c/HXZfuNub7Cs"
+    "rating": 10.6,
+    "source": "https://github.com/alexdej/hodoku-py/blob/8ba1922d42409ba524270f35f0480facc3d7091c/tests/testdata/HardestDatabase110626.txt"
   },
   {
     "name": "Golden Nugget",

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
 import { HowTo } from "../../seo/component/how-to.component.tsx";
 import { PageHero } from "../../seo/component/page-hero.component.tsx";
+import { Sources } from "../../seo/component/sources.component.tsx";
 import { TechniquePageHeader } from "../component/technique-page-header.component.tsx";
 import { TechniqueWorkedExample } from "../component/technique-worked-example.component.tsx";
 import { skyscraperPageMetadata } from "../metadata/skyscraper-page.metadata.ts";
@@ -48,10 +49,23 @@ const FAQ_ENTRIES = [
   },
 ];
 
+const SOURCES = [
+  {
+    work: "Single Digit Patterns: Skyscraper",
+    publisher: "HoDoKu",
+    url: "https://hodoku.sourceforge.net/en/tech_sdp.php#sk",
+  },
+  {
+    work: "Skyscraper",
+    publisher: "Sudopedia",
+    url: "http://sudopedia.enjoysudoku.com/Skyscraper.html",
+  },
+];
+
 export const SkyscraperPage = () => (
   <main>
     <PageHero>
-      <TechniquePageHeader metadata={skyscraperPageMetadata} />
+      <TechniquePageHeader metadata={skyscraperPageMetadata} sources={SOURCES} />
       <p className="page-hero__lead">
         Two rows hold a digit twice and share a column. Erase it from cells that see both ends.
       </p>
@@ -116,5 +130,6 @@ export const SkyscraperPage = () => (
       listed on the <Link href={techniquesPageMetadata.path}>technique index</Link>.
     </p>
     <FaqPage heading="Skyscraper FAQ" entries={FAQ_ENTRIES} />
+    <Sources entries={SOURCES} />
   </main>
 );

@@ -130,9 +130,9 @@ export const InfinitySudokuPage = ({ locale }: Props) => {
           <ul>
             <li>
               <Trans>
-                Includes Everest (SE 11.9), Platinum Blonde (SE 10.9) and{" "}
+                Includes Everest (SE 10.7), Platinum Blonde (SE 10.6) and{" "}
                 <Link href={buildLocalizedPagePath(aiEscargotPageMetadata)}>AI Escargot</Link> (SE
-                10.6).
+                10.5).
               </Trans>
             </li>
             <li>
@@ -183,7 +183,7 @@ export const InfinitySudokuPage = ({ locale }: Props) => {
         </Trans>
       </p>
       <PuzzleBoard givens={EVEREST_GIVENS}>
-        <Trans>Arto Inkala’s Everest (2012), 21 givens, published at SE 11.9.</Trans>
+        <Trans>Arto Inkala’s Everest (2012), 21 givens, published at SE 10.7.</Trans>
       </PuzzleBoard>
       <h2>
         <Trans>How hard is it, honestly</Trans>

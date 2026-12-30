@@ -1,18 +1,14 @@
 import { SolutionTechniqueEnum } from "@suuudokuuu/techniques";
-import Link from "next/link";
 
 import { homePageMetadata } from "../../home/metadata/home-page.metadata.ts";
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
 import { ItemListSchema } from "../../seo/component/item-list-schema.component.tsx";
 import { PageHeader } from "../../seo/component/page-header.component.tsx";
+import { NamedChainPatterns } from "../component/named-chain-patterns.component.tsx";
 import { TechniqueLink } from "../component/technique-link.component.tsx";
 import { TechniqueSummary } from "../component/technique-summary.component.tsx";
 import { TECHNIQUE_INDEX_ITEMS } from "../constant/technique-index-items.constant.ts";
-import { remotePairPageMetadata } from "../metadata/remote-pair-page.metadata.ts";
-import { skyscraperPageMetadata } from "../metadata/skyscraper-page.metadata.ts";
 import { techniquesPageMetadata } from "../metadata/techniques-page.metadata.ts";
-import { turbotFishPageMetadata } from "../metadata/turbot-fish-page.metadata.ts";
-import { twoStringKitePageMetadata } from "../metadata/two-string-kite-page.metadata.ts";
 
 const BREADCRUMBS = [
   { label: "Home", path: homePageMetadata.path },
@@ -23,7 +19,7 @@ const FAQ_ENTRIES = [
   {
     question: "What order should I learn sudoku techniques in?",
     answer:
-      "The order on this page: singles first, then intersections, then subsets, then fish, wings and chains, and finally uniqueness patterns and forcing chains. Each tier only becomes necessary once every cheaper technique has been tried and failed.",
+      "The order on this page: singles first, then intersections, then subsets, then fish, wings and chains, then uniqueness patterns and forcing chains. A tier only becomes necessary when the cheaper ones have failed. The exception is the last group. Learn Empty Rectangle, ALS-XZ and Sue de Coq before the long chains: our rating puts all three below an X-Chain, and the step-by-step solver tries them first too.",
   },
   {
     question: "Do sudoku techniques ever guess a digit?",
@@ -33,7 +29,7 @@ const FAQ_ENTRIES = [
   {
     question: "Which technique should I try first on a stuck puzzle?",
     answer:
-      "Whichever sits highest on this list that you have not already checked. Suuudokuuu’s hint feature does the same thing: it applies the techniques in the order above and stops at the first one that fires.",
+      "Whichever sits highest on this list that you have not already checked. The exception is the last three: check them before the long chains.",
   },
   {
     question: "Why does every technique page show a worked example instead of a diagram?",
@@ -51,14 +47,13 @@ export const TechniquesPage = () => (
       a candidate without guessing. This page lists the techniques Suuudokuuu’s solving engine
       implements, in the order a solver should try them, from the single cheapest deduction in the
       game, through the subset patterns that unlock most mid-difficulty puzzles, to the forcing
-      chains that carry the hardest ones, followed by the named chain patterns the engine finds as
-      part of its chain techniques.
+      chains that carry the hardest ones and three box, line and almost locked set patterns,
+      followed by the named chain patterns the engine finds as part of its chain techniques.
     </p>
     <p>
-      It is not every technique ever named. The engine also detects Empty Rectangle, Sue de Coq and
-      ALS-XZ, and the difficulty rating prices them, but they have no page here yet. Other named
-      techniques have no detector at all; when the engine cannot finish a puzzle with what it
-      implements, the hint and the solver say so rather than guess.
+      It is not every technique ever named. Some named techniques have no detector here; when the
+      engine cannot finish a puzzle with what it implements, the hint and the solver say so rather
+      than guess.
     </p>
     <p>
       Every technique page here carries a worked example board that was produced by running the
@@ -74,7 +69,8 @@ export const TechniquesPage = () => (
         </li>
         <li>
           Try them in cost order: singles, then intersections, then subsets, then fish, wings and
-          chains, then uniqueness patterns and forcing chains.
+          chains, then uniqueness patterns and forcing chains. Look for the box, line and almost
+          locked set patterns at the end of the list before the long chains.
         </li>
         <li>
           Singles alone finish an easy puzzle; subsets and intersections carry most mid-difficulty
@@ -227,7 +223,7 @@ export const TechniquesPage = () => (
     </ul>
     <h2>Tier 5 — Uniqueness and forcing chains</h2>
     <p>
-      The last tier steps outside fixed patterns. Uniqueness techniques use the fact that a proper
+      This tier steps outside fixed patterns. Uniqueness techniques use the fact that a proper
       puzzle has exactly one solution, and rule out any move that would leave two. Forcing chains
       assume a candidate, follow the singles it forces, and keep only what survives every case.
       Every board in the Hell tier needs one of them, and the record puzzles in the Infinity tier
@@ -255,37 +251,34 @@ export const TechniquesPage = () => (
         for a digit in one unit leads to the same placement or elimination.
       </li>
     </ul>
-    <h2>Named chain patterns</h2>
+    <h2>Tier 6 — Boxes, lines and almost locked sets</h2>
     <p>
-      Some well-known patterns are short chains with names of their own. The engine finds each one
-      with its X-Chain or XY-Chain detector and reports it under that name; these pages show the
-      shape on a real example.
+      This tier is last on the page, not in difficulty. The rating puts all three below the X-Chain,
+      and the step-by-step solver tries them before it. Each is a fixed shape that you can see on
+      the board without following a chain.
     </p>
     <ul className="technique-index">
       <li>
-        <Link href={turbotFishPageMetadata.path}>{turbotFishPageMetadata.title}</Link> — the
-        four-cell X-Chain: two strong links on one digit joined by a weak link.
+        <TechniqueLink technique={SolutionTechniqueEnum.EmptyRectangle} /> — in one box a digit fits
+        only one row and one column, and a line with two places for it does the rest.
       </li>
       <li>
-        <Link href={skyscraperPageMetadata.path}>{skyscraperPageMetadata.title}</Link> — a Turbot
-        Fish whose strong links run along two parallel rows or columns.
+        <TechniqueLink technique={SolutionTechniqueEnum.ALSXZ} /> — two groups of cells each hold
+        one digit too many. Only one can keep a shared digit X, so their other shared digit is
+        erased from cells that see both.
       </li>
       <li>
-        <Link href={twoStringKitePageMetadata.path}>{twoStringKitePageMetadata.title}</Link> — a
-        Turbot Fish that joins a row link and a column link inside one box.
-      </li>
-      <li>
-        <Link href={remotePairPageMetadata.path}>{remotePairPageMetadata.title}</Link> — an XY-Chain
-        whose cells all hold the same two digits.
+        <TechniqueLink technique={SolutionTechniqueEnum.SueDeCoq} /> — a box and a line share cells
+        with four digits, and one helper in each splits them into two pairs.
       </li>
     </ul>
+    <NamedChainPatterns />
     <h2>How to use this list</h2>
     <p>
       Work down the list, not across it. A solver that reaches for a naked quad while an unspotted
       hidden single is sitting on the board is doing far more work than the puzzle asks for, and the
-      same is true of a human. Suuudokuuu applies the techniques in exactly the order above and
-      stops at the first one that fires, which is also how the app decides what to show when you ask
-      for a hint.
+      same is true of a human. The step-by-step solver works the same way: it tries the technique
+      with the lowest rating first and stops at the first one that fires.
     </p>
     <p>
       The fish patterns, the wings and the chains above follow the same principle as the subsets —

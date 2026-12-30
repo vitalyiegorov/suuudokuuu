@@ -8,7 +8,7 @@ export const solverPageMetadata: PageMetadataInterface = {
   metaDescription:
     "Free sudoku solver with explanations. Type, paste or import a share link and step through every logical move, with its SE rating and an honest uniqueness check.",
   publishedAt: "2026-08-11T00:00:00.000Z",
-  updatedAt: "2026-10-15T00:00:00.000Z",
+  updatedAt: "2026-12-30T00:00:00.000Z",
   changeFrequency: "weekly",
   priority: 0.9,
   openGraphType: "website",

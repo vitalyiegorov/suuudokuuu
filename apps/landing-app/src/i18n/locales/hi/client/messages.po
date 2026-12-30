@@ -12,6 +12,10 @@ msgid "{cellLabel}, empty"
 msgstr "{cellLabel}, खाली"
 
 #: src/technique/util/build-field-labels.util.ts
+msgid "{cellLabel}, notes {digits}"
+msgstr "{cellLabel}, नोट {digits}"
+
+#: src/technique/util/build-field-labels.util.ts
 msgid "Apply to the board"
 msgstr "बोर्ड पर लागू करें"
 

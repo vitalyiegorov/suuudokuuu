@@ -20,8 +20,8 @@ export const HardestSudokuPuzzlesSummary = () => (
       </li>
       <li>
         <Trans>
-          AI Escargot (2006, 23 givens) is commonly cited near SE 10.6, Platinum Blonde near SE
-          10.9, and Arto Inkala’s 2012 “Everest” and Golden Nugget near SE 11.9.
+          AI Escargot (2006, 23 givens) is commonly cited near SE 10.5, Platinum Blonde near SE
+          10.6, Arto Inkala’s 2012 “Everest” near SE 10.7, and Golden Nugget near SE 11.9.
         </Trans>
       </li>
       <li>

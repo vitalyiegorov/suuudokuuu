@@ -8,7 +8,7 @@ export const everestPageMetadata: GuidePageMetadataInterface = {
   metaDescription:
     "Play Arto Inkala’s 2012 “Everest”, the sudoku promoted as the world’s hardest: the 21-clue grid, its SE rating, a printable PDF and an engine walkthrough.",
   publishedAt: "2026-10-15T00:00:00.000Z",
-  updatedAt: "2026-12-29T00:00:00.000Z",
+  updatedAt: "2026-12-30T00:00:00.000Z",
   changeFrequency: "monthly",
   priority: 0.7,
   translations: {

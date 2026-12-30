@@ -1,10 +1,17 @@
 import { expect, test } from "@playwright/test";
-import { SITE_ORIGIN, easySudokuPageMetadata } from "@suuudokuuu/landing-app/site";
+import { SITE_ORIGIN, TECHNIQUE_PAGES, easySudokuPageMetadata } from "@suuudokuuu/landing-app/site";
 
 import { fetchPageHtml } from "../../src/website/util/fetch-page-html.util.ts";
 
 const arabicEasyPath = "/ar/sudoku/easy";
+const arabicHiddenSinglePath = "/ar/techniques/hidden-single";
 const spanishEasyPath = "/es/sudoku/easy";
+const localizedLastSteps = [
+  { lastStep: "إذن ضع 3 في", path: arabicHiddenSinglePath },
+  { lastStep: "احذف: 1 من", path: "/ar/techniques/pointing-pair" },
+  { lastStep: "Elimina: el 2 de r7c4.", path: "/es/techniques/x-wing" },
+  { lastStep: "Приберіть: 5 з r3c2.", path: "/uk/techniques/box-line-reduction" },
+];
 
 test("serves translated chat actions and the plugin link label in the Spanish home HTML", async ({
   request,
@@ -51,3 +58,43 @@ test("opens the live board with its labels in the page language", async ({ page 
   await expect(page.getByRole("link", { name: "Configura en Claude" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Añade primero el plugin" })).toBeVisible();
 });
+
+test("teaches a technique in Arabic with a left-to-right board, Arabic steps and Arabic neighbours", async ({
+  page,
+}) => {
+  const translation = Object.values(TECHNIQUE_PAGES).find(({ path }) =>
+    arabicHiddenSinglePath.endsWith(path),
+  )?.translations?.ar;
+
+  expect(translation).toBeDefined();
+  await page.goto(arabicHiddenSinglePath);
+
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+  await expect(page.locator("html")).toHaveAttribute("lang", "ar");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(translation?.headline ?? "");
+  await expect(page.locator(".page-chain a[href='/ar/techniques/naked-single']")).toBeVisible();
+  await expect(page.locator(".page-chain a[href='/ar/techniques/pointing-pair']")).toBeVisible();
+
+  await page.locator(".technique-embed__static .hero__cta").click();
+
+  const liveBoard = page.locator(".technique-embed__live .field-board");
+
+  await expect(liveBoard).toHaveCSS("direction", "ltr");
+  await expect(page.locator(".field-step-player__narration")).toContainText(
+    translation?.title ?? "",
+  );
+  await expect(page.locator(".technique-embed__live")).not.toContainText(/[A-Za-z]{3,}/u);
+});
+
+for (const { lastStep, path } of localizedLastSteps) {
+  test(`ends the steps of ${path} in the page language`, async ({ page }) => {
+    await page.goto(path);
+    await page.locator(".technique-embed__static .hero__cta").click();
+
+    const narration = page.locator(".field-step-player__narration");
+
+    await expect(narration).toHaveText(/.+/u);
+    await page.locator(".field-step-player__controls button:focus").press("Enter");
+    await expect(narration).toContainText(lastStep);
+  });
+}

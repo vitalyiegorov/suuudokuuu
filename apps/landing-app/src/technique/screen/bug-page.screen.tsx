@@ -4,6 +4,7 @@ import Link from "next/link";
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
 import { HowTo } from "../../seo/component/how-to.component.tsx";
 import { PageHero } from "../../seo/component/page-hero.component.tsx";
+import { Sources } from "../../seo/component/sources.component.tsx";
 import { TechniqueLink } from "../component/technique-link.component.tsx";
 import { TechniqueNavigation } from "../component/technique-navigation.component.tsx";
 import { TechniquePageHeader } from "../component/technique-page-header.component.tsx";
@@ -57,10 +58,23 @@ const FAQ_ENTRIES = [
   },
 ];
 
+const SOURCES = [
+  {
+    work: "Uniqueness: BUG+1",
+    publisher: "HoDoKu",
+    url: "https://hodoku.sourceforge.net/en/tech_ur.php#bug1",
+  },
+  {
+    work: "BUG",
+    publisher: "SudokuWiki",
+    url: "https://www.sudokuwiki.org/BUG",
+  },
+];
+
 export const BugPage = () => (
   <main>
     <PageHero>
-      <TechniquePageHeader metadata={bugPageMetadata} />
+      <TechniquePageHeader metadata={bugPageMetadata} sources={SOURCES} />
       <p className="page-hero__lead">
         Every empty cell has two candidates, except one with three. BUG+1 solves that cell.
       </p>
@@ -146,6 +160,7 @@ export const BugPage = () => (
       placement.
     </p>
     <FaqPage heading="BUG+1 FAQ" entries={FAQ_ENTRIES} />
+    <Sources entries={SOURCES} />
     <TechniqueNavigation technique={SolutionTechniqueEnum.BivalueUniversalGrave} />
   </main>
 );

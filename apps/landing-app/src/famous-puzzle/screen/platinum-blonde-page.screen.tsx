@@ -5,6 +5,7 @@ import { infinitySudokuPageMetadata } from "../../difficulty/metadata/infinity-s
 import { activateLocale } from "../../i18n/util/activate-locale.util.ts";
 import { PageHero } from "../../seo/component/page-hero.component.tsx";
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
+import { Sources } from "../../seo/component/sources.component.tsx";
 import { buildLocalizedPagePath } from "../../seo/util/build-localized-page-path.util.ts";
 import { FamousPuzzleBoard } from "../component/famous-puzzle-board.component.tsx";
 import { FamousPuzzleFacts } from "../component/famous-puzzle-facts.component.tsx";
@@ -15,6 +16,24 @@ import { hardestSudokuPuzzlesPageMetadata } from "../metadata/hardest-sudoku-puz
 import { platinumBlondePageMetadata } from "../metadata/platinum-blonde-page.metadata.ts";
 
 import type { LocaleType } from "../../i18n/type/locale.type.ts";
+
+const SOURCES = [
+  {
+    work: "Platinum Blonde",
+    publisher: "sci.math",
+    url: "https://groups.google.com/g/sci.math/c/HXZfuNub7Cs",
+  },
+  {
+    work: "The Chaos Within Sudoku",
+    publisher: "Scientific Reports",
+    url: "https://www.nature.com/articles/srep00725",
+  },
+  {
+    work: "Hardest sudoku database, June 2011 (copy on GitHub)",
+    publisher: "Sudoku Players’ Forum",
+    url: "https://github.com/alexdej/hodoku-py/blob/8ba1922d42409ba524270f35f0480facc3d7091c/tests/testdata/HardestDatabase110626.txt",
+  },
+];
 
 interface Props {
   locale: LocaleType;
@@ -28,7 +47,7 @@ export const PlatinumBlondePage = ({ locale }: Props) => {
       question: <Trans>How hard is Platinum Blonde?</Trans>,
       answer: (
         <Trans>
-          It is commonly rated around SE 10.9, which puts it among the hardest puzzles ever
+          It is commonly rated around SE 10.6, which puts it among the hardest puzzles ever
           published, between AI Escargot and Everest.
         </Trans>
       ),
@@ -48,7 +67,7 @@ export const PlatinumBlondePage = ({ locale }: Props) => {
   return (
     <main>
       <PageHero>
-        <FamousPuzzlePageHeader metadata={platinumBlondePageMetadata} />
+        <FamousPuzzlePageHeader metadata={platinumBlondePageMetadata} sources={SOURCES} />
         <FamousPuzzleBoard puzzle={FAMOUS_PUZZLES.PLATINUM_BLONDE}>
           <Trans>Platinum Blonde, 21 givens, as published.</Trans>
         </FamousPuzzleBoard>
@@ -57,7 +76,7 @@ export const PlatinumBlondePage = ({ locale }: Props) => {
           <p>
             <Trans>
               Platinum Blonde is a 21-clue sudoku built specifically to push the Sudoku Explainer
-              scale, and it is commonly rated around SE 10.9 — above AI Escargot, below Everest and
+              scale, and it is commonly rated around SE 10.6 — above AI Escargot, below Everest and
               Golden Nugget. Its givens run in a band from the top-right corner to the bottom-left,
               so the opening looks deceptively open. Play it here, print it, or read the engine’s
               solution.
@@ -79,11 +98,7 @@ export const PlatinumBlondePage = ({ locale }: Props) => {
       </p>
       <p>
         <Trans>
-          Source:{" "}
-          <a href="https://groups.google.com/g/sci.math/c/HXZfuNub7Cs">
-            sci.math, “Platinum Blonde”
-          </a>
-          . The SE figure is the published rating the Infinity corpus carries, not a Suuudokuuu
+          The SE figure is the published rating the Infinity corpus carries, not a Suuudokuuu
           measurement. The other record grids are on the{" "}
           <Link href={buildLocalizedPagePath(hardestSudokuPuzzlesPageMetadata)}>
             hardest sudoku puzzles
@@ -96,6 +111,7 @@ export const PlatinumBlondePage = ({ locale }: Props) => {
       </h2>
       <FamousPuzzleWalkthrough puzzle={FAMOUS_PUZZLES.PLATINUM_BLONDE} />
       <FaqPage heading={<Trans>Platinum Blonde sudoku FAQ</Trans>} entries={faqEntries} />
+      <Sources entries={SOURCES} />
     </main>
   );
 };

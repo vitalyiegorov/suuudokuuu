@@ -1,0 +1,1190 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-30 07:31+0100\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: ar\n"
+
+#: src/technique/util/build-elimination-list.util.ts
+#: src/technique/util/build-technique-narrations.util.ts
+msgid ", "
+msgstr "، "
+
+#: src/technique/util/build-cell-list.util.ts
+msgid "{list}, {cellLabel}"
+msgstr "{list}، ⁦{cellLabel}⁩"
+
+#: src/technique/util/build-technique-narrations.util.ts
+msgid "{name}: {digits} in {cellLabels}."
+msgstr "⁨{name}⁩: {digits} في {cellLabels}."
+
+#: src/technique/util/build-technique-narrations.util.ts
+msgid "{name}: {unit}, the highlighted cells leave {digits} only one place, {cell}."
+msgstr "{name}: {unit}، تُبيّن الخانات المظلّلة أن ⁦{cell}⁩ هي الخانة الوحيدة المتاحة لوضع {digits}."
+
+#: src/technique/util/build-technique-narrations.util.ts
+msgid "{name}: the highlighted cells rule out every digit in {cell} except {digits}."
+msgstr "{name}: الخانات المظلَّلة تستبعد من ⁦{cell}⁩ كل الأرقام ما عدا {digits}."
+
+#: src/technique/util/build-technique-narrations.util.ts
+msgid "{name}: the only digit missing from the highlighted cells is {digits}."
+msgstr "{name}: لا ينقص الخانات المظلّلة سوى {digits}."
+
+#: src/technique/util/build-elimination-list.util.ts
+msgid "{value} from {label}"
+msgstr "{value} من ⁦{label}⁩"
+
+#: src/technique/component/technique-example-solver-output.component.tsx
+msgid "{value} in {label}"
+msgstr "{value} في ⁦{label}⁩"
+
+#: src/technique/screen/pointing-pair-page.screen.tsx
+msgid "A box holds a digit only in two cells of one line. Erase it elsewhere in that line."
+msgstr "رقم لا تقبله في المربع إلا خانتان على خط واحد؟ احذفه من بقية الخط."
+
+#: src/technique/screen/full-house-page.screen.tsx
+msgid "A full house is a row, column or box in which exactly one cell is still empty, and the digit that belongs in it is simply the one value that unit has not used yet."
+msgstr "نقول «آخر خانة فارغة» (Full House) حين تبقى خانة فارغة واحدة بالضبط في صف أو عمود أو مربع، ويسمّى كل منها «وحدة». والرقم الذي يوضع فيها هو ببساطة الرقم الوحيد الذي لم يظهر بعد في تلك الوحدة."
+
+#: src/technique/screen/full-house-page.screen.tsx
+msgid "A full house is the degenerate case of two bigger ideas: <0/> fills a cell that has one candidate left, and <1/> fills the only cell where a digit still fits. Reach for those two the moment no unit is down to a single blank, and use <2/> once they stall."
+msgstr "«آخر خانة فارغة» هي أبسط حالة تنطبق فيها تقنيتان: بتقنية <0/> تملأ خانة لم يبقَ لها إلا مرشح واحد، وبتقنية <1/> تملأ الخانة الوحيدة التي تقبل رقمًا معينًا. جرّبهما حين لا تجد وحدة فيها خانة فارغة واحدة فقط، ثم انتقل إلى تقنية <2/> إذا تعذّر عليك التقدّم بهما."
+
+#: src/technique/screen/hidden-pair-page.screen.tsx
+msgid "A hidden pair is the digit-side mirror of a <0/>, and it is the two-digit step up from a <1/>. If three digits fit only in the same three cells, that is a <2/>."
+msgstr "الزوج الخفي هو الصورة المعكوسة لتقنية <0/> من جهة الأرقام، وهو امتداد تقنية <1/> إلى رقمين. وإذا لم يكن لثلاثة أرقام مكان إلا في الخانات الثلاث نفسها، فتلك تقنية <2/>."
+
+#: src/technique/screen/hidden-pair-page.screen.tsx
+msgid "A hidden pair is two digits that can only go in the same two cells of a row, column or box, which reserves both cells for those digits and removes every other candidate from them."
+msgstr "الزوج الخفي (Hidden Pair)، ويُكتب أيضًا «الزوج المخفي»، رقمان لا يمكن أن يذهبا إلا إلى الخانتين نفسيهما في صف أو عمود أو مربع (أي في وحدة واحدة)، فتُحجز الخانتان لهذين الرقمين ويُحذف منهما كل مرشح آخر."
+
+#: src/technique/screen/hidden-single-page.screen.tsx
+msgid "A hidden single is a digit that can legally go in only one cell of a row, column or box, so that cell must take the digit even though it still shows other candidates. Some guides call it a unique candidate or a pinned digit."
+msgstr "المفرد الخفي (Hidden Single)، ويكتبه كثيرون «المفرد المخفي»، رقم لا يصح وضعه إلا في خانة واحدة في صف أو عمود أو مربع، فتأخذه تلك الخانة حتى لو ظلت تعرض مرشحات أخرى. وتسمّيه بعض الأدلة المرشح الفريد أو الرقم المثبَّت."
+
+#: src/technique/screen/hidden-single-page.screen.tsx
+msgid "A hidden single is the digit-first twin of <0/>, and a <1/> is what either one becomes when only one blank is left in the unit. When no single is available, <2/> is usually the next elimination to look for."
+msgstr "المفرد الخفي هو توأم تقنية <0/> لكنه يبدأ من الرقم، ويصير كلاهما <1/> حين لا تبقى في الوحدة إلا خانة فارغة واحدة. وحين لا يتوفر أي مفرد، تكون تقنية <2/> عادةً أول استبعاد تبحث عنه."
+
+#: src/technique/screen/naked-pair-page.screen.tsx
+msgid "A naked pair grows into a <0/> and a <1/>, and its complement inside the same unit is the <2/>. If you only need a single placement rather than an elimination, a <3/> is cheaper to check."
+msgstr "تتسع فكرة الزوج المكشوف إلى تقنيتي <0/> و<1/>، ومكمّله داخل الوحدة نفسها هو تقنية <2/>. وإذا كنت لا تحتاج إلا إلى وضع رقم واحد لا إلى استبعاد، فتقنية <3/> أسرع في الفحص."
+
+#: src/technique/screen/naked-pair-page.screen.tsx
+msgid "A naked pair is found by looking at cells that hold only two digits. A hidden pair is found by looking at two digits that fit in only two cells. The naked version removes candidates from other cells; the hidden version removes candidates from the pair cells themselves."
+msgstr "في الزوج المكشوف تبحث عن خانتين لا تقبلان إلا الرقمين نفسيهما، فتحذف هذين الرقمين من الخانات الأخرى. وفي الزوج الخفي تبحث عن رقمين ينحصران في الخانتين نفسيهما، فتحذف المرشحات الأخرى من خانتي الزوج."
+
+#: src/technique/screen/naked-pair-page.screen.tsx
+msgid "A naked pair is two cells in the same row, column or box that both hold exactly the same two candidates, which reserves those two digits for those two cells and removes them from every other cell of the unit."
+msgstr "الزوج المكشوف (Naked Pair) خانتان في صف أو عمود أو مربع واحد (أي في وحدة واحدة) تحملان المرشحين نفسيهما بالضبط، فيُحجز الرقمان لهاتين الخانتين ويُحذفان من كل خانة أخرى في الوحدة."
+
+#: src/technique/screen/naked-single-page.screen.tsx
+msgid "A naked single has one candidate in the cell. A hidden single may have several candidates in the cell, but one of those digits fits nowhere else in the row, column or box, so it must be placed there anyway."
+msgstr "في المفرد المكشوف لا يبقى للخانة إلا مرشح واحد. أما في المفرد الخفي فقد تكون للخانة عدة مرشحات، لكن أحد هذه الأرقام لا مكان له في أي خانة أخرى من الصف أو العمود أو المربع، فيجب وضعه فيها رغم ذلك."
+
+#: src/technique/screen/naked-single-page.screen.tsx
+msgid "A naked single is an empty cell with just one candidate left, and that candidate is the answer. The other digits are ruled out by placed digits or by earlier deductions. It is also called a sole candidate."
+msgstr "المفرد المكشوف (Naked Single) خانة فارغة لم يبقَ لها إلا مرشح واحد، وهو الجواب. أما الأرقام الأخرى فقد استبعدتها أرقام موجودة على اللوحة أو استنتاجات سابقة. ويسمّى أيضًا المرشح الوحيد."
+
+#: src/technique/screen/hidden-single-page.screen.tsx
+msgid "A naked single is proved from inside the cell: one candidate remains. A hidden single is proved from inside the unit: one cell remains for a given digit. A cell can be a hidden single while still displaying three or four candidates."
+msgstr "المفرد المكشوف يثبت من داخل الخانة: بقي مرشح واحد. والمفرد الخفي يثبت من داخل الوحدة: بقيت خانة واحدة لرقم معين. وقد تكون الخانة مفردًا خفيًا وهي لا تزال تعرض ثلاثة مرشحات أو أربعة."
+
+#: src/technique/screen/hidden-single-page.screen.tsx
+msgid "A newly placed digit blocks a fresh row, column and box, so re-sweep the same digit across the rest of the grid before switching to another one."
+msgstr "حين تضع الرقم في خانة، يمتنع تكراره في صفها وعمودها ومربعها. لذا ابحث عن مواضع أخرى للرقم نفسه في بقية الشبكة قبل الانتقال إلى رقم آخر."
+
+#: src/technique/screen/pointing-pair-page.screen.tsx
+msgid "A pointing pair is the first technique on this list that never places a digit. It removes candidates, and those removals are what make the next single visible. The logic is short: every box contains each digit exactly once, so if a digit has only two possible cells left in a box and both share a row, the digit is definitely in that row. Anything else on the row, outside the box, can therefore lose the candidate."
+msgstr "الزوج الموجّه أول تقنية في هذه القائمة تقتصر على حذف المرشحات دون وضع أي رقم. وهذا الحذف هو ما يكشف المفرد التالي. والسبب بسيط: يظهر كل رقم مرة واحدة في كل مربع. فإذا لم تقبل الرقم في المربع إلا خانتان في الصف نفسه، فلا بد أن يقع في ذلك الصف داخل المربع. لذا يمكنك حذفه من بقية خانات الصف خارج المربع."
+
+#: src/technique/screen/pointing-pair-page.screen.tsx
+msgid "A pointing pair occurs when a digit can only go in two cells of a box and both of those cells lie on the same row or column, so the digit can be erased from every other cell of that line. Many solvers and apps call it locked candidates, or pointing."
+msgstr "الزوج الموجّه (Pointing Pair) يحدث حين لا يمكن لرقم أن يذهب إلا إلى خانتين في مربع، وتكون الخانتان على خط واحد، أي الصف نفسه أو العمود نفسه، فيمكن حذف الرقم من كل خانة أخرى في ذلك الخط. ويسمّيه كثير من برامج الحل والتطبيقات «المرشحات المقفلة» أو «التوجيه»."
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+msgid "A pointing pair reasons from the box and eliminates along the line. Box line reduction reasons from the line and eliminates inside the box. They use the same three-cell intersection in opposite directions."
+msgstr "في الزوج الموجّه تبدأ من المربع وتحذف من بقية الخط. وفي تفاعل الخط والمربع تبدأ من الخط وتحذف من بقية المربع. في الحالتين تعتمد على خانات التقاطع الثلاث نفسها، لكن اتجاه الحذف ينعكس."
+
+#: src/technique/screen/pointing-pair-page.screen.tsx
+msgid "A pointing pair starts in a box and eliminates along a line. Box line reduction starts on a line and eliminates inside a box. Same intersection, opposite direction of reasoning."
+msgstr "في الزوج الموجّه تبدأ من المربع وتحذف المرشح من بقية الخط. وفي تفاعل الخط والمربع تبدأ من الخط وتحذفه من بقية المربع. التقاطع واحد واتجاه الاستدلال معكوس."
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+msgid "A row and a box overlap in exactly three cells. Box line reduction is the deduction that runs through that overlap in the line-to-box direction. Every row must contain the digit once. If the only cells on the row that can still take it are inside a single box, then the digit is somewhere in that three-cell overlap, and the other six cells of the box cannot hold it."
+msgstr "يشترك الصف مع كل مربع يمرّ به في ثلاث خانات بالضبط. وفي تفاعل الخط والمربع تستدلّ من الخط على موضع الرقم في المربع. يجب أن يظهر الرقم في كل صف مرة واحدة. فإذا كانت كل خانات الصف التي تقبله تقع في مربع واحد، فلا بد أن يكون في إحدى الخانات الثلاث المشتركة، ولا يمكن وضعه في أيّ من خانات المربع الست الأخرى."
+
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "A Swordfish is the same reasoning extended from two lines to three. Both are fish patterns; the X-Wing is the smallest member of the family, and the size keeps growing until the pattern stops being practical to spot by eye."
+msgstr "في تقنية Swordfish تطبّق الفكرة نفسها على ثلاثة خطوط بدلًا من خطين. تنتمي التقنيتان إلى أنماط السمكة، وأصغرها X-Wing. وكلما زاد عدد الخطوط ازداد حجم النمط، حتى يصبح اكتشافه بالنظر غير عملي."
+
+#: src/technique/screen/hidden-pair-page.screen.tsx
+msgid "Accepting a digit that has three homes. Both digits must be restricted to exactly the same two cells for the deduction to hold."
+msgstr "قبول رقم له ثلاثة أماكن. يجب أن ينحصر الرقمان كلاهما في الخانتين نفسيهما بالضبط حتى يصح الاستنتاج."
+
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "Accepting a row with three candidate cells for the digit as one side of the rectangle. A basic X-Wing needs precisely two candidate cells in each base row."
+msgstr "اعتبار صفّ فيه ثلاث خانات مرشحة للرقم ضلعًا من أضلاع المستطيل. يشترط نمط X-Wing الأساسي وجود خانتين مرشحتين بالضبط في كل صف من صفّي القاعدة."
+
+#: src/technique/screen/pointing-pair-page.screen.tsx
+msgid "Accepting two survivors that are not aligned. If the pair is diagonal inside the box, the digit is not locked to any line and there is nothing to remove."
+msgstr "قبول خانتين باقيتين ليستا على خط واحد. إذا كان الزوج على قطر داخل المربع، فالرقم غير مقفل على أي خط، ولا شيء تحذفه."
+
+#: src/technique/screen/naked-single-page.screen.tsx
+msgid "Add the digits in the surrounding 3×3 box. This third pass is the one people skip, and it is often the pass that removes the last competing candidate."
+msgstr "اشطب أيضًا الأرقام الموجودة في المربع 3×3 الذي يضم الخانة. كثيرًا ما يغفل اللاعبون عن هذه الخطوة الثالثة، مع أنها غالبًا ما تستبعد آخر مرشح منافس."
+
+#: src/technique/screen/naked-single-page.screen.tsx
+msgid "An empty cell with one candidate left. That candidate is the answer."
+msgstr "خانة فارغة لم يبقَ لها إلا مرشح واحد. هذا المرشح هو الجواب."
+
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "An X-Wing is a fish pattern where a digit is confined to the same two lines — the same two columns across two rows, or the same two rows across two columns — which lets that digit be erased from every other cell along those two lines."
+msgstr "X-Wing نمط من أنماط السمكة ينحصر فيه رقم في الخطين أنفسهما، أي في العمودين نفسيهما عبر صفين، أو في الصفين نفسيهما عبر عمودين، فيمكن حذف ذلك الرقم من كل خانة أخرى على هذين الخطين. والخط هو الصف أو العمود."
+
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "An X-Wing is the two-line fish; adding a third line gives a <0/> and a fourth a <1/>. When one base row has an extra candidate, the pattern turns into a <2/>, or a <3/> when the fin stands in for a missing corner."
+msgstr "X-Wing هو سمكة الخطين. بإضافة خط ثالث تحصل على تقنية <0/>، وبخط رابع على تقنية <1/>. وحين يكون في أحد صفي القاعدة مرشح زائد يتحول النمط إلى تقنية <2/>، أو إلى تقنية <3/> حين تنوب الزعنفة عن ركن مفقود."
+
+#: src/technique/screen/naked-pair-page.screen.tsx
+msgid "Applying the pair across two units at once. A pair in a row only clears that row, unless both cells also share a box, in which case the box can be cleared too."
+msgstr "تطبيق الزوج على وحدتين معًا دون مبرر. إذا كان الزوج في صف، فاحذف الرقمين من بقية الصف فقط، إلا إذا كانت الخانتان في مربع واحد أيضًا. عندها يمكنك حذف الرقمين من بقية المربع كذلك."
+
+#: src/technique/screen/full-house-page.screen.tsx
+msgid "Applying the technique on a grid that already contains a mistake. A full house is only as trustworthy as the eight digits you are reading, so a wrong digit earlier in the solve produces a confident wrong answer here."
+msgstr "تطبيق التقنية على شبكة فيها خطأ أصلًا. صحة النتيجة مرهونة بصحة الأرقام الثمانية التي تقرؤها، فأي رقم خاطئ وضعته سابقًا يعطيك هنا جوابًا خاطئًا تثق به."
+
+#: src/technique/screen/naked-pair-page.screen.tsx
+msgid "Are naked pairs enough to finish a hard puzzle?"
+msgstr "هل تكفي الأزواج المكشوفة لإنهاء لغز صعب؟"
+
+#: src/technique/screen/hidden-single-page.screen.tsx
+msgid "Assuming a cell with several pencil marks cannot be solved. The whole point of the technique is that the winning argument comes from the unit, not from the cell."
+msgstr "الظن أن خانة فيها ملاحظات كثيرة لا يمكن حلها. جوهر التقنية أن الحجة الحاسمة تأتي من الوحدة لا من الخانة."
+
+#: src/technique/component/technique-worked-example.component.tsx
+msgid "Back to the worked example"
+msgstr "العودة إلى المثال المشروح"
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+msgid "Because it is defined by what is absent from the rest of the line, and absences are harder to see than clusters. Keeping complete pencil marks, or scanning digit by digit along each line, makes it much easier to catch."
+msgstr "لأن عليك أن تلاحظ أن الرقم غير مرشح في بقية الخط، وهذا أصعب من ملاحظة تجمّع الخانات المرشحة. يسهل اكتشاف النمط كثيرًا إذا دوّنت كل المرشحات أو فحصت كل خط رقمًا رقمًا."
+
+#: src/technique/screen/hidden-pair-page.screen.tsx
+msgid "Because nothing about the two cells looks special. They can be the widest cells in the unit. The pattern is only visible once you count homes per digit rather than candidates per cell."
+msgstr "لأن الخانتين لا يبدو فيهما أي شيء مميز، وقد تكونان أكثر خانات الوحدة مرشحات. لا يظهر النمط إلا حين تعدّ أماكن كل رقم بدل مرشحات كل خانة."
+
+#: src/technique/screen/pointing-pair-page.screen.tsx
+msgid "Both in the same row, or both in the same column, is what makes the pair point. Two cells sitting diagonally prove nothing."
+msgstr "يتكوّن الزوج الموجّه إذا وقعت الخانتان في الصف نفسه أو في العمود نفسه. أما إذا كانتا على قطر واحد فلا يمكنك استنتاج شيء من ذلك."
+
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "Both rows must be limited to precisely those two columns for the digit. A stray third candidate cell in either row breaks the pattern completely."
+msgstr "يجب أن ينحصر الرقم في كلا الصفين في هذين العمودين تحديدًا. أي خانة مرشحة ثالثة في أحد الصفين تكسر النمط تمامًا."
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+msgid "Box line reduction FAQ"
+msgstr "أسئلة شائعة عن تفاعل الخط والمربع"
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+msgid "Box line reduction happens when a digit can only go in cells of one row or column that all belong to the same box, which forces the digit into that box segment and removes it from the rest of the box. It is also called claiming, or locked candidates type 2."
+msgstr "ينطبق تفاعل الخط والمربع (Box Line Reduction) حين تقع كل الخانات التي تقبل رقمًا معينًا على خط واحد (صف أو عمود) في المربع نفسه. عندها لا بد أن يقع الرقم في الجزء المشترك بين الخط والمربع، فتحذفه من بقية المربع. وتُعرف هذه التقنية أيضًا باسم «Claiming» أو «المرشحات المقفلة من النوع 2». ويظهر اسمها في تطبيق Suuudokuuu «تخفيض الصندوق والخط»."
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+msgid "Box line reduction is the converse of <0/> and <1/>: those confine a digit to a line inside a box, while this confines it to a box along a line. When the grid stalls after all three, the next family to try is <2/>."
+msgstr "تفاعل الخط والمربع هو عكس تقنيتي <0/> و<1/>. ففيهما تنحصر مواضع الرقم داخل المربع في خط واحد، وهنا تنحصر مواضعه على الخط في مربع واحد. وإذا تعثرت في الحل بعد تجربة التقنيات الثلاث، فانتقل إلى <2/>."
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+msgid "Box line reduction is the harder of the two to see by eye, because you have to notice an absence along the rest of a line rather than a cluster inside a box. Solvers who keep full pencil marks find it easily; solvers who cross-hatch tend to miss it."
+msgstr "اكتشاف تفاعل الخط والمربع بالعين أصعب من اكتشاف الزوج الموجّه. فعليك أن تفحص خطًا كاملًا لتلاحظ أين يغيب المرشح، بينما يكفي في الزوج الموجّه أن تلاحظ تجمّع الخانات داخل مربع. يسهل اكتشاف النمط إذا دوّنت كل المرشحات، لكنه غالبًا ما يفوتك إذا اعتمدت على المسح المتقاطع."
+
+#: src/technique/screen/hidden-single-page.screen.tsx
+msgid "Boxes are the fastest because six lines cross each one, but a full sweep must cover rows and columns too. Puzzles that feel stuck usually contain a hidden single in a row or column that was never checked."
+msgstr "المربعات هي الأسرع لأن ستة خطوط تقطع كل مربع، لكن الفحص الكامل يجب أن يشمل الصفوف والأعمدة أيضًا. الألغاز التي تبدو متوقفة تخفي عادةً مفردًا في صف أو عمود لم يُفحص قط."
+
+#: src/technique/screen/hidden-pair-page.screen.tsx
+msgid "Can a hidden pair span a row and a box?"
+msgstr "هل يمكن أن يمتد الزوج الخفي على صف ومربع؟"
+
+#: src/technique/screen/naked-pair-page.screen.tsx
+msgid "Can a naked pair clear two units at once?"
+msgstr "هل يمكن حذف مرشحات من وحدتين معًا باستخدام الزوج المكشوف؟"
+
+#: src/technique/screen/naked-single-page.screen.tsx
+msgid "Can a puzzle be solved with naked singles alone?"
+msgstr "هل يمكن حل لغز بالمفرد المكشوف وحده؟"
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+msgid "Can it involve three cells rather than two?"
+msgstr "هل يمكن أن يشمل ثلاث خانات بدل خانتين؟"
+
+#: src/technique/screen/hidden-single-page.screen.tsx
+msgid "Can one cell be a hidden single for two different digits?"
+msgstr "هل يمكن أن تكون خانة واحدة مفردًا خفيًا لرقمين مختلفين؟"
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+msgid "Check the cells you changed for naked singles. Then check whether the eliminated digit has only one place left in another row or column."
+msgstr "ابحث عن مفرد مكشوف في الخانات التي غيّرتها. ثم تحقق مما إذا كان للرقم المحذوف مكان واحد فقط في صف آخر أو عمود آخر."
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+msgid "Check whether the survivors share a box"
+msgstr "تحقق: هل الخانات الباقية في مربع واحد؟"
+
+#: src/technique/screen/pointing-pair-page.screen.tsx
+msgid "Check whether the two survivors share a line"
+msgstr "تحقق: هل الخانتان على خط واحد؟"
+
+#: src/technique/screen/naked-single-page.screen.tsx
+msgid "Checking the row and column but forgetting the box, which leaves a phantom second candidate and stalls the solve."
+msgstr "فحص الصف والعمود ونسيان المربع، فيبقى مرشح ثانٍ وهمي ويتوقف الحل."
+
+#: src/technique/screen/pointing-pair-page.screen.tsx
+msgid "Choose a box that is missing a digit"
+msgstr "اختر مربعًا ينقصه رقم"
+
+#: src/technique/screen/hidden-single-page.screen.tsx
+msgid "Choose a digit that already appears several times on the board. The more copies exist, the more units it is blocked from."
+msgstr "اختر رقمًا يتكرر على اللوحة. فكلما زاد عدد مرات ظهوره، زاد عدد الوحدات التي لا يمكنك وضعه فيها مجددًا."
+
+#: src/technique/screen/naked-single-page.screen.tsx
+msgid "Choose a promising empty cell"
+msgstr "اختر خانة فارغة واعدة"
+
+#: src/technique/screen/naked-pair-page.screen.tsx
+msgid "Choose a row, column or box with four to six blanks and write out the candidates. Naked pairs are invisible without marks."
+msgstr "اختر صفًا أو عمودًا أو مربعًا فيه من أربع إلى ست خانات فارغة، واكتب مرشحاتها. الأزواج المكشوفة لا تُرى دون ملاحظات."
+
+#: src/technique/screen/pointing-pair-page.screen.tsx
+msgid "Column 1 has one other cell that still listed 1 as a candidate, r3c1, and it is now impossible. Removing it leaves r3c1 with 4, 5 and 8. Nothing was placed, but the column is one step closer to a single, which is exactly what an intersection technique is for."
+msgstr "كان الرقم 1 مرشحًا في خانة أخرى من العمود 1، هي ⁦r3c1⁩. والآن نعرف أنه لا يمكن وضعه فيها. بعد حذفه تبقى في ⁦r3c1⁩ المرشحات 4، 5، 8. لم نضع أي رقم، لكننا اقتربنا خطوة من اكتشاف مفرد في العمود، وهذا هو الهدف من تقنيات التقاطع."
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+msgid "Column 1 still has three empty cells: r1c1, r2c1 and r5c1. The digit 5 is possible in r1c1 and r2c1 but not in r5c1, whose row already carries a 5. Both surviving cells sit in the top-left box, so that box receives its 5 from column 1."
+msgstr "في العمود 1 ثلاث خانات فارغة: ⁦r1c1⁩ و⁦r2c1⁩ و⁦r5c1⁩. يمكن وضع الرقم 5 في ⁦r1c1⁩ أو ⁦r2c1⁩، أما ⁦r5c1⁩ ففي صفها رقم 5 بالفعل. والخانتان الباقيتان في المربع العلوي الأيسر، فلا بد أن يقع الرقم 5 في هذا المربع ضمن العمود 1."
+
+#: src/technique/screen/naked-pair-page.screen.tsx
+msgid "Column 3 has four empty cells. Two of them, r5c3 and r7c3, are down to the candidates 3 and 9 with nothing else. One will take 3 and the other 9, so both digits are consumed inside the pair."
+msgstr "في العمود 3 أربع خانات فارغة. في اثنتين منها، ⁦r5c3⁩ و⁦r7c3⁩، لم يبقَ سوى المرشحين 3 و9. سنضع 3 في إحداهما و9 في الأخرى، فالرقمان محجوزان لهاتين الخانتين."
+
+#: src/technique/screen/hidden-pair-page.screen.tsx
+msgid "Column 4 has seven empty cells. Follow the digit 1: it is possible only in r1c4 and r3c4. Follow the digit 5: also only r1c4 and r3c4. Two digits, the same two homes, so those two cells will take 1 and 5 in some order."
+msgstr "في العمود 4 سبع خانات فارغة. تتبّع الرقم 1: لا يمكنك وضعه إلا في ⁦r1c4⁩ أو ⁦r3c4⁩. ثم تتبّع الرقم 5: لا يمكنك وضعه أيضًا إلا في ⁦r1c4⁩ أو ⁦r3c4⁩. ينحصر الرقمان في الخانتين نفسيهما، فلا بد أن تضع 1 في إحداهما و5 في الأخرى."
+
+#: src/technique/screen/hidden-single-page.screen.tsx
+msgid "Column 5 already contains 7, 1, 9 and 8, so it still needs 2, 3, 4, 5 and 6 across its five empty cells: r1c5, r2c5, r3c5, r4c5 and r9c5. Now follow the digit 3. The top-middle box already has a 3 at r3c6, which blocks r1c5, r2c5 and r3c5. Row 9 already has a 3 at r9c3, which blocks r9c5. Only r4c5 is left, so 3 goes there."
+msgstr "العمود 5 يحتوي أصلًا 7، 1، 9، 8، فما زال يحتاج إلى 2، 3، 4، 5، 6 في خاناته الخمس الفارغة: ⁦r1c5⁩ و⁦r2c5⁩ و⁦r3c5⁩ و⁦r4c5⁩ و⁦r9c5⁩. تتبّع الآن الرقم 3. في المربع العلوي الأوسط رقم 3 عند ⁦r3c6⁩، فيحجب ⁦r1c5⁩ و⁦r2c5⁩ و⁦r3c5⁩. وفي الصف 9 رقم 3 عند ⁦r9c3⁩، فيحجب ⁦r9c5⁩. لم تبقَ إلا ⁦r4c5⁩، فنضع 3 فيها."
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+#: src/technique/screen/full-house-page.screen.tsx
+#: src/technique/screen/hidden-pair-page.screen.tsx
+#: src/technique/screen/hidden-single-page.screen.tsx
+#: src/technique/screen/naked-pair-page.screen.tsx
+#: src/technique/screen/naked-single-page.screen.tsx
+#: src/technique/screen/pointing-pair-page.screen.tsx
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "Common mistakes"
+msgstr "أخطاء شائعة"
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+msgid "Compare that with a pointing pair, which runs the other way: there the digit is confined to a line inside a box, and the line outside the box is cleared. Both are called locked candidates, and it is worth practising them as a pair so the direction of the elimination never gets muddled."
+msgstr "قارن ذلك بالزوج الموجّه، حيث ينعكس اتجاه الحذف. فإذا انحصرت مواضع الرقم في المربع في خط واحد، حذفت الرقم من بقية الخط خارج المربع. وتندرج التقنيتان تحت اسم «المرشحات المقفلة». تدرّب عليهما معًا حتى لا يختلط عليك اتجاه الحذف."
+
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "Compare the columns those cells sit in"
+msgstr "قارن أعمدة تلك الخانات"
+
+#: src/technique/screen/full-house-page.screen.tsx
+msgid "Compare your list against 1 to 9. Exactly one digit is absent, and that digit is the answer for the empty cell."
+msgstr "قارن ما قرأته بالأرقام من 1 إلى 9. سيغيب رقم واحد بالضبط، وهو جواب الخانة الفارغة."
+
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "Confirm the rectangle is exact"
+msgstr "تأكد من أن المستطيل تام"
+
+#: src/technique/screen/naked-single-page.screen.tsx
+msgid "Confusing a naked single with a hidden single. If the cell shows two or more candidates and you are arguing about where a digit can go in the unit, you are using a hidden single instead."
+msgstr "الخلط بين المفرد المكشوف والمفرد الخفي. إذا كان في الخانة مرشحان أو أكثر وأنت تبحث عن المكان الذي يمكن أن يذهب إليه رقم ما في الوحدة، فأنت تستعمل المفرد الخفي."
+
+#: src/technique/component/technique-navigation.component.tsx
+msgid "Continue to"
+msgstr "تابع إلى"
+
+#: src/technique/screen/hidden-pair-page.screen.tsx
+msgid "Count homes for each missing digit"
+msgstr "عُدّ أماكن كل رقم ناقص"
+
+#: src/technique/screen/hidden-single-page.screen.tsx
+msgid "Count the surviving cells"
+msgstr "عُدّ الخانات الباقية"
+
+#: src/technique/screen/full-house-page.screen.tsx
+msgid "Counting empty cells instead of missing digits, which turns a one-second check into a guess."
+msgstr "عدّ الخانات الفارغة بدل البحث عن الأرقام الناقصة، فيتحول فحص يستغرق ثانية إلى تخمين."
+
+#: src/technique/screen/pointing-pair-page.screen.tsx
+msgid "Cross out cells blocked by their row or column. You are looking for exactly two survivors."
+msgstr "اشطب الخانات المحجوبة بصفها أو عمودها. أنت تبحث عن خانتين باقيتين بالضبط."
+
+#: src/technique/screen/hidden-pair-page.screen.tsx
+msgid "Delete every other candidate from both cells. If the two cells also share a second unit, clear the two digits from the rest of that unit as well."
+msgstr "احذف كل مرشح آخر من الخانتين. وإذا اشتركت الخانتان في وحدة ثانية أيضًا، فأزل الرقمين من بقية تلك الوحدة كذلك."
+
+#: src/technique/screen/pointing-pair-page.screen.tsx
+msgid "Delete the candidate from the six cells of the line that lie outside the box. Check them for a naked single, and check whether the erased digit has only one place left in another unit."
+msgstr "احذف المرشح من خانات الخط الست الواقعة خارج المربع. ثم ابحث فيها عن مفرد مكشوف، وتحقق مما إذا كان للرقم المحذوف مكان واحد فقط في وحدة أخرى."
+
+#: src/technique/screen/full-house-page.screen.tsx
+msgid "Difficulty ranking in a Sudoku engine reflects how much work a deduction costs. A full house needs one pass over nine cells, so it sits at the top of the order and is tried before naked singles, hidden singles and everything else."
+msgstr "ترتيب الصعوبة في محرك السودوكو يعكس مقدار العمل الذي يتطلبه كل استنتاج. وآخر خانة فارغة لا تحتاج إلا إلى مرور واحد على تسع خانات، فتأتي في رأس الترتيب ويجرّبها المحرك قبل المفرد المكشوف والمفرد الخفي وكل ما سواهما."
+
+#: src/technique/screen/naked-single-page.screen.tsx
+msgid "Do I have to write pencil marks to find naked singles?"
+msgstr "هل يجب أن أكتب الملاحظات لأجد المفرد المكشوف؟"
+
+#: src/technique/screen/pointing-pair-page.screen.tsx
+msgid "Do I need full pencil marks to use it?"
+msgstr "هل أحتاج إلى الملاحظات كاملة لاستعمال الزوج الموجّه؟"
+
+#: src/technique/screen/hidden-single-page.screen.tsx
+msgid "Do I need pencil marks to find hidden singles?"
+msgstr "هل أحتاج إلى الملاحظات لأجد المفرد الخفي؟"
+
+#: src/technique/screen/full-house-page.screen.tsx
+msgid "Do I need pencil marks to use a full house?"
+msgstr "هل أحتاج إلى الملاحظات لتقنية آخر خانة فارغة؟"
+
+#: src/technique/screen/hidden-pair-page.screen.tsx
+msgid "Does a hidden pair place any digits?"
+msgstr "هل يضع الزوج الخفي أي أرقام؟"
+
+#: src/technique/screen/naked-pair-page.screen.tsx
+msgid "Does a naked pair ever solve a cell?"
+msgstr "هل يحل الزوج المكشوف خانة أبدًا؟"
+
+#: src/technique/screen/pointing-pair-page.screen.tsx
+msgid "Does a pointing pair ever place a digit?"
+msgstr "هل يضع الزوج الموجّه رقمًا؟"
+
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "Does an X-Wing place a digit directly?"
+msgstr "هل يضع X-Wing رقمًا مباشرة؟"
+
+#: src/technique/screen/hidden-single-page.screen.tsx
+msgid "Each of the nine digits has to appear exactly once in every row, column and box. That gives you a second way to reason. Instead of asking “what can go in this cell?”, you ask “where can this digit go in this unit?”. When the answer is a single cell, the placement is forced regardless of how many other candidates that cell carries."
+msgstr "يجب أن يظهر كل رقم من الأرقام التسعة مرة واحدة فقط في كل صف وعمود ومربع، ويُسمّى كل منها «وحدة». ومن هنا تأتي طريقة أخرى للتفكير. بدلًا من أن تسأل «أيّ رقم أضع في هذه الخانة؟» اسأل «أين أضع هذا الرقم في هذه الوحدة؟» فإذا لم تجد إلا خانة واحدة، وجب وضعه فيها مهما كان عدد مرشحاتها الأخرى."
+
+#: src/technique/screen/naked-single-page.screen.tsx
+msgid "Eliminate along the row and the column"
+msgstr "استبعد أرقام الصف والعمود"
+
+#: src/technique/screen/naked-single-page.screen.tsx
+msgid "Eliminate inside the box"
+msgstr "استبعد أرقام المربع"
+
+#: src/technique/screen/hidden-pair-page.screen.tsx
+msgid "Eliminating from the wrong cells. A hidden pair removes candidates inside the pair, not from its neighbours."
+msgstr "الحذف من الخانات الخاطئة. الزوج الخفي يزيل المرشحات من داخل خانتيه، لا من الخانات المجاورة."
+
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "Eliminating the digit from cells inside the two base rows. The rows are exactly where the digit is still allowed; the eliminations only apply to the two columns outside them."
+msgstr "حذف الرقم من خانات صفّي القاعدة. ففي هذين الصفّين تحديدًا يمكن وضع الرقم، ولا يُحذف إلا من خانات العمودين الواقعة خارج الصفّين."
+
+#: src/technique/component/technique-example-solver-output.component.tsx
+msgid "Eliminations"
+msgstr "المرشحات المحذوفة"
+
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "Erase the digit from the rest of both columns"
+msgstr "احذف الرقم من بقية العمودين"
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+msgid "Erase the digit from the rest of that box"
+msgstr "احذف الرقم من بقية المربع"
+
+#: src/technique/screen/pointing-pair-page.screen.tsx
+msgid "Erase the digit from the rest of that line"
+msgstr "احذف الرقم من بقية الخط"
+
+#: src/technique/screen/naked-pair-page.screen.tsx
+msgid "Erase the pair from the rest of the unit"
+msgstr "احذف الرقمين من بقية الوحدة"
+
+#: src/technique/util/build-technique-narrations.util.ts
+msgid "Erase: {eliminations}."
+msgstr "احذف: {eliminations}."
+
+#: src/technique/screen/pointing-pair-page.screen.tsx
+msgid "Erasing the candidate from the wrong direction, that is from the rest of the box instead of the rest of the line."
+msgstr "حذف المرشح في الاتجاه الخاطئ، أي من بقية المربع بدلًا من بقية الخط."
+
+#: src/technique/screen/naked-pair-page.screen.tsx
+msgid "Erasing the candidates from the pair cells themselves. The pair keeps both digits; everyone else gives them up."
+msgstr "حذف المرشحين من خانتي الزوج نفسيهما. الزوج يحتفظ بالرقمين، وبقية الخانات هي التي تتخلى عنهما."
+
+#: src/technique/screen/naked-single-page.screen.tsx
+msgid "Every cell in a Sudoku grid sits at the intersection of three units: one row, one column and one 3×3 box. A digit is a candidate for that cell only if it is absent from all three. Often those three units together hold eight different digits, and only one is left. If they hold fewer, an earlier elimination may have removed the other candidates."
+msgstr "تقع كل خانة في شبكة السودوكو عند تقاطع ثلاث وحدات: صف وعمود ومربع 3×3. ولا يكون الرقم مرشحًا للخانة إلا إذا لم يظهر في أيٍّ منها. وكثيرًا ما تضم هذه الوحدات الثلاث معًا ثمانية أرقام مختلفة، فلا يبقى إلا رقم واحد. وإذا كان عدد الأرقام المختلفة أقل من ذلك، فربما حذفت بقية المرشحات في خطوة سابقة."
+
+#: src/technique/screen/full-house-page.screen.tsx
+msgid "Every full house is also a naked single, but not every naked single is a full house. A full house is recognised from the digits in one unit, while a naked single generally needs candidates from all three units that cross the cell."
+msgstr "كل حالة من حالات «آخر خانة فارغة» هي أيضًا مفرد مكشوف، لكن العكس لا يصح دائمًا. تكفيك أرقام وحدة واحدة لاكتشاف الأولى، أما المفرد المكشوف فعادةً ما تحتاج إلى فحص الوحدات الثلاث التي تمر بالخانة لتحديد مرشحاتها."
+
+#: src/technique/screen/naked-pair-page.screen.tsx
+msgid "Fill in candidates for one unit"
+msgstr "دوّن مرشحات وحدة واحدة"
+
+#: src/technique/screen/hidden-single-page.screen.tsx
+msgid "For a box that still needs your digit, trace the three rows and three columns crossing it. Every line that already contains the digit rules out three cells of the box."
+msgstr "في مربع ما زال ينقصه رقمك، تتبّع الصفوف الثلاثة والأعمدة الثلاثة التي تقطعه. كل خط يحتوي الرقم أصلًا يستبعد ثلاث خانات من المربع."
+
+#: src/technique/screen/hidden-pair-page.screen.tsx
+msgid "For every missing digit, note the cells in the unit that can still hold it. Digits with exactly two homes are your candidates."
+msgstr "لكل رقم ناقص، سجّل خانات الوحدة التي ما زالت تقبله. الأرقام التي لها مكانان بالضبط هي التي تهمك."
+
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "For one digit at a time, note every row where it has exactly two remaining candidate cells. Rows with three or more candidates for that digit are not useful here."
+msgstr "خذ رقمًا واحدًا في كل مرة، وسجّل كل صف لم تبقَ فيه لهذا الرقم إلا خانتان بالضبط. الصفوف التي فيها ثلاث خانات ممكنة أو أكثر لا تفيد هنا."
+
+#: src/technique/screen/hidden-single-page.screen.tsx
+msgid "Forgetting that a hidden single also removes every other candidate from the cell. Update those pencil marks or you will trip over stale notes later."
+msgstr "نسيان أن المفرد الخفي يزيل أيضًا كل المرشحات الأخرى من الخانة. حدّث ملاحظاتك، وإلا تعثرت لاحقًا بملاحظات قديمة."
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+msgid "Forgetting that the overlap cells keep the candidate. The deduction never says which of them takes the digit."
+msgstr "نسيان أن خانات التداخل تحتفظ بالمرشح. الاستنتاج لا يقول أبدًا أيّها تأخذ الرقم."
+
+#: src/technique/screen/pointing-pair-page.screen.tsx
+msgid "Forgetting that the two pair cells keep the candidate. A pointing pair says nothing about which of the two takes the digit."
+msgstr "نسيان أن خانتي الزوج تحتفظان بالمرشح. الزوج الموجّه لا يقول أيّ الخانتين ستأخذ الرقم."
+
+#: src/technique/screen/full-house-page.screen.tsx
+msgid "Full house FAQ"
+msgstr "أسئلة شائعة عن آخر خانة فارغة"
+
+#: src/technique/screen/full-house-page.screen.tsx
+msgid "Full houses turn up in three situations. They are common at the end of a puzzle when the grid is nearly complete, they appear the moment you place a digit that happened to be a unit’s second-to-last value, and easy puzzles often ship with one or two already on the board. Because a full house costs a single count to verify, Suuudokuuu’s technique engine ranks it as the very first strategy to try, ahead of the naked single."
+msgstr "تظهر آخر خانة فارغة في ثلاثة مواقف: تكثر في نهاية اللغز حين تكاد الشبكة تكتمل، وتظهر لحظة تضع رقمًا يجعل إحدى الوحدات لا ينقصها إلا رقم واحد، وكثيرًا ما تأتي الألغاز السهلة وفيها واحدة أو اثنتان منذ البداية. ولأن التحقق منها لا يكلّف سوى عدّ الأرقام مرة واحدة، يجعلها محرك التقنيات في Suuudokuuu أول طريقة يجرّبها، قبل المفرد المكشوف."
+
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "Giving up because the grid looks crowded. X-Wings hide in wide candidate lists just as easily as in narrow ones — what matters is the digit’s own count per row or column, not how full the cells look."
+msgstr "الاستسلام لأن الشبكة تبدو مزدحمة. قد يخفى عليك نمط X-Wing سواء طالت قوائم المرشحات أم قصرت. فالمهم عدد الخانات التي تقبل الرقم في كل صف أو عمود، لا عدد المرشحات في كل خانة."
+
+#: src/technique/screen/hidden-pair-page.screen.tsx
+msgid "Hidden pair FAQ"
+msgstr "أسئلة شائعة عن الزوج الخفي"
+
+#: src/technique/screen/hidden-pair-page.screen.tsx
+msgid "Hidden pairs are common on hard puzzles and easy to walk past, because the two cells often carry four or five candidates each and look unremarkable. They usually surface right after a run of intersection eliminations has thinned a unit out."
+msgstr "الأزواج الخفية شائعة في الألغاز الصعبة، ويسهل المرور بها دون انتباه، لأن كلتا الخانتين تحمل غالبًا أربعة مرشحات أو خمسة ولا تلفت النظر. وتظهر عادةً بعد سلسلة من استبعادات التقاطع تخفّف مرشحات الوحدة."
+
+#: src/technique/screen/hidden-single-page.screen.tsx
+msgid "Hidden single FAQ"
+msgstr "أسئلة شائعة عن المفرد الخفي"
+
+#: src/technique/screen/hidden-single-page.screen.tsx
+msgid "Hidden singles are the most common non-trivial move in Sudoku and the technique most beginners skip, because pencil marks make a cell with four candidates look unsolvable. They are especially frequent inside boxes, where the three crossing rows and three crossing columns cut a digit down quickly."
+msgstr "المفرد الخفي أكثر الحركات غير البديهية شيوعًا في السودوكو. ويغفل عنه معظم المبتدئين لأن الخانة التي دوّنوا فيها أربعة أرقام مرشحة تبدو مستعصية على الحل. ويكثر ظهوره في المربعات خصوصًا، إذ سرعان ما تستبعد معظم المواضع الممكنة للرقم بتتبّع الصفوف الثلاثة والأعمدة الثلاثة التي تمرّ بالمربع."
+
+#: src/technique/screen/hidden-pair-page.screen.tsx
+msgid "Hidden subsets are read digit-first. Take a unit, pick two digits it still needs, and list the cells where each digit is possible. If both lists are the same two cells, the two digits will fill those cells between them. Nothing else fits, so every unrelated candidate inside the pair comes off."
+msgstr "للبحث عن المجموعات الجزئية الخفية، ابدأ بالأرقام. اختر رقمين ينقصان وحدة واحدة، ودوّن لكل رقم قائمة بالخانات التي تقبله فيها. إذا اقتصرت القائمتان على الخانتين نفسيهما، فلا بد أن تضع أحد الرقمين في إحداهما والآخر في الثانية. لذا احذف من الخانتين كل مرشح آخر."
+
+#: src/technique/screen/hidden-pair-page.screen.tsx
+msgid "How do I tell a hidden pair from a naked pair?"
+msgstr "كيف أفرّق بين الزوج الخفي والزوج المكشوف؟"
+
+#: src/technique/screen/naked-pair-page.screen.tsx
+msgid "How does a naked pair differ from a hidden pair?"
+msgstr "بمَ يختلف الزوج المكشوف عن الزوج الخفي؟"
+
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "How does an X-Wing relate to a Swordfish?"
+msgstr "ما علاقة X-Wing بتقنية Swordfish؟"
+
+#: src/technique/screen/hidden-single-page.screen.tsx
+msgid "How is a hidden single different from a naked single?"
+msgstr "بمَ يختلف المفرد الخفي عن المفرد المكشوف؟"
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+msgid "How is it different from a pointing pair?"
+msgstr "بمَ يختلف تفاعل الخط والمربع عن الزوج الموجّه؟"
+
+#: src/technique/screen/full-house-page.screen.tsx
+msgid "How many full houses does a typical puzzle contain?"
+msgstr "كم مرة تظهر آخر خانة فارغة في اللغز المعتاد؟"
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+msgid "How to spot a box line reduction in Sudoku"
+msgstr "كيف تكتشف تفاعل الخط والمربع في السودوكو"
+
+#: src/technique/screen/full-house-page.screen.tsx
+msgid "How to spot a full house"
+msgstr "كيف تكتشف آخر خانة فارغة"
+
+#: src/technique/screen/full-house-page.screen.tsx
+msgid "How to spot a full house in Sudoku"
+msgstr "كيف تكتشف آخر خانة فارغة في السودوكو"
+
+#: src/technique/screen/hidden-pair-page.screen.tsx
+msgid "How to spot a hidden pair"
+msgstr "كيف تكتشف الزوج الخفي"
+
+#: src/technique/screen/hidden-pair-page.screen.tsx
+msgid "How to spot a hidden pair in Sudoku"
+msgstr "كيف تكتشف الزوج الخفي في السودوكو"
+
+#: src/technique/screen/hidden-single-page.screen.tsx
+msgid "How to spot a hidden single"
+msgstr "كيف تكتشف المفرد الخفي"
+
+#: src/technique/screen/hidden-single-page.screen.tsx
+msgid "How to spot a hidden single in Sudoku"
+msgstr "كيف تكتشف المفرد الخفي في السودوكو"
+
+#: src/technique/screen/naked-pair-page.screen.tsx
+msgid "How to spot a naked pair"
+msgstr "كيف تكتشف الزوج المكشوف"
+
+#: src/technique/screen/naked-pair-page.screen.tsx
+msgid "How to spot a naked pair in Sudoku"
+msgstr "كيف تكتشف الزوج المكشوف في السودوكو"
+
+#: src/technique/screen/naked-single-page.screen.tsx
+msgid "How to spot a naked single"
+msgstr "كيف تكتشف المفرد المكشوف"
+
+#: src/technique/screen/naked-single-page.screen.tsx
+msgid "How to spot a naked single in Sudoku"
+msgstr "كيف تكتشف المفرد المكشوف في السودوكو"
+
+#: src/technique/screen/pointing-pair-page.screen.tsx
+msgid "How to spot a pointing pair"
+msgstr "كيف تكتشف الزوج الموجّه"
+
+#: src/technique/screen/pointing-pair-page.screen.tsx
+msgid "How to spot a pointing pair in Sudoku"
+msgstr "كيف تكتشف الزوج الموجّه في السودوكو"
+
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "How to spot an X-Wing"
+msgstr "كيف تكتشف X-Wing"
+
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "How to spot an X-Wing in Sudoku"
+msgstr "كيف تكتشف X-Wing في السودوكو"
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+msgid "How to spot box line reduction"
+msgstr "كيف تكتشف تفاعل الخط والمربع"
+
+#: src/technique/screen/naked-single-page.screen.tsx
+msgid "Hunting for exotic patterns while naked singles are still on the board. They are always the cheaper move."
+msgstr "البحث عن أنماط معقدة مع وجود مفردات مكشوفة على اللوحة. فملء هذه الخانات يتطلب دائمًا جهدًا أقل."
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+msgid "If a line holds a digit only inside one box, erase it from the rest of that box."
+msgstr "إذا لم تقبل الرقم على الخط إلا خانات في مربع واحد، فاحذفه من بقية المربع."
+
+#: src/technique/screen/hidden-single-page.screen.tsx
+msgid "If exactly one cell in the unit can still hold the digit, you have a hidden single. Two or more survivors may still be useful later as a pointing pair or a hidden pair."
+msgstr "إذا لم تبقَ في الوحدة إلا خانة واحدة تقبل الرقم، فقد وجدت مفردًا خفيًا. وإذا بقيت خانتان أو أكثر فقد تنفعك لاحقًا في الزوج الموجّه أو الزوج الخفي."
+
+#: src/technique/screen/naked-single-page.screen.tsx
+msgid "If exactly one digit survives, write it and immediately re-check the twenty cells that can see it, because a naked single very often creates another one."
+msgstr "إذا بقي رقم واحد بالضبط فاكتبه، ثم افحص فورًا الخانات العشرين التي تشترك مع خانته في صف أو عمود أو مربع، فكثيرًا ما يولّد المفرد المكشوف مفردًا آخر."
+
+#: src/technique/screen/hidden-pair-page.screen.tsx
+msgid "If two of those digits share the identical pair of homes, you have found a hidden pair."
+msgstr "إذا كان لرقمين منها المكانان أنفسهما، فقد وجدت زوجًا خفيًا."
+
+#: src/technique/util/build-technique-narrations.util.ts
+msgid "in box {number}"
+msgstr "في المربع {number}"
+
+#: src/technique/util/build-technique-narrations.util.ts
+msgid "in column {number}"
+msgstr "في العمود {number}"
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+msgid "In column 1 the digit 5 survives only in r1c1 and r2c1, and both belong to the top-left box, so 5 is removed from r3c2."
+msgstr "في العمود 1 لا يبقى للرقم 5 إلا ⁦r1c1⁩ و⁦r2c1⁩، وكلتاهما في المربع العلوي الأيسر، فيُحذف 5 من ⁦r3c2⁩."
+
+#: src/technique/screen/hidden-pair-page.screen.tsx
+msgid "In column 4 the digits 1 and 5 fit only in r1c4 and r3c4. Both cells are stripped down to that pair, which the solver reports as five eliminations."
+msgstr "في العمود 4 لا تقبل الرقمين 1 و5 إلا ⁦r1c4⁩ و⁦r3c4⁩. نحذف من الخانتين كل مرشح آخر، فيسجّل الحلّال خمسة استبعادات."
+
+#: src/technique/screen/hidden-single-page.screen.tsx
+msgid "In column 5, the digit 3 fits only r4c5. Every other empty cell of the column already sees a 3, so the solver places 3 there."
+msgstr "في العمود 5 لا تقبل الرقم 3 إلا ⁦r4c5⁩. ففي صف كل خانة فارغة أخرى في العمود أو في مربعها رقم 3، لذا يضع الحلّال 3 في الخانة الوحيدة الباقية."
+
+#: src/technique/util/build-technique-narrations.util.ts
+msgid "in row {number}"
+msgstr "في الصف {number}"
+
+#: src/technique/screen/pointing-pair-page.screen.tsx
+msgid "In the bottom-left box the digit 1 survives only in r7c1 and r8c1, both in column 1. The solver therefore erases 1 from r3c1."
+msgstr "في المربع السفلي الأيسر لا يبقى للرقم 1 إلا ⁦r7c1⁩ و⁦r8c1⁩، وكلتاهما في العمود 1. لذلك يحذف الحلّال 1 من ⁦r3c1⁩."
+
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "In two rows, a digit fits only the same two columns. Erase it elsewhere in those columns."
+msgstr "صفان لا يقع فيهما رقم إلا في العمودين نفسيهما؟ احذفه من بقية العمودين."
+
+#: src/technique/screen/full-house-page.screen.tsx
+msgid "Is a full house the same as a naked single?"
+msgstr "هل آخر خانة فارغة هي نفسها المفرد المكشوف؟"
+
+#: src/technique/screen/naked-single-page.screen.tsx
+msgid "Is a naked single also called a sole candidate?"
+msgstr "هل يسمّى المفرد المكشوف أيضًا «المرشح الوحيد»؟"
+
+#: src/technique/screen/pointing-pair-page.screen.tsx
+msgid "Is a pointing pair the same as a locked candidate?"
+msgstr "هل الزوج الموجّه هو نفسه المرشح المقفل؟"
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+msgid "Is box line reduction the same as a claiming candidate?"
+msgstr "هل تفاعل الخط والمربع هو ما يُسمّى بالإنجليزية Claiming؟"
+
+#: src/technique/screen/hidden-pair-page.screen.tsx
+msgid "List the digits a unit still needs"
+msgstr "اكتب الأرقام الناقصة في الوحدة"
+
+#: src/technique/screen/full-house-page.screen.tsx
+msgid "List the eight digits written in that unit. Reading them in board order is faster than trying to hold them in memory."
+msgstr "عدّد الأرقام الثمانية المكتوبة في تلك الوحدة. قراءتها بترتيبها على اللوحة أسرع من محاولة حفظها في ذهنك."
+
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "Look at rows 5 and 6. In row 5, the only cells that can still hold 2 are r5c1 and r5c4. In row 6, the only cells that can still hold 2 are r6c1 and r6c4. Both rows restrict the digit to exactly the same pair of columns, 1 and 4, so the four corner cells r5c1, r5c4, r6c1 and r6c4 form an X-Wing on 2."
+msgstr "انظر إلى الصفين 5 و6. في الصف 5 لا تقبل الرقم 2 إلا ⁦r5c1⁩ و⁦r5c4⁩. وفي الصف 6 لا تقبل الرقم 2 إلا ⁦r6c1⁩ و⁦r6c4⁩. كلا الصفين يحصر الرقم في العمودين أنفسهما، 1 و4، فتشكّل خانات الأركان الأربع ⁦r5c1⁩ و⁦r5c4⁩ و⁦r6c1⁩ و⁦r6c4⁩ نمط X-Wing على الرقم 2."
+
+#: src/technique/screen/hidden-pair-page.screen.tsx
+msgid "Look at what you counted. If you counted candidates inside two cells, it is naked. If you counted cells available to two digits, it is hidden. The eliminations then land in opposite places."
+msgstr "انظر إلى ما عددته. إن عددت المرشحات داخل خانتين فهو زوج مكشوف. وإن عددت الخانات المتاحة لرقمين فهو زوج خفي. ثم يقع الحذف في موضعين متعاكسين."
+
+#: src/technique/screen/naked-pair-page.screen.tsx
+msgid "Look for cells with exactly two candidates"
+msgstr "ابحث عن خانات فيها مرشحان بالضبط"
+
+#: src/technique/screen/naked-single-page.screen.tsx
+msgid "Look only at r1c8. Row 1 already holds 9, 3, 6, 8 and 2. Column 8 already holds 5, 3, 2, 9, 6 and 7. The top-right box already holds 2, 5, 1, 8, 3 and 6. Put those three lists together and they cover 1, 2, 3, 5, 6, 7, 8 and 9. Only 4 is left, so 4 goes in r1c8."
+msgstr "انظر إلى ⁦r1c8⁩ فقط. في الصف 1 الأرقام 9، 3، 6، 8، 2. وفي العمود 8 الأرقام 5، 3، 2، 9، 6، 7. وفي المربع العلوي الأيمن الأرقام 2، 5، 1، 8، 3، 6. اجمع القوائم الثلاث تجدها تغطي 1، 2، 3، 5، 6، 7، 8، 9. لم يبقَ إلا 4، فنضع 4 في ⁦r1c8⁩."
+
+#: src/technique/screen/pointing-pair-page.screen.tsx
+msgid "Mark every cell in the box that can hold it"
+msgstr "علّم كل خانة في المربع تقبله"
+
+#: src/technique/screen/naked-pair-page.screen.tsx
+msgid "Match the two candidate sets exactly"
+msgstr "طابِق مرشحي الخانتين تمامًا"
+
+#: src/technique/screen/hidden-pair-page.screen.tsx
+msgid "Match two digits to the same two cells"
+msgstr "ابحث عن رقمين لا تقبلهما إلا خانتان بعينهما"
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+msgid "Missing the pattern because the line still has several blanks. What matters is where the digit can go, not how empty the line looks."
+msgstr "تفويت النمط لأن الخط ما زالت فيه عدة خانات فارغة. المهم أين يمكن أن يذهب الرقم، لا مدى فراغ الخط."
+
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "Mixing up rows and columns mid-search. A row-based X-Wing eliminates along columns; a column-based X-Wing eliminates along rows. Keep the base and cover lines straight."
+msgstr "الخلط بين الصفوف والأعمدة في منتصف البحث. X-Wing الصفوف يحذف على امتداد الأعمدة، وX-Wing الأعمدة يحذف على امتداد الصفوف. أبقِ خطوط القاعدة وخطوط التغطية واضحة في ذهنك."
+
+#: src/technique/screen/naked-pair-page.screen.tsx
+msgid "Naked pair FAQ"
+msgstr "أسئلة شائعة عن الزوج المكشوف"
+
+#: src/technique/screen/naked-pair-page.screen.tsx
+msgid "Naked pairs are the entry point to subset thinking and the first technique on this list that genuinely requires pencil marks. They are also the most common way out of a stall once singles and intersections have been exhausted."
+msgstr "الأزواج المكشوفة هي مدخلك إلى التفكير بالمجموعات الجزئية، وأول تقنية في هذه القائمة تحتاج فعلًا إلى الملاحظات. وهي أيضًا أشيع مخرج من التوقف بعد استنفاد المفردات والتقاطعات."
+
+#: src/technique/screen/naked-single-page.screen.tsx
+msgid "Naked single FAQ"
+msgstr "أسئلة شائعة عن المفرد المكشوف"
+
+#: src/technique/screen/naked-single-page.screen.tsx
+msgid "Naked singles are the workhorse of every easy and medium puzzle. They also appear constantly as a follow-up: almost every elimination technique on this site is worth using precisely because the candidates it removes turn some nearby cell into a naked single."
+msgstr "المفرد المكشوف هو العمود الفقري لكل لغز سهل أو متوسط. ويظهر أيضًا باستمرار بوصفه الخطوة التالية: فكل تقنية استبعاد تقريبًا في هذا الموقع تستحق الاستعمال لأن المرشحات التي تحذفها تحوّل خانة قريبة إلى مفرد مكشوف."
+
+#: src/technique/screen/full-house-page.screen.tsx
+msgid "Name the missing digit"
+msgstr "حدّد الرقم الناقص"
+
+#: src/technique/screen/hidden-single-page.screen.tsx
+msgid "No. Cross-hatching, where you trace the rows and columns that already contain a digit, finds hidden singles without any notes at all, and it is the classic pencil-free scanning method."
+msgstr "لا. يكفي أن تتتبّع الصفوف والأعمدة التي يظهر فيها الرقم لتجد المفردات الخفية من دون تدوين أي ملاحظات. هذا هو المسح المتقاطع، الطريقة التقليدية للبحث من دون قلم."
+
+#: src/technique/screen/hidden-single-page.screen.tsx
+msgid "No. If two digits both had that cell as their only home in the same unit, the puzzle would have no solution. Seeing that situation means an earlier placement was wrong."
+msgstr "لا. لو كانت تلك الخانة هي المكان الوحيد لرقمين في الوحدة نفسها، لما كان للغز حل. ورؤية هذا الموقف تعني أن رقمًا وضعته سابقًا كان خاطئًا."
+
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "No. It only proves that a digit cannot appear in certain cells. Like the subset techniques before it, it usually exposes a single or another elimination on the next pass rather than filling a cell itself."
+msgstr "لا. إنه يثبت فقط أن رقمًا لا يمكن أن يظهر في خانات معينة. ومثل تقنيات المجموعات الجزئية قبله، يكشف عادةً مفردًا أو استبعادًا آخر في الجولة التالية، ولا يملأ خانة بنفسه."
+
+#: src/technique/screen/hidden-pair-page.screen.tsx
+msgid "No. It reduces two cells to two candidates each. The placement comes later, usually from the naked pair it creates or from a hidden single elsewhere in the unit."
+msgstr "لا. بعد الحذف لا يبقى في كل خانة من الخانتين إلا مرشحان. وتضع الرقم لاحقًا، عادةً بفضل الزوج المكشوف الناتج أو مفرد خفي في موضع آخر من الوحدة."
+
+#: src/technique/screen/full-house-page.screen.tsx
+msgid "No. You only read the digits already in one row, column or box, which is why it is the first thing to look for when you pick a partly solved grid back up."
+msgstr "لا. تقرأ فقط الأرقام الموجودة في صف أو عمود أو مربع واحد، ولهذا فهي أول ما تبحث عنه حين تعود إلى شبكة حللت جزءًا منها."
+
+#: src/technique/screen/pointing-pair-page.screen.tsx
+msgid "Not by itself. It only removes candidates. Those removals frequently turn a nearby cell into a naked single or a digit into a hidden single, which is where the placement comes from."
+msgstr "ليس بنفسه. إنه يحذف مرشحات فقط. وكثيرًا ما يحوّل هذا الحذف خانة قريبة إلى مفرد مكشوف، أو رقمًا إلى مفرد خفي، ومن هناك يأتي الرقم الذي تضعه."
+
+#: src/technique/screen/naked-pair-page.screen.tsx
+msgid "Not directly. It is an elimination technique. What it usually produces is a naked single or a hidden single somewhere else in the unit, and that is where the placement comes from."
+msgstr "ليس مباشرة. إنه تقنية استبعاد. وما ينتجه عادةً هو مفرد مكشوف أو مفرد خفي في مكان آخر من الوحدة، ومنه يأتي الرقم الذي تضعه."
+
+#: src/technique/screen/naked-single-page.screen.tsx
+msgid "Not necessarily. On a busy grid you can often run the three eliminations in your head. Pencil marks become worthwhile once the easy placements dry up and you need to see subsets and intersections."
+msgstr "ليس بالضرورة. إذا كانت معظم الخانات مملوءة، يمكنك غالبًا استبعاد أرقام الصف والعمود والمربع ذهنيًا. وتفيدك الملاحظات حين لا تعود تجد خانات يسهل ملؤها وتحتاج إلى تمييز المجموعات الجزئية والتقاطعات."
+
+#: src/technique/screen/naked-single-page.screen.tsx
+msgid "Note how little of the grid was needed: twenty cells at most, all of them visible from the target. That locality is why naked singles are cheap to scan for and why a solver tries them immediately after full houses."
+msgstr "لم تحتج إلى فحص أكثر من عشرين خانة، وكلها تشترك مع الخانة المقصودة في صف أو عمود أو مربع. لهذا يسهل اكتشاف المفرد المكشوف، ويجرّبه الحلّال مباشرة بعد «آخر خانة فارغة»."
+
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "One of those two rows must place 2 in column 1, and the other must place it in column 4 — there is no third option, because nowhere else in either row can 2 go. That means column 1 and column 4 each get their 2 from row 5 or row 6, which is enough to rule the digit out everywhere else in both columns. r7c4 carried 2, 5, 6 and 9 before the deduction; the X-Wing removes the 2 and leaves 5, 6 and 9 behind. No other cell in columns 1 or 4 outside rows 5 and 6 still had 2 as a candidate on this board, so r7c4 is the pattern’s only elimination here."
+msgstr "لا بد أن يقع الرقم 2 في العمود 1 في أحد الصفين، وفي العمود 4 في الصف الآخر. ولا يوجد احتمال ثالث لأن الرقم 2 لا يصلح لأي خانة أخرى في الصفين. إذن سيقع الرقم 2 في كلٍّ من العمود 1 والعمود 4 إما في الصف 5 وإما في الصف 6، فنستبعده من بقية خانات العمودين. قبل هذه الخطوة كانت مرشحات ⁦r7c4⁩ هي 2، 5، 6، 9. نحذف بتقنية X-Wing الرقم 2، فتبقى 5، 6، 9. وفي العمودين 1 و4 خارج الصفين 5 و6 لم يكن الرقم 2 مرشحًا في أي خانة أخرى على هذه اللوحة، لذا اقتصر الحذف على ⁦r7c4⁩."
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+msgid "Only checking rows. Columns produce box line reductions just as often, and a stuck puzzle frequently hides one in a column."
+msgstr "الاكتفاء بفحص الصفوف. يظهر هذا النمط في الأعمدة بالقدر نفسه، وكثيرًا ما تجده في أحدها حين تتعثر في الحل."
+
+#: src/technique/screen/hidden-single-page.screen.tsx
+msgid "Only scanning boxes. Hidden singles hide in rows and columns just as often, and those are the ones most solvers miss."
+msgstr "الاكتفاء بمسح المربعات. المفردات الخفية تختبئ في الصفوف والأعمدة بالقدر نفسه، وهي التي تفوت معظم اللاعبين."
+
+#: src/technique/screen/naked-pair-page.screen.tsx
+msgid "Pairing two cells that share only one candidate. Both digits must match for the counting argument to work."
+msgstr "الجمع بين خانتين لا تشتركان إلا في مرشح واحد. يجب أن يتطابق الرقمان كلاهما حتى تصح حجة العدّ."
+
+#: src/technique/component/technique-example-solver-output.component.tsx
+msgid "Pattern cells"
+msgstr "خانات النمط"
+
+#: src/technique/component/technique-worked-example.component.tsx
+msgid "Pick a cell, type a digit, switch to notes for candidates, and undo whenever you like. <0>Play full puzzles</0>."
+msgstr "اختر خانة واكتب رقمًا، أو بدّل إلى الملاحظات لتسجيل المرشحات، وتراجع متى شئت. <0>العب ألغازًا كاملة</0>."
+
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "Pick a digit and scan the rows"
+msgstr "اختر رقمًا وامسح الصفوف"
+
+#: src/technique/screen/hidden-single-page.screen.tsx
+msgid "Pick a digit, not a cell"
+msgstr "اختر رقمًا لا خانة"
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+msgid "Pick a row or column that still needs a particular digit and list the cells on it where the digit is still possible."
+msgstr "اختر صفًا أو عمودًا ما زال يحتاج إلى رقم معين، وحدّد الخانات التي ما زال الرقم ممكنًا فيها على هذا الخط."
+
+#: src/technique/screen/hidden-single-page.screen.tsx
+msgid "Place it and repeat for the same digit"
+msgstr "ضعه وكرّر مع الرقم نفسه"
+
+#: src/technique/screen/full-house-page.screen.tsx
+msgid "Place it and rescan the crossing units"
+msgstr "ضعه وافحص الوحدات المتقاطعة"
+
+#: src/technique/screen/naked-single-page.screen.tsx
+msgid "Place the survivor and re-scan its neighbours"
+msgstr "ضع الرقم الباقي وافحص جيرانه"
+
+#: src/technique/component/technique-example-solver-output.component.tsx
+msgid "Placement"
+msgstr "الرقم الموضوع"
+
+#: src/technique/screen/pointing-pair-page.screen.tsx
+msgid "Pointing pair FAQ"
+msgstr "أسئلة شائعة عن الزوج الموجّه"
+
+#: src/technique/screen/pointing-pair-page.screen.tsx
+msgid "Pointing pairs are extremely common in medium puzzles. They usually appear the moment a box loses most of its blanks, because the surviving candidates for a digit get squeezed into a single band of three cells."
+msgstr "الأزواج الموجّهة شائعة جدًا في الألغاز المتوسطة. وتظهر عادةً حين تمتلئ معظم خانات المربع، لأن الأماكن الباقية لرقم ما تنحصر في شريط واحد من ثلاث خانات."
+
+#: src/technique/screen/naked-single-page.screen.tsx
+msgid "Prefer cells sitting in a crowded row, column or box. The more digits already surround a cell, the fewer candidates it can have."
+msgstr "فضّل الخانات الواقعة في صف أو عمود أو مربع مزدحم. كلما كثرت الأرقام حول الخانة قلّت مرشحاتها."
+
+#: src/technique/component/technique-navigation.component.tsx
+msgid "Previous technique"
+msgstr "التقنية السابقة"
+
+#: src/technique/screen/hidden-pair-page.screen.tsx
+msgid "r1c4 was carrying 1, 2, 5, 6 and 8, and loses the 2, the 6 and the 8. r3c4 was carrying 1, 2, 5 and 8, and loses the 2 and the 8. Both cells now read 1 and 5. They also share the top-middle box, but no other cell there could hold a 1 or a 5, so the pair clears nothing more on this board."
+msgstr "كانت ⁦r1c4⁩ تحمل 1، 2، 5، 6، 8، فتفقد 2 و6 و8. وكانت ⁦r3c4⁩ تحمل 1، 2، 5، 8، فتفقد 2 و8. صارت الخانتان تعرضان الآن 1 و5 فقط. وهما تشتركان أيضًا في المربع العلوي الأوسط، لكن لا خانة أخرى فيه يمكن أن تحمل 1 أو 5، فلا يحذف الزوج شيئًا آخر على هذه اللوحة."
+
+#: src/technique/screen/naked-pair-page.screen.tsx
+msgid "r5c3 and r7c3 both carry exactly 3 and 9. Column 3 therefore loses those candidates elsewhere, which the solver reports as three eliminations."
+msgstr "في كلٍّ من ⁦r5c3⁩ و⁦r7c3⁩ مرشحان فقط، هما 3 و9. لذا يُحذف هذان المرشحان من بقية العمود 3، ويسجّل الحلّال ثلاثة استبعادات."
+
+#: src/technique/screen/naked-pair-page.screen.tsx
+msgid "Rarely on their own, but they are usually the move that restarts a stalled solve. Harder grids also need triples, quads and eventually the fish and chain patterns."
+msgstr "نادرًا ما تكفي وحدها، لكنها غالبًا ما تساعدك على متابعة الحل حين تتعثر. وفي الألغاز الأصعب تحتاج أيضًا إلى الثلاثيات والرباعيات، ثم إلى أنماط السمكة والسلاسل."
+
+#: src/technique/screen/full-house-page.screen.tsx
+msgid "Read the digits already present"
+msgstr "اقرأ الأرقام الموجودة"
+
+#: src/technique/screen/naked-single-page.screen.tsx
+msgid "Read the row across and the column down, crossing off each digit you meet. Most cells fall apart at this stage."
+msgstr "اقرأ الصف أفقيًا والعمود من أعلى إلى أسفل، واشطب كل رقم تصادفه. في معظم الخانات يقلّ عدد المرشحات كثيرًا في هذه الخطوة."
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+#: src/technique/screen/full-house-page.screen.tsx
+#: src/technique/screen/hidden-pair-page.screen.tsx
+#: src/technique/screen/hidden-single-page.screen.tsx
+#: src/technique/screen/naked-pair-page.screen.tsx
+#: src/technique/screen/naked-single-page.screen.tsx
+#: src/technique/screen/pointing-pair-page.screen.tsx
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "Related techniques"
+msgstr "تقنيات ذات صلة"
+
+#: src/technique/screen/naked-pair-page.screen.tsx
+msgid "Remove both digits from every other cell in that row, column or box, then look for a naked single among the survivors."
+msgstr "أزل الرقمين من كل خانة أخرى في ذلك الصف أو العمود أو المربع، ثم ابحث بين الباقي عن مفرد مكشوف."
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+msgid "Remove the candidate from the six box cells that are not on the line. This is the opposite direction from a pointing pair."
+msgstr "أزل المرشح من خانات المربع الست التي لا تقع على الخط. هذا هو الاتجاه المعاكس للزوج الموجّه."
+
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "Remove the digit from every other cell in the two columns, outside the two base rows, then repeat the search on the column axis."
+msgstr "احذف الرقم من كل خانة في العمودين خارج صفّي القاعدة، ثم كرّر البحث بدءًا من الأعمدة."
+
+#: src/technique/screen/hidden-pair-page.screen.tsx
+msgid "Requiring the two digits to be the only candidates in the cells. If they were, the pattern would already be a naked pair; the hidden version is precisely the case where they are buried among others."
+msgstr "اشتراط أن يكون الرقمان هما المرشحين الوحيدين في الخانتين. لو كانا كذلك لكان النمط زوجًا مكشوفًا أصلًا، أما الخفي فهو بالضبط الحالة التي يكون فيها الرقمان مدفونين بين مرشحات أخرى."
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+msgid "Rescan the box for singles"
+msgstr "أعد فحص المربع بحثًا عن مفردات"
+
+#: src/technique/screen/full-house-page.screen.tsx
+msgid "Row 4 holds eight digits and one blank, r4c5. The green 4 is the digit that was missing. The highlighted cells are the row the Suuudokuuu solver used as its reason."
+msgstr "في الصف 4 ثمانية أرقام وخانة فارغة واحدة هي ⁦r4c5⁩. الرقم 4 الأخضر هو الذي كان ناقصًا، والخانات المظلَّلة هي الصف الذي استند إليه حلّال Suuudokuuu."
+
+#: src/technique/screen/full-house-page.screen.tsx
+msgid "Row 4 of this position reads 7, 9, 5, 6, blank, 2, 1, 3 and 8. Comparing that list against 1 to 9 leaves exactly one absent digit, 4, so r4c5 takes 4. No other cell in the grid needs to be examined and no pencil marks are involved."
+msgstr "الصف 4 في هذا الوضع هو: 7، 9، 5، 6، خانة فارغة، 2، 1، 3، 8. حين تقارن هذه الأرقام بالأرقام من 1 إلى 9 يغيب رقم واحد فقط هو 4، فتأخذ ⁦r4c5⁩ الرقم 4. لا حاجة إلى فحص أي خانة أخرى في الشبكة، ولا إلى أي ملاحظات."
+
+#: src/technique/screen/full-house-page.screen.tsx
+msgid "Run your eye along each row, then each column, then each box, and stop at the first unit that has a single empty cell."
+msgstr "مرّر عينك على الصفوف واحدًا واحدًا، ثم الأعمدة، ثم المربعات، وتوقف عند أول وحدة فيها خانة فارغة واحدة."
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+msgid "Running the elimination backwards and clearing the line instead of the box. That is a pointing pair, and here it is wrong."
+msgstr "عكس اتجاه الحذف، فتحذف المرشح من بقية الخط بدلًا من بقية المربع. هذا ما تفعله في الزوج الموجّه، وهو خطأ هنا."
+
+#: src/technique/screen/naked-pair-page.screen.tsx
+msgid "Scan for bi-value cells. A unit needs at least two of them before a pair is possible."
+msgstr "امسح الوحدة بحثًا عن الخانات ثنائية المرشحات. لا يمكن أن يوجد زوج إلا إذا كانت في الوحدة خانتان منها على الأقل."
+
+#: src/technique/screen/full-house-page.screen.tsx
+msgid "Scan for units with one blank"
+msgstr "ابحث عن وحدة فيها خانة فارغة واحدة"
+
+#: src/technique/component/technique-worked-example.component.tsx
+msgid "Show me step by step"
+msgstr "اشرح لي خطوة بخطوة"
+
+#: src/technique/component/technique-worked-example.component.tsx
+msgid "Show me the steps"
+msgstr "اعرض لي الخطوات"
+
+#: src/technique/screen/pointing-pair-page.screen.tsx
+msgid "Skipping the follow-up scan. The elimination is only useful if you then look for the single it exposed."
+msgstr "تخطي الفحص التالي. لا فائدة من الحذف إلا إذا بحثت بعده عن المفرد الذي كشفه."
+
+#: src/technique/util/build-technique-narrations.util.ts
+msgid "So {value} goes in {cellLabel}."
+msgstr "إذن ضع {value} في ⁦{cellLabel}⁩."
+
+#: src/technique/screen/naked-single-page.screen.tsx
+msgid "Some can, and those are the puzzles most apps grade as very easy. Anything harder eventually stalls, and you then need hidden singles, intersections or subsets to create the next naked single."
+msgstr "نعم، في بعض الألغاز التي تصنّفها معظم التطبيقات ضمن فئة «سهل جدًا». أما في الألغاز الأصعب فستصل إلى مرحلة لا يكفي فيها المفرد المكشوف وحده. عندها تحتاج إلى المفرد الخفي أو التقاطعات أو المجموعات الجزئية ليظهر مفرد مكشوف جديد."
+
+#: src/technique/screen/full-house-page.screen.tsx
+msgid "Stopping after one placement. Full houses cascade, and the next one is usually adjacent to the cell you just filled."
+msgstr "التوقف بعد وضع رقم واحد. هذه الخانات تتوالى، والتالية منها تكون غالبًا بجوار الخانة التي ملأتها للتو."
+
+#: src/technique/screen/hidden-pair-page.screen.tsx
+msgid "Stopping after the strip. The two cells are now a naked pair, and when they share a second unit, such as a box, the pair clears both digits there too."
+msgstr "التوقف بعد حذف المرشحات الأخرى من الخانتين. فقد أصبحتا زوجًا مكشوفًا، وإذا اشتركتا في وحدة ثانية، كمربع مثلًا، فيمكنك حذف الرقمين من بقية خانات تلك الوحدة أيضًا."
+
+#: src/technique/screen/hidden-pair-page.screen.tsx
+msgid "Strip the two cells down to the pair"
+msgstr "لا تُبقِ في الخانتين سوى الزوج"
+
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "Subsets reason inside a single unit. Fish patterns are the first techniques on this list that reason across two units of the same kind at once — two rows, or two columns. An X-Wing needs a digit that, in two separate rows, can only go in exactly two cells each. If those four cells line up in exactly two columns, the digit is trapped in a rectangle: whichever row eventually takes it in one column, the other row must take it in the other column. Either way, no cell outside those two rows can hold the digit in either of those two columns, so every other candidate for it in those columns is impossible."
+msgstr "تقنيات المجموعات الجزئية تستدل داخل وحدة واحدة (صف أو عمود أو مربع). أما أنماط السمكة فهي أول تقنيات في هذه القائمة تستدل عبر وحدتين من النوع نفسه معًا: صفين أو عمودين. يحتاج X-Wing إلى رقم لا يمكن أن يذهب، في صفين منفصلين، إلا إلى خانتين بالضبط في كل منهما. فإذا اصطفت الخانات الأربع في عمودين بالضبط، صار الرقم محبوسًا في مستطيل: أيًّا كان الصف الذي يأخذه في أحد العمودين، فعلى الصف الآخر أن يأخذه في العمود الآخر. وفي الحالتين لا يمكن لأي خانة خارج هذين الصفين أن تحمل الرقم في أي من العمودين، فكل مرشح آخر له فيهما مستحيل."
+
+#: src/technique/screen/full-house-page.screen.tsx
+msgid "Sudoku has one rule: every row, every column and every 3×3 box holds each digit from 1 to 9 exactly once. That rule makes a unit with a single empty cell answer itself. Eight of the nine digits are already on the board, so the ninth has nowhere else to go and the cell can be filled without looking at anything outside the unit."
+msgstr "للسودوكو قاعدة واحدة: يجب أن يظهر كل رقم من 1 إلى 9 مرة واحدة فقط في كل صف وعمود ومربع 3×3. لذا إذا بقيت في وحدة ما خانة فارغة واحدة، عرفت ما تضع فيها من أرقام الوحدة وحدها. فثمانية من الأرقام التسعة موجودة فيها، ولا مكان للتاسع إلا تلك الخانة."
+
+#: src/technique/screen/hidden-single-page.screen.tsx
+msgid "Sweep the box with rows and columns"
+msgstr "افحص المربع بتتبّع الصفوف والأعمدة"
+
+#: src/technique/screen/hidden-single-page.screen.tsx
+msgid "Sweeping one digit and moving on. Placing it changes the picture for that same digit elsewhere on the board."
+msgstr "الانتقال إلى رقم آخر بعد البحث عن الرقم الأول مرة واحدة. فكلما وضعت الرقم تغيّرت مواضعه الممكنة في بقية اللوحة."
+
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "Take any two such rows and check whether their candidate cells share the same two columns. If they do, the four cells form a rectangle."
+msgstr "خذ أي صفين من هذه الصفوف وتحقق: هل تقع خاناتهما المرشحة في العمودين نفسيهما؟ إن كان كذلك، فالخانات الأربع تشكّل مستطيلًا."
+
+#: src/technique/component/technique-navigation.component.tsx
+msgid "Technique difficulty chain"
+msgstr "تسلسل التقنيات حسب الصعوبة"
+
+#: src/technique/screen/naked-pair-page.screen.tsx
+msgid "The argument is a counting argument. Two cells that can only hold the digits a and b will between them consume both a and b. The unit contains each digit once, so a and b are now spoken for and any other cell sharing that unit must give them up."
+msgstr "يعتمد الاستنتاج على العدّ. إذا لم تقبل خانتان إلا الرقمين أ وب، فلا بد أن نضع أ في إحداهما وب في الأخرى. ولا يتكرر أي رقم في الوحدة، لذا نحذف أ وب من مرشحات كل خانة أخرى فيها."
+
+#: src/technique/screen/full-house-page.screen.tsx
+msgid "The board above is not a drawing. The grid string is handed to the technique engine that ships inside the Suuudokuuu app, and the highlighted reason cells, the placed digit and the coordinates listed under the board are exactly what the engine returned for this position at build time. If the engine ever stopped reporting a full house here, this page would fail to build."
+msgstr "اللوحة أعلاه ليست رسمًا. يتلقى محرك التقنيات المدمج في تطبيق Suuudokuuu أرقام الشبكة في سطر نصي، وما تراه من خانات مظلَّلة ورقم موضوع وإحداثيات تحت اللوحة هو بالضبط ما أعاده المحرك لهذا الوضع عند بناء الصفحة. ولو توقف المحرك يومًا عن رصد آخر خانة فارغة هنا لفشل بناء هذه الصفحة."
+
+#: src/technique/screen/pointing-pair-page.screen.tsx
+msgid "The bottom-left box has four empty cells: r7c1, r7c3, r8c1 and r9c3. Only r7c1 and r8c1 can still take a 1, and they sit one above the other in column 1. Whichever of the two ends up holding the digit, column 1 gets its 1 from inside that box."
+msgstr "في المربع السفلي الأيسر أربع خانات فارغة: ⁦r7c1⁩ و⁦r7c3⁩ و⁦r8c1⁩ و⁦r9c3⁩. لا تقبل الرقم 1 منها إلا ⁦r7c1⁩ و⁦r8c1⁩، وهما في العمود 1 إحداهما فوق الأخرى. وأيًّا كانت الخانة التي سيُوضع فيها الرقم، فإن موضع الرقم 1 في العمود 1 سيكون داخل ذلك المربع."
+
+#: src/technique/screen/hidden-pair-page.screen.tsx
+msgid "The deduction is made within one unit, but if both cells also share a second unit, the naked pair it produces can be applied to that unit too, which can double the payoff."
+msgstr "يتم الاستنتاج داخل وحدة واحدة، لكن إذا اشتركت الخانتان في وحدة ثانية أيضًا، أمكن تطبيق الزوج المكشوف الناتج على تلك الوحدة كذلك، فقد تتضاعف الفائدة."
+
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "The digit 2 is confined to columns 1 and 4 in rows 5 and 6. That rectangle removes 2 from every other cell in columns 1 and 4, which the solver reports as an elimination at r7c4."
+msgstr "الرقم 2 محصور في العمودين 1 و4 ضمن الصفين 5 و6. هذا المستطيل يزيل 2 من كل خانة أخرى في العمودين 1 و4، ويسجّل الحلّال ذلك استبعادًا عند ⁦r7c4⁩."
+
+#: src/technique/screen/naked-single-page.screen.tsx
+msgid "The easiest naked single is the last blank of a unit, which has its own page as a <0/>. Its mirror image is <1/>, which watches where one digit can go instead of what one cell can hold, and the first pattern worth learning after both is <2/>."
+msgstr "أسهل مفرد مكشوف هو آخر خانة فارغة في وحدة، ولها صفحة خاصة بعنوان <0/>. وفي تقنية <1/> تعكس السؤال، فتسأل «أين أضع هذا الرقم؟» بدلًا من «أيّ رقم أضع في هذه الخانة؟» وأول نمط يستحق التعلّم بعدهما هو تقنية <2/>."
+
+#: src/technique/screen/pointing-pair-page.screen.tsx
+msgid "The eliminations from a pointing pair routinely expose a fresh <0/> or <1/>. The same idea with three cells is a <2/>, and the same box and line overlap read in the opposite direction is <3/>."
+msgstr "كثيرًا ما يفتح الحذف الناتج عن الزوج الموجّه فرصة جديدة لتقنية <0/> أو <1/>. وحين تكون الخانات ثلاثًا تصير الفكرة نفسها تقنية <2/>، أما قراءة تداخل المربع والخط في الاتجاه المعاكس فهي تقنية <3/>."
+
+#: src/technique/screen/hidden-pair-page.screen.tsx
+msgid "The eliminations therefore land inside the pattern rather than around it, which is the exact opposite of a naked pair. That is the single most useful thing to remember about hidden subsets: naked subsets clean the neighbours, hidden subsets clean themselves."
+msgstr "لذلك تحذف المرشحات من داخل الزوج الخفي، بعكس الزوج المكشوف تمامًا. وأهم ما تتذكّره عن المجموعات الجزئية هو موضع الحذف: في المجموعات المكشوفة تحذف من بقية خانات الوحدة، وفي المجموعات الخفية تحذف من خانات المجموعة نفسها."
+
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "The four candidate cells sit at the corners of a rectangle, and tracing the two diagonals across it sketches an X shape over the grid. The name describes the pattern, not the underlying logic."
+msgstr "تقع الخانات المرشحة الأربع على أركان مستطيل، وإذا رسمت قطريه حصلت على شكل X فوق الشبكة. الاسم يصف الشكل لا المنطق الكامن خلفه."
+
+#: src/technique/screen/naked-pair-page.screen.tsx
+msgid "The other two cells in the column must let them go. r1c3 held 4, 8 and 9, and loses the 9. r2c3 held 3, 4, 8 and 9, and loses both the 3 and the 9. Both cells are now down to 4 and 8, which is itself a second naked pair and shows how quickly subsets can cascade through a unit."
+msgstr "وعلى الخانتين الأخريين في العمود أن تتخليا عنهما. كانت ⁦r1c3⁩ تحمل 4، 8، 9، فتفقد 9. وكانت ⁦r2c3⁩ تحمل 3، 4، 8، 9، فتفقد 3 و9 معًا. لم يبقَ في الخانتين الآن إلا 4 و8، وهذا بدوره زوج مكشوف ثانٍ، يبيّن كيف يمكن للمجموعات الجزئية أن تتوالى سريعًا داخل وحدة واحدة."
+
+#: src/technique/screen/hidden-single-page.screen.tsx
+msgid "The point worth absorbing is that r4c5 was never a naked single: it still had 2 as a candidate at the moment of the deduction. Reading the cell alone would have told you nothing. Reading the digit across the unit solved it in one pass."
+msgstr "المهم أن تلاحظ أن ⁦r4c5⁩ لم تكن قط مفردًا مكشوفًا: كان الرقم 2 لا يزال مرشحًا فيها لحظة الاستنتاج. قراءة الخانة وحدها ما كانت لتخبرك بشيء، أما تتبّع الرقم في الوحدة كلها فحلّها بمرور واحد."
+
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "The same logic runs sideways: two columns with exactly two candidate cells each, aligned on the same two rows, trap the digit just as tightly and let it be erased from the rest of those two rows instead. X-Wings are the smallest fish, sized at two lines by two lines; Swordfish and Jellyfish, later on this list, stretch the same idea to three and four lines."
+msgstr "وينطبق المنطق نفسه في الاتجاه الآخر: عمودان في كل منهما خانتان مرشحتان بالضبط، على الصفين أنفسهما، يحبسان الرقم بالإحكام نفسه، فتحذفه من بقية هذين الصفين. X-Wing أصغر أنماط السمكة، بحجم خطين في خطين، أما Swordfish وJellyfish، الواردان لاحقًا في هذه القائمة، فيمدّان الفكرة نفسها إلى ثلاثة خطوط وأربعة."
+
+#: src/technique/screen/naked-single-page.screen.tsx
+msgid "The Suuudokuuu solver places 4 in r1c8. Every other digit is blocked by row 1, column 8 or the top-right box, the highlighted cells."
+msgstr "يضع حلّال Suuudokuuu الرقم 4 في ⁦r1c8⁩. كل رقم آخر يحجبه الصف 1 أو العمود 8 أو المربع العلوي الأيمن، وهي الخانات المظلَّلة."
+
+#: src/technique/screen/pointing-pair-page.screen.tsx
+msgid "The technique is also known as a locked candidate or box-line interaction of type one. The direction matters: a pointing pair reasons from the box outward to the line. The reverse deduction, from a line inward to a box, is box line reduction and is listed separately."
+msgstr "تُعرف هذه التقنية أيضًا باسم «المرشح المقفل» أو «تفاعل المربع والخط من النوع الأول». وانتبه إلى اتجاه الاستدلال: في الزوج الموجّه تبدأ من المربع وتحذف من بقية الخط. أما إذا بدأت من الخط وحذفت من بقية المربع، فهذه تقنية «تفاعل الخط والمربع»، ولها شرح مستقل."
+
+#: src/technique/screen/full-house-page.screen.tsx
+msgid "The technique is worth naming even though it looks trivial. When a solver reports that a puzzle was finished with nothing but full houses and singles, that is a precise statement about difficulty: no candidate bookkeeping was ever required."
+msgstr "لهذه التقنية اسم خاص رغم بساطتها. فحين يقول الحلّال إنه حلّ اللغز كاملًا باستخدام «آخر خانة فارغة» والمفردات فقط، فهذا يصف صعوبة اللغز بدقة: لم يحتج في أي خطوة إلى تتبّع المرشحات."
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+msgid "The top-left box has one further blank away from column 1, namely r3c2, and it still listed 5 among its candidates. That is now impossible and the mark comes off, leaving r3c2 with 7 and 9. As always with an intersection, no digit is placed; the value of the move is the smaller candidate list it leaves behind."
+msgstr "في المربع العلوي الأيسر خانة فارغة أخرى خارج العمود 1، هي ⁦r3c2⁩، وكانت لا تزال تعرض 5 بين مرشحاتها. صار ذلك الآن مستحيلًا فتُشطب الملاحظة، ويبقى في ⁦r3c2⁩ المرشحان 7 و9. وكما هو الحال دائمًا مع التقاطعات، لا يوضع أي رقم، وقيمة الحركة في قائمة المرشحات الأقصر التي تتركها."
+
+#: src/technique/screen/naked-pair-page.screen.tsx
+msgid "The two cells must show the same pair of digits. Overlapping but different pairs, such as 3, 9 and 3, 8, prove nothing on their own."
+msgstr "يجب أن تعرض الخانتان الرقمين نفسيهما. الأزواج المتداخلة لكنها مختلفة، مثل (3، 9) و(3، 8)، لا تثبت وحدها شيئًا."
+
+#: src/technique/screen/naked-single-page.screen.tsx
+msgid "The word “naked” refers to how the deduction is read. You look at the cell, see one candidate and place it. Nothing about the other cells in the unit matters. That is the opposite of a hidden single, where the cell may show several candidates and the proof comes from the fact that no other cell in the unit can take a particular digit."
+msgstr "تشير كلمة «المكشوف» إلى طريقة قراءة الاستنتاج: تنظر إلى الخانة فترى مرشحًا واحدًا وتضعه، ولا يهمك شيء من بقية خانات الوحدة. وهذا عكس المفرد الخفي، حيث قد تظهر في الخانة عدة مرشحات، ويأتي البرهان من أنه لا توجد خانة أخرى في الوحدة تقبل رقمًا معينًا."
+
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "They are the same rectangle read from two directions: a row-based X-Wing eliminates along its two cover columns, and a column-based X-Wing eliminates along its two cover rows."
+msgstr "المستطيل واحد، لكن اتجاه البحث يختلف. إذا بدأت بصفّين، حذفت المرشح من بقية عمودَي التغطية. وإذا بدأت بعمودين، حذفته من بقية صفَّي التغطية."
+
+#: src/technique/screen/full-house-page.screen.tsx
+msgid "Treating a box with one blank as less reliable than a row with one blank. All three unit types work identically."
+msgstr "الظن أن المربع الذي فيه خانة فارغة واحدة أقل ضمانًا من الصف. أنواع الوحدات الثلاثة تعمل بالطريقة نفسها."
+
+#: src/technique/screen/naked-single-page.screen.tsx
+msgid "Trusting stale pencil marks. A naked single found from candidate notes you forgot to update after your last placement is simply a guess in disguise."
+msgstr "الاعتماد على ملاحظات قديمة. إذا وجدت مفردًا مكشوفًا استنادًا إلى ملاحظات نسيت تحديثها بعد آخر رقم وضعته، فأنت في الواقع تخمّن."
+
+#: src/technique/component/technique-worked-example.component.tsx
+msgid "Try it yourself"
+msgstr "جرّب بنفسك"
+
+#: src/technique/screen/naked-pair-page.screen.tsx
+msgid "Two cells of a line or box hold only two digits. Erase those from the rest of it."
+msgstr "إذا لم تقبل خانتان في خط أو مربع إلا الرقمين نفسيهما، فاحذفهما من بقية الخانات."
+
+#: src/technique/screen/naked-pair-page.screen.tsx
+msgid "Two conditions have to hold exactly. Both cells must show the same two candidates, and neither may show a third. A cell with candidates 3, 9 pairs with another 3, 9 cell; it does not pair with a 3, 8, 9 cell. If you relax that rule you will make eliminations the puzzle does not support."
+msgstr "هناك شرطان يجب أن يتحققا بدقة: أن تعرض الخانتان المرشحين نفسيهما، وألا تعرض أي منهما مرشحًا ثالثًا. خانة مرشحاها (3، 9) تشكّل زوجًا مع خانة أخرى مرشحاها (3، 9)، لا مع خانة مرشحاتها (3، 8، 9). وإن تساهلت في هذه القاعدة أجريت استبعادات لا يدعمها اللغز."
+
+#: src/technique/screen/hidden-pair-page.screen.tsx
+msgid "Two digits fit only the same two cells of a line or box. Erase all others there."
+msgstr "رقمان لا تقبلهما في خط أو مربع إلا خانتان بعينهما؟ احذف باقي المرشحات منهما."
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+msgid "Two or three survivors that all fall inside the same 3×3 box is the pattern. Survivors spread over two boxes prove nothing."
+msgstr "ابحث عن خانتين أو ثلاث خانات تقع كلها في مربع واحد بحجم 3×3. إذا توزّعت الخانات الباقية على مربعين فلا يمكنك استنتاج شيء من ذلك."
+
+#: src/technique/screen/full-house-page.screen.tsx
+msgid "Very few at the start and many at the end. Hard puzzles usually offer none until the middle of the solve, while gentle puzzles can open with one or two, and almost every puzzle finishes with a run of them."
+msgstr "نادرًا في البداية وكثيرًا في النهاية. الألغاز الصعبة لا تقدّم عادةً أي خانة من هذا النوع قبل منتصف الحل، أما الألغاز الخفيفة فقد تبدأ بواحدة أو اثنتين، وكل لغز تقريبًا ينتهي بعدة خانات منها على التوالي."
+
+#: src/technique/screen/naked-single-page.screen.tsx
+msgid "What is the difference between a naked single and a hidden single?"
+msgstr "ما الفرق بين المفرد المكشوف والمفرد الخفي؟"
+
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "What is the difference between a row-based and column-based X-Wing?"
+msgstr "ما الفرق بين X-Wing الصفوف وX-Wing الأعمدة؟"
+
+#: src/technique/screen/pointing-pair-page.screen.tsx
+msgid "What is the difference from box line reduction?"
+msgstr "ما الفرق بين الزوج الموجّه وتفاعل الخط والمربع؟"
+
+#: src/technique/screen/hidden-single-page.screen.tsx
+msgid "When a digit fits only one cell of a row, column or box, it goes in that cell."
+msgstr "إذا لم تقبل رقمًا إلا خانة واحدة في صف أو عمود أو مربع، فضعه فيها."
+
+#: src/technique/screen/full-house-page.screen.tsx
+msgid "When a full house applies"
+msgstr "متى تنطبق تقنية آخر خانة فارغة"
+
+#: src/technique/screen/hidden-pair-page.screen.tsx
+msgid "When a hidden pair applies"
+msgstr "متى ينطبق الزوج الخفي"
+
+#: src/technique/screen/hidden-single-page.screen.tsx
+msgid "When a hidden single applies"
+msgstr "متى ينطبق المفرد الخفي"
+
+#: src/technique/screen/naked-pair-page.screen.tsx
+msgid "When a naked pair applies"
+msgstr "متى ينطبق الزوج المكشوف"
+
+#: src/technique/screen/naked-single-page.screen.tsx
+msgid "When a naked single applies"
+msgstr "متى ينطبق المفرد المكشوف"
+
+#: src/technique/screen/pointing-pair-page.screen.tsx
+msgid "When a pointing pair applies"
+msgstr "متى ينطبق الزوج الموجّه"
+
+#: src/technique/screen/full-house-page.screen.tsx
+msgid "When a row, column or box has one empty cell left, the missing digit goes there."
+msgstr "إذا بقيت خانة فارغة واحدة في صف أو عمود أو مربع، فضع فيها الرقم الناقص."
+
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "When an X-Wing applies"
+msgstr "متى ينطبق X-Wing"
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+msgid "When box line reduction applies"
+msgstr "متى تنطبق تقنية تفاعل الخط والمربع"
+
+#: src/technique/screen/hidden-single-page.screen.tsx
+msgid "Which unit should I scan first for hidden singles?"
+msgstr "أي وحدة أفحص أولًا بحثًا عن المفرد الخفي؟"
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+msgid "Why do I keep missing this pattern?"
+msgstr "لماذا يفوتني هذا النمط دائمًا؟"
+
+#: src/technique/screen/full-house-page.screen.tsx
+msgid "Why do solvers rank a full house as the easiest technique?"
+msgstr "لماذا تعدّ برامج الحل آخر خانة فارغة أسهل تقنية؟"
+
+#: src/technique/screen/hidden-pair-page.screen.tsx
+msgid "Why is a hidden pair harder to see than a naked pair?"
+msgstr "لماذا رؤية الزوج الخفي أصعب من رؤية الزوج المكشوف؟"
+
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "Why is it called an X-Wing?"
+msgstr "لماذا سُمّي X-Wing؟"
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+msgid "Work along a line, not a box"
+msgstr "اعمل على خط لا على مربع"
+
+#: src/technique/screen/pointing-pair-page.screen.tsx
+msgid "Work box by box and pick a digit the box still needs. Boxes with three or four blanks give the best odds."
+msgstr "انتقل مربعًا مربعًا واختر رقمًا ما زال المربع يحتاج إليه. المربعات التي فيها ثلاث خانات فارغة أو أربع هي الأوفر حظًا."
+
+#: src/technique/screen/hidden-pair-page.screen.tsx
+msgid "Work unit by unit. Write down which digits are missing before you look at any individual cell."
+msgstr "اعمل وحدة وحدة. دوّن الأرقام الناقصة قبل أن تنظر إلى أي خانة بمفردها."
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+#: src/technique/screen/full-house-page.screen.tsx
+#: src/technique/screen/hidden-pair-page.screen.tsx
+#: src/technique/screen/hidden-single-page.screen.tsx
+#: src/technique/screen/naked-pair-page.screen.tsx
+#: src/technique/screen/naked-single-page.screen.tsx
+#: src/technique/screen/pointing-pair-page.screen.tsx
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "Worked example"
+msgstr "مثال مشروح"
+
+#: src/technique/screen/naked-pair-page.screen.tsx
+msgid "Working from pencil marks that were never updated after the last placement, which invents pairs that do not exist."
+msgstr "الاعتماد على ملاحظات لم تُحدَّث بعد آخر رقم وضعته، فتختلق أزواجًا لا وجود لها."
+
+#: src/technique/screen/full-house-page.screen.tsx
+msgid "Writing the digit often reduces the crossing row, column or box to one blank as well, so immediately re-check all three units that pass through the cell you just filled."
+msgstr "بعد أن تضع الرقم، كثيرًا ما تبقى خانة فارغة واحدة فقط في صف الخانة التي ملأتها أو عمودها أو مربعها. لذا أعد فحص هذه الوحدات الثلاث فورًا."
+
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "X-Wing FAQ"
+msgstr "أسئلة شائعة عن X-Wing"
+
+#: src/technique/screen/naked-pair-page.screen.tsx
+msgid "Yes, when both cells sit in the same box as well as the same row or column. Then the digits can be removed from the rest of the line and the rest of the box."
+msgstr "نعم، حين تكون الخانتان في المربع نفسه إضافة إلى الصف نفسه أو العمود نفسه. عندئذ يمكن حذف الرقمين من بقية الخط ومن بقية المربع."
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+msgid "Yes. “Claiming”, “locked candidate type 2” and “line-box interaction” all describe this deduction. The line claims the digit and the box gives up its other cells."
+msgstr "نعم. تشير تسميات «Claiming» و«المرشحات المقفلة من النوع 2» و«تفاعل الخط والمربع» إلى الاستنتاج نفسه. فلا بد أن يقع الرقم في الجزء الذي يمرّ فيه الخط بالمربع، ولذلك تحذفه من بقية خانات المربع."
+
+#: src/technique/screen/pointing-pair-page.screen.tsx
+msgid "Yes. “Locked candidate type 1” and “box-line interaction” are the same deduction. Suuudokuuu names it Pointing Pair when two cells are involved and Pointing Triple when three are."
+msgstr "نعم. «المرشح المقفل من النوع 1» و«تفاعل المربع والخط» اسمان للاستنتاج نفسه. ويسمّيه Suuudokuuu «الزوج الموجّه» إذا انحصر الرقم في خانتين، و«الثلاثي الموجّه» إذا انحصر في ثلاث خانات."
+
+#: src/technique/screen/naked-single-page.screen.tsx
+msgid "Yes. “Sole candidate”, “forced cell” and “singleton” all describe the same deduction. Suuudokuuu reports it as Naked Single so that its move log matches the vocabulary used by most solving guides."
+msgstr "نعم. «المرشح الوحيد» و«الخانة الإجبارية» و«المفرد» أسماء للاستنتاج نفسه. ويسجّله Suuudokuuu باسم «المفرد المكشوف» ليتوافق سجل الحركات مع مصطلحات معظم أدلة الحل."
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+msgid "Yes. If all three cells of the overlap are the only homes for the digit on the line, the same elimination applies. Two or three survivors work identically."
+msgstr "نعم. إذا كانت خانات التداخل الثلاث هي الأماكن الوحيدة للرقم على الخط، فالحذف نفسه ينطبق. خانتان أو ثلاث، الأمر سيّان."
+
+#: src/technique/screen/hidden-single-page.screen.tsx
+msgid "You can often spot a hidden single directly, and eliminating candidates can reveal more. Full houses, naked singles and hidden singles come first in the Suuudokuuu solving order. Only when the board runs out of all three does the engine reach for intersections and subsets."
+msgstr "كثيرًا ما يمكنك تمييز المفرد الخفي مباشرة. وقد تكتشف حالات أخرى منه عند حذف المرشحات. يبدأ الحلّال في Suuudokuuu بالبحث عن آخر خانة فارغة والمفرد المكشوف والمفرد الخفي. ولا يلجأ إلى التقاطعات والمجموعات الجزئية إلا حين لا يجد أيًّا من هذه الحالات الثلاث."
+
+#: src/technique/screen/pointing-pair-page.screen.tsx
+msgid "You need the candidates for one digit in one box, which is easy to work out by cross-hatching. Full pencil marks make the pattern obvious but are not required to find it."
+msgstr "يكفي أن تحدّد الخانات التي تقبل رقمًا واحدًا في مربع واحد، وهذا سهل بالمسح المتقاطع. تدوين جميع المرشحات يُبرز النمط، لكن يمكنك اكتشافه دون ذلك."

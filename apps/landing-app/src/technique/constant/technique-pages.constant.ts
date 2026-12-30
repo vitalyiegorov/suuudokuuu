@@ -1,9 +1,11 @@
 import { SolutionTechniqueEnum } from "@suuudokuuu/techniques";
 
 import { aicPageMetadata } from "../metadata/aic-page.metadata.ts";
+import { alsXzPageMetadata } from "../metadata/als-xz-page.metadata.ts";
 import { boxLineReductionPageMetadata } from "../metadata/box-line-reduction-page.metadata.ts";
 import { bugPageMetadata } from "../metadata/bug-page.metadata.ts";
 import { cellForcingChainPageMetadata } from "../metadata/cell-forcing-chain-page.metadata.ts";
+import { emptyRectanglePageMetadata } from "../metadata/empty-rectangle-page.metadata.ts";
 import { finnedSwordfishPageMetadata } from "../metadata/finned-swordfish-page.metadata.ts";
 import { finnedXWingPageMetadata } from "../metadata/finned-x-wing-page.metadata.ts";
 import { fullHousePageMetadata } from "../metadata/full-house-page.metadata.ts";
@@ -23,6 +25,7 @@ import { regionForcingChainPageMetadata } from "../metadata/region-forcing-chain
 import { sashimiSwordfishPageMetadata } from "../metadata/sashimi-swordfish-page.metadata.ts";
 import { sashimiXWingPageMetadata } from "../metadata/sashimi-x-wing-page.metadata.ts";
 import { simpleColoringPageMetadata } from "../metadata/simple-coloring-page.metadata.ts";
+import { sueDeCoqPageMetadata } from "../metadata/sue-de-coq-page.metadata.ts";
 import { swordfishPageMetadata } from "../metadata/swordfish-page.metadata.ts";
 import { techniquesPageMetadata } from "../metadata/techniques-page.metadata.ts";
 import { uniqueRectanglePageMetadata } from "../metadata/unique-rectangle-page.metadata.ts";
@@ -33,40 +36,42 @@ import { xyChainPageMetadata } from "../metadata/xy-chain-page.metadata.ts";
 import { xyWingPageMetadata } from "../metadata/xy-wing-page.metadata.ts";
 import { xyzWingPageMetadata } from "../metadata/xyz-wing-page.metadata.ts";
 
-export const TECHNIQUE_PAGE_PATHS: Record<SolutionTechniqueEnum, string> = {
-  [SolutionTechniqueEnum.Guess]: techniquesPageMetadata.path,
-  [SolutionTechniqueEnum.FullHouse]: fullHousePageMetadata.path,
-  [SolutionTechniqueEnum.NakedSingle]: nakedSinglePageMetadata.path,
-  [SolutionTechniqueEnum.HiddenSingle]: hiddenSinglePageMetadata.path,
-  [SolutionTechniqueEnum.PointingPair]: pointingPairPageMetadata.path,
-  [SolutionTechniqueEnum.PointingTriple]: pointingTriplePageMetadata.path,
-  [SolutionTechniqueEnum.BoxLineReduction]: boxLineReductionPageMetadata.path,
-  [SolutionTechniqueEnum.NakedPair]: nakedPairPageMetadata.path,
-  [SolutionTechniqueEnum.NakedTriple]: nakedTriplePageMetadata.path,
-  [SolutionTechniqueEnum.NakedQuad]: nakedQuadPageMetadata.path,
-  [SolutionTechniqueEnum.HiddenPair]: hiddenPairPageMetadata.path,
-  [SolutionTechniqueEnum.HiddenTriple]: hiddenTriplePageMetadata.path,
-  [SolutionTechniqueEnum.HiddenQuad]: hiddenQuadPageMetadata.path,
-  [SolutionTechniqueEnum.XWing]: xWingPageMetadata.path,
-  [SolutionTechniqueEnum.Swordfish]: swordfishPageMetadata.path,
-  [SolutionTechniqueEnum.Jellyfish]: jellyfishPageMetadata.path,
-  [SolutionTechniqueEnum.FinnedXWing]: finnedXWingPageMetadata.path,
-  [SolutionTechniqueEnum.FinnedSwordfish]: finnedSwordfishPageMetadata.path,
-  [SolutionTechniqueEnum.SashimiXWing]: sashimiXWingPageMetadata.path,
-  [SolutionTechniqueEnum.SashimiSwordfish]: sashimiSwordfishPageMetadata.path,
-  [SolutionTechniqueEnum.XYWing]: xyWingPageMetadata.path,
-  [SolutionTechniqueEnum.XYZWing]: xyzWingPageMetadata.path,
-  [SolutionTechniqueEnum.WWing]: wWingPageMetadata.path,
-  [SolutionTechniqueEnum.XChain]: xChainPageMetadata.path,
-  [SolutionTechniqueEnum.XYChain]: xyChainPageMetadata.path,
-  [SolutionTechniqueEnum.SimpleColoring]: simpleColoringPageMetadata.path,
-  [SolutionTechniqueEnum.AIC]: aicPageMetadata.path,
-  [SolutionTechniqueEnum.UniqueRectangle]: uniqueRectanglePageMetadata.path,
-  [SolutionTechniqueEnum.BivalueUniversalGrave]: bugPageMetadata.path,
-  [SolutionTechniqueEnum.NishioForcingChain]: nishioForcingChainPageMetadata.path,
-  [SolutionTechniqueEnum.CellForcingChain]: cellForcingChainPageMetadata.path,
-  [SolutionTechniqueEnum.RegionForcingChain]: regionForcingChainPageMetadata.path,
-  [SolutionTechniqueEnum.EmptyRectangle]: techniquesPageMetadata.path,
-  [SolutionTechniqueEnum.ALSXZ]: techniquesPageMetadata.path,
-  [SolutionTechniqueEnum.SueDeCoq]: techniquesPageMetadata.path,
+import type { PageMetadataInterface } from "../../seo/interface/page-metadata.interface.ts";
+
+export const TECHNIQUE_PAGES: Record<SolutionTechniqueEnum, PageMetadataInterface> = {
+  [SolutionTechniqueEnum.Guess]: techniquesPageMetadata,
+  [SolutionTechniqueEnum.FullHouse]: fullHousePageMetadata,
+  [SolutionTechniqueEnum.NakedSingle]: nakedSinglePageMetadata,
+  [SolutionTechniqueEnum.HiddenSingle]: hiddenSinglePageMetadata,
+  [SolutionTechniqueEnum.PointingPair]: pointingPairPageMetadata,
+  [SolutionTechniqueEnum.PointingTriple]: pointingTriplePageMetadata,
+  [SolutionTechniqueEnum.BoxLineReduction]: boxLineReductionPageMetadata,
+  [SolutionTechniqueEnum.NakedPair]: nakedPairPageMetadata,
+  [SolutionTechniqueEnum.NakedTriple]: nakedTriplePageMetadata,
+  [SolutionTechniqueEnum.NakedQuad]: nakedQuadPageMetadata,
+  [SolutionTechniqueEnum.HiddenPair]: hiddenPairPageMetadata,
+  [SolutionTechniqueEnum.HiddenTriple]: hiddenTriplePageMetadata,
+  [SolutionTechniqueEnum.HiddenQuad]: hiddenQuadPageMetadata,
+  [SolutionTechniqueEnum.XWing]: xWingPageMetadata,
+  [SolutionTechniqueEnum.Swordfish]: swordfishPageMetadata,
+  [SolutionTechniqueEnum.Jellyfish]: jellyfishPageMetadata,
+  [SolutionTechniqueEnum.FinnedXWing]: finnedXWingPageMetadata,
+  [SolutionTechniqueEnum.FinnedSwordfish]: finnedSwordfishPageMetadata,
+  [SolutionTechniqueEnum.SashimiXWing]: sashimiXWingPageMetadata,
+  [SolutionTechniqueEnum.SashimiSwordfish]: sashimiSwordfishPageMetadata,
+  [SolutionTechniqueEnum.XYWing]: xyWingPageMetadata,
+  [SolutionTechniqueEnum.XYZWing]: xyzWingPageMetadata,
+  [SolutionTechniqueEnum.WWing]: wWingPageMetadata,
+  [SolutionTechniqueEnum.XChain]: xChainPageMetadata,
+  [SolutionTechniqueEnum.XYChain]: xyChainPageMetadata,
+  [SolutionTechniqueEnum.SimpleColoring]: simpleColoringPageMetadata,
+  [SolutionTechniqueEnum.AIC]: aicPageMetadata,
+  [SolutionTechniqueEnum.UniqueRectangle]: uniqueRectanglePageMetadata,
+  [SolutionTechniqueEnum.BivalueUniversalGrave]: bugPageMetadata,
+  [SolutionTechniqueEnum.NishioForcingChain]: nishioForcingChainPageMetadata,
+  [SolutionTechniqueEnum.CellForcingChain]: cellForcingChainPageMetadata,
+  [SolutionTechniqueEnum.RegionForcingChain]: regionForcingChainPageMetadata,
+  [SolutionTechniqueEnum.EmptyRectangle]: emptyRectanglePageMetadata,
+  [SolutionTechniqueEnum.ALSXZ]: alsXzPageMetadata,
+  [SolutionTechniqueEnum.SueDeCoq]: sueDeCoqPageMetadata,
 };

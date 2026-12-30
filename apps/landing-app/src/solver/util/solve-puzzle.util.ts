@@ -7,7 +7,7 @@ import { TECHNIQUE_NAMES } from "@suuudokuuu/techniques";
 
 import { isDefined } from "@rnw-community/shared";
 
-import { TECHNIQUE_PAGE_PATHS } from "../../technique/constant/technique-page-paths.constant.ts";
+import { TECHNIQUE_PAGES } from "../../technique/constant/technique-pages.constant.ts";
 import { SolvePathBuilder } from "../class/solve-path-builder.class.ts";
 import { ENTRY_GRID } from "../constant/entry-grid.constant.ts";
 
@@ -70,7 +70,7 @@ const buildSolution = (puzzle: string, solutionBoard: string): SolverSolutionInt
     rating,
     isRatingCeiling: isCeiling,
     hardestTechniqueName: TECHNIQUE_NAMES[hardestTechnique],
-    hardestTechniquePath: TECHNIQUE_PAGE_PATHS[hardestTechnique],
+    hardestTechniquePath: TECHNIQUE_PAGES[hardestTechnique].path,
     ...new SolvePathBuilder(puzzle).build(),
   };
 };

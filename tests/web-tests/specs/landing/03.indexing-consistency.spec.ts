@@ -10,7 +10,7 @@ const sitemapPath = "/sitemap.xml";
 const robotsPath = "/robots.txt";
 const llmsPath = "/llms.txt";
 
-const techniquePageCount = 35;
+const techniquePageCount = 38;
 const okStatus = 200;
 
 const SitemapLocationPattern = /<loc>([^<]+)<\/loc>/gu;

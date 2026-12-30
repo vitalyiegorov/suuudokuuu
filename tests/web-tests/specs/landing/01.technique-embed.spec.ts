@@ -6,8 +6,8 @@ import type { Locator } from "@playwright/test";
 const staticSudokuCellCount = 81;
 const liveBoardGridCellCount = 81;
 const eliminatedCandidateValue = "2";
-const eliminatedCandidateCellLabel = "r7c4, empty";
-const playableCellLabel = "r2c7, empty";
+const eliminatedCandidateCellLabel = /^r7c4,/u;
+const playableCellLabel = /^r2c7,/u;
 const playableDigitValue = "9";
 const maxStepAdvanceAttempts = 5;
 const xyChainWitnessCandidateCount = 8;
@@ -35,7 +35,7 @@ test("serves the full static worked example and prose before any JavaScript exec
     "An X-Wing is a fish pattern where a digit is confined to the same two lines",
   );
   expect(html).toContain("Show me step by step");
-  expect(html).not.toContain("Play full puzzles");
+  expect(html).not.toContain('class="field-step-player');
 });
 
 test("gates the live board behind intent, then walks the elimination and takes digit input", async ({
@@ -137,6 +137,16 @@ test("gates the live board behind intent, then walks the elimination and takes d
   await expect(targetCandidate).toHaveAttribute("data-eliminated", "false");
   await expect(targetCandidate).toHaveAttribute("data-present", "false");
 
+  const presentCandidates = liveBoard.locator("[data-present='true']");
+  const presentCandidateCount = await presentCandidates.count();
+  const notesButton = page.getByRole("button", { name: "Notes", exact: true });
+
+  expect(presentCandidateCount).toBeGreaterThan(0);
+  await notesButton.click();
+  await expect(notesButton).toHaveAttribute("aria-pressed", "true");
+  await expect(presentCandidates).toHaveCount(presentCandidateCount);
+  await notesButton.click();
+
   await liveBoard.getByRole("gridcell", { name: playableCellLabel }).click();
   await page
     .getByRole("button", { name: new RegExp(`^Enter ${playableDigitValue},`, "u") })
@@ -151,6 +161,17 @@ test("gates the live board behind intent, then walks the elimination and takes d
   await expect(playFullPuzzlesLink).toHaveAttribute("href", SITE_PLAY_URL);
 
   expect(consoleErrors).toEqual([]);
+});
+
+test("reads the written steps of an Empty Rectangle out in order", async ({ page }) => {
+  await page.goto("/techniques/empty-rectangle");
+  await page.getByRole("button", { name: "Show me step by step" }).click();
+
+  const narration = page.locator(".field-step-player__narration");
+
+  await expect(narration).toHaveText(/^In box 1, the digit 1 fits only row 1 and column 2\./u);
+  await page.getByRole("button", { name: "Next step" }).click();
+  await expect(narration).toHaveText(/erase 1 from r7c2\.$/u);
 });
 
 test("draws the whole X-Chain witness on its first slide and retracts it past the chain", async ({

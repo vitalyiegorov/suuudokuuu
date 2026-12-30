@@ -8,7 +8,7 @@ export const aboutPageMetadata: PageMetadataInterface = {
   metaDescription:
     "Suuudokuuu is built by Vitalii Yehorov as a source-available, ad-free Sudoku game with its own Sudoku Explainer rating engine. Contact is through the public issue tracker.",
   publishedAt: "2026-10-15T00:00:00.000Z",
-  updatedAt: "2026-10-15T00:00:00.000Z",
+  updatedAt: "2026-12-30T00:00:00.000Z",
   changeFrequency: "yearly",
   priority: 0.5,
 };

@@ -6,6 +6,7 @@ import { TOP_ROW_LIMIT } from "./search-console.util.ts";
 
 import type { BingReportInterface } from "./bing-webmaster.util.ts";
 import type { CoreWebVitalsReportInterface } from "./core-web-vitals.util.ts";
+import type { RequestCountInterface, RequestLogReportInterface } from "./request-logs.util.ts";
 import type {
   ProtectedPageRowInterface,
   SearchConsoleReportInterface,
@@ -13,6 +14,7 @@ import type {
 } from "./search-console.interface.ts";
 
 const PERCENT_SCALE = 100;
+const MINUTE_TEXT_LENGTH = 16;
 
 export interface SeoReportInterface {
   generatedAt: string;
@@ -171,6 +173,38 @@ const buildBingMarkdown = (report: BingReportInterface | string): string => {
     buildRowsTable("Query", report.topQueries),
   ].join("\n\n");
 };
+
+const buildCountsTable = (label: string, rows: readonly RequestCountInterface[]): string =>
+  buildTable(
+    [label, "Requests"],
+    rows.map(({ count, key }) => [`\`${key.replaceAll(/[`|\s]/gu, "")}\``, formatCount(count)]),
+  );
+
+const formatMinute = (time: string): string => time.slice(0, MINUTE_TEXT_LENGTH).replace("T", " ");
+
+export const buildRequestLogMarkdown = ({
+  aiCrawlers,
+  end,
+  hasGap,
+  hasMore,
+  missingPages,
+  start,
+  statuses,
+  total,
+}: RequestLogReportInterface): string =>
+  [
+    "### Requests — one day of Vercel logs",
+    [
+      `${formatMinute(start)} to ${formatMinute(end)} UTC: ${formatCount(total)} requests.`,
+      ...(hasMore ? ["The logs hold more requests than were read."] : []),
+      ...(hasGap ? ["Vercel could not read part of this period."] : []),
+    ].join(" "),
+    buildCountsTable("Status", statuses),
+    "### Missing pages (404) in the site’s own sections",
+    missingPages.length > 0 ? buildCountsTable("Path", missingPages) : "None asked for twice.",
+    "### AI crawlers, by the name they send",
+    aiCrawlers.length > 0 ? buildCountsTable("Crawler", aiCrawlers) : "None seen.",
+  ].join("\n\n");
 
 export const buildMarkdown = (report: SeoReportInterface, reportPath: string): string => {
   const sections = [

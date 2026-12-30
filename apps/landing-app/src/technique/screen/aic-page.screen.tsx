@@ -4,6 +4,7 @@ import Link from "next/link";
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
 import { HowTo } from "../../seo/component/how-to.component.tsx";
 import { PageHero } from "../../seo/component/page-hero.component.tsx";
+import { Sources } from "../../seo/component/sources.component.tsx";
 import { TechniqueLink } from "../component/technique-link.component.tsx";
 import { TechniqueNavigation } from "../component/technique-navigation.component.tsx";
 import { TechniquePageHeader } from "../component/technique-page-header.component.tsx";
@@ -63,10 +64,23 @@ const FAQ_ENTRIES = [
   },
 ];
 
+const SOURCES = [
+  {
+    work: "Alternating Inference Chains",
+    publisher: "SudokuWiki",
+    url: "https://www.sudokuwiki.org/Alternating_Inference_Chains",
+  },
+  {
+    work: "Alternating Inference Chain",
+    publisher: "Sudopedia",
+    url: "http://sudopedia.enjoysudoku.com/Alternating_Inference_Chain.html",
+  },
+];
+
 export const AicPage = () => (
   <main>
     <PageHero>
-      <TechniquePageHeader metadata={aicPageMetadata} />
+      <TechniquePageHeader metadata={aicPageMetadata} sources={SOURCES} />
       <p className="page-hero__lead">
         Strong and weak links joined into a chain. Erase what both of its ends rule out.
       </p>
@@ -145,6 +159,7 @@ export const AicPage = () => (
       the same elimination faster.
     </p>
     <FaqPage heading="AIC FAQ" entries={FAQ_ENTRIES} />
+    <Sources entries={SOURCES} />
     <TechniqueNavigation technique={SolutionTechniqueEnum.AIC} />
   </main>
 );

@@ -1,10 +1,10 @@
-import { TECHNIQUE_NAMES } from "@suuudokuuu/techniques";
+import { useLingui } from "@lingui/react/macro";
 
 import { isDefined } from "@rnw-community/shared";
 
 import { PageChain } from "../../seo/component/page-chain.component.tsx";
-import { TECHNIQUE_PAGE_LADDER } from "../constant/technique-page-ladder.constant.ts";
-import { TECHNIQUE_PAGE_PATHS } from "../constant/technique-page-paths.constant.ts";
+import { TECHNIQUE_LADDER } from "../../rating/constant/technique-ladder.constant.ts";
+import { TECHNIQUE_PAGES } from "../constant/technique-pages.constant.ts";
 
 import type { SolutionTechniqueEnum } from "@suuudokuuu/techniques";
 
@@ -13,24 +13,18 @@ interface Props {
 }
 
 export const TechniqueNavigation = ({ technique }: Props) => {
-  const techniqueIndex = TECHNIQUE_PAGE_LADDER.indexOf(technique);
-  const previousTechnique = TECHNIQUE_PAGE_LADDER[techniqueIndex - 1];
-  const nextTechnique = TECHNIQUE_PAGE_LADDER[techniqueIndex + 1];
+  const { t } = useLingui();
+  const techniqueIndex = TECHNIQUE_LADDER.indexOf(technique);
+  const previousTechnique = TECHNIQUE_LADDER[techniqueIndex - 1];
+  const nextTechnique = TECHNIQUE_LADDER[techniqueIndex + 1];
 
   return (
     <PageChain
-      ariaLabel="Technique difficulty chain"
-      nextLabel="Continue to"
-      previousLabel="Previous technique"
-      {...(isDefined(previousTechnique) && {
-        previous: {
-          path: TECHNIQUE_PAGE_PATHS[previousTechnique],
-          title: TECHNIQUE_NAMES[previousTechnique],
-        },
-      })}
-      {...(isDefined(nextTechnique) && {
-        next: { path: TECHNIQUE_PAGE_PATHS[nextTechnique], title: TECHNIQUE_NAMES[nextTechnique] },
-      })}
+      ariaLabel={t`Technique difficulty chain`}
+      nextLabel={t`Continue to`}
+      previousLabel={t`Previous technique`}
+      {...(isDefined(previousTechnique) && { previous: TECHNIQUE_PAGES[previousTechnique] })}
+      {...(isDefined(nextTechnique) && { next: TECHNIQUE_PAGES[nextTechnique] })}
     />
   );
 };

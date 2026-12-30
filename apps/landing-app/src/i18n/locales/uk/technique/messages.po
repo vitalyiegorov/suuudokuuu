@@ -1,0 +1,1190 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-30 07:31+0100\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: uk\n"
+
+#: src/technique/util/build-elimination-list.util.ts
+#: src/technique/util/build-technique-narrations.util.ts
+msgid ", "
+msgstr ", "
+
+#: src/technique/util/build-cell-list.util.ts
+msgid "{list}, {cellLabel}"
+msgstr "{list}, {cellLabel}"
+
+#: src/technique/util/build-technique-narrations.util.ts
+msgid "{name}: {digits} in {cellLabels}."
+msgstr "{name}: {digits} у клітинках {cellLabels}."
+
+#: src/technique/util/build-technique-narrations.util.ts
+msgid "{name}: {unit}, the highlighted cells leave {digits} only one place, {cell}."
+msgstr "{name}: виділені клітинки лишають {unit} для {digits} тільки одне місце — {cell}."
+
+#: src/technique/util/build-technique-narrations.util.ts
+msgid "{name}: the highlighted cells rule out every digit in {cell} except {digits}."
+msgstr "{name}: виділені клітинки виключають для {cell} усі цифри, крім {digits}."
+
+#: src/technique/util/build-technique-narrations.util.ts
+msgid "{name}: the only digit missing from the highlighted cells is {digits}."
+msgstr "{name}: у виділених клітинках бракує тільки {digits}."
+
+#: src/technique/util/build-elimination-list.util.ts
+msgid "{value} from {label}"
+msgstr "{value} з {label}"
+
+#: src/technique/component/technique-example-solver-output.component.tsx
+msgid "{value} in {label}"
+msgstr "{value} у {label}"
+
+#: src/technique/screen/pointing-pair-page.screen.tsx
+msgid "A box holds a digit only in two cells of one line. Erase it elsewhere in that line."
+msgstr "Цифра в блоці стає лише у дві клітинки однієї лінії. Приберіть її з решти лінії."
+
+#: src/technique/screen/full-house-page.screen.tsx
+msgid "A full house is a row, column or box in which exactly one cell is still empty, and the digit that belongs in it is simply the one value that unit has not used yet."
+msgstr "Остання клітинка (Full House) — це ситуація, коли в рядку, стовпці чи блоці порожня рівно одна клітинка. У неї йде єдина цифра, якої там ще немає."
+
+#: src/technique/screen/full-house-page.screen.tsx
+msgid "A full house is the degenerate case of two bigger ideas: <0/> fills a cell that has one candidate left, and <1/> fills the only cell where a digit still fits. Reach for those two the moment no unit is down to a single blank, and use <2/> once they stall."
+msgstr "Остання клітинка — це найпростіший випадок двох ширших ідей. <0/> заповнює клітинку, де лишився один варіант, а <1/> — єдину клітинку, куди ще стає цифра. Беріться за ці дві техніки, щойно не лишиться жодного рядка, стовпця чи блока з однією порожньою клітинкою, а коли й вони не дають ходу, на черзі <2/>."
+
+#: src/technique/screen/hidden-pair-page.screen.tsx
+msgid "A hidden pair is the digit-side mirror of a <0/>, and it is the two-digit step up from a <1/>. If three digits fit only in the same three cells, that is a <2/>."
+msgstr "У прихованої пари є дзеркало, де дивляться на клітинки, а не на цифри: <0/>. Водночас вона — наступний крок після техніки «<1/>»: там одна цифра, тут дві. А якщо три цифри стають лише в ті самі три клітинки, це вже <2/>."
+
+#: src/technique/screen/hidden-pair-page.screen.tsx
+msgid "A hidden pair is two digits that can only go in the same two cells of a row, column or box, which reserves both cells for those digits and removes every other candidate from them."
+msgstr "Прихована пара (Hidden Pair) — це дві цифри, які можуть стати тільки в ті самі дві клітинки рядка, стовпця чи блока. Отже, обидві клітинки зарезервовані за цими цифрами, а всі інші варіанти з них прибирають."
+
+#: src/technique/screen/hidden-single-page.screen.tsx
+msgid "A hidden single is a digit that can legally go in only one cell of a row, column or box, so that cell must take the digit even though it still shows other candidates. Some guides call it a unique candidate or a pinned digit."
+msgstr "Прихований одинак (Hidden Single) — це цифра, яка за правилами може стати лише в одну клітинку рядка, стовпця чи блока. Тож ця клітинка мусить отримати саме її, хоч у ній видно й інші варіанти. Деякі посібники називають це унікальним кандидатом або «прикутою» цифрою."
+
+#: src/technique/screen/hidden-single-page.screen.tsx
+msgid "A hidden single is the digit-first twin of <0/>, and a <1/> is what either one becomes when only one blank is left in the unit. When no single is available, <2/> is usually the next elimination to look for."
+msgstr "У прихованого одинака є близнюк, де пошук починається не з цифри, а з клітинки: <0/>. Коли порожня клітинка лишається одна, обидва зводяться до найпростішого ходу: <1/>. А якщо жодного одинака немає, зазвичай варто шукати наступне виключення: <2/>."
+
+#: src/technique/screen/naked-pair-page.screen.tsx
+msgid "A naked pair grows into a <0/> and a <1/>, and its complement inside the same unit is the <2/>. If you only need a single placement rather than an elimination, a <3/> is cheaper to check."
+msgstr "Відкрита пара виростає в більші набори: <0/> та <1/>. Її доповнення в тому самому рядку, стовпці чи блоці — <2/>. Якщо вам треба не прибрати варіанти, а просто поставити одну цифру, простіше спершу перевірити, чи є <3/>."
+
+#: src/technique/screen/naked-pair-page.screen.tsx
+msgid "A naked pair is found by looking at cells that hold only two digits. A hidden pair is found by looking at two digits that fit in only two cells. The naked version removes candidates from other cells; the hidden version removes candidates from the pair cells themselves."
+msgstr "Відкриту пару знаходять за клітинками, де є лише дві цифри. Приховану — за двома цифрами, які стають лише у дві клітинки. Відкрита прибирає варіанти з інших клітинок, прихована — із самих клітинок пари."
+
+#: src/technique/screen/naked-pair-page.screen.tsx
+msgid "A naked pair is two cells in the same row, column or box that both hold exactly the same two candidates, which reserves those two digits for those two cells and removes them from every other cell of the unit."
+msgstr "Відкрита пара (Naked Pair) — це дві клітинки в одному рядку, стовпці чи блоці, що мають рівно ті самі два варіанти. Отже, ці дві цифри зарезервовані за цими клітинками, і їх прибирають з усіх інших клітинок того самого рядка, стовпця чи блока."
+
+#: src/technique/screen/naked-single-page.screen.tsx
+msgid "A naked single has one candidate in the cell. A hidden single may have several candidates in the cell, but one of those digits fits nowhere else in the row, column or box, so it must be placed there anyway."
+msgstr "У відкритого одинака в клітинці лише один варіант. У прихованого одинака варіантів у клітинці може бути кілька, але одна з цих цифр не стає більше ніде в рядку, стовпці чи блоці, тож її треба поставити саме сюди."
+
+#: src/technique/screen/naked-single-page.screen.tsx
+msgid "A naked single is an empty cell with just one candidate left, and that candidate is the answer. The other digits are ruled out by placed digits or by earlier deductions. It is also called a sole candidate."
+msgstr "Відкритий одинак (Naked Single) — це порожня клітинка, у якій лишився тільки один варіант (кандидат). Це і є правильна відповідь. Інші цифри не підходять через уже поставлені цифри або попередні висновки. Відкритого одинака також називають єдиним кандидатом."
+
+#: src/technique/screen/hidden-single-page.screen.tsx
+msgid "A naked single is proved from inside the cell: one candidate remains. A hidden single is proved from inside the unit: one cell remains for a given digit. A cell can be a hidden single while still displaying three or four candidates."
+msgstr "Відкритий одинак визначається за самою клітинкою: у ній лишився один варіант (кандидат). Прихований — за рядком, стовпцем чи блоком: для певної цифри там лишилася одна клітинка. Клітинка може бути прихованим одинаком, навіть якщо в ній ще три-чотири варіанти."
+
+#: src/technique/screen/hidden-single-page.screen.tsx
+msgid "A newly placed digit blocks a fresh row, column and box, so re-sweep the same digit across the rest of the grid before switching to another one."
+msgstr "Нова цифра на дошці закриває ще один рядок, стовпець і блок, тож спершу перевірте її на решті дошки, а вже потім беріться за іншу."
+
+#: src/technique/screen/pointing-pair-page.screen.tsx
+msgid "A pointing pair is the first technique on this list that never places a digit. It removes candidates, and those removals are what make the next single visible. The logic is short: every box contains each digit exactly once, so if a digit has only two possible cells left in a box and both share a row, the digit is definitely in that row. Anything else on the row, outside the box, can therefore lose the candidate."
+msgstr "Вказівна пара — перша техніка в цьому списку, яка ніколи не ставить цифру. Вона прибирає варіанти, і саме після цього стає видно наступний одинак. Логіка проста: кожен блок містить кожну цифру рівно один раз. Тож якщо в блоці для цифри лишилося тільки дві клітинки й обидві в одному рядку, ця цифра напевно стоїть у цьому рядку. Тому решта клітинок рядка поза блоком втрачає цей варіант."
+
+#: src/technique/screen/pointing-pair-page.screen.tsx
+msgid "A pointing pair occurs when a digit can only go in two cells of a box and both of those cells lie on the same row or column, so the digit can be erased from every other cell of that line. Many solvers and apps call it locked candidates, or pointing."
+msgstr "Вказівна пара (Pointing Pair) виникає, коли цифра в блоці може стати лише у дві клітинки, і обидві лежать в одному рядку чи стовпці. Тоді цю цифру можна прибрати з усіх інших клітинок тієї лінії. Багато розв’язувачів і застосунків називають це заблокованими кандидатами або «pointing»."
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+msgid "A pointing pair reasons from the box and eliminates along the line. Box line reduction reasons from the line and eliminates inside the box. They use the same three-cell intersection in opposite directions."
+msgstr "Вказівна пара міркує від блока й викреслює вздовж лінії. Взаємодія блока і лінії міркує від лінії й викреслює всередині блока. Обидві використовують той самий перетин із трьох клітинок, тільки в протилежні боки."
+
+#: src/technique/screen/pointing-pair-page.screen.tsx
+msgid "A pointing pair starts in a box and eliminates along a line. Box line reduction starts on a line and eliminates inside a box. Same intersection, opposite direction of reasoning."
+msgstr "Вказівна пара починається в блоці й викреслює цифру вздовж лінії. Взаємодія блока і лінії починається з лінії й викреслює цифру в блоці. Перетин той самий, а міркування йде в протилежному напрямку."
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+msgid "A row and a box overlap in exactly three cells. Box line reduction is the deduction that runs through that overlap in the line-to-box direction. Every row must contain the digit once. If the only cells on the row that can still take it are inside a single box, then the digit is somewhere in that three-cell overlap, and the other six cells of the box cannot hold it."
+msgstr "Рядок і блок перетинаються рівно в трьох клітинках. Взаємодія блока і лінії — це висновок, що йде через цей перетин від лінії до блока. Кожен рядок має містити цифру один раз. Якщо в рядку вона ще стає тільки в клітинки одного блока, то вона десь у цьому перетині з трьох клітинок, а решта шість клітинок блока не можуть її прийняти."
+
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "A Swordfish is the same reasoning extended from two lines to three. Both are fish patterns; the X-Wing is the smallest member of the family, and the size keeps growing until the pattern stops being practical to spot by eye."
+msgstr "Swordfish — це те саме міркування, розширене з двох ліній до трьох. Обидва шаблони належать до «риб»: X-Wing — найменший у родині, а далі розмір росте, доки шаблон не стане надто великим, щоб помітити його оком."
+
+#: src/technique/screen/hidden-pair-page.screen.tsx
+msgid "Accepting a digit that has three homes. Both digits must be restricted to exactly the same two cells for the deduction to hold."
+msgstr "Зараховувати цифру, яка має три місця. Обидві цифри мають бути обмежені тими самими двома клітинками, інакше висновок не працює."
+
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "Accepting a row with three candidate cells for the digit as one side of the rectangle. A basic X-Wing needs precisely two candidate cells in each base row."
+msgstr "Брати за сторону прямокутника рядок, де для цифри є три клітинки. Простий X-Wing вимагає рівно двох у кожному базовому рядку."
+
+#: src/technique/screen/pointing-pair-page.screen.tsx
+msgid "Accepting two survivors that are not aligned. If the pair is diagonal inside the box, the digit is not locked to any line and there is nothing to remove."
+msgstr "Зараховувати дві клітинки, що не стоять на одній лінії. Якщо пара розташована в блоці навскоси, цифра не прив’язана до жодної лінії й прибирати нічого."
+
+#: src/technique/screen/naked-single-page.screen.tsx
+msgid "Add the digits in the surrounding 3×3 box. This third pass is the one people skip, and it is often the pass that removes the last competing candidate."
+msgstr "Врахуйте також цифри з блока 3×3, у якому стоїть клітинка. Цей третій прохід часто пропускають, а саме він нерідко прибирає останнього конкурента."
+
+#: src/technique/screen/naked-single-page.screen.tsx
+msgid "An empty cell with one candidate left. That candidate is the answer."
+msgstr "Порожня клітинка, де лишився один варіант. Він і є відповіддю."
+
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "An X-Wing is a fish pattern where a digit is confined to the same two lines — the same two columns across two rows, or the same two rows across two columns — which lets that digit be erased from every other cell along those two lines."
+msgstr "X-Wing — це «риба»: шаблон, у якому цифра замкнена в тих самих двох лініях — для двох рядків це ті самі два стовпці, або для двох стовпців ті самі два рядки. Тому цю цифру можна прибрати з усіх інших клітинок уздовж цих двох ліній."
+
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "An X-Wing is the two-line fish; adding a third line gives a <0/> and a fourth a <1/>. When one base row has an extra candidate, the pattern turns into a <2/>, or a <3/> when the fin stands in for a missing corner."
+msgstr "X-Wing — це «риба» на дві лінії. Додайте третю — вийде <0/>, четверту — <1/>. Якщо в одному з базових рядків є зайвий варіант, шаблон перетворюється на <2/>, а коли цей «плавник» заміняє відсутній кут — на <3/>."
+
+#: src/technique/screen/naked-pair-page.screen.tsx
+msgid "Applying the pair across two units at once. A pair in a row only clears that row, unless both cells also share a box, in which case the box can be cleared too."
+msgstr "Застосовувати пару одразу і до лінії, і до блока. Пара в рядку очищає тільки цей рядок, хіба що обидві клітинки стоять ще й в одному блоці — тоді можна очистити й блок."
+
+#: src/technique/screen/full-house-page.screen.tsx
+msgid "Applying the technique on a grid that already contains a mistake. A full house is only as trustworthy as the eight digits you are reading, so a wrong digit earlier in the solve produces a confident wrong answer here."
+msgstr "Користуватися технікою на дошці, де вже є помилка. Остання клітинка надійна лише настільки, наскільки надійні вісім цифр, які ви читаєте: попередня помилка дасть тут хибну відповідь, хоч вона й здаватиметься безсумнівною."
+
+#: src/technique/screen/naked-pair-page.screen.tsx
+msgid "Are naked pairs enough to finish a hard puzzle?"
+msgstr "Чи досить відкритих пар, щоб розв’язати складне судоку?"
+
+#: src/technique/screen/hidden-single-page.screen.tsx
+msgid "Assuming a cell with several pencil marks cannot be solved. The whole point of the technique is that the winning argument comes from the unit, not from the cell."
+msgstr "Вважати, що клітинку з кількома нотатками розв’язати неможливо. У тому й суть техніки: вирішальний доказ дає рядок, стовпець чи блок, а не сама клітинка."
+
+#: src/technique/component/technique-worked-example.component.tsx
+msgid "Back to the worked example"
+msgstr "Назад до прикладу"
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+msgid "Because it is defined by what is absent from the rest of the line, and absences are harder to see than clusters. Keeping complete pencil marks, or scanning digit by digit along each line, makes it much easier to catch."
+msgstr "Бо його визначає те, чого немає в решті лінії, а відсутність помітити важче, ніж скупчення. Якщо вести повні нотатки або переглядати кожну лінію цифра за цифрою, ловити його значно легше."
+
+#: src/technique/screen/hidden-pair-page.screen.tsx
+msgid "Because nothing about the two cells looks special. They can be the widest cells in the unit. The pattern is only visible once you count homes per digit rather than candidates per cell."
+msgstr "Бо самі клітинки нічим не вирізняються. У них може бути навіть найбільше варіантів з усіх сусідніх. Шаблон видно лише тоді, коли рахуєте місця для кожної цифри, а не варіанти в кожній клітинці."
+
+#: src/technique/screen/pointing-pair-page.screen.tsx
+msgid "Both in the same row, or both in the same column, is what makes the pair point. Two cells sitting diagonally prove nothing."
+msgstr "Пара «вказує» лише тоді, коли обидві клітинки в одному рядку або в одному стовпці. Дві клітинки по діагоналі нічого не доводять."
+
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "Both rows must be limited to precisely those two columns for the digit. A stray third candidate cell in either row breaks the pattern completely."
+msgstr "В обох рядках цифра має бути обмежена саме цими двома стовпцями. Зайва третя клітинка в будь-якому з рядків повністю руйнує шаблон."
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+msgid "Box line reduction FAQ"
+msgstr "Взаємодія блока і лінії: часті запитання"
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+msgid "Box line reduction happens when a digit can only go in cells of one row or column that all belong to the same box, which forces the digit into that box segment and removes it from the rest of the box. It is also called claiming, or locked candidates type 2."
+msgstr "Взаємодія блока і лінії (Box Line Reduction) виникає, коли цифра в рядку чи стовпці може стати лише в клітинки одного блока. Тоді вона обов’язково буде на цьому відрізку блока, а з решти блока її прибирають. Цю техніку також називають claiming або заблокованими кандидатами типу 2."
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+msgid "Box line reduction is the converse of <0/> and <1/>: those confine a digit to a line inside a box, while this confines it to a box along a line. When the grid stalls after all three, the next family to try is <2/>."
+msgstr "Взаємодія блока і лінії — це обернення двох технік: <0/> та <1/>. Вони замикають цифру в лінії всередині блока, а тут вона замкнена в блоці вздовж лінії. Якщо після всіх трьох дошка не піддається, далі йдуть пари й трійки, і перша серед них — <2/>."
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+msgid "Box line reduction is the harder of the two to see by eye, because you have to notice an absence along the rest of a line rather than a cluster inside a box. Solvers who keep full pencil marks find it easily; solvers who cross-hatch tend to miss it."
+msgstr "Із цих двох технік взаємодію блока і лінії побачити оком важче: треба помітити, що на решті лінії цифри немає, а не побачити скупчення в блоці. Хто веде повні нотатки, знаходить її легко; хто шукає перехресним виключенням, зазвичай пропускає."
+
+#: src/technique/screen/hidden-single-page.screen.tsx
+msgid "Boxes are the fastest because six lines cross each one, but a full sweep must cover rows and columns too. Puzzles that feel stuck usually contain a hidden single in a row or column that was never checked."
+msgstr "Найшвидше в блоках, бо кожен перетинають шість ліній. Але повний перегляд має охопити й рядки та стовпці. У судоку, яке ніби зайшло в глухий кут, зазвичай є прихований одинак у рядку чи стовпці, який так і не перевірили."
+
+#: src/technique/screen/hidden-pair-page.screen.tsx
+msgid "Can a hidden pair span a row and a box?"
+msgstr "Чи може прихована пара охоплювати й рядок, і блок?"
+
+#: src/technique/screen/naked-pair-page.screen.tsx
+msgid "Can a naked pair clear two units at once?"
+msgstr "Чи може відкрита пара очистити одразу і лінію, і блок?"
+
+#: src/technique/screen/naked-single-page.screen.tsx
+msgid "Can a puzzle be solved with naked singles alone?"
+msgstr "Чи можна розв’язати судоку самими відкритими одинаками?"
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+msgid "Can it involve three cells rather than two?"
+msgstr "Чи можуть тут брати участь три клітинки, а не дві?"
+
+#: src/technique/screen/hidden-single-page.screen.tsx
+msgid "Can one cell be a hidden single for two different digits?"
+msgstr "Чи може одна клітинка бути прихованим одинаком для двох цифр?"
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+msgid "Check the cells you changed for naked singles. Then check whether the eliminated digit has only one place left in another row or column."
+msgstr "Пошукайте відкритих одинаків у клітинках, які ви змінили. Потім перевірте, чи не лишилося для викресленої цифри лише одне місце в іншому рядку чи стовпці."
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+msgid "Check whether the survivors share a box"
+msgstr "Перевірте, чи всі ці клітинки в одному блоці"
+
+#: src/technique/screen/pointing-pair-page.screen.tsx
+msgid "Check whether the two survivors share a line"
+msgstr "Перевірте, чи ці дві клітинки на одній лінії"
+
+#: src/technique/screen/naked-single-page.screen.tsx
+msgid "Checking the row and column but forgetting the box, which leaves a phantom second candidate and stalls the solve."
+msgstr "Перевірити рядок і стовпець, але забути про блок. Тоді в клітинці лишається уявний другий варіант, і розв’язання заходить у глухий кут."
+
+#: src/technique/screen/pointing-pair-page.screen.tsx
+msgid "Choose a box that is missing a digit"
+msgstr "Виберіть блок, якому бракує цифри"
+
+#: src/technique/screen/hidden-single-page.screen.tsx
+msgid "Choose a digit that already appears several times on the board. The more copies exist, the more units it is blocked from."
+msgstr "Візьміть цифру, яка вже кілька разів стоїть на дошці. Що частіше вона вже трапляється, то більше рядків, стовпців і блоків для неї закрито."
+
+#: src/technique/screen/naked-single-page.screen.tsx
+msgid "Choose a promising empty cell"
+msgstr "Виберіть перспективну порожню клітинку"
+
+#: src/technique/screen/naked-pair-page.screen.tsx
+msgid "Choose a row, column or box with four to six blanks and write out the candidates. Naked pairs are invisible without marks."
+msgstr "Виберіть рядок, стовпець або блок, де порожніх клітинок від чотирьох до шести, і випишіть варіанти (кандидати). Без нотаток відкриту пару не побачити."
+
+#: src/technique/screen/pointing-pair-page.screen.tsx
+msgid "Column 1 has one other cell that still listed 1 as a candidate, r3c1, and it is now impossible. Removing it leaves r3c1 with 4, 5 and 8. Nothing was placed, but the column is one step closer to a single, which is exactly what an intersection technique is for."
+msgstr "У стовпці 1 є ще одна клітинка, де 1 досі була серед варіантів, — r3c1, і тепер це неможливо. Без одиниці в r3c1 лишаються 4, 5 і 8. Жодної цифри не поставлено, але стовпець став на крок ближче до одинака — саме для цього й потрібні техніки перетину."
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+msgid "Column 1 still has three empty cells: r1c1, r2c1 and r5c1. The digit 5 is possible in r1c1 and r2c1 but not in r5c1, whose row already carries a 5. Both surviving cells sit in the top-left box, so that box receives its 5 from column 1."
+msgstr "У стовпці 1 ще три порожні клітинки: r1c1, r2c1 та r5c1. Цифра 5 може стати в r1c1 та r2c1, але не в r5c1, бо в тому рядку вже є 5. Обидві клітинки, що лишилися, лежать у лівому верхньому блоці, тож цей блок отримає свою цифру 5 зі стовпця 1."
+
+#: src/technique/screen/naked-pair-page.screen.tsx
+msgid "Column 3 has four empty cells. Two of them, r5c3 and r7c3, are down to the candidates 3 and 9 with nothing else. One will take 3 and the other 9, so both digits are consumed inside the pair."
+msgstr "У стовпці 3 чотири порожні клітинки. У двох із них, r5c3 та r7c3, лишилися тільки варіанти 3 і 9. Одна отримає 3, друга — 9, тож обидві цифри вже зайняті цією парою."
+
+#: src/technique/screen/hidden-pair-page.screen.tsx
+msgid "Column 4 has seven empty cells. Follow the digit 1: it is possible only in r1c4 and r3c4. Follow the digit 5: also only r1c4 and r3c4. Two digits, the same two homes, so those two cells will take 1 and 5 in some order."
+msgstr "У стовпці 4 сім порожніх клітинок. Простежте за цифрою 1: вона можлива лише в r1c4 та r3c4. Тепер за цифрою 5: теж лише r1c4 та r3c4. Дві цифри й ті самі два місця, тож ці клітинки отримають 1 і 5 в якомусь порядку."
+
+#: src/technique/screen/hidden-single-page.screen.tsx
+msgid "Column 5 already contains 7, 1, 9 and 8, so it still needs 2, 3, 4, 5 and 6 across its five empty cells: r1c5, r2c5, r3c5, r4c5 and r9c5. Now follow the digit 3. The top-middle box already has a 3 at r3c6, which blocks r1c5, r2c5 and r3c5. Row 9 already has a 3 at r9c3, which blocks r9c5. Only r4c5 is left, so 3 goes there."
+msgstr "У стовпці 5 вже є 7, 1, 9 і 8, тож на п’ять порожніх клітинок — r1c5, r2c5, r3c5, r4c5 та r9c5 — припадають 2, 3, 4, 5 і 6. Тепер простежте за цифрою 3. У верхньому середньому блоці вже є 3 в r3c6, і це закриває r1c5, r2c5 та r3c5. У рядку 9 вже є 3 в r9c3, тож r9c5 теж відпадає. Лишається тільки r4c5 — туди й ставимо 3."
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+#: src/technique/screen/full-house-page.screen.tsx
+#: src/technique/screen/hidden-pair-page.screen.tsx
+#: src/technique/screen/hidden-single-page.screen.tsx
+#: src/technique/screen/naked-pair-page.screen.tsx
+#: src/technique/screen/naked-single-page.screen.tsx
+#: src/technique/screen/pointing-pair-page.screen.tsx
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "Common mistakes"
+msgstr "Типові помилки"
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+msgid "Compare that with a pointing pair, which runs the other way: there the digit is confined to a line inside a box, and the line outside the box is cleared. Both are called locked candidates, and it is worth practising them as a pair so the direction of the elimination never gets muddled."
+msgstr "Порівняйте з вказівною парою, яка працює навпаки: там цифра замкнена в лінії всередині блока, а очищають лінію поза блоком. Обидва випадки називають заблокованими кандидатами, і тренувати їх варто в парі, щоб ніколи не плутати напрямок виключення."
+
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "Compare the columns those cells sit in"
+msgstr "Порівняйте стовпці цих клітинок"
+
+#: src/technique/screen/full-house-page.screen.tsx
+msgid "Compare your list against 1 to 9. Exactly one digit is absent, and that digit is the answer for the empty cell."
+msgstr "Порівняйте свій перелік із рядом від 1 до 9. Бракує рівно однієї цифри, і саме вона йде в порожню клітинку."
+
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "Confirm the rectangle is exact"
+msgstr "Переконайтеся, що прямокутник точний"
+
+#: src/technique/screen/naked-single-page.screen.tsx
+msgid "Confusing a naked single with a hidden single. If the cell shows two or more candidates and you are arguing about where a digit can go in the unit, you are using a hidden single instead."
+msgstr "Плутати відкритий одинак із прихованим. Якщо в клітинці два чи більше варіантів, а ви міркуєте, куди в рядку, стовпці чи блоці стане цифра, це вже прихований одинак."
+
+#: src/technique/component/technique-navigation.component.tsx
+msgid "Continue to"
+msgstr "Далі"
+
+#: src/technique/screen/hidden-pair-page.screen.tsx
+msgid "Count homes for each missing digit"
+msgstr "Порахуйте місця для кожної цифри"
+
+#: src/technique/screen/hidden-single-page.screen.tsx
+msgid "Count the surviving cells"
+msgstr "Порахуйте клітинки, що лишилися"
+
+#: src/technique/screen/full-house-page.screen.tsx
+msgid "Counting empty cells instead of missing digits, which turns a one-second check into a guess."
+msgstr "Рахувати порожні клітинки замість цифр, яких бракує. Тоді секундна перевірка перетворюється на вгадування."
+
+#: src/technique/screen/pointing-pair-page.screen.tsx
+msgid "Cross out cells blocked by their row or column. You are looking for exactly two survivors."
+msgstr "Викресліть клітинки, закриті рядком або стовпцем. Вам треба, щоб лишилося рівно дві."
+
+#: src/technique/screen/hidden-pair-page.screen.tsx
+msgid "Delete every other candidate from both cells. If the two cells also share a second unit, clear the two digits from the rest of that unit as well."
+msgstr "Викресліть з обох клітинок усі інші варіанти (кандидати). Якщо ці клітинки стоять разом ще в одному рядку, стовпці чи блоці, приберіть обидві цифри і з решти клітинок там."
+
+#: src/technique/screen/pointing-pair-page.screen.tsx
+msgid "Delete the candidate from the six cells of the line that lie outside the box. Check them for a naked single, and check whether the erased digit has only one place left in another unit."
+msgstr "Викресліть цей варіант (кандидат) із шести клітинок лінії поза блоком. Пошукайте серед них відкритого одинака. Потім перевірте, чи не лишилося для цієї цифри лише одне місце в іншому рядку, стовпці чи блоці."
+
+#: src/technique/screen/full-house-page.screen.tsx
+msgid "Difficulty ranking in a Sudoku engine reflects how much work a deduction costs. A full house needs one pass over nine cells, so it sits at the top of the order and is tried before naked singles, hidden singles and everything else."
+msgstr "Складність техніки для судоку-рушія залежить від того, скільки зусиль потребує висновок. Тут досить один раз переглянути дев’ять клітинок, тому остання клітинка стоїть першою в черзі: її перевіряють раніше за відкриті й приховані одинаки та все інше."
+
+#: src/technique/screen/naked-single-page.screen.tsx
+msgid "Do I have to write pencil marks to find naked singles?"
+msgstr "Чи обов’язково робити нотатки, щоб знаходити відкриті одинаки?"
+
+#: src/technique/screen/pointing-pair-page.screen.tsx
+msgid "Do I need full pencil marks to use it?"
+msgstr "Чи потрібні для неї повні нотатки?"
+
+#: src/technique/screen/hidden-single-page.screen.tsx
+msgid "Do I need pencil marks to find hidden singles?"
+msgstr "Чи потрібні нотатки, щоб знаходити приховані одинаки?"
+
+#: src/technique/screen/full-house-page.screen.tsx
+msgid "Do I need pencil marks to use a full house?"
+msgstr "Чи потрібні нотатки, щоб знайти останню клітинку?"
+
+#: src/technique/screen/hidden-pair-page.screen.tsx
+msgid "Does a hidden pair place any digits?"
+msgstr "Чи ставить прихована пара якісь цифри?"
+
+#: src/technique/screen/naked-pair-page.screen.tsx
+msgid "Does a naked pair ever solve a cell?"
+msgstr "Чи заповнює відкрита пара якусь клітинку?"
+
+#: src/technique/screen/pointing-pair-page.screen.tsx
+msgid "Does a pointing pair ever place a digit?"
+msgstr "Чи буває, що вказівна пара сама ставить цифру?"
+
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "Does an X-Wing place a digit directly?"
+msgstr "Чи ставить X-Wing цифру безпосередньо?"
+
+#: src/technique/screen/hidden-single-page.screen.tsx
+msgid "Each of the nine digits has to appear exactly once in every row, column and box. That gives you a second way to reason. Instead of asking “what can go in this cell?”, you ask “where can this digit go in this unit?”. When the answer is a single cell, the placement is forced regardless of how many other candidates that cell carries."
+msgstr "Кожна з дев’яти цифр має стояти в кожному рядку, стовпці та блоці рівно один раз. Це дає другий спосіб міркувати. Замість «що може стояти в цій клітинці?» ви запитуєте «куди в цьому рядку, стовпці чи блоці може стати ця цифра?». Якщо клітинка лише одна, хід вимушений, хоч скільки інших варіантів у ній записано."
+
+#: src/technique/screen/naked-single-page.screen.tsx
+msgid "Eliminate along the row and the column"
+msgstr "Виключіть цифри, що є в рядку й стовпці"
+
+#: src/technique/screen/naked-single-page.screen.tsx
+msgid "Eliminate inside the box"
+msgstr "Виключіть цифри, що є в блоці"
+
+#: src/technique/screen/hidden-pair-page.screen.tsx
+msgid "Eliminating from the wrong cells. A hidden pair removes candidates inside the pair, not from its neighbours."
+msgstr "Викреслювати не з тих клітинок. Прихована пара прибирає варіанти всередині пари, а не в сусідів."
+
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "Eliminating the digit from cells inside the two base rows. The rows are exactly where the digit is still allowed; the eliminations only apply to the two columns outside them."
+msgstr "Викреслювати цифру з клітинок двох базових рядків. Саме там вона ще дозволена; виключення стосуються лише двох стовпців поза цими рядками."
+
+#: src/technique/component/technique-example-solver-output.component.tsx
+msgid "Eliminations"
+msgstr "Викреслюємо"
+
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "Erase the digit from the rest of both columns"
+msgstr "Приберіть цифру з решти обох стовпців"
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+msgid "Erase the digit from the rest of that box"
+msgstr "Приберіть цифру з решти блока"
+
+#: src/technique/screen/pointing-pair-page.screen.tsx
+msgid "Erase the digit from the rest of that line"
+msgstr "Приберіть цифру з решти цієї лінії"
+
+#: src/technique/screen/naked-pair-page.screen.tsx
+msgid "Erase the pair from the rest of the unit"
+msgstr "Приберіть пару з решти клітинок"
+
+#: src/technique/util/build-technique-narrations.util.ts
+msgid "Erase: {eliminations}."
+msgstr "Приберіть: {eliminations}."
+
+#: src/technique/screen/pointing-pair-page.screen.tsx
+msgid "Erasing the candidate from the wrong direction, that is from the rest of the box instead of the rest of the line."
+msgstr "Прибирати варіант не в той бік: з решти блока замість решти лінії."
+
+#: src/technique/screen/naked-pair-page.screen.tsx
+msgid "Erasing the candidates from the pair cells themselves. The pair keeps both digits; everyone else gives them up."
+msgstr "Стирати варіанти із самих клітинок пари. Пара зберігає обидві цифри, а відмовляються від них усі інші."
+
+#: src/technique/screen/naked-single-page.screen.tsx
+msgid "Every cell in a Sudoku grid sits at the intersection of three units: one row, one column and one 3×3 box. A digit is a candidate for that cell only if it is absent from all three. Often those three units together hold eight different digits, and only one is left. If they hold fewer, an earlier elimination may have removed the other candidates."
+msgstr "Кожна клітинка судоку належить одночасно до рядка, стовпця й блока 3×3. Цифра може бути варіантом для клітинки, лише якщо її немає ні в рядку, ні в стовпці, ні в блоці. Часто в них разом уже є вісім різних цифр, тож лишається тільки одна. Якщо різних цифр менше, можливо, ви вже викреслили решту варіантів на попередньому кроці."
+
+#: src/technique/screen/full-house-page.screen.tsx
+msgid "Every full house is also a naked single, but not every naked single is a full house. A full house is recognised from the digits in one unit, while a naked single generally needs candidates from all three units that cross the cell."
+msgstr "Кожна остання клітинка є водночас відкритим одинаком, але не кожен відкритий одинак — це остання клітинка. Останню клітинку видно з одного рядка, стовпця чи блока. Для відкритого одинака зазвичай треба перевірити рядок, стовпець і блок разом, щоб лишився один варіант (кандидат)."
+
+#: src/technique/screen/naked-pair-page.screen.tsx
+msgid "Fill in candidates for one unit"
+msgstr "Запишіть варіанти в рядку, стовпці чи блоці"
+
+#: src/technique/screen/hidden-single-page.screen.tsx
+msgid "For a box that still needs your digit, trace the three rows and three columns crossing it. Every line that already contains the digit rules out three cells of the box."
+msgstr "Візьміть блок, якому ще бракує вашої цифри, і пройдіть три рядки та три стовпці, що його перетинають. Кожна лінія, де ця цифра вже є, викреслює три клітинки блока."
+
+#: src/technique/screen/hidden-pair-page.screen.tsx
+msgid "For every missing digit, note the cells in the unit that can still hold it. Digits with exactly two homes are your candidates."
+msgstr "Для кожної відсутньої цифри позначте клітинки, куди вона ще стає. Цифри, які мають рівно два місця, — ваші претенденти."
+
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "For one digit at a time, note every row where it has exactly two remaining candidate cells. Rows with three or more candidates for that digit are not useful here."
+msgstr "Беріть по одній цифрі й позначайте кожен рядок, де для неї лишилося рівно дві можливі клітинки. Рядки, де їх три чи більше, тут не допоможуть."
+
+#: src/technique/screen/hidden-single-page.screen.tsx
+msgid "Forgetting that a hidden single also removes every other candidate from the cell. Update those pencil marks or you will trip over stale notes later."
+msgstr "Забути, що прихований одинак прибирає з клітинки всі інші варіанти. Оновіть нотатки, інакше згодом спіткнетеся об застарілі."
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+msgid "Forgetting that the overlap cells keep the candidate. The deduction never says which of them takes the digit."
+msgstr "Забути, що клітинки перетину зберігають цей варіант. Висновок не каже, котра з них отримає цифру."
+
+#: src/technique/screen/pointing-pair-page.screen.tsx
+msgid "Forgetting that the two pair cells keep the candidate. A pointing pair says nothing about which of the two takes the digit."
+msgstr "Забути, що обидві клітинки пари зберігають цей варіант. Вказівна пара не каже, котра з двох отримає цифру."
+
+#: src/technique/screen/full-house-page.screen.tsx
+msgid "Full house FAQ"
+msgstr "Остання клітинка: часті запитання"
+
+#: src/technique/screen/full-house-page.screen.tsx
+msgid "Full houses turn up in three situations. They are common at the end of a puzzle when the grid is nearly complete, they appear the moment you place a digit that happened to be a unit’s second-to-last value, and easy puzzles often ship with one or two already on the board. Because a full house costs a single count to verify, Suuudokuuu’s technique engine ranks it as the very first strategy to try, ahead of the naked single."
+msgstr "Остання клітинка з’являється в трьох випадках. Вона часто трапляється наприкінці, коли дошка майже заповнена. Виникає одразу після того, як ви поставили передостанню цифру в рядку, стовпці чи блоці. А в легких судоку одна-дві такі клітинки нерідко є вже на старті. Щоб перевірити її, досить один раз порахувати цифри, тому рушій технік Suuudokuuu пробує її найпершою, ще перед відкритим одинаком."
+
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "Giving up because the grid looks crowded. X-Wings hide in wide candidate lists just as easily as in narrow ones — what matters is the digit’s own count per row or column, not how full the cells look."
+msgstr "Здаватися, бо дошка видається захаращеною. X-Wing ховається в довгих списках варіантів так само легко, як і в коротких: важить те, скільки місць має цифра в рядку чи стовпці, а не те, наскільки заповненими видаються клітинки."
+
+#: src/technique/screen/hidden-pair-page.screen.tsx
+msgid "Hidden pair FAQ"
+msgstr "Прихована пара: часті запитання"
+
+#: src/technique/screen/hidden-pair-page.screen.tsx
+msgid "Hidden pairs are common on hard puzzles and easy to walk past, because the two cells often carry four or five candidates each and look unremarkable. They usually surface right after a run of intersection eliminations has thinned a unit out."
+msgstr "Приховані пари часто трапляються в складних судоку, і їх легко проминути: у двох клітинках нерідко по чотири-п’ять варіантів, і вони нічим не виділяються. Зазвичай пара проступає одразу після кількох виключень на перетинах, які проріджують рядок, стовпець чи блок."
+
+#: src/technique/screen/hidden-single-page.screen.tsx
+msgid "Hidden single FAQ"
+msgstr "Прихований одинак: часті запитання"
+
+#: src/technique/screen/hidden-single-page.screen.tsx
+msgid "Hidden singles are the most common non-trivial move in Sudoku and the technique most beginners skip, because pencil marks make a cell with four candidates look unsolvable. They are especially frequent inside boxes, where the three crossing rows and three crossing columns cut a digit down quickly."
+msgstr "Прихований одинак — найчастіший непростий хід у судоку, і водночас більшість новачків його пропускає: клітинка з чотирма варіантами в нотатках здається нерозв’язною. Особливо часто він трапляється в блоках: кожен блок перетинають три рядки й три стовпці, які швидко відсікають місця для цифри."
+
+#: src/technique/screen/hidden-pair-page.screen.tsx
+msgid "Hidden subsets are read digit-first. Take a unit, pick two digits it still needs, and list the cells where each digit is possible. If both lists are the same two cells, the two digits will fill those cells between them. Nothing else fits, so every unrelated candidate inside the pair comes off."
+msgstr "Приховані набори шукають від цифри. Візьміть рядок, стовпець чи блок, виберіть дві цифри, яких там бракує, і випишіть клітинки, можливі для кожної. Якщо обидва списки — ті самі дві клітинки, ці цифри займуть їх удвох. Нічого іншого туди не вміститься, тож усі сторонні варіанти в парі зникають."
+
+#: src/technique/screen/hidden-pair-page.screen.tsx
+msgid "How do I tell a hidden pair from a naked pair?"
+msgstr "Як відрізнити приховану пару від відкритої?"
+
+#: src/technique/screen/naked-pair-page.screen.tsx
+msgid "How does a naked pair differ from a hidden pair?"
+msgstr "Чим відкрита пара відрізняється від прихованої?"
+
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "How does an X-Wing relate to a Swordfish?"
+msgstr "Як X-Wing пов’язаний зі Swordfish?"
+
+#: src/technique/screen/hidden-single-page.screen.tsx
+msgid "How is a hidden single different from a naked single?"
+msgstr "Чим прихований одинак відрізняється від відкритого?"
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+msgid "How is it different from a pointing pair?"
+msgstr "Чим вона відрізняється від вказівної пари?"
+
+#: src/technique/screen/full-house-page.screen.tsx
+msgid "How many full houses does a typical puzzle contain?"
+msgstr "Скільки разів остання клітинка трапляється в одному судоку?"
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+msgid "How to spot a box line reduction in Sudoku"
+msgstr "Як знайти взаємодію блока і лінії в судоку"
+
+#: src/technique/screen/full-house-page.screen.tsx
+msgid "How to spot a full house"
+msgstr "Як помітити останню клітинку"
+
+#: src/technique/screen/full-house-page.screen.tsx
+msgid "How to spot a full house in Sudoku"
+msgstr "Як знайти останню клітинку в судоку"
+
+#: src/technique/screen/hidden-pair-page.screen.tsx
+msgid "How to spot a hidden pair"
+msgstr "Як помітити приховану пару"
+
+#: src/technique/screen/hidden-pair-page.screen.tsx
+msgid "How to spot a hidden pair in Sudoku"
+msgstr "Як знайти приховану пару в судоку"
+
+#: src/technique/screen/hidden-single-page.screen.tsx
+msgid "How to spot a hidden single"
+msgstr "Як помітити прихований одинак"
+
+#: src/technique/screen/hidden-single-page.screen.tsx
+msgid "How to spot a hidden single in Sudoku"
+msgstr "Як знайти прихованого одинака у судоку"
+
+#: src/technique/screen/naked-pair-page.screen.tsx
+msgid "How to spot a naked pair"
+msgstr "Як помітити відкриту пару"
+
+#: src/technique/screen/naked-pair-page.screen.tsx
+msgid "How to spot a naked pair in Sudoku"
+msgstr "Як знайти відкриту пару в судоку"
+
+#: src/technique/screen/naked-single-page.screen.tsx
+msgid "How to spot a naked single"
+msgstr "Як помітити відкритий одинак"
+
+#: src/technique/screen/naked-single-page.screen.tsx
+msgid "How to spot a naked single in Sudoku"
+msgstr "Як знайти відкритого одинака у судоку"
+
+#: src/technique/screen/pointing-pair-page.screen.tsx
+msgid "How to spot a pointing pair"
+msgstr "Як помітити вказівну пару"
+
+#: src/technique/screen/pointing-pair-page.screen.tsx
+msgid "How to spot a pointing pair in Sudoku"
+msgstr "Як знайти вказівну пару в судоку"
+
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "How to spot an X-Wing"
+msgstr "Як помітити X-Wing"
+
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "How to spot an X-Wing in Sudoku"
+msgstr "Як знайти X-Wing у судоку"
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+msgid "How to spot box line reduction"
+msgstr "Як помітити взаємодію блока і лінії"
+
+#: src/technique/screen/naked-single-page.screen.tsx
+msgid "Hunting for exotic patterns while naked singles are still on the board. They are always the cheaper move."
+msgstr "Шукати екзотичні шаблони, поки на дошці ще є відкриті одинаки. Такий хід завжди простіший."
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+msgid "If a line holds a digit only inside one box, erase it from the rest of that box."
+msgstr "Якщо в лінії цифра стає лише в межах одного блока, приберіть її з решти блока."
+
+#: src/technique/screen/hidden-single-page.screen.tsx
+msgid "If exactly one cell in the unit can still hold the digit, you have a hidden single. Two or more survivors may still be useful later as a pointing pair or a hidden pair."
+msgstr "Якщо цифра ще стає рівно в одну клітинку рядка, стовпця чи блока, це прихований одинак. Якщо таких клітинок дві або більше, вони можуть знадобитися згодом — для вказівної чи прихованої пари."
+
+#: src/technique/screen/naked-single-page.screen.tsx
+msgid "If exactly one digit survives, write it and immediately re-check the twenty cells that can see it, because a naked single very often creates another one."
+msgstr "Якщо вціліла рівно одна цифра, впишіть її й одразу перегляньте двадцять клітинок, які її «бачать»: відкритий одинак дуже часто породжує наступний."
+
+#: src/technique/screen/hidden-pair-page.screen.tsx
+msgid "If two of those digits share the identical pair of homes, you have found a hidden pair."
+msgstr "Якщо у двох таких цифр обидва місця повністю збігаються, ви знайшли приховану пару."
+
+#: src/technique/util/build-technique-narrations.util.ts
+msgid "in box {number}"
+msgstr "у блоці {number}"
+
+#: src/technique/util/build-technique-narrations.util.ts
+msgid "in column {number}"
+msgstr "у стовпці {number}"
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+msgid "In column 1 the digit 5 survives only in r1c1 and r2c1, and both belong to the top-left box, so 5 is removed from r3c2."
+msgstr "У стовпці 1 цифра 5 лишається тільки в r1c1 та r2c1, і обидві належать до лівого верхнього блока. Тож 5 прибирають із r3c2."
+
+#: src/technique/screen/hidden-pair-page.screen.tsx
+msgid "In column 4 the digits 1 and 5 fit only in r1c4 and r3c4. Both cells are stripped down to that pair, which the solver reports as five eliminations."
+msgstr "У стовпці 4 цифри 1 та 5 стають тільки в r1c4 та r3c4. В обох клітинках лишається тільки ця пара — розв’язувач показує це як п’ять виключень."
+
+#: src/technique/screen/hidden-single-page.screen.tsx
+msgid "In column 5, the digit 3 fits only r4c5. Every other empty cell of the column already sees a 3, so the solver places 3 there."
+msgstr "У стовпці 5 цифра 3 стає тільки в r4c5. Усі інші порожні клітинки стовпця вже «бачать» 3, тож розв’язувач ставить 3 саме сюди."
+
+#: src/technique/util/build-technique-narrations.util.ts
+msgid "in row {number}"
+msgstr "у рядку {number}"
+
+#: src/technique/screen/pointing-pair-page.screen.tsx
+msgid "In the bottom-left box the digit 1 survives only in r7c1 and r8c1, both in column 1. The solver therefore erases 1 from r3c1."
+msgstr "У лівому нижньому блоці цифра 1 лишається тільки в r7c1 та r8c1, обидві в стовпці 1. Тому розв’язувач прибирає 1 з r3c1."
+
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "In two rows, a digit fits only the same two columns. Erase it elsewhere in those columns."
+msgstr "У двох рядках цифра стає лише в ті самі два стовпці. Приберіть її там з інших клітинок."
+
+#: src/technique/screen/full-house-page.screen.tsx
+msgid "Is a full house the same as a naked single?"
+msgstr "Остання клітинка і відкритий одинак — це те саме?"
+
+#: src/technique/screen/naked-single-page.screen.tsx
+msgid "Is a naked single also called a sole candidate?"
+msgstr "Відкритий одинак і єдиний кандидат — це те саме?"
+
+#: src/technique/screen/pointing-pair-page.screen.tsx
+msgid "Is a pointing pair the same as a locked candidate?"
+msgstr "Вказівна пара і заблоковані кандидати — це те саме?"
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+msgid "Is box line reduction the same as a claiming candidate?"
+msgstr "Взаємодія блока і лінії та claiming — це те саме?"
+
+#: src/technique/screen/hidden-pair-page.screen.tsx
+msgid "List the digits a unit still needs"
+msgstr "Випишіть цифри, яких бракує"
+
+#: src/technique/screen/full-house-page.screen.tsx
+msgid "List the eight digits written in that unit. Reading them in board order is faster than trying to hold them in memory."
+msgstr "Назвіть вісім цифр, які там уже є. Читайте їх у тому порядку, як вони стоять на дошці: так легше, ніж тримати все в пам’яті."
+
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "Look at rows 5 and 6. In row 5, the only cells that can still hold 2 are r5c1 and r5c4. In row 6, the only cells that can still hold 2 are r6c1 and r6c4. Both rows restrict the digit to exactly the same pair of columns, 1 and 4, so the four corner cells r5c1, r5c4, r6c1 and r6c4 form an X-Wing on 2."
+msgstr "Погляньте на рядки 5 і 6. У рядку 5 цифра 2 ще стає тільки в r5c1 та r5c4. У рядку 6 цифра 2 теж можлива лише в r6c1 та r6c4. Обидва рядки обмежують її тією самою парою стовпців, 1 і 4, тож чотири кутові клітинки r5c1, r5c4, r6c1 та r6c4 утворюють X-Wing на цифрі 2."
+
+#: src/technique/screen/hidden-pair-page.screen.tsx
+msgid "Look at what you counted. If you counted candidates inside two cells, it is naked. If you counted cells available to two digits, it is hidden. The eliminations then land in opposite places."
+msgstr "Згадайте, що ви рахували. Варіанти всередині двох клітинок — це відкрита пара. Клітинки, доступні двом цифрам, — прихована. І варіанти тоді прибирають у протилежних місцях."
+
+#: src/technique/screen/naked-pair-page.screen.tsx
+msgid "Look for cells with exactly two candidates"
+msgstr "Знайдіть клітинки рівно з двома варіантами"
+
+#: src/technique/screen/naked-single-page.screen.tsx
+msgid "Look only at r1c8. Row 1 already holds 9, 3, 6, 8 and 2. Column 8 already holds 5, 3, 2, 9, 6 and 7. The top-right box already holds 2, 5, 1, 8, 3 and 6. Put those three lists together and they cover 1, 2, 3, 5, 6, 7, 8 and 9. Only 4 is left, so 4 goes in r1c8."
+msgstr "Дивіться тільки на r1c8. У рядку 1 уже є 9, 3, 6, 8 і 2. У стовпці 8 — 5, 3, 2, 9, 6 і 7. У правому верхньому блоці — 2, 5, 1, 8, 3 і 6. Разом ці три списки дають 1, 2, 3, 5, 6, 7, 8 і 9. Лишається тільки 4, тож у r1c8 ставимо 4."
+
+#: src/technique/screen/pointing-pair-page.screen.tsx
+msgid "Mark every cell in the box that can hold it"
+msgstr "Позначте в блоці всі клітинки, куди вона стає"
+
+#: src/technique/screen/naked-pair-page.screen.tsx
+msgid "Match the two candidate sets exactly"
+msgstr "Зіставте два набори варіантів"
+
+#: src/technique/screen/hidden-pair-page.screen.tsx
+msgid "Match two digits to the same two cells"
+msgstr "Знайдіть дві цифри з тими самими клітинками"
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+msgid "Missing the pattern because the line still has several blanks. What matters is where the digit can go, not how empty the line looks."
+msgstr "Проґавити шаблон, бо в лінії ще кілька порожніх клітинок. Важливо, куди може стати цифра, а не наскільки порожньою здається лінія."
+
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "Mixing up rows and columns mid-search. A row-based X-Wing eliminates along columns; a column-based X-Wing eliminates along rows. Keep the base and cover lines straight."
+msgstr "Плутати рядки зі стовпцями посеред пошуку. X-Wing за рядками викреслює вздовж стовпців, а за стовпцями — уздовж рядків. Не змішуйте базові та перехресні лінії."
+
+#: src/technique/screen/naked-pair-page.screen.tsx
+msgid "Naked pair FAQ"
+msgstr "Відкрита пара: часті запитання"
+
+#: src/technique/screen/naked-pair-page.screen.tsx
+msgid "Naked pairs are the entry point to subset thinking and the first technique on this list that genuinely requires pencil marks. They are also the most common way out of a stall once singles and intersections have been exhausted."
+msgstr "З відкритої пари починається мислення наборами, і це перша техніка в цьому списку, для якої справді потрібні нотатки. А ще це найчастіший вихід із глухого кута, коли одинаки й перетини вичерпано."
+
+#: src/technique/screen/naked-single-page.screen.tsx
+msgid "Naked single FAQ"
+msgstr "Відкритий одинак: часті запитання"
+
+#: src/technique/screen/naked-single-page.screen.tsx
+msgid "Naked singles are the workhorse of every easy and medium puzzle. They also appear constantly as a follow-up: almost every elimination technique on this site is worth using precisely because the candidates it removes turn some nearby cell into a naked single."
+msgstr "Відкриті одинаки — основа легких і середніх судоку. Вони постійно з’являються й як продовження: майже кожна техніка виключення на цьому сайті корисна саме тим, що після неї якась сусідня клітинка стає відкритим одинаком."
+
+#: src/technique/screen/full-house-page.screen.tsx
+msgid "Name the missing digit"
+msgstr "Визначте, якої цифри бракує"
+
+#: src/technique/screen/hidden-single-page.screen.tsx
+msgid "No. Cross-hatching, where you trace the rows and columns that already contain a digit, finds hidden singles without any notes at all, and it is the classic pencil-free scanning method."
+msgstr "Ні. Перехресне виключення, коли ви подумки проводите лінії вздовж рядків і стовпців, де цифра вже є, знаходить приховані одинаки взагалі без нотаток. Це класичний спосіб пошуку без олівця."
+
+#: src/technique/screen/hidden-single-page.screen.tsx
+msgid "No. If two digits both had that cell as their only home in the same unit, the puzzle would have no solution. Seeing that situation means an earlier placement was wrong."
+msgstr "Ні. Якби для двох цифр ця клітинка була єдиним місцем в одному рядку, стовпці чи блоці, судоку не мало б розв’язку. Якщо ви таке бачите, якийсь попередній хід був хибним."
+
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "No. It only proves that a digit cannot appear in certain cells. Like the subset techniques before it, it usually exposes a single or another elimination on the next pass rather than filling a cell itself."
+msgstr "Ні. Він лише доводить, що в певних клітинках цифри бути не може. Як і пари та трійки перед ним, він зазвичай відкриває одинак чи ще одне виключення на наступному проході, а сам клітинку не заповнює."
+
+#: src/technique/screen/hidden-pair-page.screen.tsx
+msgid "No. It reduces two cells to two candidates each. The placement comes later, usually from the naked pair it creates or from a hidden single elsewhere in the unit."
+msgstr "Ні. Вона лишає у двох клітинках по два варіанти. Цифра з’явиться пізніше — зазвичай завдяки відкритій парі, що тут утворилася, або прихованому одинаку деінде в тому самому рядку, стовпці чи блоці."
+
+#: src/technique/screen/full-house-page.screen.tsx
+msgid "No. You only read the digits already in one row, column or box, which is why it is the first thing to look for when you pick a partly solved grid back up."
+msgstr "Ні. Досить прочитати цифри в одному рядку, стовпці чи блоці. Тому саме з цього варто починати, коли повертаєтеся до недорозв’язаного судоку."
+
+#: src/technique/screen/pointing-pair-page.screen.tsx
+msgid "Not by itself. It only removes candidates. Those removals frequently turn a nearby cell into a naked single or a digit into a hidden single, which is where the placement comes from."
+msgstr "Ні. Вона лише прибирає варіанти. Зате після цього сусідня клітинка часто стає відкритим одинаком, а якась цифра — прихованим, і вже тоді з’являється хід."
+
+#: src/technique/screen/naked-pair-page.screen.tsx
+msgid "Not directly. It is an elimination technique. What it usually produces is a naked single or a hidden single somewhere else in the unit, and that is where the placement comes from."
+msgstr "Безпосередньо — ні. Це техніка виключення. Зазвичай після неї деінде в тому самому рядку, стовпці чи блоці з’являється відкритий або прихований одинак, і вже він дає хід."
+
+#: src/technique/screen/naked-single-page.screen.tsx
+msgid "Not necessarily. On a busy grid you can often run the three eliminations in your head. Pencil marks become worthwhile once the easy placements dry up and you need to see subsets and intersections."
+msgstr "Не обов’язково. Коли на дошці багато цифр, усі три перевірки часто можна зробити подумки. Нотатки стають корисними, коли прості ходи закінчуються й треба побачити пари, трійки та перетини."
+
+#: src/technique/screen/naked-single-page.screen.tsx
+msgid "Note how little of the grid was needed: twenty cells at most, all of them visible from the target. That locality is why naked singles are cheap to scan for and why a solver tries them immediately after full houses."
+msgstr "Зверніть увагу, яка мала частина дошки знадобилася: щонайбільше двадцять клітинок, і всі вони видні з обраної. Тому шукати відкриті одинаки просто й швидко, і розв’язувач пробує їх одразу після останніх клітинок."
+
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "One of those two rows must place 2 in column 1, and the other must place it in column 4 — there is no third option, because nowhere else in either row can 2 go. That means column 1 and column 4 each get their 2 from row 5 or row 6, which is enough to rule the digit out everywhere else in both columns. r7c4 carried 2, 5, 6 and 9 before the deduction; the X-Wing removes the 2 and leaves 5, 6 and 9 behind. No other cell in columns 1 or 4 outside rows 5 and 6 still had 2 as a candidate on this board, so r7c4 is the pattern’s only elimination here."
+msgstr "В одному з цих двох рядків 2 має стати в стовпець 1, а в другому — у стовпець 4. Третього не дано, бо більше ніде в жодному з цих рядків 2 стати не може. Отже, і стовпець 1, і стовпець 4 отримають свою цифру 2 з рядка 5 або 6, а цього досить, щоб виключити її з усіх інших клітинок обох стовпців. До цього висновку в r7c4 були 2, 5, 6 і 9; X-Wing прибирає 2 і лишає 5, 6 та 9. Поза рядками 5 і 6 на цій дошці жодна інша клітинка стовпців 1 чи 4 не мала 2 серед варіантів (кандидатів), тож r7c4 — єдине виключення цього шаблону."
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+msgid "Only checking rows. Columns produce box line reductions just as often, and a stuck puzzle frequently hides one in a column."
+msgstr "Перевіряти тільки рядки. У стовпцях цей прийом трапляється так само часто, і в судоку, що застрягло, він нерідко ховається саме там."
+
+#: src/technique/screen/hidden-single-page.screen.tsx
+msgid "Only scanning boxes. Hidden singles hide in rows and columns just as often, and those are the ones most solvers miss."
+msgstr "Шукати тільки в блоках. У рядках і стовпцях прихованих одинаків не менше, і саме їх найчастіше не помічають."
+
+#: src/technique/screen/naked-pair-page.screen.tsx
+msgid "Pairing two cells that share only one candidate. Both digits must match for the counting argument to work."
+msgstr "Об’єднувати в пару клітинки, у яких спільний лише один варіант. Щоб підрахунок працював, мають збігатися обидві цифри."
+
+#: src/technique/component/technique-example-solver-output.component.tsx
+msgid "Pattern cells"
+msgstr "Клітинки шаблону"
+
+#: src/technique/component/technique-worked-example.component.tsx
+msgid "Pick a cell, type a digit, switch to notes for candidates, and undo whenever you like. <0>Play full puzzles</0>."
+msgstr "Виберіть клітинку, введіть цифру, увімкніть нотатки для варіантів і скасовуйте ходи коли завгодно. <0>Грати в повні судоку</0>."
+
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "Pick a digit and scan the rows"
+msgstr "Виберіть цифру й перегляньте рядки"
+
+#: src/technique/screen/hidden-single-page.screen.tsx
+msgid "Pick a digit, not a cell"
+msgstr "Виберіть цифру, а не клітинку"
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+msgid "Pick a row or column that still needs a particular digit and list the cells on it where the digit is still possible."
+msgstr "Візьміть рядок або стовпець, якому ще бракує певної цифри, і випишіть клітинки, куди вона може стати."
+
+#: src/technique/screen/hidden-single-page.screen.tsx
+msgid "Place it and repeat for the same digit"
+msgstr "Поставте її та повторіть для тієї ж цифри"
+
+#: src/technique/screen/full-house-page.screen.tsx
+msgid "Place it and rescan the crossing units"
+msgstr "Поставте цифру й перевірте все навколо"
+
+#: src/technique/screen/naked-single-page.screen.tsx
+msgid "Place the survivor and re-scan its neighbours"
+msgstr "Поставте цифру, що лишилася, й перевірте сусідів"
+
+#: src/technique/component/technique-example-solver-output.component.tsx
+msgid "Placement"
+msgstr "Ставимо"
+
+#: src/technique/screen/pointing-pair-page.screen.tsx
+msgid "Pointing pair FAQ"
+msgstr "Вказівна пара: часті запитання"
+
+#: src/technique/screen/pointing-pair-page.screen.tsx
+msgid "Pointing pairs are extremely common in medium puzzles. They usually appear the moment a box loses most of its blanks, because the surviving candidates for a digit get squeezed into a single band of three cells."
+msgstr "У судоку середньої складності вказівні пари трапляються дуже часто. Зазвичай вони з’являються, щойно в блоці заповнюється більшість клітинок: варіанти однієї цифри стискаються в одну смужку з трьох клітинок."
+
+#: src/technique/screen/naked-single-page.screen.tsx
+msgid "Prefer cells sitting in a crowded row, column or box. The more digits already surround a cell, the fewer candidates it can have."
+msgstr "Шукайте клітинки в густо заповненому рядку, стовпці чи блоці. Що більше цифр навколо клітинки, то менше в неї варіантів (кандидатів)."
+
+#: src/technique/component/technique-navigation.component.tsx
+msgid "Previous technique"
+msgstr "Попередня техніка"
+
+#: src/technique/screen/hidden-pair-page.screen.tsx
+msgid "r1c4 was carrying 1, 2, 5, 6 and 8, and loses the 2, the 6 and the 8. r3c4 was carrying 1, 2, 5 and 8, and loses the 2 and the 8. Both cells now read 1 and 5. They also share the top-middle box, but no other cell there could hold a 1 or a 5, so the pair clears nothing more on this board."
+msgstr "У r1c4 були 1, 2, 5, 6 і 8 — зникають 2, 6 і 8. У r3c4 були 1, 2, 5 і 8 — зникають 2 і 8. Тепер в обох клітинках лише 1 та 5. Вони також стоять разом у верхньому середньому блоці, але жодна інша клітинка там і так не могла прийняти 1 чи 5, тож більше нічого на цій дошці пара не прибирає."
+
+#: src/technique/screen/naked-pair-page.screen.tsx
+msgid "r5c3 and r7c3 both carry exactly 3 and 9. Column 3 therefore loses those candidates elsewhere, which the solver reports as three eliminations."
+msgstr "У r5c3 та r7c3 записано рівно 3 і 9. Тому в інших клітинках стовпця 3 ці варіанти зникають — розв’язувач показує це як три виключення."
+
+#: src/technique/screen/naked-pair-page.screen.tsx
+msgid "Rarely on their own, but they are usually the move that restarts a stalled solve. Harder grids also need triples, quads and eventually the fish and chain patterns."
+msgstr "Самих по собі — рідко, але зазвичай саме цей хід зрушує розв’язання з місця. Складнішим судоку потрібні ще трійки, четвірки, а згодом і «риби» та ланцюги."
+
+#: src/technique/screen/full-house-page.screen.tsx
+msgid "Read the digits already present"
+msgstr "Прочитайте цифри, які вже стоять"
+
+#: src/technique/screen/naked-single-page.screen.tsx
+msgid "Read the row across and the column down, crossing off each digit you meet. Most cells fall apart at this stage."
+msgstr "Пройдіть рядок зліва направо, а стовпець згори донизу й викреслюйте кожну цифру, яку бачите. Зазвичай уже на цьому кроці відпадає більшість варіантів."
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+#: src/technique/screen/full-house-page.screen.tsx
+#: src/technique/screen/hidden-pair-page.screen.tsx
+#: src/technique/screen/hidden-single-page.screen.tsx
+#: src/technique/screen/naked-pair-page.screen.tsx
+#: src/technique/screen/naked-single-page.screen.tsx
+#: src/technique/screen/pointing-pair-page.screen.tsx
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "Related techniques"
+msgstr "Схожі техніки"
+
+#: src/technique/screen/naked-pair-page.screen.tsx
+msgid "Remove both digits from every other cell in that row, column or box, then look for a naked single among the survivors."
+msgstr "Викресліть обидві цифри з усіх інших клітинок цього рядка, стовпця чи блока, а потім пошукайте серед них відкритого одинака."
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+msgid "Remove the candidate from the six box cells that are not on the line. This is the opposite direction from a pointing pair."
+msgstr "Викресліть цей варіант (кандидат) із шести клітинок блока, що не лежать на лінії. Тут напрямок протилежний до вказівної пари."
+
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "Remove the digit from every other cell in the two columns, outside the two base rows, then repeat the search on the column axis."
+msgstr "Викресліть цифру з усіх інших клітинок двох стовпців поза двома базовими рядками, а потім повторіть пошук уже від стовпців."
+
+#: src/technique/screen/hidden-pair-page.screen.tsx
+msgid "Requiring the two digits to be the only candidates in the cells. If they were, the pattern would already be a naked pair; the hidden version is precisely the case where they are buried among others."
+msgstr "Вимагати, щоб ці дві цифри були єдиними варіантами в клітинках. Тоді це вже була б відкрита пара; прихована — якраз той випадок, коли вони губляться серед інших."
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+msgid "Rescan the box for singles"
+msgstr "Пошукайте в блоці одинаків"
+
+#: src/technique/screen/full-house-page.screen.tsx
+msgid "Row 4 holds eight digits and one blank, r4c5. The green 4 is the digit that was missing. The highlighted cells are the row the Suuudokuuu solver used as its reason."
+msgstr "У рядку 4 стоїть вісім цифр, а клітинка r4c5 порожня. Зелена цифра 4 — та, якої бракувало. Підсвічено рядок, на який спирався розв’язувач Suuudokuuu."
+
+#: src/technique/screen/full-house-page.screen.tsx
+msgid "Row 4 of this position reads 7, 9, 5, 6, blank, 2, 1, 3 and 8. Comparing that list against 1 to 9 leaves exactly one absent digit, 4, so r4c5 takes 4. No other cell in the grid needs to be examined and no pencil marks are involved."
+msgstr "Рядок 4 у цій позиції читається так: 7, 9, 5, 6, порожньо, 2, 1, 3 і 8. Порівняйте з рядом від 1 до 9: бракує лише цифри 4, тож у r4c5 ставимо 4. На інші клітинки дошки дивитися не треба, нотатки теж не потрібні."
+
+#: src/technique/screen/full-house-page.screen.tsx
+msgid "Run your eye along each row, then each column, then each box, and stop at the first unit that has a single empty cell."
+msgstr "Перегляньте всі рядки, потім стовпці, потім блоки. Зупиніться на першому, де порожня лише одна клітинка."
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+msgid "Running the elimination backwards and clearing the line instead of the box. That is a pointing pair, and here it is wrong."
+msgstr "Виключати в зворотний бік — очищати лінію замість блока. Так діє вказівна пара, і тут це помилка."
+
+#: src/technique/screen/naked-pair-page.screen.tsx
+msgid "Scan for bi-value cells. A unit needs at least two of them before a pair is possible."
+msgstr "Перегляньте, де варіантів лише два. Щоб пара була можлива, таких клітинок потрібно щонайменше дві."
+
+#: src/technique/screen/full-house-page.screen.tsx
+msgid "Scan for units with one blank"
+msgstr "Шукайте, де порожня одна клітинка"
+
+#: src/technique/component/technique-worked-example.component.tsx
+msgid "Show me step by step"
+msgstr "Показати крок за кроком"
+
+#: src/technique/component/technique-worked-example.component.tsx
+msgid "Show me the steps"
+msgstr "Показати кроки"
+
+#: src/technique/screen/pointing-pair-page.screen.tsx
+msgid "Skipping the follow-up scan. The elimination is only useful if you then look for the single it exposed."
+msgstr "Не переглянути дошку після виключення. Воно корисне, лише якщо потім знайти одинака, якого воно відкрило."
+
+#: src/technique/util/build-technique-narrations.util.ts
+msgid "So {value} goes in {cellLabel}."
+msgstr "Тож у {cellLabel} ставимо {value}."
+
+#: src/technique/screen/naked-single-page.screen.tsx
+msgid "Some can, and those are the puzzles most apps grade as very easy. Anything harder eventually stalls, and you then need hidden singles, intersections or subsets to create the next naked single."
+msgstr "Деякі можна, і саме їх більшість застосунків позначає як дуже легкі. Складніші судоку рано чи пізно застрягають, і тоді, щоб з’явився новий відкритий одинак, потрібні приховані одинаки, перетини або пари й трійки."
+
+#: src/technique/screen/full-house-page.screen.tsx
+msgid "Stopping after one placement. Full houses cascade, and the next one is usually adjacent to the cell you just filled."
+msgstr "Зупинятися після однієї цифри. Останні клітинки йдуть ланцюжком, і наступна зазвичай поруч із щойно заповненою."
+
+#: src/technique/screen/hidden-pair-page.screen.tsx
+msgid "Stopping after the strip. The two cells are now a naked pair, and when they share a second unit, such as a box, the pair clears both digits there too."
+msgstr "Зупинятися після чищення. Дві клітинки тепер є відкритою парою, і якщо вони стоять разом ще й, скажімо, в одному блоці, пара прибирає обидві цифри також там."
+
+#: src/technique/screen/hidden-pair-page.screen.tsx
+msgid "Strip the two cells down to the pair"
+msgstr "Залиште у двох клітинках тільки пару"
+
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "Subsets reason inside a single unit. Fish patterns are the first techniques on this list that reason across two units of the same kind at once — two rows, or two columns. An X-Wing needs a digit that, in two separate rows, can only go in exactly two cells each. If those four cells line up in exactly two columns, the digit is trapped in a rectangle: whichever row eventually takes it in one column, the other row must take it in the other column. Either way, no cell outside those two rows can hold the digit in either of those two columns, so every other candidate for it in those columns is impossible."
+msgstr "Пари й трійки міркують у межах одного рядка, стовпця чи блока. «Риби» — перші техніки в цьому списку, що охоплюють одразу два рядки або два стовпці. Для X-Wing потрібна цифра, яка у двох різних рядках може стати рівно у дві клітинки в кожному. Якщо ці чотири клітинки вишикуються рівно у два стовпці, цифра замкнена в прямокутнику: хоч який рядок візьме її в одному стовпці, другий мусить узяти її в іншому. У будь-якому разі жодна клітинка поза цими двома рядками не може мати цю цифру в жодному з двох стовпців, тож усі такі варіанти там неможливі."
+
+#: src/technique/screen/full-house-page.screen.tsx
+msgid "Sudoku has one rule: every row, every column and every 3×3 box holds each digit from 1 to 9 exactly once. That rule makes a unit with a single empty cell answer itself. Eight of the nine digits are already on the board, so the ninth has nowhere else to go and the cell can be filled without looking at anything outside the unit."
+msgstr "У судоку одне правило: кожен рядок, стовпець і блок 3×3 містить кожну цифру від 1 до 9 рівно один раз. Тому там, де лишилася одна порожня клітинка, відповідь очевидна. Вісім із дев’яти цифр уже на дошці, тож дев’ятій більше нема куди стати. Клітинку можна заповнити, не дивлячись на решту дошки."
+
+#: src/technique/screen/hidden-single-page.screen.tsx
+msgid "Sweep the box with rows and columns"
+msgstr "Прочешіть блок рядками та стовпцями"
+
+#: src/technique/screen/hidden-single-page.screen.tsx
+msgid "Sweeping one digit and moving on. Placing it changes the picture for that same digit elsewhere on the board."
+msgstr "Пройтися однією цифрою один раз і перейти далі. Щойно ви її поставили, картина для тієї самої цифри в інших місцях дошки змінилася."
+
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "Take any two such rows and check whether their candidate cells share the same two columns. If they do, the four cells form a rectangle."
+msgstr "Візьміть два такі рядки й перевірте, чи стоять їхні клітинки в тих самих двох стовпцях. Якщо так, ці чотири клітинки утворюють прямокутник."
+
+#: src/technique/component/technique-navigation.component.tsx
+msgid "Technique difficulty chain"
+msgstr "Техніки за зростанням складності"
+
+#: src/technique/screen/naked-pair-page.screen.tsx
+msgid "The argument is a counting argument. Two cells that can only hold the digits a and b will between them consume both a and b. The unit contains each digit once, so a and b are now spoken for and any other cell sharing that unit must give them up."
+msgstr "Тут усе вирішує підрахунок. Дві клітинки, куди можуть стати тільки цифри a та b, разом заберуть і a, і b. У рядку, стовпці чи блоці кожна цифра є один раз, тож a та b уже зайняті, і будь-яка інша клітинка там мусить від них відмовитися."
+
+#: src/technique/screen/full-house-page.screen.tsx
+msgid "The board above is not a drawing. The grid string is handed to the technique engine that ships inside the Suuudokuuu app, and the highlighted reason cells, the placed digit and the coordinates listed under the board are exactly what the engine returned for this position at build time. If the engine ever stopped reporting a full house here, this page would fail to build."
+msgstr "Дошка вгорі — не малюнок. Сітку з цифрами отримує рушій технік, вбудований у застосунок Suuudokuuu. Підсвічені клітинки, поставлена цифра й координати під дошкою — це саме те, що рушій повернув для цієї позиції під час збирання сайту. Якби він перестав знаходити тут останню клітинку, сторінка просто не зібралася б."
+
+#: src/technique/screen/pointing-pair-page.screen.tsx
+msgid "The bottom-left box has four empty cells: r7c1, r7c3, r8c1 and r9c3. Only r7c1 and r8c1 can still take a 1, and they sit one above the other in column 1. Whichever of the two ends up holding the digit, column 1 gets its 1 from inside that box."
+msgstr "У лівому нижньому блоці чотири порожні клітинки: r7c1, r7c3, r8c1 та r9c3. Цифра 1 ще стає лише в r7c1 та r8c1, а вони стоять одна над одною в стовпці 1. Хоч у якій із них опиниться 1, стовпець 1 отримає свою одиницю саме з цього блока."
+
+#: src/technique/screen/hidden-pair-page.screen.tsx
+msgid "The deduction is made within one unit, but if both cells also share a second unit, the naked pair it produces can be applied to that unit too, which can double the payoff."
+msgstr "Висновок роблять у межах одного рядка, стовпця чи блока. Та якщо обидві клітинки стоять разом ще й в іншому, відкриту пару, яка утворилася, можна застосувати й там — вигода може подвоїтися."
+
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "The digit 2 is confined to columns 1 and 4 in rows 5 and 6. That rectangle removes 2 from every other cell in columns 1 and 4, which the solver reports as an elimination at r7c4."
+msgstr "Цифра 2 у рядках 5 і 6 замкнена в стовпцях 1 та 4. Цей прямокутник прибирає 2 з усіх інших клітинок стовпців 1 та 4 — розв’язувач показує це як виключення в r7c4."
+
+#: src/technique/screen/naked-single-page.screen.tsx
+msgid "The easiest naked single is the last blank of a unit, which has its own page as a <0/>. Its mirror image is <1/>, which watches where one digit can go instead of what one cell can hold, and the first pattern worth learning after both is <2/>."
+msgstr "Найпростіший відкритий одинак — це єдина порожня клітинка в рядку, стовпці чи блоці. Про неї є окрема сторінка: <0/>. Дзеркальна техніка — <1/>: тут стежать, куди може стати одна цифра, а не що може стояти в одній клітинці. А перший шаблон, який варто вивчити після них, — <2/>."
+
+#: src/technique/screen/pointing-pair-page.screen.tsx
+msgid "The eliminations from a pointing pair routinely expose a fresh <0/> or <1/>. The same idea with three cells is a <2/>, and the same box and line overlap read in the opposite direction is <3/>."
+msgstr "Виключення від вказівної пари раз у раз відкривають новий хід: <0/> або <1/>. Та сама ідея з трьома клітинками — це <2/>. А той самий перетин блока й лінії, прочитаний у протилежному напрямку, — <3/>."
+
+#: src/technique/screen/hidden-pair-page.screen.tsx
+msgid "The eliminations therefore land inside the pattern rather than around it, which is the exact opposite of a naked pair. That is the single most useful thing to remember about hidden subsets: naked subsets clean the neighbours, hidden subsets clean themselves."
+msgstr "Тому варіанти прибирають усередині шаблону, а не навколо нього — повна протилежність до відкритої пари. Це найкорисніше, що варто запам’ятати про приховані набори: відкриті набори чистять сусідів, приховані — самих себе."
+
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "The four candidate cells sit at the corners of a rectangle, and tracing the two diagonals across it sketches an X shape over the grid. The name describes the pattern, not the underlying logic."
+msgstr "Чотири клітинки стоять у кутах прямокутника, а дві його діагоналі малюють на дошці літеру X. Назва описує вигляд шаблону, а не його логіку."
+
+#: src/technique/screen/naked-pair-page.screen.tsx
+msgid "The other two cells in the column must let them go. r1c3 held 4, 8 and 9, and loses the 9. r2c3 held 3, 4, 8 and 9, and loses both the 3 and the 9. Both cells are now down to 4 and 8, which is itself a second naked pair and shows how quickly subsets can cascade through a unit."
+msgstr "Інші дві клітинки стовпця мусять від них відмовитися. У r1c3 були 4, 8 і 9 — зникає 9. У r2c3 були 3, 4, 8 і 9 — зникають і 3, і 9. Тепер в обох клітинках лишилися 4 та 8. Це вже друга відкрита пара: видно, як швидко такі набори можуть іти ланцюжком."
+
+#: src/technique/screen/hidden-single-page.screen.tsx
+msgid "The point worth absorbing is that r4c5 was never a naked single: it still had 2 as a candidate at the moment of the deduction. Reading the cell alone would have told you nothing. Reading the digit across the unit solved it in one pass."
+msgstr "Головне тут ось що: r4c5 не була відкритим одинаком — на той момент там ще лишався варіант 2. Дивлячись лише на клітинку, ви б нічого не дізналися. А простеживши за цифрою в усьому стовпці, заповнили її за один прохід."
+
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "The same logic runs sideways: two columns with exactly two candidate cells each, aligned on the same two rows, trap the digit just as tightly and let it be erased from the rest of those two rows instead. X-Wings are the smallest fish, sized at two lines by two lines; Swordfish and Jellyfish, later on this list, stretch the same idea to three and four lines."
+msgstr "Та сама логіка працює й упоперек: два стовпці, у кожному з яких рівно дві можливі клітинки в тих самих двох рядках, замикають цифру так само міцно, і тоді її прибирають із решти цих двох рядків. X-Wing — найменша «риба», дві лінії на дві; Swordfish і Jellyfish, далі в цьому списку, поширюють ту саму ідею на три й чотири лінії."
+
+#: src/technique/screen/naked-single-page.screen.tsx
+msgid "The Suuudokuuu solver places 4 in r1c8. Every other digit is blocked by row 1, column 8 or the top-right box, the highlighted cells."
+msgstr "Розв’язувач Suuudokuuu ставить 4 у r1c8. Усі інші цифри заблоковані рядком 1, стовпцем 8 або правим верхнім блоком — це підсвічені клітинки."
+
+#: src/technique/screen/pointing-pair-page.screen.tsx
+msgid "The technique is also known as a locked candidate or box-line interaction of type one. The direction matters: a pointing pair reasons from the box outward to the line. The reverse deduction, from a line inward to a box, is box line reduction and is listed separately."
+msgstr "Цей прийом також називають заблокованими кандидатами типу 1. Важливо, у якому напрямку ви міркуєте. У вказівній парі ви йдете від блока до лінії. Зворотний прийом, від лінії до блока, має назву «Взаємодія блока і лінії». Його описано окремо."
+
+#: src/technique/screen/full-house-page.screen.tsx
+msgid "The technique is worth naming even though it looks trivial. When a solver reports that a puzzle was finished with nothing but full houses and singles, that is a precise statement about difficulty: no candidate bookkeeping was ever required."
+msgstr "Техніка здається дрібницею, але назва їй потрібна. Якщо розв’язувач повідомляє, що судоку розв’язано самими останніми клітинками та одинаками, це точно описує складність: вести нотатки з варіантами не довелося жодного разу."
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+msgid "The top-left box has one further blank away from column 1, namely r3c2, and it still listed 5 among its candidates. That is now impossible and the mark comes off, leaving r3c2 with 7 and 9. As always with an intersection, no digit is placed; the value of the move is the smaller candidate list it leaves behind."
+msgstr "У лівому верхньому блоці є ще одна порожня клітинка поза стовпцем 1 — r3c2, і 5 досі була серед її варіантів. Тепер це неможливо: позначку стираємо, і в r3c2 лишаються 7 та 9. Як завжди з перетинами, жодна цифра не стає на місце; користь ходу в тому, що список варіантів коротшає."
+
+#: src/technique/screen/naked-pair-page.screen.tsx
+msgid "The two cells must show the same pair of digits. Overlapping but different pairs, such as 3, 9 and 3, 8, prove nothing on their own."
+msgstr "Обидві клітинки мають показувати ту саму пару цифр. Пари, що збігаються лише частково, як-от 3, 9 і 3, 8, самі по собі нічого не доводять."
+
+#: src/technique/screen/naked-single-page.screen.tsx
+msgid "The word “naked” refers to how the deduction is read. You look at the cell, see one candidate and place it. Nothing about the other cells in the unit matters. That is the opposite of a hidden single, where the cell may show several candidates and the proof comes from the fact that no other cell in the unit can take a particular digit."
+msgstr "«Відкритий» означає, що відповідь видно прямо в клітинці: дивитеся на неї, бачите один варіант і ставите його. Інші клітинки в рядку, стовпці чи блоці не мають значення. З прихованим одинаком навпаки: у клітинці може бути кілька варіантів, а доказ у тому, що жодна інша клітинка там не може прийняти певну цифру."
+
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "They are the same rectangle read from two directions: a row-based X-Wing eliminates along its two cover columns, and a column-based X-Wing eliminates along its two cover rows."
+msgstr "Це той самий прямокутник, прочитаний із двох боків: X-Wing за рядками викреслює вздовж двох перехресних стовпців, а X-Wing за стовпцями — уздовж двох перехресних рядків."
+
+#: src/technique/screen/full-house-page.screen.tsx
+msgid "Treating a box with one blank as less reliable than a row with one blank. All three unit types work identically."
+msgstr "Вважати, що блок з однією порожньою клітинкою менш надійний, ніж такий самий рядок. Для рядка, стовпця й блока все працює однаково."
+
+#: src/technique/screen/naked-single-page.screen.tsx
+msgid "Trusting stale pencil marks. A naked single found from candidate notes you forgot to update after your last placement is simply a guess in disguise."
+msgstr "Довіряти застарілим нотаткам. Відкритий одинак, знайдений за нотатками, які ви не оновили після останнього ходу, — це просто замасковане вгадування."
+
+#: src/technique/component/technique-worked-example.component.tsx
+msgid "Try it yourself"
+msgstr "Спробуйте самі"
+
+#: src/technique/screen/naked-pair-page.screen.tsx
+msgid "Two cells of a line or box hold only two digits. Erase those from the rest of it."
+msgstr "Дві клітинки лінії чи блока мають лише ті самі дві цифри. Приберіть їх з інших."
+
+#: src/technique/screen/naked-pair-page.screen.tsx
+msgid "Two conditions have to hold exactly. Both cells must show the same two candidates, and neither may show a third. A cell with candidates 3, 9 pairs with another 3, 9 cell; it does not pair with a 3, 8, 9 cell. If you relax that rule you will make eliminations the puzzle does not support."
+msgstr "Мають точно виконуватися дві умови. Обидві клітинки показують ті самі два варіанти, і жодна не має третього. Клітинка з 3, 9 утворює пару з іншою клітинкою 3, 9, але не з клітинкою 3, 8, 9. Якщо послабити це правило, ви зробите виключення, яких судоку не дозволяє."
+
+#: src/technique/screen/hidden-pair-page.screen.tsx
+msgid "Two digits fit only the same two cells of a line or box. Erase all others there."
+msgstr "Дві цифри стають лише в ті самі дві клітинки лінії чи блока. Зітріть там решту."
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+msgid "Two or three survivors that all fall inside the same 3×3 box is the pattern. Survivors spread over two boxes prove nothing."
+msgstr "Шаблон — це дві або три такі клітинки в тому самому блоці 3×3. Якщо вони розкидані по двох блоках, це нічого не доводить."
+
+#: src/technique/screen/full-house-page.screen.tsx
+msgid "Very few at the start and many at the end. Hard puzzles usually offer none until the middle of the solve, while gentle puzzles can open with one or two, and almost every puzzle finishes with a run of them."
+msgstr "На початку дуже мало, наприкінці багато. У складних судоку таких ходів зазвичай немає до середини розв’язування. У легких один-два бувають одразу. І майже кожне судоку закінчується цілою серією останніх клітинок."
+
+#: src/technique/screen/naked-single-page.screen.tsx
+msgid "What is the difference between a naked single and a hidden single?"
+msgstr "Чим відкритий одинак відрізняється від прихованого?"
+
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "What is the difference between a row-based and column-based X-Wing?"
+msgstr "Чим X-Wing за рядками відрізняється від X-Wing за стовпцями?"
+
+#: src/technique/screen/pointing-pair-page.screen.tsx
+msgid "What is the difference from box line reduction?"
+msgstr "Чим вона відрізняється від взаємодії блока і лінії?"
+
+#: src/technique/screen/hidden-single-page.screen.tsx
+msgid "When a digit fits only one cell of a row, column or box, it goes in that cell."
+msgstr "Якщо цифра стає лише в одну клітинку рядка, стовпця чи блока, вона йде туди."
+
+#: src/technique/screen/full-house-page.screen.tsx
+msgid "When a full house applies"
+msgstr "Коли працює остання клітинка"
+
+#: src/technique/screen/hidden-pair-page.screen.tsx
+msgid "When a hidden pair applies"
+msgstr "Коли працює прихована пара"
+
+#: src/technique/screen/hidden-single-page.screen.tsx
+msgid "When a hidden single applies"
+msgstr "Коли працює прихований одинак"
+
+#: src/technique/screen/naked-pair-page.screen.tsx
+msgid "When a naked pair applies"
+msgstr "Коли працює відкрита пара"
+
+#: src/technique/screen/naked-single-page.screen.tsx
+msgid "When a naked single applies"
+msgstr "Коли працює відкритий одинак"
+
+#: src/technique/screen/pointing-pair-page.screen.tsx
+msgid "When a pointing pair applies"
+msgstr "Коли працює вказівна пара"
+
+#: src/technique/screen/full-house-page.screen.tsx
+msgid "When a row, column or box has one empty cell left, the missing digit goes there."
+msgstr "Якщо в рядку, стовпці чи блоці порожня одна клітинка, туди йде відсутня цифра."
+
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "When an X-Wing applies"
+msgstr "Коли працює X-Wing"
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+msgid "When box line reduction applies"
+msgstr "Коли працює взаємодія блока і лінії"
+
+#: src/technique/screen/hidden-single-page.screen.tsx
+msgid "Which unit should I scan first for hidden singles?"
+msgstr "Де спершу шукати приховані одинаки?"
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+msgid "Why do I keep missing this pattern?"
+msgstr "Чому я постійно пропускаю цей шаблон?"
+
+#: src/technique/screen/full-house-page.screen.tsx
+msgid "Why do solvers rank a full house as the easiest technique?"
+msgstr "Чому розв’язувачі вважають останню клітинку найлегшою технікою?"
+
+#: src/technique/screen/hidden-pair-page.screen.tsx
+msgid "Why is a hidden pair harder to see than a naked pair?"
+msgstr "Чому приховану пару помітити важче, ніж відкриту?"
+
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "Why is it called an X-Wing?"
+msgstr "Чому техніка називається X-Wing?"
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+msgid "Work along a line, not a box"
+msgstr "Працюйте з лінією, а не з блоком"
+
+#: src/technique/screen/pointing-pair-page.screen.tsx
+msgid "Work box by box and pick a digit the box still needs. Boxes with three or four blanks give the best odds."
+msgstr "Ідіть блок за блоком і беріть цифру, якої там ще немає. Найкращі шанси — у блоках із трьома-чотирма порожніми клітинками."
+
+#: src/technique/screen/hidden-pair-page.screen.tsx
+msgid "Work unit by unit. Write down which digits are missing before you look at any individual cell."
+msgstr "Перевіряйте по одному рядку, стовпцю чи блоку. Спершу запишіть, яких цифр там бракує, а вже потім дивіться на окремі клітинки."
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+#: src/technique/screen/full-house-page.screen.tsx
+#: src/technique/screen/hidden-pair-page.screen.tsx
+#: src/technique/screen/hidden-single-page.screen.tsx
+#: src/technique/screen/naked-pair-page.screen.tsx
+#: src/technique/screen/naked-single-page.screen.tsx
+#: src/technique/screen/pointing-pair-page.screen.tsx
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "Worked example"
+msgstr "Приклад із розбором"
+
+#: src/technique/screen/naked-pair-page.screen.tsx
+msgid "Working from pencil marks that were never updated after the last placement, which invents pairs that do not exist."
+msgstr "Спиратися на нотатки, не оновлені після останнього ходу: так з’являються пари, яких насправді немає."
+
+#: src/technique/screen/full-house-page.screen.tsx
+msgid "Writing the digit often reduces the crossing row, column or box to one blank as well, so immediately re-check all three units that pass through the cell you just filled."
+msgstr "Після цього в перехресному рядку, стовпці чи блоці теж часто лишається одна порожня клітинка. Тому одразу перевірте рядок, стовпець і блок щойно заповненої клітинки."
+
+#: src/technique/screen/x-wing-page.screen.tsx
+msgid "X-Wing FAQ"
+msgstr "X-Wing: часті запитання"
+
+#: src/technique/screen/naked-pair-page.screen.tsx
+msgid "Yes, when both cells sit in the same box as well as the same row or column. Then the digits can be removed from the rest of the line and the rest of the box."
+msgstr "Так, якщо обидві клітинки стоять в одному блоці й водночас в одному рядку чи стовпці. Тоді обидві цифри можна прибрати і з решти лінії, і з решти блока."
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+msgid "Yes. “Claiming”, “locked candidate type 2” and “line-box interaction” all describe this deduction. The line claims the digit and the box gives up its other cells."
+msgstr "Так. «Claiming», «заблоковані кандидати типу 2» і «взаємодія лінії та блока» — усе це той самий висновок. Лінія забирає цифру собі, а блок прибирає її з інших своїх клітинок."
+
+#: src/technique/screen/pointing-pair-page.screen.tsx
+msgid "Yes. “Locked candidate type 1” and “box-line interaction” are the same deduction. Suuudokuuu names it Pointing Pair when two cells are involved and Pointing Triple when three are."
+msgstr "Так. «Заблоковані кандидати типу 1» — це той самий висновок. Suuudokuuu називає його «Вказівна пара», коли клітинок дві, і «Вказівна трійка», коли їх три."
+
+#: src/technique/screen/naked-single-page.screen.tsx
+msgid "Yes. “Sole candidate”, “forced cell” and “singleton” all describe the same deduction. Suuudokuuu reports it as Naked Single so that its move log matches the vocabulary used by most solving guides."
+msgstr "Так. «Єдиний кандидат», «вимушена клітинка» і «відкрита одиночка» описують той самий висновок. Suuudokuuu показує його як «Відкритий одинак», щоб журнал ходів збігався з термінами більшості посібників."
+
+#: src/technique/screen/box-line-reduction-page.screen.tsx
+msgid "Yes. If all three cells of the overlap are the only homes for the digit on the line, the same elimination applies. Two or three survivors work identically."
+msgstr "Так. Якщо цифра в лінії може стати лише в три клітинки перетину, виключення те саме. Дві чи три клітинки працюють однаково."
+
+#: src/technique/screen/hidden-single-page.screen.tsx
+msgid "You can often spot a hidden single directly, and eliminating candidates can reveal more. Full houses, naked singles and hidden singles come first in the Suuudokuuu solving order. Only when the board runs out of all three does the engine reach for intersections and subsets."
+msgstr "Прихованого одинака часто видно одразу. Коли ви викреслюєте варіанти, можуть з’явитися й інші приховані одинаки. Спочатку розв’язувач Suuudokuuu шукає останню клітинку, відкритого одинака й прихованого одинака. Лише коли жоден із цих трьох ходів неможливий, він переходить до перетинів і підмножин."
+
+#: src/technique/screen/pointing-pair-page.screen.tsx
+msgid "You need the candidates for one digit in one box, which is easy to work out by cross-hatching. Full pencil marks make the pattern obvious but are not required to find it."
+msgstr "Потрібні лише варіанти однієї цифри в одному блоці, а їх легко знайти перехресним виключенням. З повними нотатками шаблон видно одразу, але знайти його можна й без них."

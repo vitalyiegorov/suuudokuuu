@@ -4,6 +4,7 @@ import Link from "next/link";
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
 import { HowTo } from "../../seo/component/how-to.component.tsx";
 import { PageHero } from "../../seo/component/page-hero.component.tsx";
+import { Sources } from "../../seo/component/sources.component.tsx";
 import { TechniqueLink } from "../component/technique-link.component.tsx";
 import { TechniqueNavigation } from "../component/technique-navigation.component.tsx";
 import { TechniquePageHeader } from "../component/technique-page-header.component.tsx";
@@ -48,7 +49,7 @@ const FAQ_ENTRIES = [
   {
     question: "Should I try a cell forcing chain or a region forcing chain first?",
     answer:
-      "Whichever split has fewer branches. Suuudokuuu’s solver tries cell forcing chains first and region forcing chains last, which is why this page closes the technique list.",
+      "Whichever split has fewer branches. Suuudokuuu’s solver tries cell forcing chains first and region forcing chains last.",
   },
   {
     question: "Is this the hardest technique Suuudokuuu uses?",
@@ -57,10 +58,23 @@ const FAQ_ENTRIES = [
   },
 ];
 
+const SOURCES = [
+  {
+    work: "Unit Forcing Chains",
+    publisher: "SudokuWiki",
+    url: "https://www.sudokuwiki.org/Unit_Forcing_Chains",
+  },
+  {
+    work: "Last Resort: Forcing Chain",
+    publisher: "HoDoKu",
+    url: "https://hodoku.sourceforge.net/en/tech_last.php#fc",
+  },
+];
+
 export const RegionForcingChainPage = () => (
   <main>
     <PageHero>
-      <TechniquePageHeader metadata={regionForcingChainPageMetadata} />
+      <TechniquePageHeader metadata={regionForcingChainPageMetadata} sources={SOURCES} />
       <p className="page-hero__lead">
         Try every cell of a line or box that fits a digit. What all lead to must be true.
       </p>
@@ -143,6 +157,7 @@ export const RegionForcingChainPage = () => (
       found the cheapest branch to follow.
     </p>
     <FaqPage heading="Region forcing chain FAQ" entries={FAQ_ENTRIES} />
+    <Sources entries={SOURCES} />
     <TechniqueNavigation technique={SolutionTechniqueEnum.RegionForcingChain} />
   </main>
 );

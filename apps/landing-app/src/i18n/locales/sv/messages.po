@@ -349,8 +349,8 @@ msgid "Are these 17-clue puzzles?"
 msgstr "Är de här sudokuna med 17 givna siffror?"
 
 #: src/difficulty/screen/infinity-sudoku-page.screen.tsx
-msgid "Arto Inkala’s Everest (2012), 21 givens, published at SE 11.9."
-msgstr "Arto Inkalas Everest (2012), 21 givna siffror, publicerat med SE 11.9."
+msgid "Arto Inkala’s Everest (2012), 21 givens, published at SE 10.7."
+msgstr "Arto Inkalas Everest (2012), 21 givna siffror, publicerat med SE 10.7."
 
 #: src/printable/screen/printable-medium-sudoku-page.screen.tsx
 msgid "At {clueCount} clues out of 81 cells, this booklet is the first one worth solving with a pencil. Singles carry a Medium grid part of the way, but every puzzle in it provably stalls on them — that is the test each board had to fail to be printed here — until you spot a <0>pointing pair</0> or a <1>box-line reduction</1>, an intersection between a box and a line that only eliminates candidates, never places a digit outright. Some grids need a naked or hidden subset instead. Nothing in the booklet needs a fish, a wing or a chain."
@@ -575,6 +575,10 @@ msgstr "Lätt håller sig inom logik med enbart singlar och är därför fortfar
 msgid "Easy Sudoku FAQ"
 msgstr "Vanliga frågor om lätt sudoku"
 
+#: src/chrome/component/site-footer-nav.component.tsx
+msgid "Editorial policy"
+msgstr "Redaktionell policy"
+
 #: src/difficulty/screen/infinity-sudoku-page.screen.tsx
 msgid "Every board is checked for exactly one solution by two independent solving algorithms."
 msgstr "Varje sudoku kontrolleras av två oberoende lösningsalgoritmer för att säkerställa att det har exakt en lösning."
@@ -782,6 +786,7 @@ msgstr "Vanliga frågor om sudoku på Helvete"
 #: src/printable/screen/printable-newbie-sudoku-page.screen.tsx
 #: src/printable/screen/printable-nightmare-sudoku-page.screen.tsx
 #: src/printable/screen/printable-sudoku-page.screen.tsx
+#: src/technique/component/technique-page-header.component.tsx
 msgid "Home"
 msgstr "Startsida"
 
@@ -914,12 +919,12 @@ msgid "In short"
 msgstr "Kort sagt"
 
 #: src/difficulty/screen/infinity-sudoku-page.screen.tsx
-msgid "Includes Everest (SE 11.9), Platinum Blonde (SE 10.9) and <0>AI Escargot</0> (SE 10.6)."
-msgstr "Innehåller Everest (SE 11.9), Platinum Blonde (SE 10.9) och <0>AI Escargot</0> (SE 10.6)."
+msgid "Includes Everest (SE 10.7), Platinum Blonde (SE 10.6) and <0>AI Escargot</0> (SE 10.5)."
+msgstr "Innehåller Everest (SE 10.7), Platinum Blonde (SE 10.6) och <0>AI Escargot</0> (SE 10.5)."
 
 #: src/printable/screen/printable-infinity-sudoku-page.screen.tsx
-msgid "Includes Everest (SE 11.9), Platinum Blonde (SE 10.9) and AI Escargot (SE 10.6)."
-msgstr "Innehåller Everest (SE 11.9), Platinum Blonde (SE 10.9) och AI Escargot (SE 10.6)."
+msgid "Includes Everest (SE 10.7), Platinum Blonde (SE 10.6) and AI Escargot (SE 10.5)."
+msgstr "Innehåller Everest (SE 10.7), Platinum Blonde (SE 10.6) och AI Escargot (SE 10.5)."
 
 #: src/difficulty/screen/infinity-sudoku-page.screen.tsx
 #: src/printable/screen/printable-infinity-sudoku-page.screen.tsx
@@ -1573,6 +1578,7 @@ msgid "Sudoku solver"
 msgstr "Sudokulösare"
 
 #: src/chrome/component/site-footer-nav.component.tsx
+#: src/technique/component/technique-page-header.component.tsx
 msgid "Sudoku techniques"
 msgstr "Sudokutekniker"
 

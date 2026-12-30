@@ -1,3 +1,4 @@
+import { techniqueResultToStepScript } from "@suuudokuuu/field-core";
 import { Sudoku, defaultSudokuConfig } from "@suuudokuuu/generator";
 import { TechniqueManager, createTechniqueStrategies } from "@suuudokuuu/techniques";
 
@@ -88,6 +89,7 @@ export const buildTechniqueExample = (
       label: formatCellLabel(elimination.cell),
       value: elimination.value,
     })),
+    script: techniqueResultToStepScript(result),
     ...(result.kind === "placement" && { placement }),
   };
 };

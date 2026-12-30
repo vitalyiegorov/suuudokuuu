@@ -3,6 +3,7 @@ import { SolutionTechniqueEnum } from "@suuudokuuu/techniques";
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
 import { HowTo } from "../../seo/component/how-to.component.tsx";
 import { PageHero } from "../../seo/component/page-hero.component.tsx";
+import { Sources } from "../../seo/component/sources.component.tsx";
 import { TechniqueLink } from "../component/technique-link.component.tsx";
 import { TechniqueNavigation } from "../component/technique-navigation.component.tsx";
 import { TechniquePageHeader } from "../component/technique-page-header.component.tsx";
@@ -54,10 +55,23 @@ const FAQ_ENTRIES = [
   },
 ];
 
+const SOURCES = [
+  {
+    work: "Finned/Sashimi Swordfish",
+    publisher: "HoDoKu",
+    url: "https://hodoku.sourceforge.net/en/tech_fishfs.php#fbf3",
+  },
+  {
+    work: "Finned Swordfish",
+    publisher: "SudokuWiki",
+    url: "https://www.sudokuwiki.org/Finned_Swordfish",
+  },
+];
+
 export const FinnedSwordfishPage = () => (
   <main>
     <PageHero>
-      <TechniquePageHeader metadata={finnedSwordfishPageMetadata} />
+      <TechniquePageHeader metadata={finnedSwordfishPageMetadata} sources={SOURCES} />
       <p className="page-hero__lead">
         A Swordfish with one extra candidate, the fin. Erase the digit only in cells it sees.
       </p>
@@ -141,6 +155,7 @@ export const FinnedSwordfishPage = () => (
       <TechniqueLink technique={SolutionTechniqueEnum.SashimiSwordfish} />.
     </p>
     <FaqPage heading="Finned Swordfish FAQ" entries={FAQ_ENTRIES} />
+    <Sources entries={SOURCES} />
     <TechniqueNavigation technique={SolutionTechniqueEnum.FinnedSwordfish} />
   </main>
 );

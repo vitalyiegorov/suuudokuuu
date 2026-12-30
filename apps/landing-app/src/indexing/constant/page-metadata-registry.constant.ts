@@ -38,6 +38,7 @@ import { printableSudokuPageMetadata } from "../../printable/metadata/printable-
 import { aboutPageMetadata } from "../../product/metadata/about-page.metadata.ts";
 import { accessibleSudokuPageMetadata } from "../../product/metadata/accessible-sudoku-page.metadata.ts";
 import { challengeAFriendPageMetadata } from "../../product/metadata/challenge-a-friend-page.metadata.ts";
+import { editorialPolicyPageMetadata } from "../../product/metadata/editorial-policy-page.metadata.ts";
 import { privacyPolicyPageMetadata } from "../../product/metadata/privacy-policy-page.metadata.ts";
 import { relaxingSudokuPageMetadata } from "../../product/metadata/relaxing-sudoku-page.metadata.ts";
 import { sudokuForSeniorsPageMetadata } from "../../product/metadata/sudoku-for-seniors-page.metadata.ts";
@@ -53,9 +54,11 @@ import { sudokuDifficultyRatingPageMetadata } from "../../rating/metadata/sudoku
 import { techniqueFrequencyByDifficultyPageMetadata } from "../../rating/metadata/technique-frequency-by-difficulty-page.metadata.ts";
 import { solverPageMetadata } from "../../solver/metadata/solver-page.metadata.ts";
 import { aicPageMetadata } from "../../technique/metadata/aic-page.metadata.ts";
+import { alsXzPageMetadata } from "../../technique/metadata/als-xz-page.metadata.ts";
 import { boxLineReductionPageMetadata } from "../../technique/metadata/box-line-reduction-page.metadata.ts";
 import { bugPageMetadata } from "../../technique/metadata/bug-page.metadata.ts";
 import { cellForcingChainPageMetadata } from "../../technique/metadata/cell-forcing-chain-page.metadata.ts";
+import { emptyRectanglePageMetadata } from "../../technique/metadata/empty-rectangle-page.metadata.ts";
 import { finnedSwordfishPageMetadata } from "../../technique/metadata/finned-swordfish-page.metadata.ts";
 import { finnedXWingPageMetadata } from "../../technique/metadata/finned-x-wing-page.metadata.ts";
 import { fullHousePageMetadata } from "../../technique/metadata/full-house-page.metadata.ts";
@@ -77,6 +80,7 @@ import { sashimiSwordfishPageMetadata } from "../../technique/metadata/sashimi-s
 import { sashimiXWingPageMetadata } from "../../technique/metadata/sashimi-x-wing-page.metadata.ts";
 import { simpleColoringPageMetadata } from "../../technique/metadata/simple-coloring-page.metadata.ts";
 import { skyscraperPageMetadata } from "../../technique/metadata/skyscraper-page.metadata.ts";
+import { sueDeCoqPageMetadata } from "../../technique/metadata/sue-de-coq-page.metadata.ts";
 import { swordfishPageMetadata } from "../../technique/metadata/swordfish-page.metadata.ts";
 import { techniquesPageMetadata } from "../../technique/metadata/techniques-page.metadata.ts";
 import { turbotFishPageMetadata } from "../../technique/metadata/turbot-fish-page.metadata.ts";
@@ -161,6 +165,9 @@ export const PAGE_METADATA_REGISTRY: readonly PageMetadataInterface[] = [
   nishioForcingChainPageMetadata,
   cellForcingChainPageMetadata,
   regionForcingChainPageMetadata,
+  emptyRectanglePageMetadata,
+  alsXzPageMetadata,
+  sueDeCoqPageMetadata,
   privacyPolicyPageMetadata,
   termsOfUsePageMetadata,
   turbotFishPageMetadata,
@@ -181,4 +188,5 @@ export const PAGE_METADATA_REGISTRY: readonly PageMetadataInterface[] = [
   sudokuInChatGptAndClaudePageMetadata,
   trackYourProgressPageMetadata,
   aboutPageMetadata,
+  editorialPolicyPageMetadata,
 ];

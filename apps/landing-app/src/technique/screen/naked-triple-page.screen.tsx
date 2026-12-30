@@ -3,6 +3,7 @@ import { SolutionTechniqueEnum } from "@suuudokuuu/techniques";
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
 import { HowTo } from "../../seo/component/how-to.component.tsx";
 import { PageHero } from "../../seo/component/page-hero.component.tsx";
+import { Sources } from "../../seo/component/sources.component.tsx";
 import { TechniqueLink } from "../component/technique-link.component.tsx";
 import { TechniqueNavigation } from "../component/technique-navigation.component.tsx";
 import { TechniquePageHeader } from "../component/technique-page-header.component.tsx";
@@ -54,10 +55,23 @@ const FAQ_ENTRIES = [
   },
 ];
 
+const SOURCES = [
+  {
+    work: "Naked Triple",
+    publisher: "HoDoKu",
+    url: "https://hodoku.sourceforge.net/en/tech_naked.php#n3",
+  },
+  {
+    work: "Naked Candidates: Naked Triples",
+    publisher: "SudokuWiki",
+    url: "https://www.sudokuwiki.org/Naked_Candidates#NT",
+  },
+];
+
 export const NakedTriplePage = () => (
   <main>
     <PageHero>
-      <TechniquePageHeader metadata={nakedTriplePageMetadata} />
+      <TechniquePageHeader metadata={nakedTriplePageMetadata} sources={SOURCES} />
       <p className="page-hero__lead">
         Three cells of a line or box hold only three digits. Erase those from the rest of it.
       </p>
@@ -128,6 +142,7 @@ export const NakedTriplePage = () => (
       <TechniqueLink technique={SolutionTechniqueEnum.HiddenTriple} />.
     </p>
     <FaqPage heading="Naked triple FAQ" entries={FAQ_ENTRIES} />
+    <Sources entries={SOURCES} />
     <TechniqueNavigation technique={SolutionTechniqueEnum.NakedTriple} />
   </main>
 );

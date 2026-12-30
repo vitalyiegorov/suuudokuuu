@@ -3,6 +3,7 @@ import { SolutionTechniqueEnum } from "@suuudokuuu/techniques";
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
 import { HowTo } from "../../seo/component/how-to.component.tsx";
 import { PageHero } from "../../seo/component/page-hero.component.tsx";
+import { Sources } from "../../seo/component/sources.component.tsx";
 import { TechniqueLink } from "../component/technique-link.component.tsx";
 import { TechniqueNavigation } from "../component/technique-navigation.component.tsx";
 import { TechniquePageHeader } from "../component/technique-page-header.component.tsx";
@@ -54,10 +55,23 @@ const FAQ_ENTRIES = [
   },
 ];
 
+const SOURCES = [
+  {
+    work: "Finned/Sashimi X-Wing",
+    publisher: "HoDoKu",
+    url: "https://hodoku.sourceforge.net/en/tech_fishfs.php#fbf2",
+  },
+  {
+    work: "Finned X-Wing",
+    publisher: "SudokuWiki",
+    url: "https://www.sudokuwiki.org/Finned_X_Wing",
+  },
+];
+
 export const FinnedXWingPage = () => (
   <main>
     <PageHero>
-      <TechniquePageHeader metadata={finnedXWingPageMetadata} />
+      <TechniquePageHeader metadata={finnedXWingPageMetadata} sources={SOURCES} />
       <p className="page-hero__lead">
         An X-Wing with one extra candidate, the fin. Erase the digit only in cells it sees.
       </p>
@@ -132,6 +146,7 @@ export const FinnedXWingPage = () => (
       version see <TechniqueLink technique={SolutionTechniqueEnum.FinnedSwordfish} />.
     </p>
     <FaqPage heading="Finned X-Wing FAQ" entries={FAQ_ENTRIES} />
+    <Sources entries={SOURCES} />
     <TechniqueNavigation technique={SolutionTechniqueEnum.FinnedXWing} />
   </main>
 );

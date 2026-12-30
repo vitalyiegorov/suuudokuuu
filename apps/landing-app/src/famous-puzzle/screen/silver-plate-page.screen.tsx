@@ -4,6 +4,7 @@ import Link from "next/link";
 import { infinitySudokuPageMetadata } from "../../difficulty/metadata/infinity-sudoku-page.metadata.ts";
 import { activateLocale } from "../../i18n/util/activate-locale.util.ts";
 import { PageHero } from "../../seo/component/page-hero.component.tsx";
+import { Sources } from "../../seo/component/sources.component.tsx";
 import { buildLocalizedPagePath } from "../../seo/util/build-localized-page-path.util.ts";
 import { FamousPuzzleBoard } from "../component/famous-puzzle-board.component.tsx";
 import { FamousPuzzleFacts } from "../component/famous-puzzle-facts.component.tsx";
@@ -16,6 +17,19 @@ import { silverPlatePageMetadata } from "../metadata/silver-plate-page.metadata.
 
 import type { LocaleType } from "../../i18n/type/locale.type.ts";
 
+const SOURCES = [
+  {
+    work: "The hardest sudokus (new thread)",
+    publisher: "Sudoku Players’ Forum",
+    url: "http://forum.enjoysudoku.com/the-hardest-sudokus-new-thread-t6539.html",
+  },
+  {
+    work: "The hardest sudokus (new thread), Silver Plate ratings",
+    publisher: "Sudoku Players’ Forum",
+    url: "http://forum.enjoysudoku.com/the-hardest-sudokus-new-thread-t6539-60.html",
+  },
+];
+
 interface Props {
   locale: LocaleType;
 }
@@ -26,7 +40,7 @@ export const SilverPlatePage = ({ locale }: Props) => {
   return (
     <main>
       <PageHero>
-        <FamousPuzzlePageHeader metadata={silverPlatePageMetadata} />
+        <FamousPuzzlePageHeader metadata={silverPlatePageMetadata} sources={SOURCES} />
         <FamousPuzzleBoard puzzle={FAMOUS_PUZZLES.SILVER_PLATE}>
           <Trans>Silver Plate, 21 givens, as listed on the Sudoku Players’ Forum.</Trans>
         </FamousPuzzleBoard>
@@ -57,11 +71,7 @@ export const SilverPlatePage = ({ locale }: Props) => {
       </p>
       <p>
         <Trans>
-          Source:{" "}
-          <a href="http://forum.enjoysudoku.com/the-hardest-sudokus-new-thread-t6539.html">
-            Sudoku Players’ Forum, “The hardest sudokus (new thread)”
-          </a>
-          . Every other record grid is on the{" "}
+          Every other record grid is on the{" "}
           <Link href={buildLocalizedPagePath(hardestSudokuPuzzlesPageMetadata)}>
             hardest sudoku puzzles
           </Link>{" "}
@@ -72,6 +82,7 @@ export const SilverPlatePage = ({ locale }: Props) => {
         <Trans>The Silver Plate solution, step by step</Trans>
       </h2>
       <FamousPuzzleWalkthrough puzzle={FAMOUS_PUZZLES.SILVER_PLATE} />
+      <Sources entries={SOURCES} />
     </main>
   );
 };
