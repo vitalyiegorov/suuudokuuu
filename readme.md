@@ -53,10 +53,10 @@ bun run i18n:sync      # extract and compile Lingui catalogs
 Before you open a pull request, run the validation sequence from the repo root:
 
 ```bash
-bun run format && bun run typecheck && bun run lint && bun run deadcode && bun run cpd
+bun run format && bun run typecheck && bun run lint
 ```
 
-Run `bun run test` as well when you change behaviour, algorithms, serialization, persistence or scoring, and `bun run i18n:check` when you change user-facing text.
+Also run the unit tests you added or changed, and `bun run i18n:check` when you change user-facing text. The pre-push hook runs Knip and jscpd, and CI runs every build and suite except the component catalogue (`bun run --cwd tests/web-tests test:catalogue`).
 
 ## Packages
 
