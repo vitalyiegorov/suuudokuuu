@@ -4,6 +4,7 @@ import { isDefined } from "@rnw-community/shared";
 
 import { AppPressable } from "../../press/component/app-pressable.component.tsx";
 import { AppText } from "../../text/component/app-text.component.tsx";
+import { useCappedTextStyle } from "../../text/hook/use-capped-text-style.hook.ts";
 import { AppChoiceItemStyles as styles } from "../style/app-choice-item.style.ts";
 
 const MinimumTextScale = 0.8;
@@ -17,12 +18,17 @@ interface Props {
 }
 
 export const AppChoiceItem = ({ detail, isSelected, onSelect, testID, text }: Props) => {
+  const titleTextStyle = useCappedTextStyle("label", CompactMaxFontSizeMultiplierConstant);
+  const detailTextStyle = useCappedTextStyle("caption", CompactMaxFontSizeMultiplierConstant);
+
   styles.useVariants({ isSelected });
 
   const accessibilityLabel = isDefined(detail) ? `${text}, ${detail}` : text;
   const accessibilityState = { selected: isSelected };
   const webStateProps = { "aria-pressed": isSelected };
   const itemStyles = [styles.item, isDefined(detail) && styles.tile];
+  const titleStyles = [styles.title, titleTextStyle];
+  const detailStyles = [styles.detail, detailTextStyle];
 
   return (
     <AppPressable
@@ -36,10 +42,10 @@ export const AppChoiceItem = ({ detail, isSelected, onSelect, testID, text }: Pr
     >
       <AppText
         adjustsFontSizeToFit
-        maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
+        allowFontScaling={false}
         minimumFontScale={MinimumTextScale}
         numberOfLines={1}
-        style={styles.title}
+        style={titleStyles}
         variant="label"
       >
         {text}
@@ -47,10 +53,10 @@ export const AppChoiceItem = ({ detail, isSelected, onSelect, testID, text }: Pr
       {isDefined(detail) && (
         <AppText
           adjustsFontSizeToFit
-          maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
+          allowFontScaling={false}
           minimumFontScale={MinimumTextScale}
           numberOfLines={2}
-          style={styles.detail}
+          style={detailStyles}
           variant="caption"
         >
           {detail}
