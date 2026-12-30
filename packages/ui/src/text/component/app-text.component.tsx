@@ -5,7 +5,7 @@ import {
   TextStylesConstant,
 } from "@suuudokuuu/theme";
 import { use } from "react";
-import { Platform, type TextProps, type TextStyle } from "react-native";
+import { PixelRatio, Platform, type TextProps, type TextStyle } from "react-native";
 
 import { FitText } from "../../fit-text/component/fit-text.component.tsx";
 import { SystemFontContext } from "../context/system-font.context.ts";
@@ -19,7 +19,7 @@ const VariantMaxFontSizeMultipliers: Partial<Record<TextVariantType, number>> = 
   overline: CompactMaxFontSizeMultiplierConstant,
 };
 
-const SpaceAboveLineRatio = 0.25;
+const RoomAroundLineRatio = 0.3;
 
 interface Props extends Omit<TextProps, "ref"> {
   readonly tone?: "danger" | "hint" | "inverse" | "primary";
@@ -32,12 +32,17 @@ export const AppText = ({ style, tone = "primary", variant = "body", ...props }:
 
   styles.useVariants({ tone });
 
-  const spaceAboveLine = TextStylesConstant[variant].fontSize * SpaceAboveLineRatio;
-  const uncutStyle = Platform.select<TextStyle>({
-    android: { overflow: "visible" },
-    ios: { marginBottom: -spaceAboveLine, paddingTop: spaceAboveLine, top: -spaceAboveLine },
-  });
-  const textStyles = [styles.text, variantStyles, hasSystemFont && uncutStyle, style];
+  const roomAroundLine = PixelRatio.roundToNearestPixel(
+    TextStylesConstant[variant].fontSize * RoomAroundLineRatio,
+  );
+  const uncutStyle: TextStyle | false = hasSystemFont &&
+    Platform.OS !== "web" && {
+      marginBottom: -2 * roomAroundLine,
+      overflow: "visible",
+      paddingVertical: roomAroundLine,
+      top: -roomAroundLine,
+    };
+  const textStyles = [styles.text, variantStyles, uncutStyle, style];
   const maxFontSizeMultiplier =
     VariantMaxFontSizeMultipliers[variant] ?? MaxFontSizeMultiplierConstant;
 
