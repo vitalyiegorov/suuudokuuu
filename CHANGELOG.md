@@ -3,6 +3,21 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.54.0](https://github.com/vitalyiegorov/suuudokuuu/compare/v2.53.1...v2.54.0) (2026-12-30)
+
+
+### Features
+
+* **game-app:** a calmer play loop and color marks for cells ([#1083](https://github.com/vitalyiegorov/suuudokuuu/issues/1083)) ([1b376a8](https://github.com/vitalyiegorov/suuudokuuu/commit/1b376a8e22f8fceba87445ef8fedf69690e746cf))
+* **landing-app:** answer first, play or print right on the page ([#1079](https://github.com/vitalyiegorov/suuudokuuu/issues/1079)) ([44083f6](https://github.com/vitalyiegorov/suuudokuuu/commit/44083f65d44651e83302ccce7e72438cae54942e))
+* new store pictures, six more guide languages, better puzzle import ([#1067](https://github.com/vitalyiegorov/suuudokuuu/issues/1067)) ([27ee0cf](https://github.com/vitalyiegorov/suuudokuuu/commit/27ee0cf92e49c53b669cd2681c3c6df6bc3ded09))
+
+
+### Bug Fixes
+
+* **game-app:** ask before a shared puzzle and keep Back in the app ([#1084](https://github.com/vitalyiegorov/suuudokuuu/issues/1084)) ([d531ab1](https://github.com/vitalyiegorov/suuudokuuu/commit/d531ab1209dfaa6eaf446cf7552edeeb756d46d6))
+* **game-app:** keep the app visible when a won game closes on Android ([#1087](https://github.com/vitalyiegorov/suuudokuuu/issues/1087)) ([5e3822f](https://github.com/vitalyiegorov/suuudokuuu/commit/5e3822f05d5058460879c72fbc2b69c6e225926d))
+
 ## [2.53.1](https://github.com/vitalyiegorov/suuudokuuu/compare/v2.53.0...v2.53.1) (2026-12-28)
 
 
