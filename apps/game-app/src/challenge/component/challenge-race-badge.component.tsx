@@ -1,14 +1,13 @@
 import { useLingui } from "@lingui/react";
-import { CompactMaxFontSizeMultiplierConstant } from "@suuudokuuu/theme";
 import { AppText } from "@suuudokuuu/ui";
 
 import { isDefined } from "@rnw-community/shared";
 
 import { techniqueLabelsConstant } from "../../@generic/constant/technique-labels.constant.ts";
 import { ChallengeRaceBadgeSelectorsEnum } from "../enum/challenge-race-badge-selectors.enum.ts";
-import { ChallengeRaceBadgeStyles as styles } from "../style/challenge-race-badge.style.ts";
 
 import { ChallengeRaceBadgeFrame } from "./challenge-race-badge-frame.component.tsx";
+import { ChallengeRaceBadgeLabel } from "./challenge-race-badge-label.component.tsx";
 import { TechniqueGlyph } from "./technique-glyph.component.tsx";
 
 import type { ChallengeTechniqueEventInterface } from "../interface/challenge-technique-event.interface.ts";
@@ -42,15 +41,7 @@ export const ChallengeRaceBadge = ({ events, elapsedTime }: Props) => {
       testID={ChallengeRaceBadgeSelectorsEnum.Root}
     >
       <TechniqueGlyph gap={GLYPH_GAP} size={GLYPH_SIZE} technique={latestEvent.technique} />
-      <AppText
-        adjustsFontSizeToFit
-        maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
-        numberOfLines={1}
-        style={styles.label}
-        variant="captionStrong"
-      >
-        {techniqueLabel}
-      </AppText>
+      <ChallengeRaceBadgeLabel>{techniqueLabel}</ChallengeRaceBadgeLabel>
       <AppText variant="overline">{`×${techniqueCount}`}</AppText>
     </ChallengeRaceBadgeFrame>
   );

@@ -1,5 +1,4 @@
-import { CompactMaxFontSizeMultiplierConstant } from "@suuudokuuu/theme";
-import { AppText } from "@suuudokuuu/ui";
+import { AppFitText } from "@suuudokuuu/ui";
 import { use } from "react";
 import { Text, View } from "react-native";
 import { interpolateColor } from "react-native-reanimated";
@@ -41,13 +40,9 @@ export const ImportLegendSample = ({ tone, text }: Props) => {
         </Text>
         {tone === ImportCellToneEnum.UNCERTAIN ? <View style={styles.frame} /> : null}
       </View>
-      <AppText
-        maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
-        tone="hint"
-        variant="caption"
-      >
+      <AppFitText minimumFontScale={0.5} style={styles.label} tone="hint" variant="caption">
         {text}
-      </AppText>
+      </AppFitText>
     </View>
   );
 };

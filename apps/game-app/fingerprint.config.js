@@ -6,9 +6,10 @@
  * `ignorePaths` is the repack's correctness boundary: anything listed here can change
  * native code without moving the key, so a pull request would repack onto a stale native
  * shell. ios/ and android/ are generated and never committed, and every CI lane runs
- * `expo prebuild --clean` before fingerprinting, so both are pure outputs of
- * app.config.js, the dependency set and the config plugins - all of which this
- * fingerprint already hashes. Hashing generated output on top of its own inputs only
+ * `expo prebuild --clean` before fingerprinting, so both are pure outputs of the
+ * config app.config.js returns, the files it imports, the dependency set and the config
+ * plugins - all of which this fingerprint already hashes, unlike the code of
+ * app.config.js itself. Hashing generated output on top of its own inputs only
  * moves the key for reasons that do not change the built binary. If a package that does
  * change native code independently ever lands under one of these paths, re-warm with
  * seed-native-cache.yml and `force-base: true`.

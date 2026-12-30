@@ -1,8 +1,8 @@
-Farbmarkierungen, klarere Hinweise und ein ruhigeres Spiel.
+Farbmarkierungen, ein klares Design und ein ruhigeres Spiel.
 
-• Neu: Markiere Zellen mit vier Farben, um einer Idee zu folgen.
-• Pause, Sieg und Statistiken sind ruhiger und klarer.
-• Hinweise nennen zuerst die Kosten in Punkten und am Ende den Grund.
-• Eine falsche Zahl fällt sofort auf, und schnelles Tippen geht nicht mehr verloren.
-• Ein geteiltes Rätsel fragt, bevor es dein laufendes Spiel ersetzt.
-• Der Import erkennt mehr Fotos und Texte, und die Linien sind scharf.
+• Neu: Markiere Felder mit vier Farben, um einer Idee zu folgen.
+• Alle Bildschirme haben jetzt ein Design und sind besser lesbar.
+• Tipps nennen zuerst ihre Punktkosten und am Ende den Grund.
+• Eine falsche Ziffer fällt sofort auf, schnelles Tippen zählt.
+• Ein geteiltes Rätsel fragt, bevor es dein Spiel ersetzt.
+• Der Import liest mehr Fotos und Texte, und sein Brett passt auf kleine Displays und zu großer Schrift.

@@ -13,7 +13,6 @@ FASTLANE_DIR = File.expand_path(__dir__)
 APP_DIR = File.expand_path("..", FASTLANE_DIR)
 IOS_METADATA_PATH = File.join(FASTLANE_DIR, "metadata", "ios")
 ANDROID_METADATA_PATH = File.join(FASTLANE_DIR, "metadata", "android")
-IOS_COPYRIGHT_PATH = File.join(IOS_METADATA_PATH, "copyright.txt")
 
 # deliver assigns App Store screenshot slots by resolution, so a set captured
 # at the wrong size uploads alongside the existing store images instead of
@@ -55,16 +54,6 @@ def android_submit_track
   UI.user_error!("eas.json does not define submit.production.android.track") unless submit_track
 
   submit_track
-end
-
-# App Store precheck rejects a copyright that does not carry the current year,
-# and it only runs once a build has already been submitted.
-def verify_copyright_year
-  copyright = File.read(IOS_COPYRIGHT_PATH).strip
-  current_year = Time.now.year.to_s
-  UI.user_error!("#{IOS_COPYRIGHT_PATH} reads '#{copyright}' but must carry #{current_year}") unless copyright.include?(current_year)
-
-  UI.success("Copyright: #{copyright}")
 end
 
 def verify_no_foreign_platform(label, directories, pattern)
@@ -286,7 +275,6 @@ lane :store_preflight do
   UI.success("App Store version: #{app_store_version}")
   UI.success("Google Play track: #{android_submit_track}")
 
-  verify_copyright_year
   verify_store_directory("iOS metadata", IOS_METADATA_PATH)
   verify_store_directory("Android metadata", ANDROID_METADATA_PATH)
   verify_no_foreign_platform("iOS metadata", [IOS_METADATA_PATH, File.join(FASTLANE_DIR, "metadata", "custom-product-pages")], /\bandroid\b|google play/i)
@@ -340,6 +328,7 @@ platform :ios do
       skip_screenshots: true,
       force: true,
       precheck_include_in_app_purchases: false,
+      copyright: "#{Time.now.year} Vitalii Yehorov",
       metadata_path: IOS_METADATA_PATH
     )
   end

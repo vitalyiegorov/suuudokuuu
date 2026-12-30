@@ -1,12 +1,10 @@
 import { plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
 import { getMatchingEntryCellIndexes, isImportedPuzzleCompleted } from "@suuudokuuu/puzzle-forge";
-import { AppText } from "@suuudokuuu/ui";
-import { useWindowDimensions } from "react-native";
+import { AppFitText } from "@suuudokuuu/ui";
 
 import { isDefined, isNotEmptyString } from "@rnw-community/shared";
 
-import { ShortScreenHeightConstant } from "../../@generic/constant/short-screen-height.constant.ts";
 import { ImportScreenSelectorsEnum } from "../enum/import-screen-selectors.enum.ts";
 import { ImportReviewGuidanceStyles as styles } from "../style/import-review-guidance.style.ts";
 
@@ -21,7 +19,6 @@ interface Props {
 
 export const ImportReviewGuidance = ({ clueString, entryString, lead, assessment }: Props) => {
   const { t } = useLingui();
-  const { height } = useWindowDimensions();
   const solutionString = assessment?.solutionString ?? null;
   const entryCount = Array.from(entryString).filter((digit) => /[1-9]/u.test(digit)).length;
   const keptCount = isDefined(solutionString)
@@ -51,21 +48,18 @@ export const ImportReviewGuidance = ({ clueString, entryString, lead, assessment
   const entriesText = isCompleted
     ? t`Play starts from the printed clues`
     : (droppedText ?? keptText);
-  const lineCount = height < ShortScreenHeightConstant ? 1 : 2;
   const guidance = [lead, entriesText].filter(isNotEmptyString).join(" · ");
 
   return guidance.length > 0 ? (
-    <AppText
+    <AppFitText
       accessibilityLiveRegion="polite"
-      adjustsFontSizeToFit
-      minimumFontScale={0.85}
-      numberOfLines={lineCount}
+      minimumFontScale={0.5}
       style={styles.guidance}
       testID={ImportScreenSelectorsEnum.Guidance}
       tone="hint"
       variant="caption"
     >
       {guidance}
-    </AppText>
+    </AppFitText>
   ) : null;
 };

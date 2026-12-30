@@ -1,8 +1,8 @@
-Marcas de cor, dicas mais claras e um jogo mais calmo.
+Marcas de cor, um design claro e um jogo mais calmo.
 
 • Novo: marque células com quatro cores para seguir uma ideia.
-• As telas de pausa, vitória e estatísticas estão mais calmas e fáceis de ler.
+• Todas as telas têm agora um só design e são mais fáceis de ler.
 • As dicas mostram o custo em pontos e, no fim, o motivo.
-• Um número errado fica claro na hora, e toques rápidos não se perdem mais.
-• Um sudoku compartilhado pergunta antes de substituir seu jogo em andamento.
-• A importação lê mais fotos e textos, e as linhas do tabuleiro estão nítidas.
+• Um número errado fica claro na hora, e toques rápidos não se perdem.
+• Um sudoku compartilhado pergunta antes de substituir seu jogo.
+• A importação lê mais fotos e textos, e o tabuleiro dela cabe em telas pequenas e com texto grande.

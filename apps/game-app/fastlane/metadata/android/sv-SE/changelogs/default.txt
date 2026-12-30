@@ -1,8 +1,9 @@
-Färgmarkeringar, tydligare ledtrådar och ett lugnare spel.
+Färgmarkeringar, en tydlig design och ett lugnare spel.
 
 • Nytt: markera rutor med fyra färger för att följa en idé.
-• Skärmarna för paus, vinst och statistik är lugnare och lättare att läsa.
+• Alla skärmar har nu samma design och är lättare att läsa.
 • Ledtrådar visar först vad de kostar i poäng och slutar med förklaringen.
-• En felaktig siffra syns direkt, och snabba tryck går inte längre förlorade.
-• Ett delat pussel frågar innan det ersätter ditt pågående spel.
-• Importen läser fler foton och texter, och brädets linjer är skarpa.
+• En felaktig siffra syns direkt, och snabba tryck går inte förlorade.
+• Ett delat pussel frågar innan det ersätter ditt spel.
+• Importen läser fler foton och texter.
+• Rättat: vit skärm efter en vinst och länkar som försvann vid start.

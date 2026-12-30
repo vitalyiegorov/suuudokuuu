@@ -1,6 +1,9 @@
 import { useLingui } from "@lingui/react/macro";
-import { CompactMaxFontSizeMultiplierConstant } from "@suuudokuuu/theme";
-import { AppText } from "@suuudokuuu/ui";
+import {
+  DisplayMaxFontSizeMultiplierConstant,
+  MetricMinimumFontScaleConstant,
+} from "@suuudokuuu/theme";
+import { AppFitText } from "@suuudokuuu/ui";
 import { use } from "react";
 import { View } from "react-native";
 
@@ -58,13 +61,14 @@ export const DailyWeekDay = ({ day }: Props) => {
       {day.isLinkedToPrevious ? <View style={linkToPreviousStyles} /> : null}
       {day.isLinkedToNext ? <View style={linkToNextStyles} /> : null}
 
-      <AppText
-        maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
+      <AppFitText
+        maximumScale={DisplayMaxFontSizeMultiplierConstant}
+        minimumFontScale={MetricMinimumFontScaleConstant}
         tone={weekdayTone}
         variant={weekdayVariant}
       >
         {new Intl.DateTimeFormat(i18n.locales, { timeZone: "UTC", weekday: "short" }).format(date)}
-      </AppText>
+      </AppFitText>
 
       <DailyWeekDayCircle dayOfMonth={date.getUTCDate()} isToday={isToday} state={day.state} />
     </View>

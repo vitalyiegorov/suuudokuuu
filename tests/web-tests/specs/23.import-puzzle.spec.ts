@@ -246,7 +246,8 @@ test("keeps the full assessment above Play at twice the text size", async ({ pag
         return (
           text instanceof HTMLElement &&
           text.scrollHeight <= element.clientHeight &&
-          text.scrollHeight <= text.clientHeight
+          text.scrollHeight <= text.clientHeight &&
+          text.scrollWidth <= text.clientWidth
         );
       }),
     )
@@ -760,11 +761,15 @@ for (const { width, height, textScale } of [
     await expectPressTarget(page.getByTestId(ImportScreenSelectorsEnum.EntryActiveButton));
     await expectPressTarget(page.getByTestId(ImportScreenSelectorsEnum.EntryToggleButton));
     expect(await readSettledBoxes()).toEqual(boxes);
+    const givenButton = page.getByRole("button", { name: "Given", exact: true });
+    const givenButtonBox = await givenButton.boundingBox();
+    expect(givenButtonBox).not.toBeNull();
     await entryCell.click();
     await expect(
       page.getByTestId(ImportScreenSelectorsEnum.EntryActiveButton),
     ).toHaveAccessibleName("Filled in");
     expect(await readSettledBoxes()).toEqual(boxes);
+    expect(await givenButton.boundingBox()).toEqual(givenButtonBox);
     await page.getByTestId(`${ImportScreenSelectorsEnum.PadValue}.2`).click();
     await expect(entryCell).toHaveAccessibleName(/, 2(, |$)/u);
     await expect(
@@ -775,6 +780,7 @@ for (const { width, height, textScale } of [
       page.getByTestId(ImportScreenSelectorsEnum.EntryActiveButton),
     ).toHaveAccessibleName("Given");
     expect(await readSettledBoxes()).toEqual(boxes);
+    expect(await givenButton.boundingBox()).toEqual(givenButtonBox);
     await page.getByTestId(`${ImportScreenSelectorsEnum.PadValue}.1`).click();
     await expect(entryCell).toHaveText("1");
     expect(await readSettledBoxes()).toEqual(boxes);

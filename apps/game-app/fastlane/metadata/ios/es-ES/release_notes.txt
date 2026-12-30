@@ -1,8 +1,8 @@
-Marcas de color, sugerencias más claras y un juego más tranquilo.
+Marcas de color, un diseño claro y un juego más tranquilo.
 
 • Nuevo: marca celdas con cuatro colores para seguir una idea.
-• Pausa, victoria y estadísticas, más tranquilas y legibles.
+• Todas las pantallas comparten diseño y se leen mejor.
 • Las sugerencias dicen primero su coste en puntos y al final el motivo.
-• Un número erróneo se ve enseguida y los toques rápidos ya no se pierden.
-• Un sudoku compartido pregunta antes de sustituir tu partida en curso.
-• La importación lee más fotos y textos, y las líneas del tablero son nítidas.
+• Un número erróneo se ve enseguida y los toques rápidos no se pierden.
+• Un sudoku compartido pregunta antes de sustituir tu partida.
+• La importación lee más fotos y textos, y su tablero cabe en pantallas pequeñas y con letra grande.

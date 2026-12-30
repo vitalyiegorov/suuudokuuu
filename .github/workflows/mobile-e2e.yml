@@ -113,7 +113,7 @@ jobs:
       # leased from the Mac Studio simlock farm: no macOS test runner is used.
       e2e-dir: e2e
       e2e-runner-labels: '["self-hosted","linux-portable-2x4"]'
-      e2e-workers: "8"
+      e2e-workers: "4"
       e2e-retries: "1"
       e2e-in-plan-job: true
       # The public gateway: only one Linux host shares the farm's LAN.

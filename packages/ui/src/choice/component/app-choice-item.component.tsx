@@ -1,9 +1,7 @@
-import { CompactMaxFontSizeMultiplierConstant } from "@suuudokuuu/theme";
-
 import { isDefined } from "@rnw-community/shared";
 
 import { AppPressable } from "../../press/component/app-pressable.component.tsx";
-import { AppText } from "../../text/component/app-text.component.tsx";
+import { AppFitText } from "../../text/component/app-fit-text.component.tsx";
 import { AppChoiceItemStyles as styles } from "../style/app-choice-item.style.ts";
 
 const MinimumTextScale = 0.8;
@@ -34,27 +32,18 @@ export const AppChoiceItem = ({ detail, isSelected, onSelect, testID, text }: Pr
       testID={testID}
       {...webStateProps}
     >
-      <AppText
-        adjustsFontSizeToFit
-        maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
-        minimumFontScale={MinimumTextScale}
-        numberOfLines={1}
-        style={styles.title}
-        variant="label"
-      >
+      <AppFitText minimumFontScale={MinimumTextScale} style={styles.title} variant="label">
         {text}
-      </AppText>
+      </AppFitText>
       {isDefined(detail) && (
-        <AppText
-          adjustsFontSizeToFit
-          maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
+        <AppFitText
           minimumFontScale={MinimumTextScale}
           numberOfLines={2}
           style={styles.detail}
           variant="caption"
         >
           {detail}
-        </AppText>
+        </AppFitText>
       )}
     </AppPressable>
   );

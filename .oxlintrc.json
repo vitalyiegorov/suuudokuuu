@@ -1149,7 +1149,7 @@
         "react-native/no-raw-text": [
           "error",
           {
-            "skip": ["Trans", "AppText", "ScoringListItem"]
+            "skip": ["Trans", "AppText", "AppFitText", "ScoringListItem"]
           }
         ],
         "react-native/no-single-element-style-arrays": "error",

@@ -1,7 +1,7 @@
 import { StyleSheet } from "react-native-unistyles";
 
 export const ImportLegendSampleStyles = StyleSheet.create((theme) => ({
-  sample: { alignItems: "center", flexDirection: "row", gap: theme.spacing.sm },
+  sample: { alignItems: "center", flexDirection: "row", flexShrink: 1, gap: theme.spacing.sm },
   cell: {
     alignItems: "center",
     backgroundColor: theme.colors.board.filled,
@@ -12,6 +12,7 @@ export const ImportLegendSampleStyles = StyleSheet.create((theme) => ({
     width: 24,
   },
   entryCell: { backgroundColor: theme.colors.surface.raised },
+  label: { flexShrink: 1, lineHeight: void 0 },
   digit: { color: theme.colors.text.primary, fontSize: 13, fontWeight: "700" },
   entryDigit: { fontWeight: "400" },
   frame: {

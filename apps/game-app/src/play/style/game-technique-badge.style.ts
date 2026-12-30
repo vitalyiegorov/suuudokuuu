@@ -13,8 +13,4 @@ export const GameTechniqueBadgeStyles = StyleSheet.create((theme, rt) => ({
       badgeLineHeight * Math.min(Math.max(rt.fontScale, 1), CompactMaxFontSizeMultiplierConstant),
     paddingHorizontal: theme.spacing.sm,
   },
-  tipLabel: {
-    marginVertical: -theme.spacing.xs / 2,
-    textAlign: "center",
-  },
 }));

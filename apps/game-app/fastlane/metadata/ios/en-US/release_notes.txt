@@ -1,8 +1,8 @@
-Color marks, clearer hints and a calmer game.
+Color marks, one clear design and a calmer game.
 
 • New: mark cells with four colors to follow an idea.
-• Pause, win and statistics screens are calmer and easier to read.
+• All screens now share one design and are easier to read.
 • Hints show their cost in points first and end with the reason.
 • A wrong digit is easy to see, and quick taps are no longer lost.
-• Your running game is safer: a shared puzzle asks before replacing it.
-• Photo and text import read more puzzles, and the board lines are crisp.
+• A shared puzzle asks before it replaces your running game.
+• Import reads more photos and texts, and its board fits small screens and large text.

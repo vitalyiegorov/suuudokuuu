@@ -23,7 +23,7 @@ export const SettingsOptionLink = ({ description, href, testID, title, value }: 
 
   const trailing = (
     <View style={styles.trailing}>
-      <AppText numberOfLines={1} style={styles.value} tone="hint">
+      <AppText numberOfLines={2} style={styles.value} tone="hint">
         {value}
       </AppText>
       <DisclosureChevron />

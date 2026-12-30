@@ -45,7 +45,7 @@ export const ImportScreen = ({ initialText }: Props) => {
   const isPlayDisabled = !isDefined(uniqueAssessment) || isRecognizing;
   const contentStyles = [
     styles.content(layout.isCompact),
-    hasBoard ? { width: columnWidth } : styles.sourcesContent(layout.isCompact),
+    !hasBoard && styles.sourcesContent(layout.isCompact),
   ];
 
   const handlePlay = () => {
@@ -78,6 +78,7 @@ export const ImportScreen = ({ initialText }: Props) => {
             geometry={boardGeometry}
             review={review}
             statusHeight={layout.statusHeight}
+            statusWidth={layout.statusWidth}
           >
             {status}
           </ImportReviewBoard>

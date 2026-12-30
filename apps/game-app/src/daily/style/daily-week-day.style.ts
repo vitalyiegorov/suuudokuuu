@@ -1,4 +1,4 @@
-import { CompactMaxFontSizeMultiplierConstant, SpacingConstant } from "@suuudokuuu/theme";
+import { DisplayMaxFontSizeMultiplierConstant, SpacingConstant } from "@suuudokuuu/theme";
 import { StyleSheet } from "react-native-unistyles";
 
 import { PageHorizontalPaddingConstant } from "../../@generic/constant/page-horizontal-padding.constant.ts";
@@ -25,6 +25,7 @@ export const DailyWeekDayStyles = StyleSheet.create((theme, rt) => ({
     alignItems: "center",
     flex: 1,
     gap: theme.spacing.sm,
+    paddingHorizontal: theme.spacing.xs / 2,
   },
   dayOfMonth: {
     fontVariant: ["tabular-nums"],
@@ -43,7 +44,7 @@ export const DailyWeekDayStyles = StyleSheet.create((theme, rt) => ({
     position: "absolute",
     top:
       theme.text.captionStrong.lineHeight *
-        Math.min(rt.fontScale, CompactMaxFontSizeMultiplierConstant) +
+        Math.min(rt.fontScale, DisplayMaxFontSizeMultiplierConstant) +
       theme.spacing.sm,
   },
   linkToNext: {

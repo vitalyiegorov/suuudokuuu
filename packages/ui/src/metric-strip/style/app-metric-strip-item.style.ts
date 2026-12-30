@@ -11,9 +11,8 @@ export const AppMetricStripItemStyles = StyleSheet.create((theme) => ({
     paddingHorizontal: theme.spacing.xs,
   },
   label: {
-    marginVertical: -theme.spacing.xs,
-    paddingVertical: theme.spacing.xs,
     textAlign: "center",
+    _web: { marginVertical: -theme.spacing.xs, paddingVertical: theme.spacing.xs },
   },
   value: { fontVariant: ["tabular-nums"], textAlign: "center" },
 }));

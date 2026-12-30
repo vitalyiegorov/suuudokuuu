@@ -6,6 +6,7 @@ export const AppSheetHeaderStyles = StyleSheet.create((theme) => ({
     flexDirection: "row",
     gap: theme.spacing.xs,
     minHeight: theme.control.sm,
+    zIndex: 1,
   },
   header: {
     paddingHorizontal: theme.spacing.lg,
@@ -14,6 +15,6 @@ export const AppSheetHeaderStyles = StyleSheet.create((theme) => ({
     _web: { paddingTop: theme.spacing.sm },
   },
   leading: { marginStart: -theme.spacing.md },
-  title: { flex: 1 },
+  title: { flex: 1, lineHeight: void 0 },
   trailing: { marginEnd: -theme.spacing.md },
 }));

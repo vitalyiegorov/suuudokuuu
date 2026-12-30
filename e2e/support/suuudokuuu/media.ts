@@ -147,9 +147,7 @@ const SCENES: Record<string, Scene> = {
       const { ctx } = media;
       await openLink(ctx, "suuudokuuu://import");
       await expectId(ctx, "ImportScreenSelectors.PhotosButton", WAIT_SLOW);
-      if (!(await media.importPhoto(new URL("import-photo.jpg", import.meta.url)))) {
-        throw new Error("the import scene needs a photo in the device library");
-      }
+      await media.importPhoto(new URL("import-photo.jpg", import.meta.url));
       await expect(byId(ctx.screen, "ImportScreenSelectors.PlayButton")).toBeEnabled({
         timeout: WAIT_LAUNCH,
       });

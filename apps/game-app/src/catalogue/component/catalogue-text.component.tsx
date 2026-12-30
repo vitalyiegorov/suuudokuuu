@@ -1,4 +1,4 @@
-import { AppStatus, AppText } from "@suuudokuuu/ui";
+import { AppFitText, AppStatus, AppText } from "@suuudokuuu/ui";
 import { View } from "react-native";
 
 import { CatalogueSelectorsEnum } from "../enum/catalogue-selectors.enum.ts";
@@ -28,6 +28,10 @@ export const CatalogueText = () => (
         {tone}
       </AppText>
     ))}
+    <View style={styles.columns}>
+      <AppFitText variant="label">Fits its box</AppFitText>
+      <AppFitText variant="label">Shrinks until it fits</AppFitText>
+    </View>
     <AppStatus description="Finish a puzzle and it will appear here." title="No stats yet" />
   </View>
 );
