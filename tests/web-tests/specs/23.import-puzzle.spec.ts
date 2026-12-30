@@ -246,7 +246,8 @@ test("keeps the full assessment above Play at twice the text size", async ({ pag
         return (
           text instanceof HTMLElement &&
           text.scrollHeight <= element.clientHeight &&
-          text.scrollHeight <= text.clientHeight
+          text.scrollHeight <= text.clientHeight &&
+          text.scrollWidth <= text.clientWidth
         );
       }),
     )

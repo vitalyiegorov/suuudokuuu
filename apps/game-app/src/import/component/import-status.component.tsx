@@ -4,7 +4,7 @@ import { ImportedPuzzleAssessmentKindEnum } from "@suuudokuuu/puzzle-forge";
 import { AppFitText } from "@suuudokuuu/ui";
 import LucideCircleExclamationPoint from "lucide-react-native/icons/circle-exclamation-point";
 import { use } from "react";
-import { ActivityIndicator, View } from "react-native";
+import { ActivityIndicator, Platform, View } from "react-native";
 import { interpolateColor } from "react-native-reanimated";
 
 import { isDefined } from "@rnw-community/shared";
@@ -60,6 +60,8 @@ const isEditHintVisible = (
   !digitPattern.test(review.entryString);
 
 const errorForegroundBlend = 0.25;
+
+const StatusLineCount = Platform.OS === "web" ? 2 : 1;
 
 interface Props {
   readonly assessment: Pick<
@@ -137,7 +139,12 @@ export const ImportStatus = ({ assessment, puzzleString, review }: Props) => {
           </View>
         ) : null}
         {isRecognizing ? <ActivityIndicator color={color} size={20} style={styles.icon} /> : null}
-        <AppFitText minimumFontScale={0.5} style={textStyles} variant="label">
+        <AppFitText
+          minimumFontScale={0.5}
+          numberOfLines={StatusLineCount}
+          style={textStyles}
+          variant="label"
+        >
           {statusText}
         </AppFitText>
       </View>
