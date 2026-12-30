@@ -2,13 +2,12 @@ import { msg, plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
 import { HintLevelEnum, HintRegionKindEnum, StepScriptStepKindEnum } from "@suuudokuuu/field-core";
 import { SolutionTechniqueEnum } from "@suuudokuuu/techniques";
-import { use, useEffect, useRef } from "react";
+import { AppText } from "@suuudokuuu/ui";
+import { useEffect, useRef } from "react";
 import { AccessibilityInfo, ScrollView, type ScrollViewInstance } from "react-native";
 
 import { isDefined } from "@rnw-community/shared";
 
-import { BlackText } from "../../chrome/component/black-text.component.tsx";
-import { ThemeContext } from "../../theme/context/theme.context.ts";
 import { HintStepNarrationSelectorsEnum } from "../enum/hint-step-narration-selectors.enum.ts";
 import { HintStepNarrationStyles as styles } from "../style/hint-step-narration.style.ts";
 import { gameFindSubset } from "../util/game-find-subset.util.ts";
@@ -149,7 +148,6 @@ interface Props {
 
 export const HintLevelNarration = ({ hintLevel, hintRegion, stepScript }: Props) => {
   const { i18n, t } = useLingui();
-  const { theme } = use(ThemeContext);
   const narrationScrollRef = useRef<ScrollViewInstance>(null);
 
   const regionNumber = hintRegion?.number;
@@ -188,8 +186,6 @@ export const HintLevelNarration = ({ hintLevel, hintRegion, stepScript }: Props)
   };
   const narrationText = getNarrationText();
 
-  const narrationStyles = [styles.narration, { color: theme.colors.surface.raisedText }];
-
   useEffect(() => {
     AccessibilityInfo.announceForAccessibility(narrationText);
   }, [narrationText]);
@@ -206,13 +202,14 @@ export const HintLevelNarration = ({ hintLevel, hintRegion, stepScript }: Props)
       style={styles.narrationScroll}
       testID={HintStepNarrationSelectorsEnum.NARRATION_SCROLL}
     >
-      <BlackText
+      <AppText
         accessibilityLiveRegion="polite"
-        style={narrationStyles}
+        style={styles.narration}
         testID={HintStepNarrationSelectorsEnum.Narration}
+        variant="label"
       >
         {narrationText}
-      </BlackText>
+      </AppText>
 
       {hintLevel === HintLevelEnum.TECHNIQUE ? <HintCost /> : null}
     </ScrollView>

@@ -1,23 +1,19 @@
-import { Trans } from "@lingui/react/macro";
-import { AppSurfaceCard } from "@suuudokuuu/ui";
+import { Trans, useLingui } from "@lingui/react/macro";
+import { AppPressable, AppSection, AppText } from "@suuudokuuu/ui";
 import { router } from "expo-router";
-import { use } from "react";
-import { Pressable, View } from "react-native";
+import { View } from "react-native";
 
 import { isPositiveNumber } from "@rnw-community/shared";
 
 import { formatSeRatingValue } from "../../@generic/util/format-se-rating-value.util.ts";
-import { BlackText } from "../../chrome/component/black-text.component.tsx";
-import { ThemeContext } from "../../theme/context/theme.context.ts";
+import { DisclosureChevron } from "../../chrome/component/disclosure-chevron.component.tsx";
 import { SeRatingBandsConstant } from "../constant/se-rating-bands.constant.ts";
 import { HistorySolverProfileSelectorsEnum } from "../enum/history-solver-profile-selectors.enum.ts";
 import { HistorySolverProfileStyles as styles } from "../style/history-solver-profile.style.ts";
 import { getRatingExplainerHref } from "../util/get-rating-explainer-href.util.ts";
 import { getSeRatingBand } from "../util/get-se-rating-band.util.ts";
 
-import { HistoryDisclosureChevron } from "./history-disclosure-chevron.component.tsx";
 import { HistoryRatingBandSegment } from "./history-rating-band-segment.component.tsx";
-import { HistorySectionTitle } from "./history-section-title.component.tsx";
 import { HistorySolverProfileSubtitle } from "./history-solver-profile-subtitle.component.tsx";
 
 import type { HistorySeProfileInterface } from "../interface/history-se-profile.interface.ts";
@@ -39,8 +35,7 @@ interface Props {
 }
 
 export const HistorySolverProfile = ({ profile, completedGames }: Props) => {
-  const { theme } = use(ThemeContext);
-
+  const { t } = useLingui();
   const hasHardestSolve = profile.hardestSolveRating > 0;
   if (!hasHardestSolve) {
     return null;
@@ -54,39 +49,35 @@ export const HistorySolverProfile = ({ profile, completedGames }: Props) => {
     profile.hardestSolveIsCeiling,
   );
 
-  const headlineStyles = [styles.headline, { color: theme.colors.text.primary }];
-
   const handlePressHardestSolve = () => {
     router.push(getRatingExplainerHref(profile.hardestSolveRating, profile.hardestSolveIsCeiling));
   };
 
   return (
-    <View style={styles.container} testID={HistorySolverProfileSelectorsEnum.Root}>
-      <HistorySectionTitle>
-        <Trans>Hardest solve</Trans>
-      </HistorySectionTitle>
-
-      <AppSurfaceCard style={styles.card}>
-        <Pressable
+    <AppSection testID={HistorySolverProfileSelectorsEnum.Root} title={t`Hardest solve`}>
+      <View style={styles.content}>
+        <AppPressable
           accessibilityRole="button"
+          focusRing="inside"
           onPress={handlePressHardestSolve}
           style={styles.hero}
           testID={HistorySolverProfileSelectorsEnum.HardestSolve}
         >
           <View style={styles.heroText}>
-            <BlackText
+            <AppText
               adjustsFontSizeToFit
               minimumFontScale={0.62}
               numberOfLines={1}
-              style={headlineStyles}
+              style={styles.headline}
+              variant="title"
             >
               <Trans>SE {seValueText}</Trans>
-            </BlackText>
+            </AppText>
             {hasSeveralSolves ? <HistorySolverProfileSubtitle profile={profile} /> : null}
           </View>
 
-          <HistoryDisclosureChevron />
-        </Pressable>
+          <DisclosureChevron />
+        </AppPressable>
 
         {hasSeveralSolves ? (
           <View style={styles.spectrum} testID={HistorySolverProfileSelectorsEnum.Spectrum}>
@@ -101,7 +92,7 @@ export const HistorySolverProfile = ({ profile, completedGames }: Props) => {
             ))}
           </View>
         ) : null}
-      </AppSurfaceCard>
-    </View>
+      </View>
+    </AppSection>
   );
 };

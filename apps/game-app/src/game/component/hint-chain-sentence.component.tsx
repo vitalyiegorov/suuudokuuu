@@ -1,10 +1,8 @@
 import { useLingui } from "@lingui/react/macro";
 import { StepScriptStepKindEnum } from "@suuudokuuu/field-core";
 import { ForcingOutcomeKindEnum } from "@suuudokuuu/techniques";
-import { use } from "react";
+import { AppText } from "@suuudokuuu/ui";
 
-import { BlackText } from "../../chrome/component/black-text.component.tsx";
-import { ThemeContext } from "../../theme/context/theme.context.ts";
 import { HintStepNarrationSelectorsEnum } from "../enum/hint-step-narration-selectors.enum.ts";
 import { HintStepNarrationStyles as styles } from "../style/hint-step-narration.style.ts";
 import { gameGetCellName } from "../util/game-get-cell-name.util.ts";
@@ -22,8 +20,6 @@ interface Props {
 
 export const HintChainSentence = ({ step, narrationText, revealedImplicationCount }: Props) => {
   const { t } = useLingui();
-  const { theme } = use(ThemeContext);
-  const narrationStyles = [styles.narration, { color: theme.colors.surface.raisedText }];
   let sentence = t`At least one end of this chain must be true.`;
 
   if (step.kind === StepScriptStepKindEnum.SHOW_BRANCH) {
@@ -41,13 +37,14 @@ export const HintChainSentence = ({ step, narrationText, revealedImplicationCoun
   }
 
   return (
-    <BlackText
+    <AppText
       accessibilityLabel={narrationText}
       accessibilityLiveRegion="polite"
-      style={narrationStyles}
+      style={styles.narration}
       testID={HintStepNarrationSelectorsEnum.Narration}
+      variant="label"
     >
       {sentence}
-    </BlackText>
+    </AppText>
   );
 };

@@ -11,7 +11,12 @@ export const ImportScreenStyles = StyleSheet.create((theme, rt) => ({
     maxWidth: "100%",
     paddingVertical: isShortScreen ? theme.spacing.xs : theme.spacing.md,
   }),
-  sourcesContent: { paddingBottom: theme.spacing.xxl * 2 },
+  sourcesContent: (isShortScreen: boolean) => ({
+    justifyContent: "flex-start",
+    paddingHorizontal: theme.spacing.lg,
+    paddingTop: isShortScreen ? theme.spacing.sm : 0,
+    width: "100%",
+  }),
   scroll: { flexGrow: 1, flexBasis: 0, flexShrink: 1, minHeight: 0 },
   statusSlot: {
     alignSelf: "stretch",

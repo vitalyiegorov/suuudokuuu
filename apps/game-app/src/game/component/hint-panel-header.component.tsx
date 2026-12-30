@@ -2,6 +2,7 @@ import { useLingui } from "@lingui/react/macro";
 import { HintLevelEnum } from "@suuudokuuu/field-core";
 import { SolutionTechniqueEnum } from "@suuudokuuu/techniques";
 import { CompactMaxFontSizeMultiplierConstant } from "@suuudokuuu/theme";
+import { AppIconButton, AppText } from "@suuudokuuu/ui";
 import LucideX from "lucide-react-native/icons/x";
 import { use, useEffect, useRef } from "react";
 import { View } from "react-native";
@@ -10,9 +11,6 @@ import { isDefined, isNotEmptyString } from "@rnw-community/shared";
 
 import { techniqueLabelsConstant } from "../../@generic/constant/technique-labels.constant.ts";
 import { i18nIsRightToLeftLocale } from "../../@generic/util/i18n-is-right-to-left-locale.util.ts";
-import { AppIconButton } from "../../chrome/component/app-icon-button.component.tsx";
-import { BlackText } from "../../chrome/component/black-text.component.tsx";
-import { ThemeContext } from "../../theme/context/theme.context.ts";
 import { HintPanelEnterDurationMillisecondsConstant } from "../constant/hint-panel-enter-duration-milliseconds.constant.ts";
 import { GameContext } from "../context/game.context.ts";
 import { HintPanelSelectorsEnum } from "../enum/hint-panel-selectors.enum.ts";
@@ -26,7 +24,6 @@ import type { HostInstance } from "react-native";
 
 export const HintPanelHeader = () => {
   const { i18n, t } = useLingui();
-  const { theme } = use(ThemeContext);
   const { engine } = use(GameContext);
   const snapshot = useGameSnapshot();
   const headerRef = useRef<HostInstance>(null);
@@ -73,37 +70,38 @@ export const HintPanelHeader = () => {
   return (
     <View ref={headerRef} style={styles.header} tabIndex={-1}>
       <View style={styles.titles}>
-        <BlackText
+        <AppText
           maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
           numberOfLines={2}
           role="heading"
-          style={styles.technique}
           testID={HintStepNarrationSelectorsEnum.Technique}
+          tone="hint"
+          variant="captionStrong"
         >
           {techniqueName}
-        </BlackText>
+        </AppText>
         {isNotEmptyString(followingTechniques) ? (
-          <BlackText
+          <AppText
             maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
             numberOfLines={2}
-            style={styles.techniqueChain}
             testID={HintStepNarrationSelectorsEnum.TECHNIQUE_CHAIN}
+            tone="hint"
+            variant="caption"
           >
             {followingTechniques}
-          </BlackText>
+          </AppText>
         ) : null}
       </View>
       {snapshot.hintPageCount > 1 ? <HintPanelProgress /> : null}
       <AppIconButton
         accessibilityLabel={t`Close hint`}
+        icon={LucideX}
         onPress={handleDismiss}
-        size="compact"
-        style={styles.dismissButton}
+        size="sm"
+        style={styles.dismiss}
         testID={HintPanelSelectorsEnum.DismissButton}
-        variant="ghost"
-      >
-        <LucideX color={theme.colors.text.primary} />
-      </AppIconButton>
+        variant="plain"
+      />
     </View>
   );
 };

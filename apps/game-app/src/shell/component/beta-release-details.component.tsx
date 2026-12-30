@@ -1,11 +1,8 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { AppSurfaceCard } from "@suuudokuuu/ui";
+import { AppButton, AppCard, AppText } from "@suuudokuuu/ui";
 import LucideExternalLink from "lucide-react-native/icons/external-link";
-import { use } from "react";
-import { Alert, Text, View } from "react-native";
+import { Alert, View } from "react-native";
 
-import { AppLinkButton } from "../../chrome/component/app-link-button.component.tsx";
-import { ThemeContext } from "../../theme/context/theme.context.ts";
 import { BetaScreenSelectorsEnum } from "../enum/beta-screen-selectors.enum.ts";
 import { BetaReleaseDetailsStyles as styles } from "../style/beta-release-details.style.ts";
 import { openBetaLink } from "../util/open-beta-link.util.ts";
@@ -25,19 +22,10 @@ interface Props {
 
 export const BetaReleaseDetails = ({ release }: Props) => {
   const { i18n, t } = useLingui();
-  const { theme } = use(ThemeContext);
-  const textStyle = { color: theme.colors.text.primary };
-  const hintStyle = { color: theme.colors.text.hint };
   const builtAt = formatBetaDate(release.builtAt, i18n.locale);
   const publishedAt = formatBetaDate(release.publishedAt, i18n.locale);
   const commitUrl = `${BetaCommitUrlPrefix}${release.commitSha}`;
   const { commitShortSha } = release;
-  const headingStyle = [styles.heading, textStyle];
-  const valueHintStyle = [styles.value, hintStyle];
-  const sectionLabelStyle = [styles.label, hintStyle];
-  const notesStyle = [styles.notes, textStyle];
-  const checksumLabelStyle = [styles.checksumLabel, hintStyle];
-  const checksumStyle = [styles.checksum, textStyle];
 
   const handleOpenError = () => {
     Alert.alert(t`Unable to open link`, t`The commit link could not be opened on this device.`);
@@ -47,26 +35,26 @@ export const BetaReleaseDetails = ({ release }: Props) => {
   };
 
   return (
-    <AppSurfaceCard size="spacious" style={styles.card}>
+    <AppCard style={styles.card}>
       <View style={styles.section}>
-        <Text selectable style={headingStyle}>
+        <AppText selectable variant="heading">
           {release.name} · {release.version}
-        </Text>
+        </AppText>
         <View style={styles.metadata}>
-          <Text selectable style={valueHintStyle}>
+          <AppText selectable tone="hint">
             <Trans>Built:</Trans> {builtAt}
-          </Text>
-          <Text selectable style={valueHintStyle}>
+          </AppText>
+          <AppText selectable tone="hint">
             <Trans>Published:</Trans> {publishedAt}
-          </Text>
+          </AppText>
         </View>
-        <AppLinkButton
+        <AppButton
           accessibilityHint={t`Opens this commit on GitHub`}
           accessibilityLabel={t`Open commit ${commitShortSha} on GitHub`}
           accessibilityRole="link"
           icon={LucideExternalLink}
           onPress={handleCommitPress}
-          size="compact"
+          size="sm"
           style={styles.commitButton}
           testID={BetaScreenSelectorsEnum.CommitButton}
           text={t`Commit ${commitShortSha}`}
@@ -75,31 +63,33 @@ export const BetaReleaseDetails = ({ release }: Props) => {
       </View>
 
       <View style={styles.section}>
-        <Text style={sectionLabelStyle}>
+        <AppText tone="hint" variant="overline">
           <Trans>Release notes</Trans>
-        </Text>
-        <Text selectable style={notesStyle}>
-          {release.releaseNotes}
-        </Text>
+        </AppText>
+        <AppText selectable>{release.releaseNotes}</AppText>
       </View>
 
       <View style={styles.section}>
-        <Text style={sectionLabelStyle}>
+        <AppText tone="hint" variant="overline">
           <Trans>SHA-256 checksums</Trans>
-        </Text>
+        </AppText>
         <View style={styles.checksumGroup}>
-          <Text style={checksumLabelStyle}>IPA</Text>
-          <Text selectable style={checksumStyle}>
+          <AppText tone="hint" variant="captionStrong">
+            IPA
+          </AppText>
+          <AppText selectable style={styles.checksum} variant="caption">
             {release.checksums.ipa}
-          </Text>
+          </AppText>
         </View>
         <View style={styles.checksumGroup}>
-          <Text style={checksumLabelStyle}>APK</Text>
-          <Text selectable style={checksumStyle}>
+          <AppText tone="hint" variant="captionStrong">
+            APK
+          </AppText>
+          <AppText selectable style={styles.checksum} variant="caption">
             {release.checksums.apk}
-          </Text>
+          </AppText>
         </View>
       </View>
-    </AppSurfaceCard>
+    </AppCard>
   );
 };

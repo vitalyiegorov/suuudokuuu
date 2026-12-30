@@ -1,3 +1,4 @@
+import { RadiusConstant, SpacingConstant } from "@suuudokuuu/theme";
 import { StyleSheet } from "react-native-unistyles";
 
 export const ChallengeTimelineTrackStyles = StyleSheet.create({
@@ -5,14 +6,14 @@ export const ChallengeTimelineTrackStyles = StyleSheet.create({
     alignItems: "center",
     direction: "ltr",
     flexDirection: "row",
-    gap: 2,
+    gap: SpacingConstant.xs / 2,
     height: 28,
-    paddingHorizontal: 8,
+    paddingHorizontal: SpacingConstant.sm,
     position: "relative",
     width: "100%",
   },
   baseline: {
-    borderRadius: 1,
+    borderRadius: RadiusConstant.pill,
     height: 1.5,
     left: 8,
     marginTop: -0.75,
@@ -22,12 +23,12 @@ export const ChallengeTimelineTrackStyles = StyleSheet.create({
     top: "50%",
   },
   tick: {
-    borderRadius: 2,
+    borderRadius: SpacingConstant.xs / 2,
     flex: 1,
   },
   awayTick: {
     alignSelf: "stretch",
-    borderRadius: 2,
+    borderRadius: SpacingConstant.xs / 2,
     flex: 1,
     opacity: 0.16,
   },

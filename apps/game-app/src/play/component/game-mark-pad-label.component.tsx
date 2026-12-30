@@ -1,6 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
 import { SpacingConstant } from "@suuudokuuu/theme";
-import { Platform, Text, View, type ViewStyle } from "react-native";
+import { AppText } from "@suuudokuuu/ui";
+import { Platform, View, type ViewStyle } from "react-native";
 
 import { i18nIsRightToLeftLocale } from "../../@generic/util/i18n-is-right-to-left-locale.util.ts";
 
@@ -29,18 +30,17 @@ export const GameMarkPadLabel = ({ children, color, size, text }: Props) => {
     color,
     flexShrink: 1,
     fontSize: size,
-    fontWeight: Platform.select({ android: "700", default: "800" } as const),
     lineHeight: Math.round(size * lineHeightRatio),
     textAlign: "center",
   } as const;
 
   return (
     <View style={rowStyle}>
-      <Text allowFontScaling={false} numberOfLines={2} style={textStyle}>
+      <AppText allowFontScaling={false} numberOfLines={2} style={textStyle} variant="label">
         {edgeSpace}
         {text}
         {edgeSpace}
-      </Text>
+      </AppText>
       {children}
     </View>
   );

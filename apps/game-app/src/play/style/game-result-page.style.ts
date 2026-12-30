@@ -5,10 +5,10 @@ import { ShortScreenHeightConstant } from "../../@generic/constant/short-screen-
 export const GameResultPageStyles = StyleSheet.create((theme, rt) => ({
   content: {
     alignItems: "stretch",
-    gap: rt.screen.height < ShortScreenHeightConstant ? theme.spacing.md : theme.spacing.lg,
+    gap: rt.screen.height < ShortScreenHeightConstant ? theme.spacing.sm : theme.spacing.lg,
     maxWidth: theme.contentWidth.standard,
     paddingHorizontal: theme.spacing.lg,
-    paddingTop: theme.spacing.md,
+    paddingTop: rt.screen.height < ShortScreenHeightConstant ? 0 : theme.spacing.md,
     width: "100%",
   },
 }));

@@ -1,14 +1,13 @@
 import { useLingui } from "@lingui/react/macro";
 import { DifficultyEnum } from "@suuudokuuu/generator";
+import { AppIconButton } from "@suuudokuuu/ui";
 import LucideLightbulb from "lucide-react-native/icons/lightbulb";
-import { use, useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import { Platform } from "react-native";
 
 import { isDefined } from "@rnw-community/shared";
 
-import { AppIconButton } from "../../chrome/component/app-icon-button.component.tsx";
 import { useSettings } from "../../preference/hook/use-settings.hook.ts";
-import { ThemeContext } from "../../theme/context/theme.context.ts";
 import { HintButtonSelectorsEnum } from "../enum/hint-button-selectors.enum.ts";
 import { useCurrentRunValue } from "../hook/use-current-run-value.hook.ts";
 import { useGameSnapshot } from "../hook/use-game-snapshot.hook.ts";
@@ -28,7 +27,6 @@ interface Props {
 
 export const HintButton = ({ sizeStyle }: Props) => {
   const { t } = useLingui();
-  const { theme } = use(ThemeContext);
   const snapshot = useGameSnapshot();
 
   const difficulty = useCurrentRunValue((currentRun) => currentRun.difficulty);
@@ -46,7 +44,6 @@ export const HintButton = ({ sizeStyle }: Props) => {
   const isHintOpen = isDefined(snapshot.stepScript);
   const isDisabled = isHintOpen || snapshot.isWon;
   const accessibilityLabel = isSearchingHint ? t`Finding a hint` : t`Hint`;
-  const iconColor = isDisabled ? theme.colors.text.hint : theme.colors.surface.raisedText;
 
   useEffect(() => {
     if (Platform.OS === "web" && wasHintOpenRef.current && !isHintOpen) {
@@ -64,14 +61,12 @@ export const HintButton = ({ sizeStyle }: Props) => {
       accessibilityLabel={accessibilityLabel}
       disabled={isDisabled}
       hitSlop={10}
+      icon={LucideLightbulb}
       isLoading={isSearchingHint}
       onPress={handleHint}
       ref={buttonRef}
       style={sizeStyle}
       testID={HintButtonSelectorsEnum.Root}
-      variant="inverted"
-    >
-      <LucideLightbulb color={iconColor} />
-    </AppIconButton>
+    />
   );
 };

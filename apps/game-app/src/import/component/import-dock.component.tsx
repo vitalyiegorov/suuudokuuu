@@ -24,10 +24,7 @@ export const ImportDock = ({ children, width, height, isPlayDisabled, onPlay }: 
 
   const isShortScreen = useAppLayout().height < ShortScreenHeightConstant;
   const dockStyles = [styles.dock, { width, height }];
-  const playButtonStyles = [
-    styles.playButton(isShortScreen),
-    isPlayDisabled && styles.disabledButton,
-  ];
+  const playButtonSize = isShortScreen ? "sm" : "md";
 
   return (
     <View style={dockStyles}>
@@ -36,9 +33,8 @@ export const ImportDock = ({ children, width, height, isPlayDisabled, onPlay }: 
         disabled={isPlayDisabled}
         isLoading={isCreatingGame}
         onPress={onPlay}
-        style={playButtonStyles}
+        size={playButtonSize}
         testID={ImportScreenSelectorsEnum.PlayButton}
-        textStyle={styles.buttonText}
         text={t`Play`}
       />
     </View>

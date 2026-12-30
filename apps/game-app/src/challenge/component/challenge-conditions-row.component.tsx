@@ -1,10 +1,9 @@
 import { useLingui } from "@lingui/react/macro";
-import { resolveUnistyleForAnimated } from "@suuudokuuu/ui";
+import { AppText, resolveUnistyleForAnimated } from "@suuudokuuu/ui";
 import Zap from "lucide-react-native/icons/zap";
 import Animated, { FadeIn, FadeOut } from "react-native-reanimated";
 import { useUnistyles } from "react-native-unistyles";
 
-import { BlackText } from "../../chrome/component/black-text.component.tsx";
 import { useReduceMotion } from "../../preference/hook/use-reduce-motion.hook.ts";
 import { ChallengeConditionsRowSelectorsEnum } from "../enum/challenge-conditions-row-selectors.enum.ts";
 import { ChallengeConditionsRowStyles as styles } from "../style/challenge-conditions-row.style.ts";
@@ -20,7 +19,6 @@ export const ChallengeConditionsRow = () => {
   const isMotionReduced = useReduceMotion();
 
   const rowStyles = resolveUnistyleForAnimated(styles.row);
-  const textStyles = [styles.text, { color: theme.colors.text.primary }];
   const conditions = [t`no pause`, t`recorded`, t`shareable`].join(" · ");
   const transitionProps = isMotionReduced
     ? {}
@@ -39,9 +37,9 @@ export const ChallengeConditionsRow = () => {
         strokeWidth={2.4}
       />
 
-      <BlackText numberOfLines={1} style={textStyles}>
+      <AppText numberOfLines={1} style={styles.text} variant="captionStrong">
         {conditions}
-      </BlackText>
+      </AppText>
     </Animated.View>
   );
 };

@@ -1,9 +1,9 @@
 import { StyleSheet } from "react-native-unistyles";
 
-export const HistoryDifficultyMeterStyles = StyleSheet.create(() => ({
+export const HistoryDifficultyMeterStyles = StyleSheet.create((theme) => ({
   meter: {
     alignItems: "flex-end",
     flexDirection: "row",
-    gap: 1.5,
+    gap: theme.spacing.xs / 2,
   },
 }));

@@ -1,7 +1,7 @@
 import { msg } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
 import { CellMarkEnum } from "@suuudokuuu/generator";
-import { AppButton } from "@suuudokuuu/ui";
+import { AppPressable } from "@suuudokuuu/ui";
 import { use } from "react";
 import { Platform } from "react-native";
 
@@ -50,25 +50,20 @@ export const GameClearMarksButtons = ({ labelSize, layout }: Props) => {
   const isClearAllDisabled = isWeb && isBoardEmpty;
   const labelColor = theme.colors.surface.raisedText;
   const buttonStyles = styles.button(layout);
-  const clearColorStyles = [buttonStyles, isColorEmpty && styles.disabledButton];
-  const clearAllStyles = [
-    buttonStyles,
-    styles.clearAllButton,
-    isBoardEmpty && styles.disabledButton,
-  ];
+  const clearColorStyles = [styles.frame, buttonStyles];
+  const clearAllStyles = [styles.frame, buttonStyles, styles.clearAllButton];
 
   return (
     <>
-      <AppButton
+      <AppPressable
         accessibilityLabel={i18n._(clearColorLabels[activeMark])}
+        accessibilityRole="button"
         accessibilityState={clearColorAccessibilityState}
         disabled={isClearColorDisabled}
         hitSlop={PanelControlConstant.hitSlop}
         onPress={handleClearColor}
-        size="compact"
         style={clearColorStyles}
         testID={GameMarkPadSelectorsEnum.ClearColorButton}
-        variant="inverted"
       >
         <GameMarkPadLabel color={labelColor} size={labelSize} text={t`Clear`}>
           <CellMarkShape
@@ -77,20 +72,19 @@ export const GameClearMarksButtons = ({ labelSize, layout }: Props) => {
             size={Math.round(labelSize * shapeSizeRatio)}
           />
         </GameMarkPadLabel>
-      </AppButton>
-      <AppButton
+      </AppPressable>
+      <AppPressable
         accessibilityLabel={t`Clear all color marks`}
+        accessibilityRole="button"
         accessibilityState={clearAllAccessibilityState}
         disabled={isClearAllDisabled}
         hitSlop={PanelControlConstant.hitSlop}
         onPress={handleClearAll}
-        size="compact"
         style={clearAllStyles}
         testID={GameMarkPadSelectorsEnum.ClearAllButton}
-        variant="inverted"
       >
         <GameMarkPadLabel color={labelColor} size={labelSize} text={t`Clear all`} />
-      </AppButton>
+      </AppPressable>
     </>
   );
 };

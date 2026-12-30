@@ -1,24 +1,15 @@
-import { StyleSheet } from "react-native";
+import { StyleSheet } from "react-native-unistyles";
 
-export const ReplayTechniqueStyles = StyleSheet.create({
-  badge: {
-    borderRadius: 999,
-    borderWidth: 1,
-    fontSize: 10,
-    fontWeight: "700",
-    paddingHorizontal: 6,
-  },
+export const ReplayTechniqueStyles = StyleSheet.create((theme) => ({
   container: {
     alignItems: "center",
     flexDirection: "row",
-    gap: 6,
+    gap: theme.spacing.xs,
     justifyContent: "center",
-    minHeight: 18,
+    minHeight: theme.spacing.xl,
   },
   text: {
-    fontSize: 12,
-    fontWeight: "600",
     maxWidth: 180,
     textAlign: "center",
   },
-});
+}));

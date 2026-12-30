@@ -1,4 +1,4 @@
-import { AppSettingsDivider, AppSettingsSection } from "@suuudokuuu/ui";
+import { AppDivider, AppSection } from "@suuudokuuu/ui";
 import { Fragment, useState } from "react";
 
 import { isDefined } from "@rnw-community/shared";
@@ -33,13 +33,13 @@ export const ThemeEditorColorSections = ({ colors, onChange }: Props) => {
   return (
     <>
       {ThemeEditorSections.map((section) => (
-        <AppSettingsSection key={section.key} title={getSectionTitle(section.key)}>
+        <AppSection key={section.key} title={getSectionTitle(section.key)}>
           {section.tokens.map((token, index) => {
             const handleTokenPress = () => setEditedToken(token);
 
             return (
               <Fragment key={token.key}>
-                {index > 0 && <AppSettingsDivider />}
+                {index > 0 && <AppDivider />}
                 <ThemeEditorColorRow
                   label={getTokenLabel(token.key)}
                   onPress={handleTokenPress}
@@ -48,7 +48,7 @@ export const ThemeEditorColorSections = ({ colors, onChange }: Props) => {
               </Fragment>
             );
           })}
-        </AppSettingsSection>
+        </AppSection>
       ))}
 
       {isDefined(editedToken) && (

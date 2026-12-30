@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 import { defaultScoringConfig } from "@suuudokuuu/progress";
-import { Text } from "react-native";
+import { AppText } from "@suuudokuuu/ui";
 
 import { Difficulties } from "../../@generic/constant/difficulties.constant.ts";
 import { ScoringScreenStyles as styles } from "../style/scoring-screen.style.ts";
@@ -13,13 +13,15 @@ export const ScoringBaseScore = () => {
 
   return (
     <ScoringSection title={t`Base score`}>
-      <Text style={styles.text}>
+      <AppText>
         <Trans>Each correct placement starts with a base value:</Trans>{" "}
-        <Text style={styles.value}>{defaultScoringConfig.correctValue}</Text>
-      </Text>
-      <Text style={styles.text}>
+        <AppText style={styles.value} variant="label">
+          {defaultScoringConfig.correctValue}
+        </AppText>
+      </AppText>
+      <AppText>
         <Trans>This value is multiplied by the difficulty coefficient:</Trans>
-      </Text>
+      </AppText>
       {Difficulties.map((difficulty) => (
         <ScoringDifficultyItem difficulty={difficulty} key={difficulty} />
       ))}

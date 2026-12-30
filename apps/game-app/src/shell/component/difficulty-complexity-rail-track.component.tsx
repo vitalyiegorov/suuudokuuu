@@ -26,10 +26,7 @@ export const DifficultyComplexityRailTrack = ({
 }: Props) => {
   const { theme } = use(ThemeContext);
 
-  const sliderTrackStyles = [
-    styles.sliderTrack(FirstStopPercent),
-    { backgroundColor: theme.colors.text.primary },
-  ];
+  const sliderTrackStyles = styles.sliderTrack(FirstStopPercent);
   const sliderFillAnimatedStyles = useAnimatedStyle(() => ({
     width: Math.max(0, difficultyProgressValue.value - FirstStopFraction) * railWidth,
   }));

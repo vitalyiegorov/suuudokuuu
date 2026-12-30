@@ -1,8 +1,8 @@
 import { Trans } from "@lingui/react/macro";
-import { Text, View } from "react-native";
+import { AppText } from "@suuudokuuu/ui";
+import { View } from "react-native";
 
 import { useTimerText } from "../../@generic/hook/use-timer-text.hook.ts";
-import { BlackText } from "../../chrome/component/black-text.component.tsx";
 import { ReplayControlsStyles as styles } from "../style/replay-controls.style.ts";
 
 import { ReplayScrubber } from "./replay-scrubber.component.tsx";
@@ -34,12 +34,12 @@ export const ReplayStepCard = ({
       {children}
 
       <View style={styles.metaRow}>
-        <BlackText style={styles.metaText}>
-          <Trans>Move</Trans> <Text style={styles.metaValue}>{currentStep}</Text>/{totalSteps}
-        </BlackText>
-        <BlackText style={styles.metaText}>
-          <Trans>Step time</Trans> <Text style={styles.metaValue}>{elapsedTimeText}</Text>
-        </BlackText>
+        <AppText tone="hint" variant="captionStrong">
+          <Trans>Move</Trans> <AppText variant="captionStrong">{currentStep}</AppText>/{totalSteps}
+        </AppText>
+        <AppText tone="hint" variant="captionStrong">
+          <Trans>Step time</Trans> <AppText variant="captionStrong">{elapsedTimeText}</AppText>
+        </AppText>
       </View>
 
       <ReplayScrubber

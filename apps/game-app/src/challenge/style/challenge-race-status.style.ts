@@ -1,9 +1,10 @@
+import { RadiusConstant, SpacingConstant } from "@suuudokuuu/theme";
 import { StyleSheet } from "react-native";
 
 export const ChallengeRaceStatusStyles = StyleSheet.create({
   avatar: {
     alignItems: "center",
-    borderRadius: 13,
+    borderRadius: RadiusConstant.pill,
     height: 26,
     justifyContent: "center",
     width: 26,
@@ -11,14 +12,6 @@ export const ChallengeRaceStatusStyles = StyleSheet.create({
   container: {
     alignItems: "center",
     flexDirection: "row",
-    gap: 8,
-  },
-  name: {
-    fontFamily: "Inter_700Bold",
-    fontSize: 14,
-  },
-  status: {
-    fontFamily: "Inter_700Bold",
-    fontSize: 14,
+    gap: SpacingConstant.sm,
   },
 });

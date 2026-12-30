@@ -1,10 +1,10 @@
 import { useLingui } from "@lingui/react/macro";
+import { AppPressable } from "@suuudokuuu/ui";
 import { use } from "react";
 import { View, useWindowDimensions } from "react-native";
 
 import { isDefined } from "@rnw-community/shared";
 
-import { AppLinkButton } from "../../chrome/component/app-link-button.component.tsx";
 import { CellMarksConstant } from "../../game/constant/cell-marks.constant.ts";
 import { PanelControlConstant } from "../../game/constant/panel-control.constant.ts";
 import { GameContext } from "../../game/context/game.context.ts";
@@ -75,7 +75,7 @@ export const GameMarkPad = () => {
   const isPadHidden = isDefined(stepScript);
   const padPointerEvents = isPadHidden ? "none" : "auto";
   const swatchGroupStyles = [styles.group(layout), styles.swatchGroup(layout)];
-  const doneStyles = [styles.button(layout), styles.doneButton(layout)];
+  const doneStyles = [styles.frame, styles.button(layout), styles.doneButton(layout)];
 
   return (
     <View
@@ -91,21 +91,20 @@ export const GameMarkPad = () => {
       </View>
       <View style={styles.group(layout)}>
         <GameClearMarksButtons labelSize={labelSize} layout={layout} />
-        <AppLinkButton
+        <AppPressable
           accessibilityLabel={t`Done`}
+          accessibilityRole="button"
           hitSlop={PanelControlConstant.hitSlop}
           onPress={handleDone}
-          size="compact"
           style={doneStyles}
           testID={GameMarkPadSelectorsEnum.DoneButton}
-          variant="secondary"
         >
           <GameMarkPadLabel
-            color={theme.colors.surface.subtleText}
+            color={theme.colors.surface.raisedText}
             size={labelSize}
             text={t`Done`}
           />
-        </AppLinkButton>
+        </AppPressable>
       </View>
     </View>
   );

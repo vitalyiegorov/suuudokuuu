@@ -14,7 +14,7 @@ export const GameTechniqueBadgeStyles = StyleSheet.create((theme, rt) => ({
     paddingHorizontal: theme.spacing.sm,
   },
   tipLabel: {
-    marginVertical: -2,
+    marginVertical: -theme.spacing.xs / 2,
     textAlign: "center",
   },
 }));

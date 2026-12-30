@@ -1,6 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
 import { ImpactFeedbackStyle } from "expo-haptics";
-import { useEffect, useRef } from "react";
 import { View } from "react-native";
 import { GestureDetector } from "react-native-gesture-handler";
 
@@ -9,6 +8,7 @@ import { getDifficultyMessage } from "../../@generic/util/get-difficulty-message
 import { i18nIsRightToLeftLocale } from "../../@generic/util/i18n-is-right-to-left-locale.util.ts";
 import { useVibration } from "../../preference/hook/use-vibration.hook.ts";
 import { useDifficultyComplexityRailGesture } from "../hook/use-difficulty-complexity-rail-gesture.hook.ts";
+import { useDifficultySelection } from "../hook/use-difficulty-selection.hook.ts";
 import { DifficultyComplexitySliderStyles as styles } from "../style/difficulty-complexity-slider.style.ts";
 
 import { DifficultyComplexityRailLabelRow } from "./difficulty-complexity-rail-label-row.component.tsx";
@@ -35,26 +35,20 @@ interface Props {
 export const DifficultyComplexityRail = ({ difficulty, onChange }: Props) => {
   const { i18n, t } = useLingui();
   const [, hapticImpact] = useVibration();
-  const unstoredDifficultyRef = useRef<DifficultyEnum | null>(null);
+  const selectDifficulty = useDifficultySelection(difficulty, onChange);
   const isRightToLeft = i18nIsRightToLeftLocale(i18n.locale);
   const selectedIndex = Difficulties.indexOf(difficulty);
   const difficultyStopFraction = (selectedIndex + 0.5) / Difficulties.length;
 
-  useEffect(() => {
-    const { current: unstoredDifficulty } = unstoredDifficultyRef;
-    unstoredDifficultyRef.current = unstoredDifficulty === difficulty ? null : unstoredDifficulty;
-  }, [difficulty]);
-
-  const setSelectedDifficulty = (newDifficulty: DifficultyEnum) => {
-    if (newDifficulty !== (unstoredDifficultyRef.current ?? difficulty)) {
+  const commitDifficultyIndex = (newDifficultyIndex: number) => {
+    if (selectDifficulty(Difficulties[newDifficultyIndex] ?? difficulty)) {
       hapticImpact(ImpactFeedbackStyle.Light);
-      unstoredDifficultyRef.current = newDifficulty;
-      onChange(newDifficulty);
     }
   };
 
-  const commitDifficultyIndex = (newDifficultyIndex: number) =>
-    setSelectedDifficulty(Difficulties[newDifficultyIndex] ?? difficulty);
+  const handlePressLabel = (newDifficulty: DifficultyEnum) => {
+    selectDifficulty(newDifficulty);
+  };
 
   const { difficultyProgressValue, handleRailLayout, railGesture, railWidth } =
     useDifficultyComplexityRailGesture({
@@ -87,7 +81,7 @@ export const DifficultyComplexityRail = ({ difficulty, onChange }: Props) => {
     <View style={styles.sliderWrap}>
       <DifficultyComplexityRailLabelRow
         labelDifficulties={DifficultyComplexitySliderTopLabelDifficulties}
-        onPressDifficulty={setSelectedDifficulty}
+        onPressDifficulty={handlePressLabel}
         selectedDifficulty={difficulty}
       />
 
@@ -116,7 +110,7 @@ export const DifficultyComplexityRail = ({ difficulty, onChange }: Props) => {
 
       <DifficultyComplexityRailLabelRow
         labelDifficulties={DifficultyComplexitySliderBottomLabelDifficulties}
-        onPressDifficulty={setSelectedDifficulty}
+        onPressDifficulty={handlePressLabel}
         selectedDifficulty={difficulty}
       />
     </View>

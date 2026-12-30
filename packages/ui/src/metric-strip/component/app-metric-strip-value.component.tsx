@@ -3,13 +3,14 @@ import {
   MetricMinimumFontScaleConstant,
 } from "@suuudokuuu/theme";
 
-import { FitText } from "../../fit-text/component/fit-text.component.tsx";
+import { AppText } from "../../text/component/app-text.component.tsx";
 import { AppMetricStripItemStyles as styles } from "../style/app-metric-strip-item.style.ts";
 
 import type { StyleProp, TextStyle } from "react-native";
 
 interface Props {
   readonly maxFontSizeMultiplier?: number;
+  readonly size?: "md" | "sm";
   readonly style?: StyleProp<TextStyle>;
   readonly testID?: string | undefined;
   readonly value: string;
@@ -17,22 +18,25 @@ interface Props {
 
 export const AppMetricStripValue = ({
   maxFontSizeMultiplier = CompactMaxFontSizeMultiplierConstant,
+  size = "sm",
   style,
   testID,
   value,
 }: Props) => {
+  const variant = size === "md" ? "heading" : "label";
   const valueStyles = [styles.value, style];
 
   return (
-    <FitText
+    <AppText
       adjustsFontSizeToFit
       maxFontSizeMultiplier={maxFontSizeMultiplier}
       minimumFontScale={MetricMinimumFontScaleConstant}
       numberOfLines={1}
       style={valueStyles}
       testID={testID}
+      variant={variant}
     >
       {value}
-    </FitText>
+    </AppText>
   );
 };

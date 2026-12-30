@@ -18,7 +18,7 @@ import type { BottomTabBarProps } from "expo-router/tabs";
 import type { ReactElement } from "react";
 import type { ColorValue } from "react-native";
 
-const FloatingTabBarContentBreathingRoom = 12;
+const FloatingTabBarContentBreathingRoom = 32;
 const FloatingTabBarOccupiedHeight =
   FloatingTabBarConstant.itemHeight +
   FloatingTabBarConstant.rowPadding * 2 +

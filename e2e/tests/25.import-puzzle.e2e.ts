@@ -51,11 +51,13 @@ test("25 import puzzle", async ({ suuudokuuu }) => {
 
   await core.phase("swipe the sheet away", async () => {
     const title = await byId(ctx.screen, "ImportScreenSelectors.Title").boundingBox();
-    if (title === null) {
-      throw new Error("ImportScreenSelectors.Title has no bounds");
+    const sheet = await byId(ctx.screen, "ImportScreenSelectors.Root").boundingBox();
+    if (title === null || sheet === null) {
+      throw new Error("ImportScreenSelectors.Title or Root has no bounds");
     }
     const middle = { x: title.x + title.width / 2, y: title.y + title.height / 2 };
-    await ctx.screen.swipe({ from: middle, to: { x: middle.x, y: middle.y + 500 }, duration: 400 });
+    const sheetBottom = { x: middle.x, y: sheet.y + sheet.height - title.height };
+    await ctx.screen.swipe({ from: middle, to: sheetBottom, duration: 400 });
     await core.expectNoId(ctx, "ImportScreenSelectors.Root", core.WAIT_QUICK);
     await core.expectId(ctx, "HomeScreenSelectors.Root");
   });

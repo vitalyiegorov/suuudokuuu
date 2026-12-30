@@ -1,7 +1,5 @@
 import { StyleSheet } from "react-native-unistyles";
 
-import { FloatingTabBarConstant } from "../constant/floating-tab-bar.constant.ts";
-
 export const FloatingTabBarStyles = StyleSheet.create((theme) => ({
   anchor: {
     alignItems: "center",
@@ -14,6 +12,6 @@ export const FloatingTabBarStyles = StyleSheet.create((theme) => ({
   row: {
     flexDirection: "row",
     gap: theme.spacing.xs,
-    padding: FloatingTabBarConstant.rowPadding,
+    padding: theme.spacing.xs,
   },
 }));

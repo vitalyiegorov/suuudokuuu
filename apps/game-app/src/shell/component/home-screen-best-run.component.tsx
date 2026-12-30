@@ -1,17 +1,15 @@
-import { Trans, useLingui } from "@lingui/react/macro";
+import { useLingui } from "@lingui/react/macro";
+import { AppMetricStrip, AppMetricStripValueItem, AppPressable, AppRow } from "@suuudokuuu/ui";
 import { Link } from "expo-router";
-import { Pressable, View } from "react-native";
 
 import { isPositiveNumber } from "@rnw-community/shared";
 
 import { useTimerText } from "../../@generic/hook/use-timer-text.hook.ts";
-import { BlackText } from "../../chrome/component/black-text.component.tsx";
+import { DisclosureChevron } from "../../chrome/component/disclosure-chevron.component.tsx";
 import { useIsGameStarted } from "../../game/hook/use-is-game-started.hook.ts";
 import { useDifficultyStats } from "../../history/hook/use-difficulty-stats.hook.ts";
 import { HomeScreenSelectorsEnum } from "../enum/home-screen-selectors.enum.ts";
 import { HomeScreenStyles as styles } from "../style/home-screen.style.ts";
-
-import { HomeScreenBestRunMetric } from "./home-screen-best-run-metric.component.tsx";
 
 export const HomeScreenBestRun = () => {
   const { i18n, t } = useLingui();
@@ -25,24 +23,26 @@ export const HomeScreenBestRun = () => {
   );
   const bestTimeText = useTimerText(bestTime);
 
+  const metrics = (
+    <>
+      <AppMetricStrip style={styles.bestRunMetrics}>
+        <AppMetricStripValueItem label={t`Time`} size="md" value={bestTimeText} />
+        <AppMetricStripValueItem
+          label={t`Score`}
+          size="md"
+          testID={HomeScreenSelectorsEnum.BestScore}
+          value={new Intl.NumberFormat(i18n.locales).format(bestScore)}
+        />
+      </AppMetricStrip>
+      <DisclosureChevron />
+    </>
+  );
+
   return !isGameStarted && isPositiveNumber(bestScore) ? (
     <Link asChild href="/scoring">
-      <Pressable accessibilityRole="button" style={styles.bestRunLink}>
-        <View style={styles.bestRun}>
-          <BlackText style={styles.bestRunLabel}>
-            <Trans>Your best run</Trans>
-          </BlackText>
-
-          <View style={styles.bestRunMetrics}>
-            <HomeScreenBestRunMetric label={t`Time`} value={bestTimeText} />
-            <HomeScreenBestRunMetric
-              label={t`Score`}
-              testID={HomeScreenSelectorsEnum.BestScore}
-              value={new Intl.NumberFormat(i18n.locales).format(bestScore)}
-            />
-          </View>
-        </View>
-      </Pressable>
+      <AppPressable accessibilityRole="button">
+        <AppRow style={styles.bestRun} title={t`Your best run`} trailing={metrics} />
+      </AppPressable>
     </Link>
   ) : null;
 };

@@ -1,61 +1,41 @@
 import { useLingui } from "@lingui/react/macro";
-import { useAppLayout } from "@suuudokuuu/ui";
+import { AppIconButton } from "@suuudokuuu/ui";
 import ChevronLeft from "lucide-react-native/icons/chevron-left";
 import ChevronRight from "lucide-react-native/icons/chevron-right";
-import { use } from "react";
-import { Pressable, View } from "react-native";
+import { View } from "react-native";
 
-import { NarrowScreenWidthConstant } from "../../@generic/constant/narrow-screen-width.constant.ts";
 import { i18nIsRightToLeftLocale } from "../../@generic/util/i18n-is-right-to-left-locale.util.ts";
-import { Header } from "../../chrome/component/header.component.tsx";
-import { ThemeContext } from "../../theme/context/theme.context.ts";
+import { SheetHeader } from "../../chrome/component/sheet-header.component.tsx";
 import { ImportScreenSelectorsEnum } from "../enum/import-screen-selectors.enum.ts";
 import { ImportHeaderStyles as styles } from "../style/import-header.style.ts";
 
-import type { PressableStateCallbackType } from "react-native";
-
 interface Props {
   readonly isResetVisible: boolean;
-  readonly width: number;
   readonly onReset: () => void;
 }
 
-export const ImportHeader = ({ isResetVisible, width, onReset }: Props) => {
+export const ImportHeader = ({ isResetVisible, onReset }: Props) => {
   const { i18n, t } = useLingui();
-  const { theme } = use(ThemeContext);
 
-  const isNarrowScreen = useAppLayout().width < NarrowScreenWidthConstant;
   const BackChevron = i18nIsRightToLeftLocale(i18n.locale) ? ChevronRight : ChevronLeft;
-  const containerStyles = [styles.container, { width }];
-  const getResetStyles = ({ pressed }: PressableStateCallbackType) => [
-    styles.reset,
-    pressed && styles.resetPressed,
-  ];
+  const backButton = isResetVisible ? (
+    <AppIconButton
+      accessibilityLabel={t`Back`}
+      icon={BackChevron}
+      onPress={onReset}
+      size="sm"
+      testID={ImportScreenSelectorsEnum.ResetButton}
+      variant="plain"
+    />
+  ) : null;
 
   return (
-    <View collapsable={false} style={containerStyles}>
-      <View style={styles.resetSlot}>
-        {isResetVisible ? (
-          <Pressable
-            accessibilityLabel={t`Back`}
-            accessibilityRole="button"
-            onPress={onReset}
-            style={getResetStyles}
-            testID={ImportScreenSelectorsEnum.ResetButton}
-          >
-            <BackChevron color={theme.colors.text.primary} size={28} strokeWidth={2.5} />
-          </Pressable>
-        ) : null}
-      </View>
-      <Header
-        adjustsFontSizeToFit
-        minimumFontScale={0.7}
-        numberOfLines={1}
-        style={styles.title(isNarrowScreen)}
-        testID={ImportScreenSelectorsEnum.Title}
-        text={t`Import a puzzle`}
+    <View collapsable={false} style={styles.container}>
+      <SheetHeader
+        leading={backButton}
+        title={t`Import a puzzle`}
+        titleTestID={ImportScreenSelectorsEnum.Title}
       />
-      <View style={styles.resetSlot} />
     </View>
   );
 };

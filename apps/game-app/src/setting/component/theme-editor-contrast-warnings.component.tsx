@@ -1,9 +1,10 @@
 import { useLingui } from "@lingui/react/macro";
 import { validateCustomThemeColors } from "@suuudokuuu/theme";
+import { AppText } from "@suuudokuuu/ui";
 
 import { useThemeTokenLabels } from "../hook/use-theme-token-labels.hook.ts";
 
-import { ThemeEditorWarning } from "./theme-editor-warning.component.tsx";
+import { ThemeEditorScreenStyles as styles } from "../style/theme-editor-screen.style.ts";
 
 import type { ThemeInterface } from "@suuudokuuu/theme";
 
@@ -22,9 +23,14 @@ export const ThemeEditorContrastWarnings = ({ colors }: Props) => {
     const { minimumRatio } = issue;
 
     return (
-      <ThemeEditorWarning key={`${issue.foregroundKey}-${issue.backgroundKey}`}>
+      <AppText
+        key={`${issue.foregroundKey}-${issue.backgroundKey}`}
+        style={styles.warning}
+        tone="danger"
+        variant="caption"
+      >
         {t`${foregroundLabel} on ${backgroundLabel}: ${contrastRatioText} — minimum ${minimumRatio}`}
-      </ThemeEditorWarning>
+      </AppText>
     );
   });
 };

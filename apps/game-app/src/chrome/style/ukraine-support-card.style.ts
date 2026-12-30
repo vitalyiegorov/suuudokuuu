@@ -1,32 +1,7 @@
 import { StyleSheet } from "react-native-unistyles";
 
 export const UkraineSupportCardStyles = StyleSheet.create((theme) => ({
-  button: {
-    marginTop: 14,
-    width: "100%",
-  },
-  buttonText: {
-    fontSize: 17,
-    lineHeight: 22,
-  },
-  description: {
-    fontSize: theme.typography.size.sm,
-    fontWeight: "700",
-    lineHeight: 20,
-    marginTop: theme.spacing.md,
-  },
-  flag: {
-    marginEnd: 10,
-  },
-  title: {
-    flexShrink: 1,
-    fontSize: 17,
-    fontWeight: "900",
-    lineHeight: 22,
-  },
-  titleRow: {
-    alignItems: "center",
-    flexDirection: "row",
-    width: "100%",
-  },
+  card: { gap: theme.spacing.md },
+  title: { flex: 1 },
+  titleRow: { alignItems: "center", flexDirection: "row", gap: theme.spacing.md },
 }));

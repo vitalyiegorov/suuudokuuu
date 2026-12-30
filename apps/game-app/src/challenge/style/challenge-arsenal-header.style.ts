@@ -1,22 +1,11 @@
-import { StyleSheet } from "react-native";
+import { StyleSheet } from "react-native-unistyles";
 
-export const ChallengeArsenalHeaderStyles = StyleSheet.create({
+export const ChallengeArsenalHeaderStyles = StyleSheet.create((theme) => ({
   arsenalHeader: {
     alignItems: "center",
+    columnGap: theme.spacing.md,
     flexDirection: "row",
+    flexWrap: "wrap",
     justifyContent: "space-between",
-    marginBottom: 10,
-    marginTop: 20,
-    paddingHorizontal: 2,
   },
-  arsenalLabel: {
-    fontFamily: "Inter_700Bold",
-    fontSize: 11,
-    letterSpacing: 0.9,
-    textTransform: "uppercase",
-  },
-  arsenalTag: {
-    fontFamily: "Inter_500Medium",
-    fontSize: 12,
-  },
-});
+}));

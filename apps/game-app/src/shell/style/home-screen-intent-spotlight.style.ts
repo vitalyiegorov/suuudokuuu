@@ -1,94 +1,32 @@
 import { StyleSheet } from "react-native-unistyles";
 
-const StaticStyles = {
-  header: {
-    alignItems: "center",
-    flexDirection: "row",
-    gap: 10,
-  },
+export const HomeScreenIntentSpotlightStyles = StyleSheet.create((theme) => ({
+  card: { gap: theme.spacing.sm },
   chips: {
     alignItems: "center",
     flexDirection: "row",
     flexWrap: "wrap",
-    gap: 6,
+    gap: theme.spacing.sm,
   },
-} as const;
-
-export const HomeScreenIntentSpotlightStyles = StyleSheet.create((theme) => ({
-  ...StaticStyles,
+  dismiss: { marginEnd: -theme.spacing.sm, marginVertical: -theme.spacing.xs },
   glyph: {
     alignItems: "center",
-    backgroundColor: theme.colors.accent,
-    borderRadius: 10,
+    backgroundColor: theme.colors.surface.raised,
+    borderColor: theme.colors.surface.border,
+    borderRadius: theme.radius.sm,
+    borderWidth: 1,
     height: 32,
     justifyContent: "center",
     width: 32,
   },
-  body: {
-    color: theme.colors.text.hint,
-    fontSize: 13,
-    lineHeight: 18,
-    textAlign: "start",
-  },
-  card: {
-    borderCurve: "continuous",
-    borderRadius: 20,
-    borderWidth: 1,
-    gap: 8,
-    padding: 14,
-    width: "100%",
-  },
-  chip: {
-    backgroundColor: theme.colors.surface.group,
-    borderColor: theme.colors.surface.border,
-    borderRadius: theme.radius.pill,
-    borderWidth: 1,
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-  },
-  chipLabel: {
-    color: theme.colors.text.primary,
-    fontSize: 11,
-    fontWeight: "700",
-    lineHeight: 15,
-  },
-  dismiss: {
-    alignItems: "center",
-    borderRadius: theme.radius.pill,
-    height: 44,
-    justifyContent: "center",
-    marginEnd: -8,
-    marginVertical: -6,
-    width: 44,
-    _web: {
-      cursor: "pointer",
-      _hover: { backgroundColor: theme.colors.surface.group },
-    },
-  },
+  header: { alignItems: "center", flexDirection: "row", gap: theme.spacing.md },
   link: {
     alignItems: "center",
     alignSelf: "flex-start",
     flexDirection: "row",
-    gap: 4,
-    minHeight: 32,
-    _web: {
-      cursor: "pointer",
-      _hover: { opacity: 0.75 },
-    },
+    gap: theme.spacing.xs,
+    marginVertical: -theme.spacing.sm,
+    minHeight: theme.control.sm,
   },
-  linkLabel: {
-    color: theme.colors.text.primary,
-    fontSize: 12,
-    fontWeight: "700",
-    lineHeight: 17,
-    textAlign: "start",
-  },
-  title: {
-    color: theme.colors.text.primary,
-    flex: 1,
-    fontSize: 17,
-    fontWeight: "800",
-    lineHeight: 22,
-    textAlign: "start",
-  },
+  title: { flex: 1 },
 }));

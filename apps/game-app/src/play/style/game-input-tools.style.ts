@@ -1,13 +1,12 @@
-import { SpacingConstant } from "@suuudokuuu/theme";
+import { ControlSizeConstant, SpacingConstant } from "@suuudokuuu/theme";
 import { appLayoutScreenIsWide } from "@suuudokuuu/ui";
 import { StyleSheet } from "react-native-unistyles";
 
-import { AppIconButtonSize } from "../../chrome/constant/app-icon-button-size.constant.ts";
 import { GamePanelConstant } from "../../game/constant/game-panel.constant.ts";
 import { PanelControlConstant } from "../../game/constant/panel-control.constant.ts";
 import { gameGetNumpadRowWidth } from "../../game/util/game-get-numpad-row-width.util.ts";
 
-const minimumToolSize = 44;
+const minimumToolSize = ControlSizeConstant.sm;
 
 const getGapsWidth = (toolCount: number): number => SpacingConstant.sm * (toolCount - 1);
 
@@ -19,7 +18,7 @@ const getNarrowRowWidth = (screenWidth: number, toolCount: number): number =>
     screenWidth - GamePanelConstant.horizontalPadding * 2,
     Math.max(
       gameGetNumpadRowWidth(screenWidth),
-      AppIconButtonSize * (toolCount - 1) +
+      ControlSizeConstant.md * (toolCount - 1) +
         PanelControlConstant.primarySize +
         getGapsWidth(toolCount),
     ),
@@ -35,7 +34,7 @@ const getNarrowPrimarySize = (screenWidth: number, toolCount: number): number =>
 
 const getNarrowToolSize = (screenWidth: number, toolCount: number): number =>
   Math.min(
-    AppIconButtonSize,
+    ControlSizeConstant.md,
     Math.floor(
       (getNarrowRowWidth(screenWidth, toolCount) -
         getNarrowPrimarySize(screenWidth, toolCount) -
@@ -78,7 +77,6 @@ export const GameInputToolsStyles = StyleSheet.create((theme, rt) => ({
       : getNarrowToolSize(screenWidth, toolCount);
 
     return {
-      borderRadius: PanelControlConstant.pillRadius,
       height: size,
       minHeight: size,
       width: size,
@@ -90,7 +88,6 @@ export const GameInputToolsStyles = StyleSheet.create((theme, rt) => ({
       : getNarrowPrimarySize(screenWidth, toolCount);
 
     return {
-      borderRadius: PanelControlConstant.pillRadius,
       height: size,
       minHeight: size,
       width: size,

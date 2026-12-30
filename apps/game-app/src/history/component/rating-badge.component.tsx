@@ -1,14 +1,14 @@
 import { useLingui } from "@lingui/react/macro";
 import { SE_RATING_CEILING } from "@suuudokuuu/rating";
-import { CompactMaxFontSizeMultiplierConstant, mixColors } from "@suuudokuuu/theme";
-import { Pressable, Text, View } from "react-native";
+import { mixColors } from "@suuudokuuu/theme";
+import { AppChip } from "@suuudokuuu/ui";
+import { View } from "react-native";
 import { useUnistyles } from "react-native-unistyles";
 
-import { isDefined, isPositiveNumber } from "@rnw-community/shared";
+import { isPositiveNumber } from "@rnw-community/shared";
 
 import { applyColorAlpha } from "../../@generic/util/apply-color-alpha.util.ts";
 import { formatSeRatingValue } from "../../@generic/util/format-se-rating-value.util.ts";
-import { BlackTextStyles } from "../../chrome/style/black-text.style.ts";
 import { RatingBadgeSelectorsEnum } from "../enum/rating-badge-selectors.enum.ts";
 import { RatingBadgeStyles as styles } from "../style/rating-badge.style.ts";
 
@@ -35,10 +35,9 @@ const ratingBadgeGetColor = (theme: Pick<ThemeInterface, "colors">, rating: numb
 interface Props {
   readonly isCeiling: boolean;
   readonly rating: number;
-  readonly onPress?: () => void;
 }
 
-export const RatingBadge = ({ isCeiling, rating, onPress }: Props) => {
+export const RatingBadge = ({ isCeiling, rating }: Props) => {
   const { theme } = useUnistyles();
   const { t } = useLingui();
 
@@ -47,37 +46,16 @@ export const RatingBadge = ({ isCeiling, rating, onPress }: Props) => {
   }
 
   const ratingLabel = formatSeRatingValue(rating, isCeiling);
-  const rampColor = ratingBadgeGetColor(theme, rating);
-  const pillStyles = [
-    styles.pill,
-    { backgroundColor: theme.colors.surface.subtle, borderColor: applyColorAlpha(rampColor, 1) },
-  ];
-  const valueStyles = [
-    BlackTextStyles.text,
-    styles.value,
-    { color: theme.colors.surface.subtleText },
-  ];
-
-  const badge = (
-    <View style={pillStyles} testID={RatingBadgeSelectorsEnum.Root}>
-      <Text
-        accessibilityLabel={t`Difficulty rating ${ratingLabel}`}
-        maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
-        numberOfLines={1}
-        style={valueStyles}
-      >
-        {ratingLabel}
-      </Text>
-    </View>
-  );
-
-  if (!isDefined(onPress)) {
-    return badge;
-  }
+  const chipStyle = { borderColor: applyColorAlpha(ratingBadgeGetColor(theme, rating), 1) };
 
   return (
-    <Pressable accessibilityRole="button" onPress={onPress}>
-      {badge}
-    </Pressable>
+    <View
+      accessibilityLabel={t`Difficulty rating ${ratingLabel}`}
+      accessible
+      style={styles.badge}
+      testID={RatingBadgeSelectorsEnum.Root}
+    >
+      <AppChip style={chipStyle} text={ratingLabel} />
+    </View>
   );
 };

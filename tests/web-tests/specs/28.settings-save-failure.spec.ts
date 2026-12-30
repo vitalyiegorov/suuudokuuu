@@ -5,7 +5,7 @@ import {
   HomeScreenSelectorsEnum,
   SettingsOptionSheetSelectorsEnum,
   SettingsScreenSelectorsEnum,
-  SheetFrameSelectorsEnum,
+  SheetHeaderSelectorsEnum,
   ThemesScreenSelectorsEnum,
 } from "@suuudokuuu/game-app/selectors";
 
@@ -63,7 +63,7 @@ test("keeps the stored choice and explains it when a setting cannot be saved", a
     await sheet.getByText(other, { exact: true }).click();
     await expect.poll(() => dialogMessages).toHaveLength(index * 2 + 2);
     await expect(sheet).toBeVisible();
-    await page.getByTestId(SheetFrameSelectorsEnum.CloseButton).click();
+    await page.getByTestId(SheetHeaderSelectorsEnum.CloseButton).click();
     await expect(sheet).not.toBeVisible();
     await expect(option).toContainText(current);
   }

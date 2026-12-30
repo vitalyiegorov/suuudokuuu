@@ -1,10 +1,10 @@
 import { useLingui } from "@lingui/react/macro";
 import { CompactMaxFontSizeMultiplierConstant } from "@suuudokuuu/theme";
+import { AppText } from "@suuudokuuu/ui";
 import { use } from "react";
 import { View } from "react-native";
 
 import { applyColorAlpha } from "../../@generic/util/apply-color-alpha.util.ts";
-import { BlackText } from "../../chrome/component/black-text.component.tsx";
 import { ThemeContext } from "../../theme/context/theme.context.ts";
 import { DailyTintAlpha } from "../constant/daily-tint-alpha.constant.ts";
 import { DailyWeekDaySelectorsEnum } from "../enum/daily-week-day-selectors.enum.ts";
@@ -24,7 +24,6 @@ export const DailyWeekDay = ({ day }: Props) => {
   const { i18n, t } = useLingui();
   const { theme } = use(ThemeContext);
 
-  const { hint, primary } = theme.colors.text;
   const stateTextByState: Record<DailyWeekDayStateEnum, string> = {
     [DailyWeekDayStateEnum.BEFORE_FIRST_GAME]: t`Not solved`,
     [DailyWeekDayStateEnum.SOLVED]: t`Solved`,
@@ -44,11 +43,8 @@ export const DailyWeekDay = ({ day }: Props) => {
   }).format(date);
   const stateText = stateTextByState[day.state];
   const linkColor = applyColorAlpha(theme.colors.accent, DailyTintAlpha.link);
-  const weekdayStyles = [
-    styles.weekday,
-    isToday && styles.weekdayToday,
-    { color: isToday ? primary : hint },
-  ];
+  const weekdayTone = isToday ? "primary" : "hint";
+  const weekdayVariant = isToday ? "captionStrong" : "caption";
   const linkToPreviousStyles = [styles.link, styles.linkToPrevious, { backgroundColor: linkColor }];
   const linkToNextStyles = [styles.link, styles.linkToNext, { backgroundColor: linkColor }];
 
@@ -62,9 +58,13 @@ export const DailyWeekDay = ({ day }: Props) => {
       {day.isLinkedToPrevious ? <View style={linkToPreviousStyles} /> : null}
       {day.isLinkedToNext ? <View style={linkToNextStyles} /> : null}
 
-      <BlackText maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant} style={weekdayStyles}>
+      <AppText
+        maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
+        tone={weekdayTone}
+        variant={weekdayVariant}
+      >
         {new Intl.DateTimeFormat(i18n.locales, { timeZone: "UTC", weekday: "short" }).format(date)}
-      </BlackText>
+      </AppText>
 
       <DailyWeekDayCircle dayOfMonth={date.getUTCDate()} isToday={isToday} state={day.state} />
     </View>

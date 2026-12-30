@@ -1,48 +1,50 @@
-import { CompactMaxFontSizeMultiplierConstant } from "@suuudokuuu/theme";
+import { CompactMaxFontSizeMultiplierConstant, SpacingConstant } from "@suuudokuuu/theme";
 import { StyleSheet } from "react-native-unistyles";
 
-const CircleSize = 40;
-const HaloWidth = 4;
-const HaloSize = CircleSize + HaloWidth * 2;
-const WeekdayLineHeight = 14;
-const ColumnGap = 7;
+import { PageHorizontalPaddingConstant } from "../../@generic/constant/page-horizontal-padding.constant.ts";
 
-export const DailyWeekDayStyles = StyleSheet.create((_theme, rt) => ({
+const MaxCircleSize = 40;
+const WeekLength = 7;
+const StripInset = PageHorizontalPaddingConstant + SpacingConstant.sm;
+
+const getCircleSize = (screenWidth: number): number =>
+  Math.min(
+    MaxCircleSize,
+    Math.floor((screenWidth - StripInset * 2) / WeekLength) - SpacingConstant.sm,
+  );
+
+export const DailyWeekDayStyles = StyleSheet.create((theme, rt) => ({
   circle: {
     alignItems: "center",
-    borderRadius: CircleSize / 2,
-    height: CircleSize,
+    borderRadius: theme.radius.pill,
+    height: getCircleSize(rt.screen.width),
     justifyContent: "center",
-    width: CircleSize,
+    width: getCircleSize(rt.screen.width),
   },
   column: {
     alignItems: "center",
     flex: 1,
-    gap: ColumnGap,
+    gap: theme.spacing.sm,
   },
   dayOfMonth: {
-    fontSize: 15,
     fontVariant: ["tabular-nums"],
-    fontWeight: "700",
-    lineHeight: 18,
-  },
-  dayOfMonthToday: {
-    fontWeight: "800",
   },
   halo: {
     alignItems: "center",
-    borderRadius: HaloSize / 2,
-    borderWidth: HaloWidth,
-    height: HaloSize,
+    borderRadius: theme.radius.pill,
+    borderWidth: theme.spacing.xs,
+    height: getCircleSize(rt.screen.width) + theme.spacing.sm,
     justifyContent: "center",
-    margin: -HaloWidth,
-    width: HaloSize,
+    margin: -theme.spacing.xs,
+    width: getCircleSize(rt.screen.width) + theme.spacing.sm,
   },
   link: {
-    height: CircleSize,
+    height: getCircleSize(rt.screen.width),
     position: "absolute",
     top:
-      WeekdayLineHeight * Math.min(rt.fontScale, CompactMaxFontSizeMultiplierConstant) + ColumnGap,
+      theme.text.captionStrong.lineHeight *
+        Math.min(rt.fontScale, CompactMaxFontSizeMultiplierConstant) +
+      theme.spacing.sm,
   },
   linkToNext: {
     end: 0,
@@ -53,7 +55,7 @@ export const DailyWeekDayStyles = StyleSheet.create((_theme, rt) => ({
     start: 0,
   },
   missedMark: {
-    borderRadius: 1,
+    borderRadius: theme.radius.pill,
     bottom: 4,
     height: 2,
     position: "absolute",
@@ -61,13 +63,5 @@ export const DailyWeekDayStyles = StyleSheet.create((_theme, rt) => ({
   },
   today: {
     borderWidth: 2.5,
-  },
-  weekday: {
-    fontSize: 12,
-    fontWeight: "600",
-    lineHeight: WeekdayLineHeight,
-  },
-  weekdayToday: {
-    fontWeight: "700",
   },
 }));

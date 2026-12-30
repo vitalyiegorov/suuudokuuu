@@ -1,56 +1,10 @@
-import { StyleSheet } from "react-native";
+import { StyleSheet } from "react-native-unistyles";
 
-export const BetaReleaseDetailsStyles = StyleSheet.create({
-  card: {
-    gap: 20,
-    width: "100%",
-  },
-  checksum: {
-    flexShrink: 1,
-    fontFamily: "monospace",
-    fontSize: 12,
-    lineHeight: 18,
-    width: "100%",
-  },
-  checksumGroup: {
-    gap: 6,
-    minWidth: 0,
-    width: "100%",
-  },
-  checksumLabel: {
-    fontSize: 13,
-    fontWeight: "800",
-    lineHeight: 18,
-    textTransform: "uppercase",
-  },
-  commitButton: {
-    alignSelf: "flex-start",
-  },
-  heading: {
-    fontSize: 24,
-    fontWeight: "900",
-    lineHeight: 30,
-  },
-  label: {
-    fontSize: 13,
-    fontWeight: "800",
-    lineHeight: 18,
-    textTransform: "uppercase",
-  },
-  metadata: {
-    gap: 6,
-  },
-  notes: {
-    fontSize: 15,
-    lineHeight: 22,
-  },
-  section: {
-    gap: 8,
-    minWidth: 0,
-    width: "100%",
-  },
-  value: {
-    fontSize: 15,
-    lineHeight: 21,
-  },
-});
+export const BetaReleaseDetailsStyles = StyleSheet.create((theme) => ({
+  card: { gap: theme.spacing.lg },
+  checksum: { flexShrink: 1, width: "100%" },
+  checksumGroup: { gap: theme.spacing.xs, minWidth: 0, width: "100%" },
+  commitButton: { alignSelf: "flex-start" },
+  metadata: { gap: theme.spacing.xs },
+  section: { gap: theme.spacing.sm, minWidth: 0, width: "100%" },
+}));

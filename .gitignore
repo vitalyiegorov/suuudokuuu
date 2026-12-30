@@ -6,6 +6,7 @@ node_modules/
 apps/game-app/.expo/
 .vercel/
 dist/
+dist-catalogue/
 apps/landing-app/.next/
 apps/landing-app/out/
 npm-debug.*

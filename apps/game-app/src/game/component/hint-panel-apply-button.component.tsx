@@ -1,11 +1,9 @@
 import { useLingui } from "@lingui/react/macro";
 import { AppButton } from "@suuudokuuu/ui";
-import { ImpactFeedbackStyle } from "expo-haptics";
 import { use } from "react";
 
 import { emptyFn, isDefined } from "@rnw-community/shared";
 
-import { useVibration } from "../../preference/hook/use-vibration.hook.ts";
 import { GameContext } from "../context/game.context.ts";
 import { HintPanelSelectorsEnum } from "../enum/hint-panel-selectors.enum.ts";
 import { useGameSnapshot } from "../hook/use-game-snapshot.hook.ts";
@@ -15,14 +13,13 @@ import { runCurrentRunCommand } from "../util/run-current-run-command.util.ts";
 import type { StyleProp, ViewStyle } from "react-native";
 
 interface Props {
-  readonly style: StyleProp<ViewStyle>;
+  readonly style?: StyleProp<ViewStyle>;
 }
 
 export const HintPanelApplyButton = ({ style }: Props) => {
   const { t } = useLingui();
   const { engine } = use(GameContext);
   const snapshot = useGameSnapshot();
-  const [, hapticImpact] = useVibration();
   const { isSearchingHint, searchHint } = useHintSearch();
 
   const { stepScript } = snapshot;
@@ -51,7 +48,6 @@ export const HintPanelApplyButton = ({ style }: Props) => {
       return;
     }
 
-    hapticImpact(ImpactFeedbackStyle.Light);
     applyStepScript();
   };
 
@@ -60,7 +56,7 @@ export const HintPanelApplyButton = ({ style }: Props) => {
       accessibilityRole="button"
       isLoading={isSearchingHint}
       onPress={handleApply}
-      size="compact"
+      size="sm"
       style={style}
       testID={testId}
       text={text}

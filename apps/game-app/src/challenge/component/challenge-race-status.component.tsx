@@ -1,8 +1,9 @@
 import { useLingui } from "@lingui/react/macro";
 import { CompactMaxFontSizeMultiplierConstant } from "@suuudokuuu/theme";
+import { AppText } from "@suuudokuuu/ui";
 import LucideUser from "lucide-react-native/icons/user";
 import { use } from "react";
-import { Text, View } from "react-native";
+import { View } from "react-native";
 
 import { ThemeContext } from "../../theme/context/theme.context.ts";
 import { ChallengeRaceStatusStyles as styles } from "../style/challenge-race-status.style.ts";
@@ -31,20 +32,23 @@ export const ChallengeRaceStatus = ({ opponentProgress, playerProgress }: Props)
   const statusText = isPlayerLeading ? t`you lead` : neutralStatusText;
 
   const avatarStyle = [styles.avatar, { backgroundColor: theme.colors.overlayLight }];
-  const nameStyle = [styles.name, { color: theme.colors.text.primary }];
-  const statusStyle = [styles.status, { color: statusColor, opacity: statusOpacity }];
+  const statusStyle = { color: statusColor, opacity: statusOpacity };
 
   return (
     <View style={styles.container}>
       <View style={avatarStyle}>
         <LucideUser color={theme.colors.text.primary} size={AVATAR_ICON_SIZE} strokeWidth={2.2} />
       </View>
-      <Text maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant} style={nameStyle}>
+      <AppText maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant} variant="captionStrong">
         {t`Rival`}
-      </Text>
-      <Text maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant} style={statusStyle}>
+      </AppText>
+      <AppText
+        maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
+        style={statusStyle}
+        variant="captionStrong"
+      >
         {statusText}
-      </Text>
+      </AppText>
     </View>
   );
 };

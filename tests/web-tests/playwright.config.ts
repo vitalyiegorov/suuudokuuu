@@ -28,12 +28,12 @@ export default defineConfig({
   projects: [
     {
       name: "chromium",
-      testIgnore: /landing\//u,
+      testIgnore: /(catalogue|landing)\//u,
       use: { ...devices["Desktop Chrome"] },
     },
     {
       name: "mobile-chromium",
-      testIgnore: /landing\//u,
+      testIgnore: /(catalogue|landing)\//u,
       use: { ...devices["Pixel 7"] },
     },
     {

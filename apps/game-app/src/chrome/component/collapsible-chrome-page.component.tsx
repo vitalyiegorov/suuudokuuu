@@ -1,7 +1,3 @@
-import {
-  CompactMaxFontSizeMultiplierConstant,
-  MetricMinimumFontScaleConstant,
-} from "@suuudokuuu/theme";
 import { use } from "react";
 import { View, useWindowDimensions } from "react-native";
 
@@ -23,8 +19,8 @@ import { TabBarInsetContext } from "../context/tab-bar-inset.context.ts";
 import { useBackdropRecompositeRef } from "../hook/use-backdrop-recomposite-ref.hook.ts";
 import { CollapsibleChromePageStyles as styles } from "../style/collapsible-chrome-page.style.ts";
 
+import { ChromeTitle } from "./chrome-title.component.tsx";
 import { HeaderBackButton } from "./header-back-button.component.tsx";
-import { Header } from "./header.component.tsx";
 import { ScreenChromeThemeProvider } from "./screen-chrome-theme-provider.component.tsx";
 import { TabBarFade } from "./tab-bar-fade.component.tsx";
 
@@ -58,7 +54,6 @@ export const CollapsibleChromePage = (props: Props) => {
 
   const contentInsetBottom = (isDefined(footer) ? FooterContentInset : 0) + tabBarInset;
   const isTabRoot = tabBarInset > 0;
-  const backButton = isTabRoot ? null : <HeaderBackButton />;
   const marginHorizontal = Math.max(0, (width - CollapsibleChromePageCapWidth) / 2);
   const contentColumnStyle = { marginHorizontal };
   const expandedTitleLayerStyles = [
@@ -68,21 +63,10 @@ export const CollapsibleChromePage = (props: Props) => {
   ];
   const columnStyles = [styles.column, contentContainerStyle];
   const persistentLayerStyles = [styles.persistentLayer, contentColumnStyle];
-  const largeTitle = (
-    <Header
-      adjustsFontSizeToFit
-      maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
-      minimumFontScale={MetricMinimumFontScaleConstant}
-      numberOfLines={1}
-      style={styles.largeTitle}
-      text={title}
-    />
-  );
   const header = isDefined(trailing) ? (
     <ScreenChromeHeader rowStyle={styles.staticRow} style={contentColumnStyle}>
-      {backButton}
       <View pointerEvents="none" style={styles.staticTitle}>
-        {largeTitle}
+        <ChromeTitle title={title} variant="title" />
       </View>
       {trailing}
     </ScreenChromeHeader>
@@ -92,15 +76,12 @@ export const CollapsibleChromePage = (props: Props) => {
       expandedContentContainerStyle={expandedTitleLayerStyles}
       persistentContentContainerStyle={persistentLayerStyles}
     >
-      <CollapsibleHeaderSlot>{backButton}</CollapsibleHeaderSlot>
+      <CollapsibleHeaderSlot>
+        {isTabRoot ? null : <HeaderBackButton style={styles.backButton} />}
+      </CollapsibleHeaderSlot>
       <CollapsibleHeaderTitleSlot>
-        {largeTitle}
-        <Header
-          maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
-          numberOfLines={1}
-          style={styles.smallTitle}
-          text={title}
-        />
+        <ChromeTitle title={title} variant="title" />
+        <ChromeTitle title={title} variant="label" />
       </CollapsibleHeaderTitleSlot>
       <CollapsibleHeaderSlot />
     </CollapsibleHeader>

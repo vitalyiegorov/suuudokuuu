@@ -1,8 +1,8 @@
+import { AppText } from "@suuudokuuu/ui";
 import { View } from "react-native";
 
 import { isNotEmptyString } from "@rnw-community/shared";
 
-import { BlackText } from "../../chrome/component/black-text.component.tsx";
 import { HintChainBlocksStyles as styles } from "../style/hint-chain-blocks.style.ts";
 import { gameGetCellName } from "../util/game-get-cell-name.util.ts";
 
@@ -23,9 +23,15 @@ export const HintChainBlock = ({ candidate, operator = "=", style, children }: P
 
   return (
     <View style={styles.link}>
-      {hasArrow ? <BlackText style={styles.arrow}>{children}</BlackText> : null}
+      {hasArrow ? (
+        <AppText tone="hint" variant="caption">
+          {children}
+        </AppText>
+      ) : null}
       <View style={blockStyles}>
-        <BlackText style={styles.blockText}>{label}</BlackText>
+        <AppText style={styles.blockText} variant="captionStrong">
+          {label}
+        </AppText>
       </View>
     </View>
   );

@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
-import { MaxFontSizeMultiplierConstant } from "@suuudokuuu/theme";
+import { AppText } from "@suuudokuuu/ui";
 import { use } from "react";
-import { Text, View } from "react-native";
+import { View } from "react-native";
 import Animated, { FadeIn } from "react-native-reanimated";
 
 import { useReduceMotion } from "../../preference/hook/use-reduce-motion.hook.ts";
@@ -54,7 +54,6 @@ export const ChallengeTechniquePreview = ({ awayRanges, events, totalTime }: Pro
 
   const trackStyle = [styles.track, { backgroundColor: theme.colors.ink }];
   const barStyle = [styles.bar, { backgroundColor: markerColor }];
-  const captionStyle = [styles.caption, { color: theme.colors.text.hint }];
 
   return (
     <View style={styles.container}>
@@ -85,9 +84,9 @@ export const ChallengeTechniquePreview = ({ awayRanges, events, totalTime }: Pro
       </View>
       <View style={styles.captionRow}>
         <View style={barStyle} />
-        <Text maxFontSizeMultiplier={MaxFontSizeMultiplierConstant} style={captionStyle}>
+        <AppText tone="hint" variant="caption">
           {captionText}
-        </Text>
+        </AppText>
       </View>
     </View>
   );

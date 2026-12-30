@@ -8,6 +8,7 @@ import {
   ImportScreenSelectorsEnum,
   PauseScreenSelectorsEnum,
   UndoButtonSelectorsEnum,
+  SheetHeaderSelectorsEnum,
   WinnerScreenSelectorsEnum,
 } from "@suuudokuuu/game-app/selectors";
 
@@ -235,7 +236,7 @@ test("keeps the full assessment above Play at twice the text size", async ({ pag
 
   await expect(status).toHaveText(uniqueStatus);
   await page.addStyleTag({
-    content: `html { font-size: 200%; } [data-testid="${ImportScreenSelectorsEnum.Status}"] div { font-size: 1rem !important; }`,
+    content: `html { font-size: 200%; } [data-testid="${ImportScreenSelectorsEnum.Status}"] div { font-size: 1rem !important; line-height: 1.25 !important; }`,
   });
   await expect
     .poll(() =>
@@ -456,18 +457,12 @@ test("plays and restores handwritten progress recognized from a photo", async ({
   }
 });
 
-test("reserves the back slot and shows the kind of the selected handwritten entry", async ({
-  page,
-}) => {
+test("shows the kind of the selected handwritten entry", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await openImportFromPlay(page);
-  const titleBounds = await page.getByTestId(ImportScreenSelectorsEnum.Title).boundingBox();
   await expect(page.getByTestId(ImportScreenSelectorsEnum.ResetButton)).toBeHidden();
   await pickPhoto(page, "handwritten-photo-01.jpg");
   await expect(page.getByTestId(ImportScreenSelectorsEnum.PlayButton)).toBeEnabled();
-  expect(await page.getByTestId(ImportScreenSelectorsEnum.Title).boundingBox()).toEqual(
-    titleBounds,
-  );
   await page
     .getByRole("button", { name: /handwritten/u })
     .first()
@@ -478,11 +473,17 @@ test("reserves the back slot and shows the kind of the selected handwritten entr
   await expect(page.getByTestId(ImportScreenSelectorsEnum.EntryToggleButton)).toHaveAccessibleName(
     "Given",
   );
-  await expect(page.getByTestId(ImportScreenSelectorsEnum.EntryToggleButton)).not.toBeChecked();
+  await expect(page.getByTestId(ImportScreenSelectorsEnum.EntryToggleButton)).toHaveAttribute(
+    "aria-pressed",
+    "false",
+  );
   await expect(page.getByTestId(ImportScreenSelectorsEnum.EntryActiveButton)).toHaveAccessibleName(
     "Filled in",
   );
-  await expect(page.getByTestId(ImportScreenSelectorsEnum.EntryActiveButton)).toBeChecked();
+  await expect(page.getByTestId(ImportScreenSelectorsEnum.EntryActiveButton)).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
   await expect(page.getByTestId(ImportScreenSelectorsEnum.Root)).not.toContainText("Play clears 0");
 });
 
@@ -752,7 +753,10 @@ for (const { width, height, textScale } of [
     await expect(
       page.getByTestId(ImportScreenSelectorsEnum.EntryActiveButton),
     ).toHaveAccessibleName("Given");
-    await expect(page.getByTestId(ImportScreenSelectorsEnum.EntryActiveButton)).toBeChecked();
+    await expect(page.getByTestId(ImportScreenSelectorsEnum.EntryActiveButton)).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
     await expectPressTarget(page.getByTestId(ImportScreenSelectorsEnum.EntryActiveButton));
     await expectPressTarget(page.getByTestId(ImportScreenSelectorsEnum.EntryToggleButton));
     expect(await readSettledBoxes()).toEqual(boxes);
@@ -862,7 +866,7 @@ for (const viewport of [
   }
 }
 
-test("tabs from Back to Play past inert editing controls on an unselected board", async ({
+test("tabs from Back over Close to Play past inert editing controls on an unselected board", async ({
   context,
   page,
 }) => {
@@ -874,6 +878,8 @@ test("tabs from Back to Play past inert editing controls on an unselected board"
   await expect(play).toBeEnabled();
   await expect(page.getByTestId(ImportScreenSelectorsEnum.EntryActiveButton)).toHaveCount(0);
   await page.getByTestId(ImportScreenSelectorsEnum.ResetButton).focus();
+  await page.keyboard.press("Tab");
+  await expect(page.getByTestId(SheetHeaderSelectorsEnum.CloseButton)).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(play).toBeFocused();
 });

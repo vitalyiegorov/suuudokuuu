@@ -1,17 +1,15 @@
 import { Trans, useLingui } from "@lingui/react/macro";
+import { AppButton, AppDivider, AppText } from "@suuudokuuu/ui";
 import LucideClipboardPaste from "lucide-react-native/icons/clipboard-paste";
 import LucideImage from "lucide-react-native/icons/image";
 import LucidePencil from "lucide-react-native/icons/pencil";
 import LucideScanLine from "lucide-react-native/icons/scan-line";
-import { use } from "react";
-import { Pressable, View, useWindowDimensions } from "react-native";
+import { View } from "react-native";
 
-import { BlackText } from "../../chrome/component/black-text.component.tsx";
-import { ThemeContext } from "../../theme/context/theme.context.ts";
 import { ImportScreenSelectorsEnum } from "../enum/import-screen-selectors.enum.ts";
 import { ImportSourcesStyles as styles } from "../style/import-sources.style.ts";
 
-import { ImportSourceChip } from "./import-source-chip.component.tsx";
+import { ImportSourceRow } from "./import-source-row.component.tsx";
 
 import type { ReactNode } from "react";
 
@@ -25,52 +23,44 @@ interface Props {
 
 export const ImportSources = ({ children, onScan, onPhotos, onPaste, onType }: Props) => {
   const { t } = useLingui();
-  const { fontScale } = useWindowDimensions();
-  const heroStyles = [styles.hero, fontScale >= 2 && styles.compactHero];
-  const { theme } = use(ThemeContext);
 
   return (
     <View style={styles.sources} testID={ImportScreenSelectorsEnum.Sources}>
-      <Pressable
-        accessibilityRole="button"
+      <AppButton
         accessibilityLabel={t`Scan a puzzle`}
+        detail={t`Newspaper, book or screen`}
+        icon={LucideScanLine}
         onPress={onScan}
-        style={heroStyles}
         testID={ImportScreenSelectorsEnum.ScanButton}
-      >
-        <LucideScanLine color={theme.colors.inkText} size={32} />
-        <BlackText style={styles.title}>
-          <Trans>Scan a puzzle</Trans>
-        </BlackText>
-        <BlackText style={styles.subtitle}>
-          <Trans>Newspaper, book or screen</Trans>
-        </BlackText>
-      </Pressable>
-      <View style={styles.chips}>
-        <ImportSourceChip
+        text={t`Scan a puzzle`}
+      />
+      <View style={styles.rows}>
+        <ImportSourceRow
           icon={LucideImage}
           onPress={onPhotos}
           testID={ImportScreenSelectorsEnum.PhotosButton}
-          text={t`Photos`}
+          title={t`Photos`}
         />
-        <ImportSourceChip
+        <AppDivider inset="both" />
+        <ImportSourceRow
           icon={LucideClipboardPaste}
           onPress={onPaste}
           testID={ImportScreenSelectorsEnum.PasteButton}
-          text={t`Paste`}
+          title={t`Paste`}
         />
-        <ImportSourceChip
+        <AppDivider inset="both" />
+        <ImportSourceRow
           icon={LucidePencil}
           onPress={onType}
           testID={ImportScreenSelectorsEnum.TypeButton}
-          text={t`Type it in`}
+          title={t`Type it in`}
         />
       </View>
       <View style={styles.footerSlot}>
         {children ?? (
-          <BlackText style={styles.footer}>
+          <AppText style={styles.text} tone="hint" variant="caption">
             <Trans>Recognized on your device</Trans>
-          </BlackText>
+          </AppText>
         )}
       </View>
     </View>

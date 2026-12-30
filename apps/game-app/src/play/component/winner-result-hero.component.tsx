@@ -5,11 +5,11 @@ import LucideTrophy from "lucide-react-native/icons/trophy";
 import { use } from "react";
 
 import { CelebrationPulse } from "../../chrome/component/celebration-pulse.component.tsx";
+import { ResultHeroValue } from "../../chrome/component/result-hero-value.component.tsx";
+import { ResultHero } from "../../chrome/component/result-hero.component.tsx";
+import { ResultHeroIconSize } from "../../chrome/constant/result-hero-icon-size.constant.ts";
 import { ThemeContext } from "../../theme/context/theme.context.ts";
-import { GameResultHeroIconSize } from "../constant/game-result-hero-icon-size.constant.ts";
 
-import { GameResultHeroValue } from "./game-result-hero-value.component.tsx";
-import { GameResultHero } from "./game-result-hero.component.tsx";
 import { GameResultNote } from "./game-result-note.component.tsx";
 
 import type { CelebrationPulseVariantType } from "../../chrome/type/celebration-pulse-variant.type.ts";
@@ -48,7 +48,7 @@ export const WinnerResultHero = ({
   const celebrationVariant = winnerResultHeroGetCelebrationVariant(difficulty);
 
   return (
-    <GameResultHero
+    <ResultHero
       descriptorText={descriptorText}
       icon={
         <CelebrationPulse
@@ -58,20 +58,20 @@ export const WinnerResultHero = ({
         >
           <LucideTrophy
             color={theme.colors.text.primary}
-            size={GameResultHeroIconSize}
+            size={ResultHeroIconSize}
             strokeWidth={2.2}
           />
         </CelebrationPulse>
       }
       titleText={t`Winner, winner!`}
     >
-      <GameResultHeroValue eyebrowText={t`Final score`} valueText={scoreText} />
+      <ResultHeroValue eyebrowText={t`Final score`} valueText={scoreText} />
 
       {isPersonalBest ? (
         <GameResultNote icon={LucideSparkles}>
           <Trans>New personal best</Trans>
         </GameResultNote>
       ) : null}
-    </GameResultHero>
+    </ResultHero>
   );
 };

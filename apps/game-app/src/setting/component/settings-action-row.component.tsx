@@ -1,7 +1,4 @@
-import { AppSettingsRow } from "@suuudokuuu/ui";
-import { Pressable } from "react-native";
-
-import { SettingsActionRowStyles as styles } from "../style/settings-action-row.style.ts";
+import { AppPressable, AppRow } from "@suuudokuuu/ui";
 
 interface Props {
   readonly description: string;
@@ -14,14 +11,14 @@ export const SettingsActionRow = ({ description, onPress, testID, title }: Props
   const accessibilityLabel = `${title}, ${description}`;
 
   return (
-    <Pressable
+    <AppPressable
       accessibilityLabel={accessibilityLabel}
       accessibilityRole="button"
+      focusRing="inside"
       onPress={onPress}
-      style={styles.pressable}
       testID={testID}
     >
-      <AppSettingsRow description={description} title={title} />
-    </Pressable>
+      <AppRow description={description} title={title} />
+    </AppPressable>
   );
 };

@@ -1,10 +1,9 @@
 import { useLingui } from "@lingui/react/macro";
+import { AppIconButton } from "@suuudokuuu/ui";
 import LucidePencil from "lucide-react-native/icons/pencil";
 import { use } from "react";
 
-import { AppIconButton } from "../../chrome/component/app-icon-button.component.tsx";
 import { getWebButtonStateProps } from "../../chrome/util/get-web-button-state-props.util.ts";
-import { ThemeContext } from "../../theme/context/theme.context.ts";
 import { GameContext } from "../context/game.context.ts";
 import { InputModeButtonSelectorsEnum } from "../enum/input-mode-button-selectors.enum.ts";
 import { useGameSnapshot } from "../hook/use-game-snapshot.hook.ts";
@@ -18,7 +17,6 @@ interface Props {
 
 export const InputModeButton = ({ sizeStyle }: Props) => {
   const { t } = useLingui();
-  const { theme } = use(ThemeContext);
   const { engine } = use(GameContext);
   const { inputMode, isMarkMode } = useGameSnapshot();
 
@@ -27,9 +25,7 @@ export const InputModeButton = ({ sizeStyle }: Props) => {
   };
 
   const isCandidateMode = inputMode === "candidate" && !isMarkMode;
-  const isActive = !isCandidateMode;
-  const buttonVariant = isActive ? "inverted" : "primary";
-  const iconColor = isActive ? theme.colors.surface.raisedText : theme.colors.inkText;
+  const buttonVariant = isCandidateMode ? "primary" : "secondary";
   const inputModeAccessibilityState = { checked: isCandidateMode };
 
   return (
@@ -39,12 +35,11 @@ export const InputModeButton = ({ sizeStyle }: Props) => {
       accessibilityState={inputModeAccessibilityState}
       {...getWebButtonStateProps(inputModeAccessibilityState)}
       hitSlop={12}
+      icon={LucidePencil}
       onPress={handleToggle}
       style={sizeStyle}
       testID={InputModeButtonSelectorsEnum.Root}
       variant={buttonVariant}
-    >
-      <LucidePencil color={iconColor} />
-    </AppIconButton>
+    />
   );
 };

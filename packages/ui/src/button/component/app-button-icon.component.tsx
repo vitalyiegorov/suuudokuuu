@@ -6,11 +6,12 @@ import type { ComponentType } from "react";
 
 interface Props {
   readonly icon: LucideIcon;
+  readonly size: number;
   readonly uniProps: (theme: UnistylesThemeInterface) => { readonly color: string };
 }
 
 export const AppButtonIcon: ComponentType<Props> = withUnistyles(
-  ({ icon: Icon, color }: Pick<Props, "icon"> & ReturnType<Props["uniProps"]>) => (
-    <Icon color={color} size={18} />
+  ({ color, icon: Icon, size }: Pick<Props, "icon" | "size"> & ReturnType<Props["uniProps"]>) => (
+    <Icon color={color} size={size} />
   ),
 );

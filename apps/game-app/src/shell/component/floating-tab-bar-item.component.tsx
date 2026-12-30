@@ -1,6 +1,6 @@
-import { CompactMaxFontSizeMultiplierConstant } from "@suuudokuuu/theme";
+import { AppPressable, AppText } from "@suuudokuuu/ui";
 import { use } from "react";
-import { Platform, Pressable, Text } from "react-native";
+import { Platform } from "react-native";
 
 import { cs } from "@rnw-community/shared";
 
@@ -33,29 +33,30 @@ export const FloatingTabBarItem = (props: Props) => {
     backgroundColor: applyColorAlpha(theme.colors.text.primary, FloatingTabBarFocusedSegmentAlpha),
   };
   const segmentStyles = [styles.segment, cs(isFocused, focusedSegmentStyle)];
-  const labelColor = isFocused ? theme.colors.text.primary : theme.colors.text.hint;
-  const labelStyles = [styles.label, { color: labelColor }];
+  const labelTone = isFocused ? "primary" : "hint";
 
   return (
-    <Pressable
+    <AppPressable
       accessibilityLabel={accessibilityLabel}
       accessibilityRole="tab"
       aria-selected={isFocused}
+      focusRing="inside"
       onPress={onPress}
       style={segmentStyles}
       testID={testID}
       {...(!isFocused && RovingTabIndexProps)}
     >
       {children}
-      <Text
+      <AppText
         adjustsFontSizeToFit
-        maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
         minimumFontScale={FloatingTabBarLabelMinimumScale}
         numberOfLines={1}
-        style={labelStyles}
+        style={styles.label}
+        tone={labelTone}
+        variant="overline"
       >
         {label}
-      </Text>
-    </Pressable>
+      </AppText>
+    </AppPressable>
   );
 };

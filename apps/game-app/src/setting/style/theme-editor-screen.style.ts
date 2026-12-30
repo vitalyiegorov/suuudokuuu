@@ -1,25 +1,20 @@
 import { StyleSheet } from "react-native-unistyles";
 
-import { PageHorizontalPaddingConstant } from "../../@generic/constant/page-horizontal-padding.constant.ts";
-
 export const ThemeEditorScreenStyles = StyleSheet.create((theme) => ({
-  scrollContent: { gap: 16, paddingVertical: 16 },
-  nameInput: {
-    borderRadius: 8,
-    borderWidth: 1,
-    fontSize: 16,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-  },
-  warning: { fontSize: 13 },
-  buttonRow: { flexDirection: "row", gap: 12 },
   button: { flex: 1 },
+  buttonRow: { flexDirection: "row", gap: theme.spacing.md },
   footer: {
-    alignItems: "center",
-    flexDirection: "row",
-    gap: 12,
-    maxWidth: theme.contentWidth.standard + PageHorizontalPaddingConstant * 2,
-    paddingHorizontal: PageHorizontalPaddingConstant,
-    paddingTop: 12,
+    maxWidth: theme.contentWidth.standard + theme.spacing.lg * 2,
+    paddingHorizontal: theme.spacing.lg,
+    paddingTop: theme.spacing.md,
   },
+  nameInput: {
+    borderRadius: theme.radius.md,
+    borderWidth: 1,
+    minHeight: theme.control.sm,
+    paddingHorizontal: theme.spacing.inset,
+    paddingVertical: theme.spacing.sm,
+  },
+  scrollContent: { gap: theme.spacing.lg, paddingBottom: theme.spacing.inset },
+  warning: { textAlign: "center" },
 }));

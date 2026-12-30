@@ -5,17 +5,8 @@ export const HomeScreenSectionHeaderStyles = StyleSheet.create((theme) => ({
     alignItems: "center",
     flexDirection: "row",
     gap: theme.spacing.md,
+    justifyContent: "space-between",
+    marginVertical: -theme.spacing.sm,
     width: "100%",
-  },
-  label: {
-    fontSize: 13,
-    fontWeight: "900",
-    lineHeight: 17,
-    textAlign: "start",
-    textTransform: "uppercase",
-  },
-  line: {
-    flex: 1,
-    height: StyleSheet.hairlineWidth,
   },
 }));

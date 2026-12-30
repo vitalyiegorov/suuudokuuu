@@ -1,7 +1,10 @@
 export type { ThemeInterface } from "./theme/interface/theme.interface.ts";
 export type { UnistylesThemeInterface } from "./theme/interface/unistyles-theme.interface.ts";
+export { ScrimColorConstant } from "./theme/constant/scrim-color.constant.ts";
 export { SpacingConstant } from "./theme/constant/spacing.constant.ts";
-export { TypographyConstant } from "./theme/constant/typography.constant.ts";
+export { TextStylesConstant } from "./theme/constant/text-styles.constant.ts";
+export { ControlSizeConstant } from "./theme/constant/control-size.constant.ts";
+export { ControlStateConstant } from "./theme/constant/control-state.constant.ts";
 export { RadiusConstant } from "./theme/constant/radius.constant.ts";
 export { ContentWidthConstant } from "./theme/constant/content-width.constant.ts";
 export type { MarkColorsInterface } from "./theme/interface/mark-colors.interface.ts";

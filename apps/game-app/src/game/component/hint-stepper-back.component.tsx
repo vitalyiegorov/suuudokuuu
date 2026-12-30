@@ -13,7 +13,6 @@ export const HintStepperBack = () => {
   const snapshot = useGameSnapshot();
 
   const isFirstPage = snapshot.hintPageIndex === 0;
-  const buttonStyles = [styles.stepperButton, isFirstPage && styles.disabledButton];
 
   const handleBack = () => {
     engine.hintBack();
@@ -24,11 +23,11 @@ export const HintStepperBack = () => {
       accessibilityRole="button"
       disabled={isFirstPage}
       onPress={handleBack}
-      size="compact"
-      style={buttonStyles}
+      size="sm"
+      style={styles.stepperButton}
       testID={HintPanelSelectorsEnum.BackButton}
       text={t`Back`}
-      variant="ghost"
+      variant="secondary"
     />
   );
 };

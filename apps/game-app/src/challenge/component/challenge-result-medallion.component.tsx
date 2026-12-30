@@ -1,9 +1,7 @@
-import { resolveUnistyleForAnimated } from "@suuudokuuu/ui";
 import LucideFlag from "lucide-react-native/icons/flag";
 import LucideHeartCrack from "lucide-react-native/icons/heart-crack";
 import LucideTrophy from "lucide-react-native/icons/trophy";
 import { use, useEffect } from "react";
-import { View } from "react-native";
 import Animated, {
   interpolate,
   useAnimatedStyle,
@@ -13,15 +11,14 @@ import Animated, {
 } from "react-native-reanimated";
 
 import { CelebrationPulse } from "../../chrome/component/celebration-pulse.component.tsx";
+import { ResultHeroIconSize } from "../../chrome/constant/result-hero-icon-size.constant.ts";
 import { useReduceMotion } from "../../preference/hook/use-reduce-motion.hook.ts";
 import { ThemeContext } from "../../theme/context/theme.context.ts";
 import { ChallengeResultEnum } from "../enum/challenge-result.enum.ts";
-import { ChallengeResultMedallionStyles as styles } from "../style/challenge-result-medallion.style.ts";
 
 const MedallionSize = 72;
 const AppearInput = [0, 1];
 const AppearScaleOutput = [0.5, 1];
-const IconSize = 34;
 
 interface Props {
   readonly result: ChallengeResultEnum;
@@ -46,7 +43,7 @@ export const ChallengeResultMedallion = ({ result }: Props) => {
   }));
 
   let Icon = LucideFlag;
-  let iconColor = theme.colors.inkText;
+  let iconColor = theme.colors.text.primary;
   if (result === ChallengeResultEnum.WON) {
     Icon = LucideTrophy;
   }
@@ -55,29 +52,15 @@ export const ChallengeResultMedallion = ({ result }: Props) => {
     iconColor = theme.colors.danger;
   }
 
-  const medalStyle = [
-    resolveUnistyleForAnimated(styles.medal),
-    { backgroundColor: theme.colors.ink },
-  ];
-  const medal = (
-    <View style={medalStyle}>
-      <Icon color={iconColor} size={IconSize} strokeWidth={1.8} />
-    </View>
-  );
+  const icon = <Icon color={iconColor} size={ResultHeroIconSize} strokeWidth={2.2} />;
 
   if (result === ChallengeResultEnum.WON) {
     return (
-      <View style={styles.wrap}>
-        <CelebrationPulse color={theme.colors.ink} size={MedallionSize}>
-          {medal}
-        </CelebrationPulse>
-      </View>
+      <CelebrationPulse color={theme.colors.text.primary} size={MedallionSize}>
+        {icon}
+      </CelebrationPulse>
     );
   }
 
-  return (
-    <View style={styles.wrap}>
-      <Animated.View style={appearAnimatedStyle}>{medal}</Animated.View>
-    </View>
-  );
+  return <Animated.View style={appearAnimatedStyle}>{icon}</Animated.View>;
 };

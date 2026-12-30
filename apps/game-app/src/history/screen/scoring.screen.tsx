@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 import { defaultScoringConfig } from "@suuudokuuu/progress";
-import { Text, View } from "react-native";
+import { AppText } from "@suuudokuuu/ui";
 
 import { CollapsibleChromePage } from "../../chrome/component/collapsible-chrome-page.component.tsx";
 import { ScoringAssists } from "../component/scoring-assists.component.tsx";
@@ -22,25 +22,25 @@ export const ScoringScreen = () => {
       testID={ScoringScreenSelectorsEnum.Root}
       title={t`How scoring works`}
     >
-      <View style={styles.section}>
-        <Text style={styles.text}>
-          <Trans>
-            Score is calculated for each correct cell placement based on difficulty, bonuses, and
-            penalties.
-          </Trans>
-        </Text>
-      </View>
+      <AppText tone="hint">
+        <Trans>
+          Score is calculated for each correct cell placement based on difficulty, bonuses, and
+          penalties.
+        </Trans>
+      </AppText>
       <ScoringBaseScore />
       <ScoringMistakesBonus />
       <ScoringCompletionBonuses />
       <ScoringPenalties />
       <ScoringAssists />
       <ScoringSection title={t`Minimum score`}>
-        <Text style={styles.text}>
+        <AppText>
           <Trans>No matter how many penalties, you always earn at least</Trans>{" "}
-          <Text style={styles.value}>{defaultScoringConfig.correctMinValue}</Text>{" "}
+          <AppText style={styles.value} variant="label">
+            {defaultScoringConfig.correctMinValue}
+          </AppText>{" "}
           <Trans>points per correct placement.</Trans>
-        </Text>
+        </AppText>
       </ScoringSection>
       <ScoringTips />
     </CollapsibleChromePage>

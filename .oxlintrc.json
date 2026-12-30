@@ -1140,7 +1140,7 @@
         "react-native/no-raw-text": [
           "error",
           {
-            "skip": ["Trans", "BlackText", "ScoringListItem"]
+            "skip": ["Trans", "AppText", "ScoringListItem"]
           }
         ],
         "react-native/no-single-element-style-arrays": "error",
@@ -1170,6 +1170,60 @@
         ],
         "nextjs/no-img-element": "off",
         "unicorn/prefer-response-static-json": "error"
+      }
+    },
+    {
+      "files": ["apps/game-app/src/**/*.{ts,tsx}"],
+      "rules": {
+        "no-restricted-syntax": [
+          "error",
+          {
+            "selector": "ImportDeclaration[source.value='react-native'] > ImportSpecifier[imported.name=/^(Button|Pressable|Text|TouchableOpacity)$/]",
+            "message": "Use AppText, AppPressable or a button from @suuudokuuu/ui."
+          },
+          {
+            "selector": "Property[key.name=/^(fontSize|lineHeight|fontWeight|fontFamily|letterSpacing|opacity|borderRadius|border(Top|Bottom)(Left|Right|Start|End)Radius|gap|rowGap|columnGap|(padding|margin)(Top|Bottom|Start|End|Left|Right|Horizontal|Vertical)?)$/] > Literal[value!=0][value!=1][value!='auto']",
+            "message": "Use a value from @suuudokuuu/theme."
+          },
+          {
+            "selector": "Property[key.name=/^(fontSize|lineHeight|fontWeight|fontFamily|letterSpacing|opacity|borderRadius|border(Top|Bottom)(Left|Right|Start|End)Radius|gap|rowGap|columnGap|(padding|margin)(Top|Bottom|Start|End|Left|Right|Horizontal|Vertical)?)$/] > UnaryExpression > Literal",
+            "message": "Use a value from @suuudokuuu/theme."
+          },
+          {
+            "selector": "Literal[value=/^(#[0-9a-f]{3,8}|rgba?\\(.*)$/iu]",
+            "message": "Use a theme color."
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "apps/game-app/src/challenge/style/challenge-race-{runner,timeline}.style.ts",
+        "apps/game-app/src/challenge/style/challenge-timeline-track.style.ts",
+        "apps/game-app/src/challenge/util/get-technique-tier-color.util.ts",
+        "apps/game-app/src/chrome/component/sheet-frame.component.web.tsx",
+        "apps/game-app/src/chrome/constant/{app-screen-chrome-config,win-confetti-palette}.constant.ts",
+        "apps/game-app/src/chrome/style/ukraine-flag-icon.style.ts",
+        "apps/game-app/src/game/component/{digit-key,field-cell,field-cell-candidates,field-cell-text}.component.tsx",
+        "apps/game-app/src/game/style/field-cell-{mistake-outline,success-outline,success-ring}.style.ts",
+        "apps/game-app/src/history/component/replay-field-cell.component.tsx",
+        "apps/game-app/src/import/component/{import-board-cell,import-legend-sample}.component.tsx",
+        "apps/game-app/src/import/style/{import-board-cell,import-legend-sample}.style.ts",
+        "apps/game-app/src/play/component/game-screen-mistakes-value.component.tsx",
+        "apps/game-app/src/play/screen/game.screen.tsx",
+        "apps/game-app/src/play/style/pause-screen-board-preview.style.ts",
+        "apps/game-app/src/shell/component/lingui-default.component.tsx",
+        "apps/game-app/src/storage/util/get-default-settings.util.ts",
+        "apps/game-app/src/theme/constant/*-theme.constant.ts"
+      ],
+      "rules": {
+        "no-restricted-syntax": "off"
+      }
+    },
+    {
+      "files": ["apps/game-app/src/catalogue/**"],
+      "rules": {
+        "lingui/no-unlocalized-strings": "off"
       }
     },
     {

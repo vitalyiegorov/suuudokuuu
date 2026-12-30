@@ -3,7 +3,6 @@ import { AppMetricStrip, AppMetricStripSeparator, AppMetricStripValueItem } from
 
 import { useSettings } from "../../preference/hook/use-settings.hook.ts";
 import { PauseScreenSelectorsEnum } from "../enum/pause-screen-selectors.enum.ts";
-import { PauseScreenStatsStyles as styles } from "../style/pause-screen-stats.style.ts";
 
 interface Props {
   readonly timeText: string;
@@ -16,26 +15,23 @@ export const PauseScreenStats = ({ timeText, scoreText, mistakesText }: Props) =
   const isCalmMode = useSettings().calmMode;
 
   return (
-    <AppMetricStrip style={styles.strip}>
+    <AppMetricStrip>
       <AppMetricStripValueItem
         label={t`Mistakes`}
-        style={styles.item}
         testID={PauseScreenSelectorsEnum.MistakesValue}
         value={mistakesText}
       />
-      <AppMetricStripSeparator style={styles.separator} />
+      <AppMetricStripSeparator />
       <AppMetricStripValueItem
         label={t`Time`}
-        style={styles.item}
         testID={PauseScreenSelectorsEnum.TimeValue}
         value={timeText}
       />
       {!isCalmMode && (
         <>
-          <AppMetricStripSeparator style={styles.separator} />
+          <AppMetricStripSeparator />
           <AppMetricStripValueItem
             label={t`Score`}
-            style={styles.item}
             testID={PauseScreenSelectorsEnum.ScoreValue}
             value={scoreText}
           />

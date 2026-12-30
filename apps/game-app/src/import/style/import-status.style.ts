@@ -13,8 +13,6 @@ export const ImportStatusStyles = StyleSheet.create((theme) => ({
   icon: { width: 20, height: 20, flexShrink: 0 },
   status: {
     flexShrink: 1,
-    fontSize: theme.typography.size.md,
-    fontWeight: "700",
     textAlign: "center",
   },
 }));

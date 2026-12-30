@@ -14,6 +14,7 @@ msgstr ""
 #. placeholder {0}: 0
 #. placeholder {0}: 3
 #: src/history/component/scoring-mistakes-bonus.component.tsx
+#: src/shell/component/home-screen-mistakes.component.tsx
 msgid "{0, plural, one {# mistake} other {# mistakes}}"
 msgstr "{0, plural, one {# 个错误} other {# 个错误}}"
 
@@ -118,7 +119,7 @@ msgstr "{leadingItems} 或 {lastItem}"
 msgid "{minutes, plural, one {# min} other {# min}}"
 msgstr "{minutes, plural, other {# 分钟}}"
 
-#: src/challenge/component/challenge-result-margin-card.component.tsx
+#: src/challenge/component/challenge-result-margin.component.tsx
 msgid "{mistakes, plural, one {# mistake} other {# mistakes}}"
 msgstr "{mistakes, plural, one {# 个错误} other {# 个错误}}"
 
@@ -227,10 +228,6 @@ msgstr "高级"
 msgid "AIC"
 msgstr "AIC"
 
-#: src/history/component/history-difficulty-filter.component.tsx
-msgid "All"
-msgstr "全部"
-
 #: src/play/hook/use-clear-marks.hook.ts
 msgid "all color marks cleared"
 msgstr "所有颜色标记已清除"
@@ -298,6 +295,7 @@ msgstr "这条链至少有一端必须为真。"
 msgid "Attempts to load the latest development build again"
 msgstr "再次尝试加载最新开发版本"
 
+#: src/history/component/history-difficulties.component.tsx
 #: src/history/component/history-difficulty.component.tsx
 #: src/history/component/history-games-summary-band.component.tsx
 msgid "Average"
@@ -313,7 +311,6 @@ msgstr "避免错误：它们会扣分。"
 
 #: src/chrome/component/header-back-button.component.tsx
 #: src/game/component/hint-stepper-back.component.tsx
-#: src/history/component/replay-actions.component.tsx
 #: src/import/component/import-header.component.tsx
 msgid "Back"
 msgstr "返回"
@@ -376,6 +373,7 @@ msgstr "最高分和最佳时间只计算未使用提示的胜局。计算平均
 msgid "Best technique"
 msgstr "最佳技巧"
 
+#: src/history/component/history-difficulties.component.tsx
 #: src/history/component/history-difficulty.component.tsx
 #: src/history/component/history-games-summary-band.component.tsx
 msgid "Best time"
@@ -452,7 +450,6 @@ msgstr "平静游戏"
 #: src/play/hook/use-game-exit.hook.ts
 #: src/setting/component/settings-backup-import-row.component.tsx
 #: src/setting/component/theme-editor-actions.component.tsx
-#: src/setting/component/theme-editor-color-sheet.component.tsx
 #: src/setting/screen/theme-editor.screen.tsx
 msgid "Cancel"
 msgstr "取消"
@@ -553,10 +550,6 @@ msgstr "选择菜单和游戏文字使用的语言"
 msgid "Classic"
 msgstr "经典"
 
-#: src/history/component/history-games-summary-band.component.tsx
-msgid "Clean"
-msgstr "零失误"
-
 #: src/setting/hook/use-settings-option-descriptions.hook.ts
 msgid "Clean black-and-white board"
 msgstr "清爽的黑白棋盘"
@@ -565,6 +558,7 @@ msgstr "清爽的黑白棋盘"
 msgid "Clean win"
 msgstr "完胜"
 
+#: src/history/component/history-games-summary-band.component.tsx
 #: src/history/component/history-progress-box.component.tsx
 msgid "Clean wins"
 msgstr "零失误获胜"
@@ -620,12 +614,11 @@ msgstr "清除所有黄色三角形"
 msgid "Clear all yellow triangles?"
 msgstr "清除所有黄色三角形？"
 
-#: src/import/component/import-cell-pad.component.tsx
+#: src/import/component/import-cell-pad-button.component.tsx
 msgid "Clear cell"
 msgstr "清空格子"
 
-#: src/chrome/component/sheet-frame.component.web.tsx
-#: src/history/screen/rating-explainer-sheet.screen.tsx
+#: src/chrome/component/sheet-header.component.tsx
 msgid "Close"
 msgstr "关闭"
 
@@ -799,11 +792,11 @@ msgstr "开发版本不可用"
 msgid "Development builds"
 msgstr "开发版本"
 
-#: src/challenge/component/challenge-result-margin-card.component.tsx
+#: src/challenge/component/challenge-result-margin.component.tsx
 msgid "Did not finish the board"
 msgstr "未完成棋盘"
 
-#: src/history/component/history-overview.component.tsx
+#: src/history/component/history-difficulties.component.tsx
 #: src/shell/component/difficulty-complexity-rail.component.tsx
 #: src/shell/component/difficulty-complexity-slider.component.tsx
 msgid "Difficulty"
@@ -962,10 +955,6 @@ msgstr "最终分数"
 msgid "Finding a hint"
 msgstr "正在查找提示"
 
-#: src/history/component/history-empty-state.component.tsx
-msgid "Finish a puzzle and it will appear here."
-msgstr "完成一局数独后会显示在这里。"
-
 #: src/@generic/constant/technique-labels.constant.ts
 msgid "Finned Swordfish"
 msgstr "Finned Swordfish"
@@ -1073,12 +1062,12 @@ msgid "Hard is set. Replay finished puzzles move by move from History and see th
 msgstr "已选择困难。从历史记录中逐步回放已完成的谜题，查看所用技巧。"
 
 #: src/@generic/util/get-mistakes-type-text.util.ts
-#: src/history/component/history-games-summary-band.component.tsx
 #: src/history/component/scoring-mistakes-bonus.component.tsx
 #: src/shell/component/home-screen-mistakes.component.tsx
 msgid "Hardcore"
 msgstr "硬核"
 
+#: src/history/component/history-games-summary-band.component.tsx
 #: src/history/component/history-progress-box.component.tsx
 msgid "Hardcore wins"
 msgstr "硬核获胜"
@@ -1469,8 +1458,7 @@ msgid "Minimum score"
 msgstr "最低分"
 
 #: src/daily/component/daily-today-result-stats.component.tsx
-#: src/history/component/completed-game-item.component.tsx
-#: src/history/component/replay-header.component.tsx
+#: src/history/component/completed-game-metrics.component.tsx
 #: src/history/component/scoring-penalties.component.tsx
 #: src/play/component/completed-game-metrics.component.tsx
 #: src/play/component/game-screen-metrics.component.tsx
@@ -1715,7 +1703,6 @@ msgid "orange squares cleared"
 msgstr "橙色方块已清除"
 
 #: src/challenge/component/challenge-result-headline.component.tsx
-#: src/challenge/component/challenge-result-margin-card.component.tsx
 #: src/play/component/loser-screen-result-hero.component.tsx
 msgid "Out of mistakes"
 msgstr "错误次数已用完"
@@ -1949,7 +1936,7 @@ msgstr "报告问题"
 msgid "Reset"
 msgstr "重置"
 
-#: src/challenge/component/challenge-result-margin-card.component.tsx
+#: src/challenge/component/challenge-result-margin.component.tsx
 msgid "Result"
 msgstr "结果"
 
@@ -1974,7 +1961,7 @@ msgid "Reveals more of the hint"
 msgstr "显示更多提示内容"
 
 #: src/challenge/component/challenge-race-status.component.tsx
-#: src/challenge/component/challenge-result-margin-card.component.tsx
+#: src/challenge/component/challenge-result-times.component.tsx
 msgid "Rival"
 msgstr "对手"
 
@@ -1990,7 +1977,7 @@ msgstr "对手的技巧库"
 msgid "Rival's run"
 msgstr "对手的对局"
 
-#: src/challenge/component/challenge-result-rival-time-card.component.tsx
+#: src/challenge/screen/challenge-result.screen.tsx
 msgid "Rival's time to beat"
 msgstr "对手用时"
 
@@ -2059,8 +2046,7 @@ msgid "Scan a puzzle"
 msgstr "扫描数独"
 
 #: src/daily/component/daily-today-result-stats.component.tsx
-#: src/history/component/completed-game-item.component.tsx
-#: src/history/component/replay-header.component.tsx
+#: src/history/component/completed-game-metrics.component.tsx
 #: src/play/component/game-screen-metrics.component.tsx
 #: src/play/component/pause-screen-stats.component.tsx
 #: src/shell/component/home-screen-best-run.component.tsx
@@ -2463,17 +2449,17 @@ msgstr "标记的单元格已看到除 {value} 之外的所有突出显示的数
 msgid "The marked cells either see both colors or carry a color that contradicts itself, so {eliminationList}."
 msgstr "标记的单元格要么同时看到两种颜色，要么带有自相矛盾的颜色，因此 {eliminationList}。"
 
-#: src/history/component/rating-explainer.component.tsx
 #: src/history/screen/rating-explainer-sheet.screen.tsx
 msgid "The SE difficulty scale"
 msgstr "SE 难度量表"
 
-#: src/challenge/component/challenge-accept-time-block.component.tsx
+#: src/challenge/screen/challenge-accept.screen.tsx
 msgid "Their time to beat"
 msgstr "需要超越的时间"
 
 #: src/app/settings/themes/index.tsx
 #: src/setting/component/settings-display-section.component.tsx
+#: src/setting/component/theme-editor-variant-switch.component.tsx
 #: src/setting/screen/themes.screen.tsx
 msgid "Theme"
 msgstr "主题"
@@ -2519,17 +2505,12 @@ msgstr "此主题将被永久删除。"
 msgid "This value is multiplied by the difficulty coefficient:"
 msgstr "此值会乘以难度系数："
 
-#: src/shell/component/home-screen-mistakes.component.tsx
-msgid "Three mistakes"
-msgstr "三次错误"
-
 #: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Tight"
 msgstr "紧凑"
 
 #: src/daily/component/daily-today-result-stats.component.tsx
-#: src/history/component/completed-game-item.component.tsx
-#: src/history/component/replay-header.component.tsx
+#: src/history/component/completed-game-metrics.component.tsx
 #: src/history/component/scoring-penalties.component.tsx
 #: src/play/component/completed-game-metrics.component.tsx
 #: src/play/component/game-screen-metrics.component.tsx
@@ -2538,7 +2519,7 @@ msgstr "紧凑"
 msgid "Time"
 msgstr "时间"
 
-#: src/challenge/component/challenge-result-margin-card.component.tsx
+#: src/challenge/component/challenge-result-margin.component.tsx
 msgid "Time behind"
 msgstr "落后时间"
 
@@ -2575,14 +2556,11 @@ msgstr "记录你已完成的数独、最佳用时和各个难度的分数。"
 msgid "Try a closer, straighter photo"
 msgstr "请靠近并摆正后重拍"
 
+#: src/challenge/component/challenge-try-again-button.component.tsx
 #: src/shell/component/beta-error-status.component.tsx
 #: src/shell/component/boot-failure.component.tsx
 #: src/shell/component/boot-failure.component.web.tsx
 msgid "Try again"
-msgstr "重试"
-
-#: src/challenge/component/challenge-try-again-button.component.tsx
-msgid "Try Again"
 msgstr "重试"
 
 #: src/game/component/hint-level-narration.component.tsx
@@ -2740,7 +2718,7 @@ msgstr "获胜了！"
 msgid "Winners-winner, chicken dinner!"
 msgstr "胜利！庆祝一下！"
 
-#: src/challenge/component/challenge-result-margin-card.component.tsx
+#: src/challenge/component/challenge-result-margin.component.tsx
 msgid "Winning margin"
 msgstr "获胜差距"
 
@@ -2792,7 +2770,7 @@ msgstr "黄色三角形"
 msgid "yellow triangles cleared"
 msgstr "黄色三角形已清除"
 
-#: src/challenge/component/challenge-result-margin-card.component.tsx
+#: src/challenge/component/challenge-result-times.component.tsx
 msgid "You"
 msgstr "你"
 
@@ -2860,10 +2838,6 @@ msgstr "完成数独后，统计数据会在这里累积。"
 #: src/app/(tabs)/history.tsx
 msgid "Your Sudoku Stats — Suuudokuuu"
 msgstr "你的数独统计 — Suuudokuuu"
-
-#: src/shell/component/home-screen-mistakes.component.tsx
-msgid "Zero mistakes"
-msgstr "零错误"
 
 #: src/setting/hook/use-settings-option-labels.hook.ts
 msgid "Українська"

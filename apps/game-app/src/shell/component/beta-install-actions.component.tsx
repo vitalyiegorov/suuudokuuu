@@ -1,8 +1,8 @@
 import { useLingui } from "@lingui/react/macro";
+import { AppButton } from "@suuudokuuu/ui";
 import LucideDownload from "lucide-react-native/icons/download";
 import { Alert, View } from "react-native";
 
-import { AppLinkButton } from "../../chrome/component/app-link-button.component.tsx";
 import { BetaScreenSelectorsEnum } from "../enum/beta-screen-selectors.enum.ts";
 import { BetaInstallActionsStyles as styles } from "../style/beta-install-actions.style.ts";
 import { openBetaLink } from "../util/open-beta-link.util.ts";
@@ -29,7 +29,7 @@ export const BetaInstallActions = () => {
 
   return (
     <View style={styles.container}>
-      <AppLinkButton
+      <AppButton
         accessibilityHint={t`Opens the registered-device installation prompt`}
         accessibilityLabel={t`Install the iOS development build`}
         accessibilityRole="link"
@@ -39,7 +39,7 @@ export const BetaInstallActions = () => {
         testID={BetaScreenSelectorsEnum.IosInstallButton}
         text={t`Install on iOS`}
       />
-      <AppLinkButton
+      <AppButton
         accessibilityHint={t`Downloads the Android development APK`}
         accessibilityLabel={t`Download the Android development build`}
         accessibilityRole="link"

@@ -1,16 +1,11 @@
 import { useLingui } from "@lingui/react/macro";
-import { AppSettingsRow } from "@suuudokuuu/ui";
+import { AppPressable, AppRow, AppText } from "@suuudokuuu/ui";
 import { Link } from "expo-router";
-import ChevronLeft from "lucide-react-native/icons/chevron-left";
-import ChevronRight from "lucide-react-native/icons/chevron-right";
-import { use } from "react";
-import { Pressable, View } from "react-native";
+import { View } from "react-native";
 
 import { isNotEmptyString } from "@rnw-community/shared";
 
-import { i18nIsRightToLeftLocale } from "../../@generic/util/i18n-is-right-to-left-locale.util.ts";
-import { BlackText } from "../../chrome/component/black-text.component.tsx";
-import { ThemeContext } from "../../theme/context/theme.context.ts";
+import { DisclosureChevron } from "../../chrome/component/disclosure-chevron.component.tsx";
 import { SettingsOptionLinkStyles as styles } from "../style/settings-option-link.style.ts";
 
 import type { ComponentProps } from "react";
@@ -24,17 +19,14 @@ interface Props {
 }
 
 export const SettingsOptionLink = ({ description, href, testID, title, value }: Props) => {
-  const { theme } = use(ThemeContext);
-  const { i18n, t } = useLingui();
-  const DisclosureChevron = i18nIsRightToLeftLocale(i18n.locale) ? ChevronLeft : ChevronRight;
+  const { t } = useLingui();
 
-  const valueStyles = [styles.value, { color: theme.colors.text.hint }];
   const trailing = (
     <View style={styles.trailing}>
-      <BlackText numberOfLines={1} style={valueStyles}>
+      <AppText numberOfLines={1} style={styles.value} tone="hint">
         {value}
-      </BlackText>
-      <DisclosureChevron color={theme.colors.text.hint} size={18} />
+      </AppText>
+      <DisclosureChevron />
     </View>
   );
   const accessibilityLabel = isNotEmptyString(description) ? `${title}, ${description}` : title;
@@ -43,16 +35,16 @@ export const SettingsOptionLink = ({ description, href, testID, title, value }: 
 
   return (
     <Link asChild href={href}>
-      <Pressable
+      <AppPressable
         accessibilityHint={accessibilityHint}
         accessibilityLabel={accessibilityLabel}
         accessibilityRole="button"
         accessibilityValue={accessibilityValue}
-        style={styles.pressable}
+        focusRing="inside"
         testID={testID}
       >
-        <AppSettingsRow description={description} title={title} trailing={trailing} />
-      </Pressable>
+        <AppRow description={description} title={title} trailing={trailing} />
+      </AppPressable>
     </Link>
   );
 };

@@ -1,12 +1,10 @@
 import { StyleSheet } from "react-native-unistyles";
 
-import { PageHorizontalPaddingConstant } from "../../@generic/constant/page-horizontal-padding.constant.ts";
-
 export const ThemesScreenStyles = StyleSheet.create((theme) => ({
   footer: {
-    maxWidth: theme.contentWidth.standard + PageHorizontalPaddingConstant * 2,
-    paddingHorizontal: PageHorizontalPaddingConstant,
-    paddingTop: 12,
+    maxWidth: theme.contentWidth.standard + theme.spacing.lg * 2,
+    paddingHorizontal: theme.spacing.lg,
+    paddingTop: theme.spacing.md,
   },
-  scrollContent: { gap: 16, paddingVertical: 16 },
+  scrollContent: { gap: theme.spacing.lg, paddingBottom: theme.spacing.inset },
 }));

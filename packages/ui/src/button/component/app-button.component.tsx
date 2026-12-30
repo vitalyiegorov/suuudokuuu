@@ -1,109 +1,75 @@
 import { CompactMaxFontSizeMultiplierConstant } from "@suuudokuuu/theme";
-import {
-  Pressable,
-  type PressableStateCallbackType,
-  Text,
-  type TextProps,
-  View,
-  type ViewProps,
-} from "react-native";
+import { View } from "react-native";
 
-import { isDefined, isNotEmptyString } from "@rnw-community/shared";
+import { isDefined } from "@rnw-community/shared";
 
+import { AppText } from "../../text/component/app-text.component.tsx";
 import { AppButtonStyles as styles } from "../style/app-button.style.ts";
 import { appButtonGetTextColor } from "../util/app-button-get-text-color.util.ts";
 
+import { AppButtonFrame } from "./app-button-frame.component.tsx";
 import { AppButtonIcon } from "./app-button-icon.component.tsx";
-import { AppButtonLoader } from "./app-button-loader.component.ts";
 
-import type { AppButtonVariantType } from "../type/app-button-variant.type.ts";
 import type { UnistylesThemeInterface } from "@suuudokuuu/theme";
 import type { LucideIcon } from "lucide-react-native";
 import type { ComponentProps } from "react";
 
-interface Props
-  extends
-    Omit<ComponentProps<typeof Pressable>, "children" | "style">,
-    Pick<ViewProps, "children" | "style"> {
-  readonly text?: string;
-  readonly icon?: LucideIcon;
-  readonly textStyle?: TextProps["style"];
-  readonly isLoading?: boolean;
-  readonly size?: "compact" | "regular" | "large";
-  readonly variant?: AppButtonVariantType;
+const IconSize = 18;
+const MinimumTextScale = 0.72;
+
+interface Props extends Omit<ComponentProps<typeof AppButtonFrame>, "children"> {
+  readonly detail?: string | undefined;
+  readonly icon?: LucideIcon | undefined;
+  readonly text: string;
 }
 
 export const AppButton = ({
-  text,
+  detail,
+  icon,
+  size = "md",
   style,
-  textStyle,
-  onPress,
-  isLoading = false,
-  disabled,
-  icon: Icon,
-  children,
-  size = "regular",
+  text,
   variant = "primary",
-  accessibilityState: accessibilityStateProp,
-  ...restProps
+  ...props
 }: Props) => {
   styles.useVariants({ size, variant });
-  const tintProps = (theme: UnistylesThemeInterface) => ({
+
+  const buttonStyles = [styles.button, style];
+  const titleLineCount = isDefined(detail) ? 1 : 2;
+  const textVariant = size === "lg" ? "heading" : "label";
+  const getIconProps = (theme: UnistylesThemeInterface) => ({
     color: appButtonGetTextColor(theme, variant),
   });
-  const buttonStyles = [styles.button, style];
-  const textStyles = [styles.text, textStyle];
-  const shouldShowText = isNotEmptyString(text);
-  const isDisabled = isLoading || disabled === true;
-  const looksDisabled = isDisabled || accessibilityStateProp?.disabled === true;
-  const accessibilityState = {
-    ...accessibilityStateProp,
-    busy: isLoading,
-    disabled: looksDisabled,
-  };
-
-  const contentStyles = [styles.content, isLoading && styles.contentHidden];
-  const pressableStyles = ({ pressed }: PressableStateCallbackType) => [
-    ...buttonStyles,
-    pressed && !looksDisabled && styles.pressed,
-  ];
 
   return (
-    <Pressable
-      accessibilityRole="button"
-      onPress={onPress}
-      style={pressableStyles}
-      {...restProps}
-      accessibilityState={accessibilityState}
-      aria-busy={isLoading}
-      {...(isDisabled && { disabled: true })}
-    >
-      <View pointerEvents="none" style={contentStyles}>
-        {isDefined(children) && children}
-
-        {!isDefined(children) && (
-          <>
-            {isDefined(Icon) && <AppButtonIcon icon={Icon} uniProps={tintProps} />}
-            {shouldShowText && (
-              <Text
-                adjustsFontSizeToFit
-                maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
-                minimumFontScale={0.72}
-                numberOfLines={2}
-                style={textStyles}
-              >
-                {text}
-              </Text>
-            )}
-          </>
+    <AppButtonFrame {...props} size={size} style={buttonStyles} variant={variant}>
+      <View style={styles.texts}>
+        <View style={styles.titleLine}>
+          {isDefined(icon) && <AppButtonIcon icon={icon} size={IconSize} uniProps={getIconProps} />}
+          <AppText
+            adjustsFontSizeToFit
+            maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
+            minimumFontScale={MinimumTextScale}
+            numberOfLines={titleLineCount}
+            style={styles.text}
+            variant={textVariant}
+          >
+            {text}
+          </AppText>
+        </View>
+        {isDefined(detail) && (
+          <AppText
+            adjustsFontSizeToFit
+            maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
+            minimumFontScale={MinimumTextScale}
+            numberOfLines={1}
+            style={styles.text}
+            variant="captionStrong"
+          >
+            {detail}
+          </AppText>
         )}
       </View>
-
-      {isLoading && (
-        <View pointerEvents="none" style={styles.loaderOverlay}>
-          <AppButtonLoader testID="AppButtonSelectors.Loader" uniProps={tintProps} />
-        </View>
-      )}
-    </Pressable>
+    </AppButtonFrame>
   );
 };

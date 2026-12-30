@@ -45,8 +45,7 @@ export const ImportScreen = ({ initialText }: Props) => {
   const isPlayDisabled = !isDefined(uniqueAssessment) || isRecognizing;
   const contentStyles = [
     styles.content(layout.isCompact),
-    !hasBoard && styles.sourcesContent,
-    { width: columnWidth },
+    hasBoard ? { width: columnWidth } : styles.sourcesContent(layout.isCompact),
   ];
 
   const handlePlay = () => {
@@ -61,7 +60,7 @@ export const ImportScreen = ({ initialText }: Props) => {
 
   return (
     <SheetFrame accessibilityLabel={t`Import a puzzle`} detents={layout.detents}>
-      <ImportHeader isResetVisible={hasBoard} onReset={handleReset} width={columnWidth} />
+      <ImportHeader isResetVisible={hasBoard} onReset={handleReset} />
       <ScrollView
         ref={scrollRef}
         {...layout.scrollLayoutProps}

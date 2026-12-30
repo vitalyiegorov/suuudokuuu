@@ -1,3 +1,4 @@
+import type { TextStyleTokenInterface } from "./text-style-token.interface.ts";
 import type { ThemeInterface } from "./theme.interface.ts";
 
 export interface UnistylesThemeInterface {
@@ -6,21 +7,33 @@ export interface UnistylesThemeInterface {
     readonly xs: number;
     readonly sm: number;
     readonly md: number;
+    readonly inset: number;
     readonly lg: number;
     readonly xl: number;
     readonly xxl: number;
   };
-  readonly typography: {
-    readonly fontFamily: string;
-    readonly size: {
-      readonly xs: number;
-      readonly sm: number;
-      readonly md: number;
-      readonly lg: number;
-      readonly xl: number;
-      readonly xxl: number;
-    };
-    readonly weight: { readonly regular: "400"; readonly medium: "500"; readonly bold: "700" };
+  readonly text: {
+    readonly display: TextStyleTokenInterface;
+    readonly title: TextStyleTokenInterface;
+    readonly heading: TextStyleTokenInterface;
+    readonly label: TextStyleTokenInterface;
+    readonly body: TextStyleTokenInterface;
+    readonly captionStrong: TextStyleTokenInterface;
+    readonly caption: TextStyleTokenInterface;
+    readonly overline: TextStyleTokenInterface;
+  };
+  readonly control: {
+    readonly sm: number;
+    readonly md: number;
+    readonly lg: number;
+  };
+  readonly state: {
+    readonly disabledOpacity: number;
+    readonly focusRingOffset: number;
+    readonly focusRingWidth: number;
+    readonly hoverOpacity: number;
+    readonly pressedOpacity: number;
+    readonly pressedScale: number;
   };
   readonly radius: {
     readonly sm: number;

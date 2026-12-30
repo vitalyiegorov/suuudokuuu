@@ -1,16 +1,14 @@
 import { useLingui } from "@lingui/react/macro";
+import { AppDivider, AppRow, AppText } from "@suuudokuuu/ui";
 import LucideCheck from "lucide-react-native/icons/check";
 import { use } from "react";
 import { View } from "react-native";
 
 import { isDefined } from "@rnw-community/shared";
 
-import { applyColorAlpha } from "../../@generic/util/apply-color-alpha.util.ts";
 import { getDifficultyMessage } from "../../@generic/util/get-difficulty-message.util.ts";
-import { BlackText } from "../../chrome/component/black-text.component.tsx";
 import { HistoryDifficultyMeter } from "../../history/component/history-difficulty-meter.component.tsx";
 import { ThemeContext } from "../../theme/context/theme.context.ts";
-import { DailyTintAlpha } from "../constant/daily-tint-alpha.constant.ts";
 import { DailyRecentSolveRowSelectorsEnum } from "../enum/daily-recent-solve-row-selectors.enum.ts";
 import { DailyRecentSolveRowStyles as styles } from "../style/daily-recent-solve-row.style.ts";
 import { dailyGetDateString } from "../util/daily-get-date-string.util.ts";
@@ -19,7 +17,7 @@ import { DailyRecentSolveResult } from "./daily-recent-solve-result.component.ts
 
 import type { DailyCompletedDayInterface } from "../interface/daily-completed-day.interface.ts";
 
-const CheckIconSize = 13;
+const CheckIconSize = 16;
 const CheckStrokeWidth = 3;
 
 interface Props {
@@ -31,46 +29,39 @@ export const DailyRecentSolveRow = ({ day, hasTopDivider }: Props) => {
   const { i18n, t } = useLingui();
   const { theme } = use(ThemeContext);
 
-  const { hint, primary } = theme.colors.text;
-  const dividerStyles = [
-    styles.divider,
-    { backgroundColor: applyColorAlpha(primary, DailyTintAlpha.divider) },
-  ];
-  const checkBadgeStyles = [
-    styles.checkBadge,
-    { backgroundColor: applyColorAlpha(primary, DailyTintAlpha.badge) },
-  ];
-  const dateStyles = [styles.date, { color: primary }];
-  const difficultyTextStyles = [styles.difficultyText, { color: hint }];
+  const dateText = new Intl.DateTimeFormat(i18n.locales, {
+    day: "numeric",
+    month: "short",
+    timeZone: "UTC",
+    weekday: "short",
+  }).format(new Date(dailyGetDateString(day.dayNumber)));
+  const checkIcon = (
+    <LucideCheck
+      color={theme.colors.text.primary}
+      size={CheckIconSize}
+      strokeWidth={CheckStrokeWidth}
+    />
+  );
+  const result = isDefined(day.result) ? <DailyRecentSolveResult result={day.result} /> : null;
 
   return (
-    <View style={styles.row} testID={`${DailyRecentSolveRowSelectorsEnum.Root}.${day.dayNumber}`}>
-      {hasTopDivider ? <View style={dividerStyles} /> : null}
+    <>
+      {hasTopDivider ? <AppDivider /> : null}
 
-      <View style={checkBadgeStyles}>
-        <LucideCheck color={primary} size={CheckIconSize} strokeWidth={CheckStrokeWidth} />
-      </View>
-
-      <View style={styles.details}>
-        <BlackText numberOfLines={1} style={dateStyles}>
-          {new Intl.DateTimeFormat(i18n.locales, {
-            day: "numeric",
-            month: "short",
-            timeZone: "UTC",
-            weekday: "short",
-          }).format(new Date(dailyGetDateString(day.dayNumber)))}
-        </BlackText>
-
+      <AppRow
+        leading={checkIcon}
+        testID={`${DailyRecentSolveRowSelectorsEnum.Root}.${day.dayNumber}`}
+        title={dateText}
+        trailing={result}
+      >
         <View style={styles.difficulty}>
           <HistoryDifficultyMeter difficulty={day.difficulty} />
 
-          <BlackText style={difficultyTextStyles}>
+          <AppText tone="hint" variant="caption">
             {t(getDifficultyMessage(day.difficulty))}
-          </BlackText>
+          </AppText>
         </View>
-      </View>
-
-      {isDefined(day.result) ? <DailyRecentSolveResult result={day.result} /> : null}
-    </View>
+      </AppRow>
+    </>
   );
 };

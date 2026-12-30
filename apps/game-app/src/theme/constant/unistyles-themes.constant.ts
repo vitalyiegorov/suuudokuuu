@@ -1,9 +1,11 @@
 import { ColorSchemaEnum } from "@suuudokuuu/progress";
 import {
   ContentWidthConstant,
+  ControlSizeConstant,
+  ControlStateConstant,
   RadiusConstant,
   SpacingConstant,
-  TypographyConstant,
+  TextStylesConstant,
 } from "@suuudokuuu/theme";
 
 import { BWTheme } from "./bw-theme.constant.ts";
@@ -16,7 +18,9 @@ import type { UnistylesThemeInterface } from "@suuudokuuu/theme";
 
 const sharedTokens: Omit<UnistylesThemeInterface, "colors"> = {
   spacing: SpacingConstant,
-  typography: TypographyConstant,
+  text: TextStylesConstant,
+  control: ControlSizeConstant,
+  state: ControlStateConstant,
   radius: RadiusConstant,
   contentWidth: ContentWidthConstant,
 };

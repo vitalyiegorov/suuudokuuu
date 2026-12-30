@@ -138,7 +138,7 @@ export const CelebrationPulse = ({ children, color, size, variant = "default" }:
 
   return (
     <View style={wrapStyle}>
-      <Animated.View style={ringStyle} />
+      {isMotionReduced ? null : <Animated.View style={ringStyle} />}
 
       {extraRingConfigs.map((extraRingConfig) => (
         <CelebrationPulseRing

@@ -11,7 +11,6 @@ import { getChallengeAwayRanges } from "../../challenge/util/get-challenge-away-
 import { useBoardGeometry } from "../../game/hook/use-board-geometry.hook.ts";
 import { decodeSharedGameState } from "../../game/util/decode-shared-game-state.util.ts";
 import { getTimelineCellSteps } from "../../game/util/get-timeline-cell-steps.util.ts";
-import { ReplayActions } from "../component/replay-actions.component.tsx";
 import { ReplayControls } from "../component/replay-controls.component.tsx";
 import { ReplayField } from "../component/replay-field.component.tsx";
 import { ReplayHeader } from "../component/replay-header.component.tsx";
@@ -74,11 +73,7 @@ export const ReplayScreen = ({ difficulty, completedAt }: Props) => {
   const { sudoku, highlightedCellKey, elapsedTime, moveClassification, isHintedMove } =
     getSudokuAtStep(gameState, currentStep);
   const awayRanges = getChallengeAwayRanges(replayTimeline.events, completedGame.elapsedTime);
-  const headerRow = (
-    <ReplayHeader game={completedGame} gameState={gameState}>
-      <ReplayActions />
-    </ReplayHeader>
-  );
+  const headerRow = <ReplayHeader game={completedGame} gameState={gameState} />;
 
   return (
     <View style={styles.container}>

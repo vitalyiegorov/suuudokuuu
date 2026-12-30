@@ -1,3 +1,4 @@
+import { SpacingConstant } from "@suuudokuuu/theme";
 import { StyleSheet } from "react-native";
 
 import { PageHorizontalPaddingConstant } from "../../@generic/constant/page-horizontal-padding.constant.ts";
@@ -10,7 +11,7 @@ export const ChromeScrollPageStyles = StyleSheet.create({
   },
   footer: {
     paddingHorizontal: PageHorizontalPaddingConstant,
-    paddingTop: 12,
+    paddingTop: SpacingConstant.md,
   },
   frame: {
     flex: 1,

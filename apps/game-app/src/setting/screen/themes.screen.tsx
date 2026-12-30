@@ -1,9 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
-import { ContentWidthConstant } from "@suuudokuuu/theme";
-import { AppButton, AppSettingsDivider, AppSettingsSection } from "@suuudokuuu/ui";
+import { AppButton, AppDivider, AppSection } from "@suuudokuuu/ui";
 import { router } from "expo-router";
 import { Fragment } from "react";
-import { useWindowDimensions } from "react-native";
 
 import { isNotEmptyArray } from "@rnw-community/shared";
 
@@ -20,7 +18,6 @@ import { ThemesScreenStyles as styles } from "../style/themes-screen.style.ts";
 
 export const ThemesScreen = () => {
   const { t } = useLingui();
-  const { width } = useWindowDimensions();
   const activeThemeId = useSettings().theme;
   const customThemes = useCustomThemes();
   const { getThemeLabel } = useSettingsOptionLabels();
@@ -30,17 +27,14 @@ export const ThemesScreen = () => {
     router.push({ pathname: "/settings/themes/editor", params: { sourceThemeId: activeThemeId } });
   };
 
-  const isFooterInline = width > ContentWidthConstant.standard;
-  const createButton = (
-    <AppButton
-      onPress={handleCreate}
-      size="large"
-      testID={ThemesScreenSelectorsEnum.CreateButton}
-      text={t`Create theme`}
-    />
-  );
-  const footer = isFooterInline ? null : (
-    <StickyFooterBand contentStyle={styles.footer}>{createButton}</StickyFooterBand>
+  const footer = (
+    <StickyFooterBand contentStyle={styles.footer}>
+      <AppButton
+        onPress={handleCreate}
+        testID={ThemesScreenSelectorsEnum.CreateButton}
+        text={t`Create theme`}
+      />
+    </StickyFooterBand>
   );
 
   return (
@@ -50,10 +44,10 @@ export const ThemesScreen = () => {
       testID={ThemesScreenSelectorsEnum.Root}
       title={t`Theme`}
     >
-      <AppSettingsSection title={t`Presets`}>
+      <AppSection title={t`Presets`}>
         {Themes.map((themeId, index) => (
           <Fragment key={themeId}>
-            {index > 0 && <AppSettingsDivider />}
+            {index > 0 && <AppDivider />}
             <ThemeListRow
               description={getThemeDescription(themeId)}
               themeId={themeId}
@@ -61,20 +55,18 @@ export const ThemesScreen = () => {
             />
           </Fragment>
         ))}
-      </AppSettingsSection>
+      </AppSection>
 
       {isNotEmptyArray(customThemes) && (
-        <AppSettingsSection title={t`My themes`}>
+        <AppSection title={t`My themes`}>
           {customThemes.map(({ id, name }, index) => (
             <Fragment key={id}>
-              {index > 0 && <AppSettingsDivider />}
+              {index > 0 && <AppDivider />}
               <ThemeListRow themeId={id} title={name} />
             </Fragment>
           ))}
-        </AppSettingsSection>
+        </AppSection>
       )}
-
-      {isFooterInline ? createButton : null}
     </CollapsibleChromePage>
   );
 };

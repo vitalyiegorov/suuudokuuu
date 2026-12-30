@@ -772,7 +772,7 @@ for (const bottomInset of [0, mobileBottomInset]) {
     const pageCount = await readPageCount(page);
 
     await expect(back).toBeDisabled();
-    expect(await back.evaluate((element) => getComputedStyle(element).opacity)).toBe("0.55");
+    expect(await back.evaluate((element) => getComputedStyle(element).opacity)).toBe("0.35");
 
     for (let pageNumber = 1; pageNumber <= pageCount; pageNumber += 1) {
       await expect(primaryButton).toHaveCount(1);

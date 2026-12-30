@@ -8,7 +8,4 @@ export const AvailableValuesItemStyles = StyleSheet.create({
     right: 0,
     top: 0,
   },
-  text: {
-    zIndex: 1,
-  },
 });

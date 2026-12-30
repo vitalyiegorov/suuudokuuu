@@ -3,8 +3,6 @@ import { AppMetricStrip, AppMetricStripSeparator, AppMetricStripValueItem } from
 
 import { isDefined } from "@rnw-community/shared";
 
-import { CompletedGameMetricsStyles as styles } from "../style/completed-game-metrics.style.ts";
-
 interface Props {
   readonly hintsTestID?: string;
   readonly hintsText?: string;
@@ -25,26 +23,15 @@ export const CompletedGameMetrics = ({
   const { t } = useLingui();
 
   return (
-    <AppMetricStrip style={styles.strip}>
-      <AppMetricStripValueItem
-        label={t`Mistakes`}
-        style={styles.item}
-        testID={mistakesTestID}
-        value={mistakesText}
-      />
+    <AppMetricStrip>
+      <AppMetricStripValueItem label={t`Mistakes`} testID={mistakesTestID} value={mistakesText} />
       <AppMetricStripSeparator />
-      <AppMetricStripValueItem
-        label={t`Time`}
-        style={styles.item}
-        testID={timeTestID}
-        value={timeText}
-      />
+      <AppMetricStripValueItem label={t`Time`} testID={timeTestID} value={timeText} />
       {isDefined(hintsText) ? (
         <>
           <AppMetricStripSeparator />
           <AppMetricStripValueItem
             label={t`Hints`}
-            style={styles.item}
             {...(isDefined(hintsTestID) && { testID: hintsTestID })}
             value={hintsText}
           />

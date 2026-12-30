@@ -1,5 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
-import { AppSettingsDivider, AppSettingsSection } from "@suuudokuuu/ui";
+import { AppDivider, AppSection } from "@suuudokuuu/ui";
 
 import { useSettings } from "../../preference/hook/use-settings.hook.ts";
 import { SettingsScreenSelectorsEnum } from "../enum/settings-screen-selectors.enum.ts";
@@ -14,7 +14,7 @@ export const SettingsDisplaySection = () => {
   const { getMotionPreferenceLabel, getThemeLabel } = useSettingsOptionLabels();
 
   return (
-    <AppSettingsSection title={t`Display`}>
+    <AppSection title={t`Display`}>
       <SettingsOptionLink
         description={t`Board colors and screen appearance`}
         href="/settings/themes"
@@ -22,20 +22,20 @@ export const SettingsDisplaySection = () => {
         title={t`Theme`}
         value={getThemeLabel(theme)}
       />
-      <AppSettingsDivider />
+      <AppDivider />
       <SettingsSwitch
         description={t`Use a dark color scheme`}
         setting="isDarkColorSchema"
         testID={SettingsScreenSelectorsEnum.DarkModeSwitch}
         title={t`Dark mode`}
       />
-      <AppSettingsDivider />
+      <AppDivider />
       <SettingsSwitch
         description={t`Move the landscape controls panel to the left of the board`}
         setting="isLeftHanded"
         title={t`Left-handed layout`}
       />
-      <AppSettingsDivider />
+      <AppDivider />
       <SettingsOptionLink
         description={t`How much the board and screens may move`}
         href="/settings/motion"
@@ -43,6 +43,6 @@ export const SettingsDisplaySection = () => {
         title={t`Animations`}
         value={getMotionPreferenceLabel(motionPreference)}
       />
-    </AppSettingsSection>
+    </AppSection>
   );
 };

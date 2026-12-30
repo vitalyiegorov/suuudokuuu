@@ -1,12 +1,13 @@
 import { useAtomValue } from "@effect/atom-react/Hooks";
-import { Trans, useLingui } from "@lingui/react/macro";
+import { useLingui } from "@lingui/react/macro";
+import { AppButton, AppStatus } from "@suuudokuuu/ui";
 import * as Cause from "effect/Cause";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Schema from "effect/Schema";
 import { useEffect } from "react";
-import { Button, Text, View } from "react-native";
+import { View } from "react-native";
 
 import { emptyFn } from "@rnw-community/shared";
 
@@ -40,19 +41,16 @@ export const BootFailure = () => {
     return () => void Effect.runFork(Fiber.interrupt(fiber));
   }, [settingsResult]);
 
+  const message = isDatabaseInUse
+    ? t`Suuudokuuu is open in another tab. Close that tab, then try again here. Your saved progress is safe.`
+    : t`Unable to load your game`;
+
   return (
     <View style={styles.container}>
-      <Text accessibilityRole="alert" style={styles.message}>
-        {isDatabaseInUse ? (
-          <Trans>
-            Suuudokuuu is open in another tab. Close that tab, then try again here. Your saved
-            progress is safe.
-          </Trans>
-        ) : (
-          <Trans>Unable to load your game</Trans>
-        )}
-      </Text>
-      <Button onPress={reloadPage} title={t`Try again`} />
+      <View accessibilityRole="alert">
+        <AppStatus title={message} />
+      </View>
+      <AppButton onPress={reloadPage} text={t`Try again`} />
     </View>
   );
 };

@@ -1,4 +1,3 @@
-import { AppButton, type AppButtonVariantType, resolveUnistyleForAnimated } from "@suuudokuuu/ui";
 import { useEffect } from "react";
 import Animated, {
   Easing,
@@ -13,7 +12,6 @@ import { HomeScreenStartButtonEmberSelectorsEnum } from "../enum/home-screen-sta
 import { HomeScreenStartButtonEmberStyles as styles } from "../style/home-screen-start-button-ember.style.ts";
 
 import type { ReactNode } from "react";
-import type { StyleProp, ViewStyle } from "react-native";
 
 const HomeScreenStartButtonEmberEntranceScale = 0.98;
 const HomeScreenStartButtonEmberEntranceDurationMs = 180;
@@ -24,21 +22,9 @@ const HomeScreenStartButtonEmberEntranceEasingSecondY = 1;
 
 interface Props {
   readonly children: ReactNode;
-  readonly isLoading: boolean;
-  readonly onPress: () => void;
-  readonly style: StyleProp<ViewStyle>;
-  readonly testID: string;
-  readonly variant: AppButtonVariantType;
 }
 
-export const HomeScreenStartButtonEmber = ({
-  children,
-  isLoading,
-  onPress,
-  style,
-  testID,
-  variant,
-}: Props) => {
+export const HomeScreenStartButtonEmber = ({ children }: Props) => {
   const reduceMotion = useReduceMotion();
   const entrance = useSharedValue(0);
 
@@ -71,23 +57,14 @@ export const HomeScreenStartButtonEmber = ({
   }));
 
   const animatedStyles = reduceMotion ? [] : [entranceStyle];
-  const emberWrapperStyle = [resolveUnistyleForAnimated(styles.emberWrapper), ...animatedStyles];
+  const emberWrapperStyle = [styles.emberWrapper, ...animatedStyles];
   const emberWrapperTestId = reduceMotion
     ? HomeScreenStartButtonEmberSelectorsEnum.StaticRoot
     : HomeScreenStartButtonEmberSelectorsEnum.AnimatedRoot;
 
   return (
     <Animated.View style={emberWrapperStyle} testID={emberWrapperTestId}>
-      <AppButton
-        isLoading={isLoading}
-        onPress={onPress}
-        size="large"
-        style={style}
-        testID={testID}
-        variant={variant}
-      >
-        {children}
-      </AppButton>
+      {children}
     </Animated.View>
   );
 };

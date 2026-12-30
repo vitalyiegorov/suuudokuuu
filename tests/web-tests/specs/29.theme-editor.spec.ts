@@ -41,7 +41,7 @@ test("edits, checks, resets, saves, duplicates and deletes a custom theme", asyn
   const lightColor = await getSwatchColor();
 
   await pickPaleColor();
-  await colorSheet.getByRole("button", { name: "Cancel" }).click();
+  await colorSheet.getByRole("button", { name: "Close" }).click();
   await expect(swatch).toHaveCSS("background-color", lightColor);
   await expect(editor.getByText(contrastWarning)).toHaveCount(0);
 

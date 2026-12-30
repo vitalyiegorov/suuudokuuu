@@ -20,7 +20,7 @@ test("04 statistics screen", async ({ suuudokuuu }) => {
     await core.expectText(ctx, "Score");
     await core.expectText(ctx, "Time");
     await core.expectText(ctx, "Mistakes");
-    await core.expectIdText(ctx, "CompletedGameItemSelectors.DifficultyValue", /^Newbie$/iu);
+    await core.expectIdText(ctx, "CompletedGameItemSelectors.LevelValue", /^Newbie$/iu);
     await core.expectId(ctx, "CompletedGameTechniqueSummarySelectors.Root");
   });
 

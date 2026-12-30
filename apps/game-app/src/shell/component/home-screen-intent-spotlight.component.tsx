@@ -1,24 +1,22 @@
 import { msg } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
 import { CompactMaxFontSizeMultiplierConstant } from "@suuudokuuu/theme";
-import { resolveUnistyleForAnimated } from "@suuudokuuu/ui";
+import { AppCard, AppChip, AppIconButton, AppText } from "@suuudokuuu/ui";
 import { useRouter } from "expo-router";
 import Flame from "lucide-react-native/icons/flame";
 import Leaf from "lucide-react-native/icons/leaf";
 import ScanSearch from "lucide-react-native/icons/scan-search";
 import LucideX from "lucide-react-native/icons/x";
 import { use } from "react";
-import { Pressable, View } from "react-native";
+import { View } from "react-native";
 import Animated, { FadeIn, FadeOut } from "react-native-reanimated";
 
-import { BlackText } from "../../chrome/component/black-text.component.tsx";
 import { useReduceMotion } from "../../preference/hook/use-reduce-motion.hook.ts";
 import { ThemeContext } from "../../theme/context/theme.context.ts";
 import { HomeScreenIntentSpotlightSelectorsEnum } from "../enum/home-screen-intent-spotlight-selectors.enum.ts";
 import { StoreIntentEnum } from "../enum/store-intent.enum.ts";
 import { HomeScreenIntentSpotlightStyles as styles } from "../style/home-screen-intent-spotlight.style.ts";
 
-import { HomeScreenIntentChip } from "./home-screen-intent-chip.component.tsx";
 import { HomeScreenIntentRatingLink } from "./home-screen-intent-rating-link.component.tsx";
 
 const IntentContent = {
@@ -58,50 +56,48 @@ export const HomeScreenIntentSpotlight = ({ intent, difficultyLabel, mistakesTit
     ? {}
     : { entering: FadeIn.duration(EnterDurationMs), exiting: FadeOut.duration(ExitDurationMs) };
   const ratingLink = intent === StoreIntentEnum.TECHNIQUES ? <HomeScreenIntentRatingLink /> : null;
-  const cardStyles = [
-    resolveUnistyleForAnimated(styles.card),
-    { backgroundColor: theme.colors.surface.group, borderColor: theme.colors.surface.border },
-  ];
   const handleDismiss = () => {
     setParams({ intent: void 0 });
   };
 
   return (
-    <Animated.View
-      style={cardStyles}
-      testID={HomeScreenIntentSpotlightSelectorsEnum.ROOT}
-      {...animationProps}
-    >
-      <View style={styles.header}>
-        <View accessible={false} style={styles.glyph}>
-          <Icon color={theme.colors.text.primary} size={18} />
+    <Animated.View testID={HomeScreenIntentSpotlightSelectorsEnum.ROOT} {...animationProps}>
+      <AppCard style={styles.card}>
+        <View style={styles.header}>
+          <View accessible={false} style={styles.glyph}>
+            <Icon color={theme.colors.text.primary} size={18} />
+          </View>
+          <AppText
+            accessibilityRole="header"
+            maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
+            style={styles.title}
+            variant="label"
+          >
+            {t(title)}
+          </AppText>
+          <AppIconButton
+            accessibilityLabel={t`Dismiss setup spotlight`}
+            icon={LucideX}
+            onPress={handleDismiss}
+            size="sm"
+            style={styles.dismiss}
+            testID={HomeScreenIntentSpotlightSelectorsEnum.DISMISS}
+            variant="plain"
+          />
         </View>
-        <BlackText
-          accessibilityRole="header"
+        <AppText
           maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
-          style={styles.title}
+          tone="hint"
+          variant="caption"
         >
-          {t(title)}
-        </BlackText>
-        <Pressable
-          accessibilityLabel={t`Dismiss setup spotlight`}
-          accessibilityRole="button"
-          hitSlop={4}
-          onPress={handleDismiss}
-          style={styles.dismiss}
-          testID={HomeScreenIntentSpotlightSelectorsEnum.DISMISS}
-        >
-          <LucideX color={theme.colors.text.hint} size={18} />
-        </Pressable>
-      </View>
-      <BlackText maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant} style={styles.body}>
-        {t(body)}
-      </BlackText>
-      <View style={styles.chips} testID={HomeScreenIntentSpotlightSelectorsEnum.SETUP}>
-        <HomeScreenIntentChip label={difficultyLabel} />
-        <HomeScreenIntentChip label={mistakesTitle} />
-      </View>
-      {ratingLink}
+          {t(body)}
+        </AppText>
+        <View style={styles.chips} testID={HomeScreenIntentSpotlightSelectorsEnum.SETUP}>
+          <AppChip text={difficultyLabel} />
+          <AppChip text={mistakesTitle} />
+        </View>
+        {ratingLink}
+      </AppCard>
     </Animated.View>
   );
 };

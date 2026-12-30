@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
+import { AppIconButton } from "@suuudokuuu/ui";
 import { use } from "react";
 
-import { AppIconButton } from "../../chrome/component/app-icon-button.component.tsx";
 import { getWebButtonStateProps } from "../../chrome/util/get-web-button-state-props.util.ts";
 import { ThemeContext } from "../../theme/context/theme.context.ts";
 import { GameContext } from "../context/game.context.ts";
@@ -30,8 +30,10 @@ export const MarkModeButton = ({ sizeStyle }: Props) => {
 
   const label = t`Color marks`;
   const accessibilityState = { checked: isMarkMode };
-  const buttonVariant = isMarkMode ? "primary" : "inverted";
-  const iconColor = isMarkMode ? theme.colors.surface.raised : theme.colors.surface.raisedText;
+  const buttonVariant = isMarkMode ? "primary" : "secondary";
+  const iconColor = isMarkMode ? theme.colors.inkText : theme.colors.surface.raisedText;
+
+  const tooltipRef = gameGetTooltipRef(`${label} (C)`);
 
   return (
     <AppIconButton
@@ -42,7 +44,7 @@ export const MarkModeButton = ({ sizeStyle }: Props) => {
       aria-keyshortcuts="C"
       hitSlop={10}
       onPress={handleToggle}
-      ref={gameGetTooltipRef(`${label} (C)`)}
+      ref={tooltipRef}
       style={sizeStyle}
       testID={MarkModeButtonSelectorsEnum.Root}
       variant={buttonVariant}

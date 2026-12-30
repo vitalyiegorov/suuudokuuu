@@ -1,6 +1,7 @@
 export const resolveUnistyleForAnimated = <
   StyleType extends object &
     Readonly<Record<`${string}Color`, never>> & {
+      readonly _web?: never;
       readonly boxShadow?: never;
       readonly color?: never;
     },

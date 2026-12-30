@@ -1,35 +1,30 @@
 import { useLingui } from "@lingui/react/macro";
 import { CompactMaxFontSizeMultiplierConstant } from "@suuudokuuu/theme";
-import { AppMetricStrip, AppMetricStripSeparator, AppMetricStripValueItem } from "@suuudokuuu/ui";
+import { AppPressable, AppText } from "@suuudokuuu/ui";
 import { router } from "expo-router";
-import { Pressable, View } from "react-native";
+import { View } from "react-native";
 
 import { isPositiveNumber } from "@rnw-community/shared";
 
-import { useTimerText } from "../../@generic/hook/use-timer-text.hook.ts";
 import { getDifficultyMessage } from "../../@generic/util/get-difficulty-message.util.ts";
 import { getLevelRatingText } from "../../@generic/util/get-level-rating-text.util.ts";
-import { getMistakesValueText } from "../../@generic/util/get-mistakes-value-text.util.ts";
-import { Header } from "../../chrome/component/header.component.tsx";
+import { HeaderBackButton } from "../../chrome/component/header-back-button.component.tsx";
 import { ReplayHeaderSelectorsEnum } from "../enum/replay-header-selectors.enum.ts";
 import { ReplayHeaderStyles as styles } from "../style/replay-header.style.ts";
 import { getRatingExplainerHref } from "../util/get-rating-explainer-href.util.ts";
 
+import { CompletedGameMetrics } from "./completed-game-metrics.component.tsx";
 import { ReplayShareAction } from "./replay-share-action.component.tsx";
 
 import type { CompletedGameType, CurrentRunType } from "@suuudokuuu/progress";
-import type { ReactNode } from "react";
 
 interface Props {
-  readonly children: ReactNode;
   readonly game: CompletedGameType;
   readonly gameState: CurrentRunType;
 }
 
-export const ReplayHeader = ({ children, game, gameState }: Props) => {
-  const { i18n, t } = useLingui();
-  const elapsedTimeText = useTimerText(game.elapsedTime);
-  const mistakesValue = getMistakesValueText(game.mistakes, game.maxMistakes);
+export const ReplayHeader = ({ game, gameState }: Props) => {
+  const { t } = useLingui();
   const hasRating = isPositiveNumber(game.rating);
   const levelText = getLevelRatingText(
     t(getDifficultyMessage(game.difficulty)),
@@ -42,58 +37,39 @@ export const ReplayHeader = ({ children, game, gameState }: Props) => {
   };
 
   const levelTitle = (
-    <Header
+    <AppText
+      accessibilityRole="header"
+      adjustsFontSizeToFit
       maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
       numberOfLines={1}
-      style={styles.level}
       testID={ReplayHeaderSelectorsEnum.Level}
-      text={levelText}
-    />
+      variant="title"
+    >
+      {levelText}
+    </AppText>
   );
 
   return (
     <View style={styles.container}>
       <View style={styles.titleRow}>
-        {children}
+        <HeaderBackButton
+          fallbackHref="/history"
+          style={styles.backButton}
+          testID={ReplayHeaderSelectorsEnum.BackButton}
+        />
         {hasRating ? (
-          <Pressable
-            accessibilityRole="button"
-            onPress={handlePressLevel}
-            style={styles.levelPressable}
-          >
+          <AppPressable accessibilityRole="button" onPress={handlePressLevel} style={styles.level}>
             {levelTitle}
-          </Pressable>
+          </AppPressable>
         ) : (
-          levelTitle
+          <View style={styles.level}>{levelTitle}</View>
         )}
         <ReplayShareAction gameState={gameState} />
       </View>
 
-      <AppMetricStrip style={styles.strip}>
-        <AppMetricStripValueItem
-          label={t`Mistakes`}
-          labelStyle={styles.label}
-          style={styles.item}
-          value={mistakesValue}
-          valueStyle={styles.value}
-        />
-        <AppMetricStripSeparator style={styles.separator} />
-        <AppMetricStripValueItem
-          label={t`Time`}
-          labelStyle={styles.label}
-          style={styles.item}
-          value={elapsedTimeText}
-          valueStyle={styles.value}
-        />
-        <AppMetricStripSeparator style={styles.separator} />
-        <AppMetricStripValueItem
-          label={t`Score`}
-          labelStyle={styles.label}
-          style={styles.item}
-          value={new Intl.NumberFormat(i18n.locales).format(game.score)}
-          valueStyle={styles.value}
-        />
-      </AppMetricStrip>
+      <View style={styles.strip}>
+        <CompletedGameMetrics game={game} />
+      </View>
     </View>
   );
 };

@@ -1,13 +1,9 @@
-import { useLingui } from "@lingui/react/macro";
-import { router } from "expo-router";
-import LucideX from "lucide-react-native/icons/x";
 import { use, useEffect, useRef } from "react";
 import { Pressable, View } from "react-native";
 
-import { HomeHrefConstant } from "../../@generic/constant/home-href.constant.ts";
 import { ThemeContext } from "../../theme/context/theme.context.ts";
-import { SheetFrameSelectorsEnum } from "../enum/sheet-frame-selectors.enum.ts";
 import { SheetFrameStyles as styles } from "../style/sheet-frame.style.ts";
+import { closeSheet } from "../util/close-sheet.util.ts";
 import { getSheetBackgroundColor } from "../util/get-sheet-background-color.util.ts";
 
 import type { KeyboardEvent, ReactNode, SyntheticEvent } from "react";
@@ -62,7 +58,6 @@ export const SheetFrame = ({
   detents,
   isContentSized = false,
 }: Props) => {
-  const { t } = useLingui();
   const { colorScheme, theme } = use(ThemeContext);
   const dialogRef = useRef<HTMLDialogElement>(null);
 
@@ -81,17 +76,9 @@ export const SheetFrame = ({
     };
   }, []);
 
-  const handleClose = () => {
-    if (router.canGoBack()) {
-      router.back();
-    } else {
-      router.replace(HomeHrefConstant);
-    }
-  };
-
   const handleCancel = (event: SyntheticEvent<HTMLDialogElement>) => {
     event.preventDefault();
-    handleClose();
+    closeSheet();
   };
 
   const [initialDetent = 1] = detents;
@@ -115,24 +102,8 @@ export const SheetFrame = ({
       tabIndex={-1}
     >
       <View style={styles.root}>
-        <Pressable
-          aria-hidden
-          onPress={handleClose}
-          style={styles.backdrop(colorScheme)}
-          tabIndex={-1}
-        />
-        <View style={panelStyles}>
-          {children}
-          <Pressable
-            accessibilityLabel={t`Close`}
-            accessibilityRole="button"
-            onPress={handleClose}
-            style={styles.close}
-            testID={SheetFrameSelectorsEnum.CloseButton}
-          >
-            <LucideX color={theme.colors.text.primary} size={24} />
-          </Pressable>
-        </View>
+        <Pressable aria-hidden onPress={closeSheet} style={styles.backdrop} tabIndex={-1} />
+        <View style={panelStyles}>{children}</View>
       </View>
     </dialog>
   );

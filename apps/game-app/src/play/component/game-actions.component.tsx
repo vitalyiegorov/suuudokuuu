@@ -1,5 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
-import { useAppLayout } from "@suuudokuuu/ui";
+import { AppIconButton, useAppLayout } from "@suuudokuuu/ui";
 import { useRouter } from "expo-router";
 import LucideHouse from "lucide-react-native/icons/house";
 import LucidePause from "lucide-react-native/icons/pause";
@@ -9,8 +9,6 @@ import { View } from "react-native";
 
 import { emptyFn } from "@rnw-community/shared";
 
-import { NarrowScreenWidthConstant } from "../../@generic/constant/narrow-screen-width.constant.ts";
-import { AppIconButton } from "../../chrome/component/app-icon-button.component.tsx";
 import { GameContext } from "../../game/context/game.context.ts";
 import { useCurrentRunValue } from "../../game/hook/use-current-run-value.hook.ts";
 import { gameGetHiddenProps } from "../../game/util/game-get-hidden-props.util.ts";
@@ -20,6 +18,8 @@ import { GameScreenSelectorsEnum } from "../enum/game-screen-selectors.enum.ts";
 import { GameActionsStyles as styles } from "../style/game-actions.style.ts";
 
 import { ExitIcon } from "./exit-icon.component.tsx";
+
+const NarrowScreenWidth = 360;
 
 interface Props {
   readonly onExit: () => void;
@@ -33,9 +33,8 @@ export const GameActions = ({ onExit }: Props) => {
   const isChallengeRun = useCurrentRunValue((currentRun) => currentRun.isChallengeRun);
   const isGameSolved = useSyncExternalStore(engine.subscribe, () => engine.getSnapshot().isWon);
 
-  const isNarrowScreen = useAppLayout().width < NarrowScreenWidthConstant;
-  const buttonStyle = isNarrowScreen ? styles.narrowButton : null;
-  const iconColor = theme.colors.surface.raisedText;
+  const isNarrowScreen = useAppLayout().width < NarrowScreenWidth;
+  const buttonSize = isNarrowScreen ? "sm" : "md";
   const exitLabel = isChallengeRun ? t`Stop this run` : t`Home`;
 
   const handlePause = () => {
@@ -58,33 +57,29 @@ export const GameActions = ({ onExit }: Props) => {
         <AppIconButton
           accessibilityLabel={t`Pause`}
           hitSlop={10}
+          icon={LucidePause}
           onPress={handlePause}
-          style={buttonStyle}
+          size={buttonSize}
           testID={GameScreenSelectorsEnum.PauseButton}
-          variant="inverted"
-        >
-          <LucidePause color={iconColor} />
-        </AppIconButton>
+        />
       )}
       <AppIconButton
         accessibilityLabel={t`Game settings`}
         hitSlop={10}
+        icon={LucideSettings}
         onPress={handleOpenSettings}
-        style={buttonStyle}
+        size={buttonSize}
         testID={GameScreenSelectorsEnum.SettingsButton}
-        variant="inverted"
-      >
-        <LucideSettings color={iconColor} />
-      </AppIconButton>
+      />
       <AppIconButton
         accessibilityLabel={exitLabel}
         hitSlop={10}
         onPress={onExit}
-        style={buttonStyle}
+        size={buttonSize}
         testID={GameScreenSelectorsEnum.QuitButton}
-        variant="inverted"
+        {...(!isChallengeRun && { icon: LucideHouse })}
       >
-        {isChallengeRun ? <ExitIcon color={iconColor} /> : <LucideHouse color={iconColor} />}
+        {isChallengeRun ? <ExitIcon color={theme.colors.surface.raisedText} /> : null}
       </AppIconButton>
     </View>
   );

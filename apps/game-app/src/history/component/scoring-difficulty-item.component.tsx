@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
 import { defaultScoringConfig } from "@suuudokuuu/progress";
-import { Text } from "react-native";
+import { AppText } from "@suuudokuuu/ui";
 
 import { getDifficultyMessage } from "../../@generic/util/get-difficulty-message.util.ts";
 import { ScoringScreenStyles as styles } from "../style/scoring-screen.style.ts";
@@ -19,8 +19,14 @@ export const ScoringDifficultyItem = ({ difficulty }: Props) => {
 
   return (
     <ScoringListItem>
-      • {t(getDifficultyMessage(difficulty))}: <Text style={styles.value}>×{coefficient}</Text> ={" "}
-      <Text style={styles.value}>{defaultScoringConfig.correctValue * coefficient}</Text>
+      {t(getDifficultyMessage(difficulty))}:{" "}
+      <AppText style={styles.value} variant="label">
+        ×{coefficient}
+      </AppText>{" "}
+      ={" "}
+      <AppText style={styles.value} variant="label">
+        {defaultScoringConfig.correctValue * coefficient}
+      </AppText>
     </ScoringListItem>
   );
 };

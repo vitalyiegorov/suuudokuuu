@@ -1,7 +1,5 @@
 import "../../storage/util/i18n-activate-language.util.ts";
 import { useAtomValue } from "@effect/atom-react/Hooks";
-import { i18n } from "@lingui/core";
-import { I18nProvider } from "@lingui/react";
 import * as Effect from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
@@ -15,6 +13,7 @@ import { settingsAtom } from "../../preference/store/settings-atom.store.ts";
 import { SplashScreenError } from "../error/splash-screen.error.ts";
 import { hideAppSplashScreen } from "../util/hide-app-splash-screen.util.ts";
 
+import { AppI18nProvider } from "./app-i18n-provider.component.tsx";
 import { BootFailure } from "./boot-failure.component.tsx";
 
 import type { ReactNode } from "react";
@@ -49,9 +48,9 @@ export const BootGate = ({ children }: Props) => {
 
   if (hasFailed) {
     return (
-      <I18nProvider i18n={i18n}>
+      <AppI18nProvider>
         <BootFailure />
-      </I18nProvider>
+      </AppI18nProvider>
     );
   }
 

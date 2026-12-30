@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
 
-import { emptyFn, isDefined } from "@rnw-community/shared";
+import { isDefined } from "@rnw-community/shared";
 
 import { getDifficultyMessage } from "../../@generic/util/get-difficulty-message.util.ts";
 import { CollapsibleChromePage } from "../../chrome/component/collapsible-chrome-page.component.tsx";
@@ -9,7 +9,7 @@ import { HistoryGamesSummaryBand } from "../component/history-games-summary-band
 import { HistoryGamesScreenSelectorsEnum } from "../enum/history-games-screen-selectors.enum.ts";
 import { useCompletedGames } from "../hook/use-completed-games.hook.ts";
 import { useDifficultyStats } from "../hook/use-difficulty-stats.hook.ts";
-import { HistoryGamesScreenStyles as styles } from "../style/history-games-screen.style.ts";
+import { HistoryScreenStyles as styles } from "../style/history-screen.style.ts";
 
 import type { DifficultyEnum } from "@suuudokuuu/generator";
 
@@ -26,7 +26,6 @@ export const HistoryGamesScreen = ({ difficulty }: Props) => {
 
   const difficultyLabel = t(getDifficultyMessage(difficulty));
   const title = t`${difficultyLabel} games`;
-  const difficulties = [difficulty];
 
   return (
     <CollapsibleChromePage
@@ -36,13 +35,7 @@ export const HistoryGamesScreen = ({ difficulty }: Props) => {
     >
       {isDefined(stats) ? <HistoryGamesSummaryBand stats={stats} /> : null}
 
-      <HistoryGamesList
-        difficulties={difficulties}
-        games={completedGames}
-        onSelectDifficulty={emptyFn}
-        selectedDifficulty={difficulty}
-        showFilters={false}
-      />
+      <HistoryGamesList games={completedGames} />
     </CollapsibleChromePage>
   );
 };

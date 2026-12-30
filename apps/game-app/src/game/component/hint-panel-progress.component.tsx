@@ -1,7 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
 import { CompactMaxFontSizeMultiplierConstant } from "@suuudokuuu/theme";
+import { AppText } from "@suuudokuuu/ui";
 
-import { BlackText } from "../../chrome/component/black-text.component.tsx";
 import { HintPanelSelectorsEnum } from "../enum/hint-panel-selectors.enum.ts";
 import { useGameSnapshot } from "../hook/use-game-snapshot.hook.ts";
 import { HintPanelStyles as styles } from "../style/hint-panel.style.ts";
@@ -14,14 +14,16 @@ export const HintPanelProgress = () => {
   const stepLabel = t`Step ${currentStepNumber} of ${stepCount}`;
 
   return (
-    <BlackText
+    <AppText
       accessibilityLabel={stepLabel}
       accessibilityLiveRegion="polite"
       maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
       style={styles.progress}
       testID={HintPanelSelectorsEnum.Progress}
+      tone="hint"
+      variant="captionStrong"
     >
       {stepLabel}
-    </BlackText>
+    </AppText>
   );
 };
