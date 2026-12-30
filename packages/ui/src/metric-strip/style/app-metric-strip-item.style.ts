@@ -1,30 +1,19 @@
 import { StyleSheet } from "react-native-unistyles";
 
-const labelGlyphOverflowPadding = 4;
-
 export const AppMetricStripItemStyles = StyleSheet.create((theme) => ({
   item: {
     alignItems: "center",
+    flexBasis: 0,
+    flexGrow: 1,
     flexShrink: 1,
-    gap: 2,
-    minWidth: 62,
+    gap: theme.spacing.xs / 2,
+    minWidth: 0,
+    paddingHorizontal: theme.spacing.xs,
   },
   label: {
-    color: theme.colors.text.hint,
-    fontSize: 11,
-    fontWeight: "900",
-    letterSpacing: 0.3,
-    lineHeight: 13,
-    marginVertical: -labelGlyphOverflowPadding,
-    paddingVertical: labelGlyphOverflowPadding,
-    textTransform: "uppercase",
-  },
-  value: {
-    color: theme.colors.text.primary,
-    fontVariant: ["tabular-nums"],
-    fontSize: 18,
-    fontWeight: "900",
-    lineHeight: 20,
+    marginVertical: -theme.spacing.xs,
+    paddingVertical: theme.spacing.xs,
     textAlign: "center",
   },
+  value: { fontVariant: ["tabular-nums"], textAlign: "center" },
 }));

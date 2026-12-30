@@ -2,19 +2,17 @@ import { StyleSheet } from "react-native-unistyles";
 
 import { APP_TOGGLE_SIZE } from "../constant/app-toggle-size.constant.ts";
 
-export const AppToggleStyles = StyleSheet.create(() => ({
+export const AppToggleStyles = StyleSheet.create((theme) => ({
   knob: {
     borderRadius: APP_TOGGLE_SIZE.KNOB / 2,
     height: APP_TOGGLE_SIZE.KNOB,
     width: APP_TOGGLE_SIZE.KNOB,
   },
   pressable: {
-    _web: {
-      cursor: "pointer",
-      _hover: {
-        opacity: 0.85,
-      },
-    },
+    borderRadius: theme.radius.pill,
+    justifyContent: "center",
+    marginVertical: (APP_TOGGLE_SIZE.TRACK_HEIGHT - theme.control.sm) / 2,
+    minHeight: theme.control.sm,
   },
   track: {
     alignItems: "center",

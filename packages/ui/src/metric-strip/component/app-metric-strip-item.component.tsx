@@ -4,14 +4,16 @@ import {
 } from "@suuudokuuu/theme";
 import { type StyleProp, type TextStyle, View, type ViewStyle } from "react-native";
 
-import { FitText } from "../../fit-text/component/fit-text.component.tsx";
+import { isNotEmptyString } from "@rnw-community/shared";
+
+import { AppText } from "../../text/component/app-text.component.tsx";
 import { AppMetricStripItemStyles as styles } from "../style/app-metric-strip-item.style.ts";
 
 import type { ReactNode } from "react";
 
 interface Props {
-  readonly children: ReactNode;
-  readonly label: string;
+  readonly children?: ReactNode;
+  readonly label?: string | undefined;
   readonly labelStyle?: StyleProp<TextStyle>;
   readonly maxFontSizeMultiplier?: number;
   readonly style?: StyleProp<ViewStyle>;
@@ -29,15 +31,19 @@ export const AppMetricStripItem = ({
 
   return (
     <View style={itemStyles}>
-      <FitText
-        adjustsFontSizeToFit
-        maxFontSizeMultiplier={maxFontSizeMultiplier}
-        minimumFontScale={MetricMinimumFontScaleConstant}
-        numberOfLines={1}
-        style={labelStyles}
-      >
-        {label}
-      </FitText>
+      {isNotEmptyString(label) && (
+        <AppText
+          adjustsFontSizeToFit
+          maxFontSizeMultiplier={maxFontSizeMultiplier}
+          minimumFontScale={MetricMinimumFontScaleConstant}
+          numberOfLines={1}
+          style={labelStyles}
+          tone="hint"
+          variant="overline"
+        >
+          {label}
+        </AppText>
+      )}
 
       {children}
     </View>

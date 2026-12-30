@@ -1,8 +1,1 @@
-export type AppButtonVariantType =
-  | "primary"
-  | "secondary"
-  | "ghost"
-  | "inverted"
-  | "glass"
-  | "dangerFilled"
-  | "boardSelected";
+export type AppButtonVariantType = "danger" | "plain" | "primary" | "secondary";
