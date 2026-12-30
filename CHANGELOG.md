@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.55.0](https://github.com/vitalyiegorov/suuudokuuu/compare/v2.54.0...v2.55.0) (2026-12-30)
+
+
+### Features
+
+* **game-app:** one design system for every screen ([#1088](https://github.com/vitalyiegorov/suuudokuuu/issues/1088)) ([88a3659](https://github.com/vitalyiegorov/suuudokuuu/commit/88a3659a91039411cd6ee37545a438556faf2ae5))
+
 ## [2.54.0](https://github.com/vitalyiegorov/suuudokuuu/compare/v2.53.1...v2.54.0) (2026-12-30)
 
 
