@@ -2,6 +2,7 @@ import {
   AndroidConfig,
   withAndroidManifest,
   withAndroidStyles,
+  withMainActivity,
   withPodfile,
 } from "expo/config-plugins";
 
@@ -91,6 +92,28 @@ const withTextMeasuredAsDrawnOnAndroid = (config) =>
     return mod;
   });
 
+const MainActivityClassLine = "class MainActivity : ReactActivity() {\n";
+const KeepEarlyLinkMethod = `${MainActivityClassLine}  override fun onNewIntent(intent: android.content.Intent) {
+    intent.data?.let { expo.modules.linking.ExpoLinkingModule.initialURL = it }
+    super.onNewIntent(intent)
+  }
+
+`;
+
+const withEarlyLinksKeptOnAndroid = (config) =>
+  withMainActivity(config, (mod) => {
+    if (!mod.modResults.contents.includes(MainActivityClassLine)) {
+      throw new Error("MainActivity.kt has no class line to add onNewIntent to.");
+    }
+
+    mod.modResults.contents = mod.modResults.contents.replace(
+      MainActivityClassLine,
+      KeepEarlyLinkMethod,
+    );
+
+    return mod;
+  });
+
 const StripEmbeddedFrameworksScriptPhase = `
   script_phase name: 'Strip Embedded Frameworks', execution_position: :any, always_out_of_date: '1', script: <<~'SCRIPT'
     if [ "$CONFIGURATION" != "Release" ]; then
@@ -122,7 +145,7 @@ const withStrippedIosFrameworks = (config) =>
 
 const withNativeProjectChanges = (config) =>
   withStrippedIosFrameworks(
-    withTextMeasuredAsDrawnOnAndroid(withPortraitLockedAndroid(config)),
+    withEarlyLinksKeptOnAndroid(withTextMeasuredAsDrawnOnAndroid(withPortraitLockedAndroid(config))),
   );
 
 const getExpoDevClientConfig = () => ({
