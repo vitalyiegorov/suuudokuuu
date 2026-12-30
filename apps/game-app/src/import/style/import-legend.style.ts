@@ -8,7 +8,6 @@ export const ImportLegendStyles = StyleSheet.create((theme) => ({
     flexShrink: 0,
     flexWrap: "wrap",
     justifyContent: "center",
-    marginTop: theme.spacing.sm,
     rowGap: theme.spacing.xs,
   },
 }));

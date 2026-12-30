@@ -760,6 +760,9 @@ for (const { width, height, textScale } of [
     await expectPressTarget(page.getByTestId(ImportScreenSelectorsEnum.EntryActiveButton));
     await expectPressTarget(page.getByTestId(ImportScreenSelectorsEnum.EntryToggleButton));
     expect(await readSettledBoxes()).toEqual(boxes);
+    const givenButton = page.getByRole("button", { name: "Given", exact: true });
+    const givenButtonBox = await givenButton.boundingBox();
+    expect(givenButtonBox).not.toBeNull();
     await entryCell.click();
     await expect(
       page.getByTestId(ImportScreenSelectorsEnum.EntryActiveButton),
@@ -775,6 +778,7 @@ for (const { width, height, textScale } of [
       page.getByTestId(ImportScreenSelectorsEnum.EntryActiveButton),
     ).toHaveAccessibleName("Given");
     expect(await readSettledBoxes()).toEqual(boxes);
+    expect(await givenButton.boundingBox()).toEqual(givenButtonBox);
     await page.getByTestId(`${ImportScreenSelectorsEnum.PadValue}.1`).click();
     await expect(entryCell).toHaveText("1");
     expect(await readSettledBoxes()).toEqual(boxes);

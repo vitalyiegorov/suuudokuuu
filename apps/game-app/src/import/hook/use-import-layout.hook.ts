@@ -98,5 +98,6 @@ export const useImportLayout = (hasBoard: boolean) => {
     isCompact,
     scrollLayoutProps,
     statusHeight,
+    statusWidth: frameSide,
   };
 };

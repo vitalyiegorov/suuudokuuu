@@ -18,6 +18,7 @@ interface Props {
     "puzzleString" | "selectCell" | "state" | "toggleEntry"
   >;
   readonly statusHeight: number;
+  readonly statusWidth: number;
 }
 
 export const ImportReviewBoard = ({
@@ -26,9 +27,10 @@ export const ImportReviewBoard = ({
   geometry,
   review,
   statusHeight,
+  statusWidth,
 }: Props) => {
   const { state, puzzleString, selectCell, toggleEntry } = review;
-  const statusSlotStyles = [styles.statusSlot, { height: statusHeight }];
+  const statusSlotStyles = [styles.statusSlot, { height: statusHeight, width: statusWidth }];
 
   return (
     <>
@@ -41,7 +43,9 @@ export const ImportReviewBoard = ({
       />
       <View style={statusSlotStyles}>
         {children}
-        <ImportCellKind onToggle={toggleEntry} puzzleString={puzzleString} review={state} />
+        <View style={styles.cellKind}>
+          <ImportCellKind onToggle={toggleEntry} puzzleString={puzzleString} review={state} />
+        </View>
       </View>
     </>
   );
