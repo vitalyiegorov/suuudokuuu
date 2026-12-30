@@ -53,7 +53,6 @@ jobs:
       e2e-command: SCREENSHOT_DEVICE='iPhone 17 Pro Max' SCREENSHOT_SCENES=win,pause,app-preview npx e2e run --config media.config.ts --target ios
       e2e-runner-labels: '["self-hosted","linux-portable-2x4"]'
       e2e-retries: "1"
-      e2e-timeout-minutes: 30
       simlock-url: https://simlock.vitaliiyehorov.dev
     secrets:
       simlock-token: ${{ secrets.SIMLOCK_TOKEN }}

@@ -115,7 +115,6 @@ jobs:
       e2e-runner-labels: '["self-hosted","linux-portable-2x4"]'
       e2e-workers: "8"
       e2e-retries: "1"
-      e2e-timeout-minutes: 45
       e2e-in-plan-job: true
       # The public gateway: only one Linux host shares the farm's LAN.
       simlock-url: https://simlock.vitaliiyehorov.dev
@@ -169,7 +168,6 @@ jobs:
       e2e-runner-labels: '["self-hosted","linux-portable-2x4"]'
       e2e-workers: "2"
       e2e-retries: "1"
-      e2e-timeout-minutes: 45
       e2e-in-plan-job: true
       simlock-url: https://simlock.vitaliiyehorov.dev
     secrets:
