@@ -1,5 +1,6 @@
 import {
   AndroidConfig,
+  CodeGenerator,
   withAndroidManifest,
   withAndroidStyles,
   withMainActivity,
@@ -92,24 +93,21 @@ const withTextMeasuredAsDrawnOnAndroid = (config) =>
     return mod;
   });
 
-const MainActivityClassLine = "class MainActivity : ReactActivity() {\n";
-const KeepEarlyLinkMethod = `${MainActivityClassLine}  override fun onNewIntent(intent: android.content.Intent) {
-    intent.data?.let { expo.modules.linking.ExpoLinkingModule.initialURL = it }
-    super.onNewIntent(intent)
-  }
-
-`;
-
 const withEarlyLinksKeptOnAndroid = (config) =>
   withMainActivity(config, (mod) => {
-    if (!mod.modResults.contents.includes(MainActivityClassLine)) {
-      throw new Error("MainActivity.kt has no class line to add onNewIntent to.");
+    mod.modResults.contents = CodeGenerator.mergeContents({
+      anchor: /^class MainActivity/mu,
+      comment: "  //",
+      newSrc: `  init {
+    addOnNewIntentListener { intent ->
+      intent.data?.let { expo.modules.linking.ExpoLinkingModule.initialURL = it }
     }
-
-    mod.modResults.contents = mod.modResults.contents.replace(
-      MainActivityClassLine,
-      KeepEarlyLinkMethod,
-    );
+  }
+`,
+      offset: 1,
+      src: mod.modResults.contents,
+      tag: "early-links",
+    }).contents;
 
     return mod;
   });

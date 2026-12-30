@@ -3,7 +3,7 @@ import {
   DisplayMaxFontSizeMultiplierConstant,
   MetricMinimumFontScaleConstant,
 } from "@suuudokuuu/theme";
-import { AppText, useCappedTextStyle } from "@suuudokuuu/ui";
+import { AppFitText } from "@suuudokuuu/ui";
 import { use } from "react";
 import { View } from "react-native";
 
@@ -48,7 +48,6 @@ export const DailyWeekDay = ({ day }: Props) => {
   const linkColor = applyColorAlpha(theme.colors.accent, DailyTintAlpha.link);
   const weekdayTone = isToday ? "primary" : "hint";
   const weekdayVariant = isToday ? "captionStrong" : "caption";
-  const weekdayStyle = useCappedTextStyle(weekdayVariant, DisplayMaxFontSizeMultiplierConstant);
   const linkToPreviousStyles = [styles.link, styles.linkToPrevious, { backgroundColor: linkColor }];
   const linkToNextStyles = [styles.link, styles.linkToNext, { backgroundColor: linkColor }];
 
@@ -62,17 +61,14 @@ export const DailyWeekDay = ({ day }: Props) => {
       {day.isLinkedToPrevious ? <View style={linkToPreviousStyles} /> : null}
       {day.isLinkedToNext ? <View style={linkToNextStyles} /> : null}
 
-      <AppText
-        adjustsFontSizeToFit
-        allowFontScaling={false}
+      <AppFitText
+        maximumScale={DisplayMaxFontSizeMultiplierConstant}
         minimumFontScale={MetricMinimumFontScaleConstant}
-        numberOfLines={1}
-        style={weekdayStyle}
         tone={weekdayTone}
         variant={weekdayVariant}
       >
         {new Intl.DateTimeFormat(i18n.locales, { timeZone: "UTC", weekday: "short" }).format(date)}
-      </AppText>
+      </AppFitText>
 
       <DailyWeekDayCircle dayOfMonth={date.getUTCDate()} isToday={isToday} state={day.state} />
     </View>

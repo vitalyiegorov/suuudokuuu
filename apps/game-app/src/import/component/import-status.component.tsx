@@ -1,8 +1,7 @@
 import { msg, plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
 import { ImportedPuzzleAssessmentKindEnum } from "@suuudokuuu/puzzle-forge";
-import { CompactMaxFontSizeMultiplierConstant } from "@suuudokuuu/theme";
-import { AppText, useCappedTextStyle } from "@suuudokuuu/ui";
+import { AppFitText } from "@suuudokuuu/ui";
 import LucideCircleExclamationPoint from "lucide-react-native/icons/circle-exclamation-point";
 import { use } from "react";
 import { ActivityIndicator, View } from "react-native";
@@ -85,7 +84,6 @@ export const ImportStatus = ({ assessment, puzzleString, review }: Props) => {
   const uncertainCellCount = review.uncertainCellIndexes.length;
   const { t } = useLingui();
   const { theme } = use(ThemeContext);
-  const textStyle = useCappedTextStyle("label", CompactMaxFontSizeMultiplierConstant);
 
   const sourceMessage = getSourceMessage(review);
   const sourceDetailMessage = getSourceDetailMessage(review);
@@ -122,7 +120,7 @@ export const ImportStatus = ({ assessment, puzzleString, review }: Props) => {
     [theme.colors.danger, theme.colors.text.primary],
   );
   const color = isError ? errorColor : theme.colors.text.primary;
-  const textStyles = [styles.status, textStyle, { color }];
+  const textStyles = [styles.status, { color }];
 
   return (
     <>
@@ -139,16 +137,9 @@ export const ImportStatus = ({ assessment, puzzleString, review }: Props) => {
           </View>
         ) : null}
         {isRecognizing ? <ActivityIndicator color={color} size={20} style={styles.icon} /> : null}
-        <AppText
-          adjustsFontSizeToFit
-          allowFontScaling={false}
-          minimumFontScale={0.5}
-          numberOfLines={1}
-          style={textStyles}
-          variant="label"
-        >
+        <AppFitText minimumFontScale={0.5} style={textStyles} variant="label">
           {statusText}
-        </AppText>
+        </AppFitText>
       </View>
       <ImportReviewGuidance
         assessment={sourceAssessment}

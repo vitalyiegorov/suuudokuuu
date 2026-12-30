@@ -14,5 +14,6 @@ export const ChallengeRaceBadgeStyles = StyleSheet.create({
     paddingEnd: SpacingConstant.md,
     paddingVertical: SpacingConstant.xs / 2,
   },
+  highDrawnLabel: { transform: [{ translateY: "8%" }] },
   label: { flexShrink: 1 },
 });

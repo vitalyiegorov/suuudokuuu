@@ -5,7 +5,13 @@ import {
   TextStylesConstant,
 } from "@suuudokuuu/theme";
 import { use } from "react";
-import { PixelRatio, Platform, type TextProps, type TextStyle } from "react-native";
+import {
+  PixelRatio,
+  Platform,
+  type TextProps,
+  type TextStyle,
+  useWindowDimensions,
+} from "react-native";
 
 import { FitText } from "../../fit-text/component/fit-text.component.tsx";
 import { SystemFontContext } from "../context/system-font.context.ts";
@@ -29,11 +35,14 @@ interface Props extends Omit<TextProps, "ref"> {
 export const AppText = ({ style, tone = "primary", variant = "body", ...props }: Props) => {
   const variantStyles = useAppTextStyles(variant);
   const hasSystemFont = use(SystemFontContext);
+  const { fontScale } = useWindowDimensions();
 
   styles.useVariants({ tone });
 
   const roomAroundLine = PixelRatio.roundToNearestPixel(
-    TextStylesConstant[variant].fontSize * RoomAroundLineRatio,
+    TextStylesConstant[variant].fontSize *
+      RoomAroundLineRatio *
+      Math.min(fontScale, MaxFontSizeMultiplierConstant),
   );
   const uncutStyle: TextStyle | false = hasSystemFont &&
     Platform.OS !== "web" && {
