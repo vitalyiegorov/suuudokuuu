@@ -87,11 +87,7 @@ export const DailyWeekCard = ({
       <AppDivider inset="both" />
 
       <View style={styles.bestStreak}>
-        <AppText
-          testID={DailyWeekCardSelectorsEnum.BestStreak}
-          tone="hint"
-          variant="captionStrong"
-        >
+        <AppText testID={DailyWeekCardSelectorsEnum.BestStreak} tone="hint" variant="captionStrong">
           {streakText}
         </AppText>
       </View>

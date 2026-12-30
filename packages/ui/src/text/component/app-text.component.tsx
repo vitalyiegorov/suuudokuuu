@@ -48,11 +48,11 @@ export const AppText = ({
   const roomAroundLine = PixelRatio.roundToNearestPixel(
     TextStylesConstant[variant].fontSize *
       RoomAroundLineRatio *
-      Math.min(fontScale, maxFontSizeMultiplier ?? fontScale),
+      Math.min(fontScale, maxFontSizeMultiplier),
   );
   const uncutStyle: TextStyle | false = hasSystemFont &&
     Platform.OS !== "web" && {
-      marginBottom: -2 * roomAroundLine,
+      marginBottom: -roomAroundLine * 2,
       overflow: "visible",
       paddingVertical: roomAroundLine,
       top: -roomAroundLine,
