@@ -9,7 +9,7 @@ import { sudokuInChatGptAndClaudePageMetadata } from "../metadata/sudoku-in-chat
 
 const CONTACT_EMAIL = "vitalyiegorov@gmail.com";
 const EFFECTIVE_DATE = "25 May 2023";
-const LAST_UPDATED_DATE = "2 December 2026";
+const LAST_UPDATED_DATE = "30 December 2026";
 
 const BREADCRUMBS = [{ label: "Home", path: homePageMetadata.path }, { label: "Privacy policy" }];
 
@@ -65,13 +65,13 @@ export const PrivacyPolicyPage = () => (
       <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. We will promptly delete the
       information from our records.
     </p>
-    <h2>5. The ChatGPT and Claude App</h2>
+    <h2>5. The Plugin in ChatGPT and Claude</h2>
     <p>
       The{" "}
       <Link href={sudokuInChatGptAndClaudePageMetadata.path}>
-        {SITE_NAME} app in ChatGPT and connector in Claude
+        {SITE_NAME} plugin in ChatGPT and in Claude
       </Link>{" "}
-      use the endpoint <code>{SITE_ORIGIN}/mcp</code>.
+      uses the endpoint <code>{SITE_ORIGIN}/mcp</code>.
     </p>
     <p>
       5.1 Account and personal information. {SITE_NAME} has no account or sign-in for this service.
@@ -87,7 +87,7 @@ export const PrivacyPolicyPage = () => (
     </p>
     <p>
       5.3 Use of data. We do not sell this data, share it for advertising or use it to train models.
-      The app has no ads.
+      The plugin has no ads.
     </p>
     <p>
       5.4 Your conversation: ChatGPT is operated by OpenAI and Claude by Anthropic. Your

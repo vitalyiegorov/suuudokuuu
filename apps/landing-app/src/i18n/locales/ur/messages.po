@@ -320,6 +320,10 @@ msgstr "تعارف"
 msgid "Add the plugin first"
 msgstr "پہلے پلگ اِن شامل کریں"
 
+#: src/product/util/build-chat-play-labels.util.ts
+msgid "Add to Claude"
+msgstr "Claude میں شامل کریں"
+
 #: src/lesson/screen/how-to-play-page.screen.tsx
 msgid "After that, look at a single blank cell and cross off every digit that already appears in its row, its column and its box. If only one digit survives, that is a <0>naked single</0>, and it can be placed immediately. If a cell still has several candidates left, check whether one of those candidates cannot go anywhere else in the same unit — that is a <1>hidden single</1>, and it is just as safe to place. Together these two patterns solve most of an easy puzzle without any deeper reasoning."
 msgstr "اس کے بعد کسی ایک خالی خانے کو دیکھیں اور ہر وہ ہندسہ کاٹ دیں جو اس کی قطار، کالم اور باکس میں پہلے سے موجود ہے۔ اگر صرف ایک ہندسہ بچے تو یہی <0>کھلا اکہرا</0> ہے، اور اسے فوراً رکھا جا سکتا ہے۔ اگر خانے میں ابھی کئی امکانات باقی ہوں تو دیکھیں کہ کیا ان میں سے کوئی امکان اسی اکائی میں کہیں اور نہیں جا سکتا — یہی <1>پوشیدہ اکہرا</1> ہے، اور اسے رکھنا بھی اتنا ہی محفوظ ہے۔ یہ دونوں پیٹرن مل کر کسی آسان پزل کا بیشتر حصہ بغیر کسی گہری منطق کے حل کر دیتے ہیں۔"
@@ -1470,10 +1474,6 @@ msgstr "حرکت جاری کریں"
 msgid "Scan for missing units"
 msgstr "غائب اکائیاں تلاش کریں"
 
-#: src/product/util/build-chat-play-labels.util.ts
-msgid "Set up in Claude"
-msgstr "Claude میں سیٹ اپ کریں"
-
 #: src/story/component/home-story.component.tsx
 msgid "Seven levels"
 msgstr "سات درجے"
@@ -1663,8 +1663,8 @@ msgid "The SE ratings are the values independent raters and the sudoku-solving c
 msgstr "SE ریٹنگز وہ اقدار ہیں جو آزاد ریٹرز اور سوڈوکو حل کرنے والی برادری شائع کرتی ہے۔ Suuudokuuu کا اپنا ریٹر اس سے مشکل ہر چیز کے لیے حد کے نشان کے ساتھ {SE_RATING_CEILING} رپورٹ کرتا ہے، اس لیے وہ ان پزلز کے لیے اپنی کوئی قدر نہیں بناتا۔"
 
 #: src/chrome/component/site-footer.component.tsx
-msgid "The Suuudokuuu plugin is available in ChatGPT"
-msgstr "Suuudokuuu پلگ اِن ChatGPT میں دستیاب ہے"
+msgid "The Suuudokuuu plugin is available in <0>ChatGPT</0> and in <1>Claude</1>"
+msgstr "Suuudokuuu پلگ اِن <0>ChatGPT</0> میں اور <1>Claude</1> میں دستیاب ہے"
 
 #: src/lesson/screen/how-to-play-page.screen.tsx
 msgid "The three rules of Sudoku"
@@ -1942,6 +1942,10 @@ msgstr "جی ہاں۔ PDF بغیر اکاؤنٹ اور بغیر واٹرمارک
 #: src/printable/screen/printable-sudoku-page.screen.tsx
 msgid "Yes. This site places no restriction on printing or redistributing the PDFs — including handing them out in a classroom, a tutoring session or a worksheet packet."
 msgstr "جی ہاں۔ یہ سائٹ PDFs کو پرنٹ کرنے یا دوبارہ تقسیم کرنے پر کوئی پابندی نہیں لگاتی — بشمول انہیں کلاس روم، ٹیوشن سیشن یا ورک شیٹ پیکٹ میں بانٹنا۔"
+
+#: src/home/screen/home-page.screen.tsx
+msgid "You can also play in a chat. Add the <0>{SITE_NAME} plugin in ChatGPT or in Claude</0>, ask for a puzzle, and a board you can play opens in the conversation."
+msgstr "آپ چیٹ میں بھی کھیل سکتے ہیں۔ <0>ChatGPT یا Claude میں {SITE_NAME} پلگ اِن</0> شامل کریں، ایک پزل مانگیں، اور گفتگو ہی میں کھیلنے کے قابل بورڈ کھل جائے گا۔"
 
 #: src/home/screen/home-page.screen.tsx
 msgid "Your {digit} is already in. Play on right here, or pick any of seven difficulty levels in the app."

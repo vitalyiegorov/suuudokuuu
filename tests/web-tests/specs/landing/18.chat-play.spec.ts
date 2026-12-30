@@ -46,13 +46,28 @@ test("shares the puzzle currently shown on the daily board", async ({ page }) =>
   );
 });
 
+test("links both plugins from the chat page and the footer", async ({ page }) => {
+  await page.goto("/sudoku-in-chatgpt-and-claude");
+
+  const hero = page.locator(".chat-sudoku__hero");
+  const footer = page.getByRole("contentinfo");
+
+  for (const [name, href] of [
+    ["ChatGPT", SITE_LINKS.CHATGPT_PLUGIN],
+    ["Claude", SITE_LINKS.CLAUDE_PLUGIN],
+  ] as const) {
+    await expect(hero.getByRole("link", { name: `Add to ${name}` })).toHaveAttribute("href", href);
+    await expect(footer.getByRole("link", { name, exact: true })).toHaveAttribute("href", href);
+  }
+});
+
 for (const width of [mobileWidth, desktopWidth]) {
   test(`keeps both setup anchors below the header at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
     await page.goto("/sudoku-in-chatgpt-and-claude");
 
     for (const name of ["ChatGPT", "Claude"]) {
-      const link = page.getByRole("link", { name, exact: true });
+      const link = page.locator(".how-to").getByRole("link", { name, exact: true });
       const href = await link.getAttribute("href");
       await link.click();
       await expect(page).toHaveURL((url) => url.hash === href);

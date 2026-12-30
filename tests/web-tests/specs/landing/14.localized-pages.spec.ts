@@ -19,7 +19,7 @@ test("serves translated chat actions and the plugin link label in the Spanish ho
   const html = await fetchPageHtml(request, "/es");
 
   expect(html).toContain(">Juega en ChatGPT</a>");
-  expect(html).toContain(">Configura en Claude</a>");
+  expect(html).toContain(">Añádelo a Claude</a>");
   expect(html).toContain(">Añade primero el plugin</a>");
 });
 
@@ -55,7 +55,7 @@ test("opens the live board with its labels in the page language", async ({ page 
   await expect(page.getByRole("grid", { name: "Tablero de sudoku interactivo" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Juega en Fácil en la app completa" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Juega en ChatGPT" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Configura en Claude" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Añádelo a Claude" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Añade primero el plugin" })).toBeVisible();
 });
 

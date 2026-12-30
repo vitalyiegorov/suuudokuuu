@@ -10,7 +10,7 @@ import type { DifficultyEnum } from "@suuudokuuu/generator";
 
 const englishLabels: ChatPlayLabelsInterface = {
   playInChatGpt: "Play in ChatGPT",
-  setUpInClaude: "Set up in Claude",
+  addToClaude: "Add to Claude",
   addPluginFirst: "Add the plugin first",
 };
 
@@ -31,7 +31,7 @@ export const ChatPlayButtons = ({ difficulty, labels = englishLabels, puzzle }: 
       {Object.values(CHAT_PLAY_LINKS).map(({ promptUrl, setupAnchor }) => {
         const setupHref = `${sudokuInChatGptAndClaudePageMetadata.path}#${setupAnchor}`;
         const hasPrompt = isDefined(promptUrl);
-        const label = hasPrompt ? labels.playInChatGpt : labels.setUpInClaude;
+        const label = hasPrompt ? labels.playInChatGpt : labels.addToClaude;
         const destination = hasPrompt
           ? { href: `${promptUrl}${encodedPrompt}`, rel: "noopener noreferrer", target: "_blank" }
           : { href: setupHref };

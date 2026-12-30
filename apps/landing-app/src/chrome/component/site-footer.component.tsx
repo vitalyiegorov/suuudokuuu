@@ -20,9 +20,16 @@ export const SiteFooter = () => (
         </p>
         <StoreBadges campaign={StoreBadgeCampaignEnum.FOOTER} />
         <p className="site-footer__tagline">
-          <a href={SITE_LINKS.CHATGPT_PLUGIN} rel="noopener noreferrer" target="_blank">
-            <Trans>The Suuudokuuu plugin is available in ChatGPT</Trans>
-          </a>
+          <Trans>
+            The Suuudokuuu plugin is available in{" "}
+            <a href={SITE_LINKS.CHATGPT_PLUGIN} rel="noopener noreferrer" target="_blank">
+              ChatGPT
+            </a>{" "}
+            and in{" "}
+            <a href={SITE_LINKS.CLAUDE_PLUGIN} rel="noopener noreferrer" target="_blank">
+              Claude
+            </a>
+          </Trans>
         </p>
       </div>
       <SiteFooterNav />

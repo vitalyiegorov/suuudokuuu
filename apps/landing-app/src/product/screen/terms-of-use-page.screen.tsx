@@ -10,8 +10,8 @@ import { privacyPolicyPageMetadata } from "../metadata/privacy-policy-page.metad
 import { termsOfUsePageMetadata } from "../metadata/terms-of-use-page.metadata.ts";
 
 const CONTACT_EMAIL = "vitalyiegorov@gmail.com";
-const EFFECTIVE_DATE = "2 December 2026";
-const LAST_UPDATED_DATE = "2 December 2026";
+const EFFECTIVE_DATE = "30 December 2026";
+const LAST_UPDATED_DATE = "30 December 2026";
 
 const BREADCRUMBS = [{ label: "Home", path: homePageMetadata.path }, { label: "Terms of use" }];
 
@@ -21,8 +21,8 @@ export const TermsOfUsePage = () => (
     <p>Terms of Use Effective Date: {EFFECTIVE_DATE}</p>
     <p>
       These terms apply to the {SITE_NAME} sudoku apps for iOS and Android, to the {SITE_NAME}{" "}
-      website and to the {SITE_NAME} app in ChatGPT and connector in Claude (together, the “App”).
-      By using the App, you agree to them. If you do not agree, please do not use it.
+      website and to the {SITE_NAME} plugin in ChatGPT and in Claude (together, the “App”). By using
+      the App, you agree to them. If you do not agree, please do not use it.
     </p>
     <h2>1. Who We Are</h2>
     <p>
