@@ -4,6 +4,7 @@ import Link from "next/link";
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
 import { HowTo } from "../../seo/component/how-to.component.tsx";
 import { PageHero } from "../../seo/component/page-hero.component.tsx";
+import { Sources } from "../../seo/component/sources.component.tsx";
 import { TechniqueLink } from "../component/technique-link.component.tsx";
 import { TechniqueNavigation } from "../component/technique-navigation.component.tsx";
 import { TechniquePageHeader } from "../component/technique-page-header.component.tsx";
@@ -63,10 +64,23 @@ const FAQ_ENTRIES = [
   },
 ];
 
+const SOURCES = [
+  {
+    work: "Nishio Forcing Chains",
+    publisher: "SudokuWiki",
+    url: "https://www.sudokuwiki.org/Nishio_Forcing_Chains",
+  },
+  {
+    work: "Nishio",
+    publisher: "Sudopedia",
+    url: "http://sudopedia.enjoysudoku.com/Nishio.html",
+  },
+];
+
 export const NishioForcingChainPage = () => (
   <main>
     <PageHero>
-      <TechniquePageHeader metadata={nishioForcingChainPageMetadata} />
+      <TechniquePageHeader metadata={nishioForcingChainPageMetadata} sources={SOURCES} />
       <p className="page-hero__lead">
         Assume a digit goes in a cell. If that breaks the board, erase it from the cell.
       </p>
@@ -149,6 +163,7 @@ export const NishioForcingChainPage = () => (
       have come up empty.
     </p>
     <FaqPage heading="Nishio forcing chain FAQ" entries={FAQ_ENTRIES} />
+    <Sources entries={SOURCES} />
     <TechniqueNavigation technique={SolutionTechniqueEnum.NishioForcingChain} />
   </main>
 );

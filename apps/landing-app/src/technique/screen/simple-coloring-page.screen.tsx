@@ -3,6 +3,7 @@ import { SolutionTechniqueEnum } from "@suuudokuuu/techniques";
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
 import { HowTo } from "../../seo/component/how-to.component.tsx";
 import { PageHero } from "../../seo/component/page-hero.component.tsx";
+import { Sources } from "../../seo/component/sources.component.tsx";
 import { TechniqueLink } from "../component/technique-link.component.tsx";
 import { TechniqueNavigation } from "../component/technique-navigation.component.tsx";
 import { TechniquePageHeader } from "../component/technique-page-header.component.tsx";
@@ -54,10 +55,23 @@ const FAQ_ENTRIES = [
   },
 ];
 
+const SOURCES = [
+  {
+    work: "Coloring: Simple Colors",
+    publisher: "HoDoKu",
+    url: "https://hodoku.sourceforge.net/en/tech_col.php#sc",
+  },
+  {
+    work: "Simple Colouring",
+    publisher: "SudokuWiki",
+    url: "https://www.sudokuwiki.org/Simple_Colouring",
+  },
+];
+
 export const SimpleColoringPage = () => (
   <main>
     <PageHero>
-      <TechniquePageHeader metadata={simpleColoringPageMetadata} />
+      <TechniquePageHeader metadata={simpleColoringPageMetadata} sources={SOURCES} />
       <p className="page-hero__lead">
         Color a chain on one digit in two colors. A cell that sees both cannot hold the digit.
       </p>
@@ -136,6 +150,7 @@ export const SimpleColoringPage = () => (
       <TechniqueLink technique={SolutionTechniqueEnum.AIC} /> reach conclusions it cannot.
     </p>
     <FaqPage heading="Simple coloring FAQ" entries={FAQ_ENTRIES} />
+    <Sources entries={SOURCES} />
     <TechniqueNavigation technique={SolutionTechniqueEnum.SimpleColoring} />
   </main>
 );

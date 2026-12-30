@@ -3,6 +3,7 @@ import { SolutionTechniqueEnum } from "@suuudokuuu/techniques";
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
 import { HowTo } from "../../seo/component/how-to.component.tsx";
 import { PageHero } from "../../seo/component/page-hero.component.tsx";
+import { Sources } from "../../seo/component/sources.component.tsx";
 import { TechniqueLink } from "../component/technique-link.component.tsx";
 import { TechniqueNavigation } from "../component/technique-navigation.component.tsx";
 import { TechniquePageHeader } from "../component/technique-page-header.component.tsx";
@@ -54,10 +55,23 @@ const FAQ_ENTRIES = [
   },
 ];
 
+const SOURCES = [
+  {
+    work: "Chains and Loops: X-Chain",
+    publisher: "HoDoKu",
+    url: "https://hodoku.sourceforge.net/en/tech_chains.php#x",
+  },
+  {
+    work: "X-Chain",
+    publisher: "Sudopedia",
+    url: "http://sudopedia.enjoysudoku.com/X-Chain.html",
+  },
+];
+
 export const XChainPage = () => (
   <main>
     <PageHero>
-      <TechniquePageHeader metadata={xChainPageMetadata} />
+      <TechniquePageHeader metadata={xChainPageMetadata} sources={SOURCES} />
       <p className="page-hero__lead">
         A chain of links on one digit. A cell that sees both ends cannot hold that digit.
       </p>
@@ -134,6 +148,7 @@ export const XChainPage = () => (
       general <TechniqueLink technique={SolutionTechniqueEnum.AIC} />.
     </p>
     <FaqPage heading="X-Chain FAQ" entries={FAQ_ENTRIES} />
+    <Sources entries={SOURCES} />
     <TechniqueNavigation technique={SolutionTechniqueEnum.XChain} />
   </main>
 );

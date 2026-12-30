@@ -3,6 +3,7 @@ import { SolutionTechniqueEnum } from "@suuudokuuu/techniques";
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
 import { HowTo } from "../../seo/component/how-to.component.tsx";
 import { PageHero } from "../../seo/component/page-hero.component.tsx";
+import { Sources } from "../../seo/component/sources.component.tsx";
 import { TechniqueLink } from "../component/technique-link.component.tsx";
 import { TechniqueNavigation } from "../component/technique-navigation.component.tsx";
 import { TechniquePageHeader } from "../component/technique-page-header.component.tsx";
@@ -54,10 +55,23 @@ const FAQ_ENTRIES = [
   },
 ];
 
+const SOURCES = [
+  {
+    work: "Basic Fish: Jellyfish",
+    publisher: "HoDoKu",
+    url: "https://hodoku.sourceforge.net/en/tech_fishb.php#bf4",
+  },
+  {
+    work: "Jellyfish Strategy",
+    publisher: "SudokuWiki",
+    url: "https://www.sudokuwiki.org/Jelly_Fish_Strategy",
+  },
+];
+
 export const JellyfishPage = () => (
   <main>
     <PageHero>
-      <TechniquePageHeader metadata={jellyfishPageMetadata} />
+      <TechniquePageHeader metadata={jellyfishPageMetadata} sources={SOURCES} />
       <p className="page-hero__lead">
         In four rows, a digit fits only four columns. Erase it elsewhere in those columns.
       </p>
@@ -139,6 +153,7 @@ export const JellyfishPage = () => (
       sooner.
     </p>
     <FaqPage heading="Jellyfish FAQ" entries={FAQ_ENTRIES} />
+    <Sources entries={SOURCES} />
     <TechniqueNavigation technique={SolutionTechniqueEnum.Jellyfish} />
   </main>
 );

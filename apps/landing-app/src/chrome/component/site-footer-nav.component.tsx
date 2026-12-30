@@ -13,6 +13,7 @@ import { sudokuTipsPageMetadata } from "../../lesson/metadata/sudoku-tips-page.m
 import { largePrintSudokuPageMetadata } from "../../printable/metadata/large-print-sudoku-page.metadata.ts";
 import { printableSudokuPageMetadata } from "../../printable/metadata/printable-sudoku-page.metadata.ts";
 import { aboutPageMetadata } from "../../product/metadata/about-page.metadata.ts";
+import { editorialPolicyPageMetadata } from "../../product/metadata/editorial-policy-page.metadata.ts";
 import { sudokuForSeniorsPageMetadata } from "../../product/metadata/sudoku-for-seniors-page.metadata.ts";
 import { termsOfUsePageMetadata } from "../../product/metadata/terms-of-use-page.metadata.ts";
 import { whySuuudokuuuPageMetadata } from "../../product/metadata/why-suuudokuuu-page.metadata.ts";
@@ -85,6 +86,9 @@ export const SiteFooterNav = () => {
         </SiteFooterLink>
         <SiteFooterLink page={aboutPageMetadata}>
           <Trans>About</Trans>
+        </SiteFooterLink>
+        <SiteFooterLink page={editorialPolicyPageMetadata}>
+          <Trans>Editorial policy</Trans>
         </SiteFooterLink>
         <a href={SITE_LINKS.GITHUB}>
           <Trans>Source on GitHub</Trans>

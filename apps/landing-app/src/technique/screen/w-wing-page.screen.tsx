@@ -3,6 +3,7 @@ import { SolutionTechniqueEnum } from "@suuudokuuu/techniques";
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
 import { HowTo } from "../../seo/component/how-to.component.tsx";
 import { PageHero } from "../../seo/component/page-hero.component.tsx";
+import { Sources } from "../../seo/component/sources.component.tsx";
 import { TechniqueLink } from "../component/technique-link.component.tsx";
 import { TechniqueNavigation } from "../component/technique-navigation.component.tsx";
 import { TechniquePageHeader } from "../component/technique-page-header.component.tsx";
@@ -54,10 +55,23 @@ const FAQ_ENTRIES = [
   },
 ];
 
+const SOURCES = [
+  {
+    work: "Wings: W-Wing",
+    publisher: "HoDoKu",
+    url: "https://hodoku.sourceforge.net/en/tech_wings.php#w",
+  },
+  {
+    work: "W-Wing Strategy",
+    publisher: "SudokuWiki",
+    url: "https://www.sudokuwiki.org/W_Wing_Strategy",
+  },
+];
+
 export const WWingPage = () => (
   <main>
     <PageHero>
-      <TechniquePageHeader metadata={wWingPageMetadata} />
+      <TechniquePageHeader metadata={wWingPageMetadata} sources={SOURCES} />
       <p className="page-hero__lead">
         Two equal pairs joined by a strong link. Erase the other digit from cells that see both.
       </p>
@@ -128,6 +142,7 @@ export const WWingPage = () => (
       on.
     </p>
     <FaqPage heading="W-Wing FAQ" entries={FAQ_ENTRIES} />
+    <Sources entries={SOURCES} />
     <TechniqueNavigation technique={SolutionTechniqueEnum.WWing} />
   </main>
 );

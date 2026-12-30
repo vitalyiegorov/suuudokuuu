@@ -14,6 +14,7 @@ import { SCHEMA_CONTEXT } from "../../seo/constant/schema-context.constant.ts";
 import { buildLocaleUrl } from "../../seo/util/build-locale-url.util.ts";
 import { techniquesPageMetadata } from "../../technique/metadata/techniques-page.metadata.ts";
 import { aboutPageMetadata } from "../metadata/about-page.metadata.ts";
+import { editorialPolicyPageMetadata } from "../metadata/editorial-policy-page.metadata.ts";
 import { whySuuudokuuuPageMetadata } from "../metadata/why-suuudokuuu-page.metadata.ts";
 
 const ABOUT_PAGE_SCHEMA = {
@@ -41,7 +42,9 @@ export const AboutPage = () => (
       {SITE_AUTHOR_NAME} is the author and maintainer of the project. His public profile and the
       rest of his work are on <a href={SITE_LINKS.AUTHOR_PROFILE}>GitHub</a>. The guides and
       technique pages on this site are published under his name, and the numbers in them come from
-      the same code the game runs, not from hand-written estimates.
+      the same code the game runs, not from hand-written estimates. The{" "}
+      <Link href={editorialPolicyPageMetadata.path}>editorial policy</Link> says how the guides are
+      made, checked and corrected.
     </p>
     <h2>Why the source is public</h2>
     <p>

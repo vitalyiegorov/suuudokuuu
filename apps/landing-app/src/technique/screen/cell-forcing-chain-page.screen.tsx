@@ -4,6 +4,7 @@ import Link from "next/link";
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
 import { HowTo } from "../../seo/component/how-to.component.tsx";
 import { PageHero } from "../../seo/component/page-hero.component.tsx";
+import { Sources } from "../../seo/component/sources.component.tsx";
 import { TechniqueLink } from "../component/technique-link.component.tsx";
 import { TechniqueNavigation } from "../component/technique-navigation.component.tsx";
 import { TechniquePageHeader } from "../component/technique-page-header.component.tsx";
@@ -62,10 +63,23 @@ const FAQ_ENTRIES = [
   },
 ];
 
+const SOURCES = [
+  {
+    work: "Cell Forcing Chains",
+    publisher: "SudokuWiki",
+    url: "https://www.sudokuwiki.org/Cell_Forcing_Chains",
+  },
+  {
+    work: "Last Resort: Forcing Chain",
+    publisher: "HoDoKu",
+    url: "https://hodoku.sourceforge.net/en/tech_last.php#fc",
+  },
+];
+
 export const CellForcingChainPage = () => (
   <main>
     <PageHero>
-      <TechniquePageHeader metadata={cellForcingChainPageMetadata} />
+      <TechniquePageHeader metadata={cellForcingChainPageMetadata} sources={SOURCES} />
       <p className="page-hero__lead">
         Try every candidate of one cell in turn. Whatever all of them lead to must be true.
       </p>
@@ -147,6 +161,7 @@ export const CellForcingChainPage = () => (
       without branching.
     </p>
     <FaqPage heading="Cell forcing chain FAQ" entries={FAQ_ENTRIES} />
+    <Sources entries={SOURCES} />
     <TechniqueNavigation technique={SolutionTechniqueEnum.CellForcingChain} />
   </main>
 );

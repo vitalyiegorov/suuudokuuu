@@ -3,6 +3,7 @@ import { SolutionTechniqueEnum } from "@suuudokuuu/techniques";
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
 import { HowTo } from "../../seo/component/how-to.component.tsx";
 import { PageHero } from "../../seo/component/page-hero.component.tsx";
+import { Sources } from "../../seo/component/sources.component.tsx";
 import { TechniqueLink } from "../component/technique-link.component.tsx";
 import { TechniqueNavigation } from "../component/technique-navigation.component.tsx";
 import { TechniquePageHeader } from "../component/technique-page-header.component.tsx";
@@ -54,10 +55,23 @@ const FAQ_ENTRIES = [
   },
 ];
 
+const SOURCES = [
+  {
+    work: "Chains and Loops: XY-Chain",
+    publisher: "HoDoKu",
+    url: "https://hodoku.sourceforge.net/en/tech_chains.php#xyc",
+  },
+  {
+    work: "XY-Chains",
+    publisher: "SudokuWiki",
+    url: "https://www.sudokuwiki.org/XY_Chains",
+  },
+];
+
 export const XyChainPage = () => (
   <main>
     <PageHero>
-      <TechniquePageHeader metadata={xyChainPageMetadata} />
+      <TechniquePageHeader metadata={xyChainPageMetadata} sources={SOURCES} />
       <p className="page-hero__lead">
         A chain of two-candidate cells. Erase the end digit from every cell that sees both ends.
       </p>
@@ -130,6 +144,7 @@ export const XyChainPage = () => (
       <TechniqueLink technique={SolutionTechniqueEnum.AIC} />, which allows any mix of links.
     </p>
     <FaqPage heading="XY-Chain FAQ" entries={FAQ_ENTRIES} />
+    <Sources entries={SOURCES} />
     <TechniqueNavigation technique={SolutionTechniqueEnum.XYChain} />
   </main>
 );
