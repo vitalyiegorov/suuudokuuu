@@ -320,6 +320,10 @@ msgstr "À propos"
 msgid "Add the plugin first"
 msgstr "Ajoutez d’abord le plugin"
 
+#: src/product/util/build-chat-play-labels.util.ts
+msgid "Add to Claude"
+msgstr "Ajouter à Claude"
+
 #: src/lesson/screen/how-to-play-page.screen.tsx
 msgid "After that, look at a single blank cell and cross off every digit that already appears in its row, its column and its box. If only one digit survives, that is a <0>naked single</0>, and it can be placed immediately. If a cell still has several candidates left, check whether one of those candidates cannot go anywhere else in the same unit — that is a <1>hidden single</1>, and it is just as safe to place. Together these two patterns solve most of an easy puzzle without any deeper reasoning."
 msgstr "Ensuite, regardez une case vide et barrez tous les chiffres qui figurent déjà dans sa ligne, sa colonne et son bloc. S’il ne reste qu’un seul chiffre, c’est un <0>singleton nu</0>, et vous pouvez le placer tout de suite. Si une case a encore plusieurs candidats, vérifiez si l’un d’eux ne peut aller nulle part ailleurs dans la même unité : c’est un <1>singleton caché</1>, tout aussi sûr à placer. À eux deux, ces motifs résolvent l’essentiel d’une grille facile sans raisonnement plus poussé."
@@ -1470,10 +1474,6 @@ msgstr "Reprendre l’animation"
 msgid "Scan for missing units"
 msgstr "Repérer les unités incomplètes"
 
-#: src/product/util/build-chat-play-labels.util.ts
-msgid "Set up in Claude"
-msgstr "Configurer dans Claude"
-
 #: src/story/component/home-story.component.tsx
 msgid "Seven levels"
 msgstr "Sept niveaux"
@@ -1663,8 +1663,8 @@ msgid "The SE ratings are the values independent raters and the sudoku-solving c
 msgstr "Les cotes SE sont les valeurs que publient des évaluateurs indépendants et la communauté des résolveurs de sudoku. Le cotateur de Suuudokuuu indique {SE_RATING_CEILING} avec un indicateur de plafond pour tout ce qui est plus difficile, et ne produit donc pas de chiffre propre pour ces grilles."
 
 #: src/chrome/component/site-footer.component.tsx
-msgid "The Suuudokuuu plugin is available in ChatGPT"
-msgstr "Le plugin Suuudokuuu est disponible dans ChatGPT"
+msgid "The Suuudokuuu plugin is available in <0>ChatGPT</0> and in <1>Claude</1>"
+msgstr "Le plugin Suuudokuuu est disponible dans <0>ChatGPT</0> et dans <1>Claude</1>"
 
 #: src/lesson/screen/how-to-play-page.screen.tsx
 msgid "The three rules of Sudoku"
@@ -1942,6 +1942,10 @@ msgstr "Oui. Le PDF se télécharge gratuitement, sans compte et sans filigrane,
 #: src/printable/screen/printable-sudoku-page.screen.tsx
 msgid "Yes. This site places no restriction on printing or redistributing the PDFs — including handing them out in a classroom, a tutoring session or a worksheet packet."
 msgstr "Oui. Ce site n’impose aucune restriction à l’impression ni à la redistribution des PDF, y compris pour les distribuer en classe, lors d’un cours particulier ou dans un lot de fiches."
+
+#: src/home/screen/home-page.screen.tsx
+msgid "You can also play in a chat. Add the <0>{SITE_NAME} plugin in ChatGPT or in Claude</0>, ask for a puzzle, and a playable board opens in the conversation."
+msgstr "Vous pouvez aussi jouer dans un chat. Ajoutez le <0>plugin {SITE_NAME} dans ChatGPT ou dans Claude</0>, demandez une grille, et elle s’ouvre dans la conversation, prête à jouer."
 
 #: src/home/screen/home-page.screen.tsx
 msgid "Your {digit} is already in. Play on right here, or pick any of seven difficulty levels in the app."

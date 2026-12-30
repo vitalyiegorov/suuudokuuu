@@ -8,7 +8,7 @@ export const termsOfUsePageMetadata: PageMetadataInterface = {
   metaDescription:
     "Read the terms for using the Suuudokuuu sudoku apps and website, including your consumer rights.",
   publishedAt: "2026-11-05T00:00:00.000Z",
-  updatedAt: "2026-12-02T00:00:00.000Z",
+  updatedAt: "2026-12-30T00:00:00.000Z",
   changeFrequency: "yearly",
   priority: 0.3,
 };

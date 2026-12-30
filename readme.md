@@ -22,6 +22,7 @@ A source-available Sudoku game for iOS, Android and the web, built with [React N
 - **13 languages**: Arabic, Bengali, Chinese, English, French, German, Hindi, Indonesian, Portuguese, Spanish, Swedish, Ukrainian and Urdu.
 - **Offline play**: puzzles are generated on the device or taken from the bundled collections, and progress is stored locally.
 - No ads and no account.
+- **Play in a chat**: the Suuudokuuu plugin is [available in ChatGPT and in Claude](https://www.suuudokuuu.com/sudoku-in-chatgpt-and-claude).
 
 The website at [www.suuudokuuu.com](https://www.suuudokuuu.com/) also hosts guides such as [how to play](https://www.suuudokuuu.com/how-to-play), [solving techniques](https://www.suuudokuuu.com/techniques), [clues versus difficulty](https://www.suuudokuuu.com/guides/sudoku-clues-vs-difficulty) and [technique frequency by difficulty](https://www.suuudokuuu.com/guides/technique-frequency-by-difficulty).
 

@@ -1,8 +1,8 @@
 import Link from "next/link";
 
+import { SITE_AUTHOR_NAME } from "../../@generic/constant/site-author-name.constant.ts";
 import { SITE_LINKS } from "../../@generic/constant/site-links.constant.ts";
 import { SITE_NAME } from "../../@generic/constant/site-name.constant.ts";
-import { SITE_ORIGIN } from "../../@generic/constant/site-origin.constant.ts";
 import { dailySudokuPageMetadata } from "../../daily/metadata/daily-sudoku-page.metadata.ts";
 import { sudokuDifficultiesPageMetadata } from "../../difficulty/metadata/sudoku-difficulties-page.metadata.ts";
 import { homePageMetadata } from "../../home/metadata/home-page.metadata.ts";
@@ -12,16 +12,14 @@ import { FaqPage } from "../../seo/component/faq-page.component.tsx";
 import { HowTo } from "../../seo/component/how-to.component.tsx";
 import { PageHeader } from "../../seo/component/page-header.component.tsx";
 import { solverPageMetadata } from "../../solver/metadata/solver-page.metadata.ts";
-import { CHAT_PLAY_LINKS } from "../constant/chat-play-links.constant.ts";
-import { ChatHostEnum } from "../enum/chat-host.enum.ts";
+import { aboutPageMetadata } from "../metadata/about-page.metadata.ts";
 import { privacyPolicyPageMetadata } from "../metadata/privacy-policy-page.metadata.ts";
 import { sudokuInChatGptAndClaudePageMetadata } from "../metadata/sudoku-in-chat-gpt-and-claude-page.metadata.ts";
 
-const MCP_URL = `${SITE_ORIGIN}/mcp`;
 const SAMPLE_PUZZLE =
   "530070000600195000098000060800060003400803001700020006060000280000419005000080079";
-const chatGptSetupAnchor = CHAT_PLAY_LINKS[ChatHostEnum.CHATGPT].setupAnchor;
-const claudeSetupAnchor = CHAT_PLAY_LINKS[ChatHostEnum.CLAUDE].setupAnchor;
+const CHATGPT_SETUP_ANCHOR = "chatgpt";
+const CLAUDE_SETUP_ANCHOR = "claude";
 
 const BREADCRUMBS = [
   { label: "Home", path: homePageMetadata.path },
@@ -30,30 +28,40 @@ const BREADCRUMBS = [
 
 const HOW_TO_STEPS = [
   {
-    name: "Connect Suuudokuuu",
+    name: "Add the plugin",
     text: (
       <>
-        Add the Suuudokuuu plugin in <a href={`#${chatGptSetupAnchor}`}>ChatGPT</a>, or add{" "}
-        <code>{MCP_URL}</code> as a custom connector in <a href={`#${claudeSetupAnchor}`}>Claude</a>
-        .
+        Add Suuudokuuu once, in <a href={`#${CHATGPT_SETUP_ANCHOR}`}>ChatGPT</a> or in{" "}
+        <a href={`#${CLAUDE_SETUP_ANCHOR}`}>Claude</a>.
       </>
     ),
   },
   {
-    name: "Choose a puzzle",
-    text: "Use Suuudokuuu in a chat. Ask for a new puzzle, request the daily Sudoku, or paste your own grid.",
+    name: "Ask for a puzzle",
+    text: "Name a difficulty, ask for the daily Sudoku, or paste your own grid.",
   },
   {
-    name: "Play in the conversation",
-    text: "Fill cells and take notes on the board. Ask for a logical hint when you get stuck.",
+    name: "Play in the chat",
+    text: "A board opens in the conversation. Fill in cells, take notes and press Hint when you are stuck.",
   },
 ];
 
 const FAQ_ENTRIES = [
   {
+    question: "How do I add Suuudokuuu to ChatGPT or Claude?",
+    answer: (
+      <>
+        Open the <a href={SITE_LINKS.CHATGPT_PLUGIN}>Suuudokuuu plugin in ChatGPT</a> or the{" "}
+        <a href={SITE_LINKS.CLAUDE_PLUGIN}>Suuudokuuu plugin in Claude</a>, sign in if asked, and
+        add it. In Claude, connect Suuudokuuu under Connectors if it isn’t connected already. Then
+        ask for a Sudoku in a chat.
+      </>
+    ),
+  },
+  {
     question: "Do I need a Suuudokuuu account?",
     answer:
-      "You connect through ChatGPT or Claude. Suuudokuuu requires no separate account or API key.",
+      "No. You need an account with ChatGPT or Claude. Suuudokuuu itself has no account and no sign-in.",
   },
   {
     question: "Can I play a Sudoku I found elsewhere?",
@@ -61,21 +69,21 @@ const FAQ_ENTRIES = [
       "Yes. Paste 81 cells in row order, using zeros or dots for blanks, and ask Suuudokuuu to open it. The puzzle must have exactly one solution.",
   },
   {
-    question: "Is my game saved?",
-    answer:
-      "Suuudokuuu keeps no server copy. Your chat host may retain the widget state. To keep the puzzle in the full app, follow the puzzle link returned by the tool.",
-  },
-  {
     question: "Which difficulty levels can I ask for?",
     answer:
       "Newbie, Easy, Medium, Hard, Nightmare, Hell and Infinity. A new puzzle defaults to Medium.",
   },
   {
-    question: "How do I add Suuudokuuu?",
+    question: "Is my game saved?",
+    answer:
+      "Suuudokuuu keeps no copy on its server. ChatGPT or Claude may keep the state of the board with your chat. To keep the puzzle in the full app, choose Open in Suuudokuuu in the menu of the board.",
+  },
+  {
+    question: "Who makes the plugin?",
     answer: (
       <>
-        In ChatGPT, add the <a href={SITE_LINKS.CHATGPT_PLUGIN}>Suuudokuuu plugin</a>. In Claude,
-        add <code>{MCP_URL}</code> as a custom connector without authentication.
+        <Link href={aboutPageMetadata.path}>{SITE_AUTHOR_NAME}</Link>, the independent developer of
+        Suuudokuuu. OpenAI and Anthropic do not sponsor or endorse it.
       </>
     ),
   },
@@ -88,8 +96,8 @@ export const SudokuInChatGptAndClaudePage = () => (
       <div>
         <PageHeader metadata={sudokuInChatGptAndClaudePageMetadata} breadcrumbs={BREADCRUMBS} />
         <p className="chat-sudoku__intro">
-          Open an interactive Sudoku board in your conversation. Play today’s puzzle, choose a
-          difficulty, or bring a grid you’re already working on.
+          Ask for a Sudoku, and a playable board opens in the chat. Pick one of seven levels, play
+          today’s daily puzzle or bring your own grid.
         </p>
         <div className="chat-play-buttons">
           <div className="chat-play-buttons__action">
@@ -105,9 +113,11 @@ export const SudokuInChatGptAndClaudePage = () => (
           <div className="chat-play-buttons__action">
             <a
               className="technique-embed__action"
-              href={`${sudokuInChatGptAndClaudePageMetadata.path}#${claudeSetupAnchor}`}
+              href={SITE_LINKS.CLAUDE_PLUGIN}
+              rel="noopener noreferrer"
+              target="_blank"
             >
-              Set up in Claude
+              Add to Claude
             </a>
           </div>
         </div>
@@ -120,14 +130,58 @@ export const SudokuInChatGptAndClaudePage = () => (
     <h2>How it works</h2>
     <HowTo name="How to play Sudoku in ChatGPT or Claude" withSchema steps={HOW_TO_STEPS} />
 
+    <h2>Add Suuudokuuu to your chat</h2>
+    <div className="chat-sudoku__setup">
+      <section id={CHATGPT_SETUP_ANCHOR}>
+        <h3>ChatGPT</h3>
+        <ol>
+          <li>
+            Open the{" "}
+            <a href={SITE_LINKS.CHATGPT_PLUGIN} rel="noopener noreferrer" target="_blank">
+              Suuudokuuu plugin in ChatGPT
+            </a>
+            , sign in if asked, and add it.
+          </li>
+          <li>
+            Start a chat and ask: <q>Use Suuudokuuu to give me an Easy Sudoku I can play here.</q>
+          </li>
+        </ol>
+        <p>
+          The board opens in the chat. Whether you can add the plugin depends on your ChatGPT plan,
+          region and workspace.
+        </p>
+      </section>
+      <section id={CLAUDE_SETUP_ANCHOR}>
+        <h3>Claude</h3>
+        <ol>
+          <li>
+            Open the{" "}
+            <a href={SITE_LINKS.CLAUDE_PLUGIN} rel="noopener noreferrer" target="_blank">
+              Suuudokuuu plugin in Claude
+            </a>
+            , sign in if asked, and press <strong>Add</strong>. Under Connectors, add or connect
+            Suuudokuuu if it isn’t connected already.
+          </li>
+          <li>
+            Start a chat and ask: <q>Use Suuudokuuu to give me a Medium Sudoku I can play here.</q>
+          </li>
+        </ol>
+        <p>
+          Add the plugin on claude.ai or in the desktop app, on the Free plan or a paid plan. The
+          board then opens on the web, on desktop and on mobile. On Team and Enterprise plans, an
+          Owner allows the plugin and adds its connector.
+        </p>
+      </section>
+    </div>
+
     <h2>What you can ask for</h2>
     <div className="chat-sudoku__tools">
       <section>
         <h3>Start a new puzzle</h3>
         <p>
-          <code>new_sudoku</code> opens a board at one of seven{" "}
-          <Link href={sudokuDifficultiesPageMetadata.path}>difficulty levels</Link>. The default is
-          Medium.
+          Pick one of seven{" "}
+          <Link href={sudokuDifficultiesPageMetadata.path}>difficulty levels</Link>, from Newbie to
+          Infinity. Every puzzle has exactly one solution.
         </p>
         <p>
           <q>Give me a Hard Sudoku I can play here.</q>
@@ -136,9 +190,8 @@ export const SudokuInChatGptAndClaudePage = () => (
       <section>
         <h3>Play the daily puzzle</h3>
         <p>
-          <code>daily_sudoku</code> opens the same{" "}
-          <Link href={dailySudokuPageMetadata.path}>daily Sudoku</Link> as the website and app for
-          the current UTC date.
+          Get the same <Link href={dailySudokuPageMetadata.path}>daily Sudoku</Link> as the website
+          and the app. It changes at midnight UTC.
         </p>
         <p>
           <q>Open today’s daily Sudoku.</q>
@@ -147,8 +200,8 @@ export const SudokuInChatGptAndClaudePage = () => (
       <section>
         <h3>Bring your own grid</h3>
         <p>
-          <code>play_sudoku</code> opens your pasted grid as a playable board if it has exactly one
-          solution. Use zeros or dots for blank cells.
+          Type or paste a grid from a book, a newspaper or another app and play it on the board. Use
+          zeros or dots for blank cells.
         </p>
         <p>
           <q>
@@ -159,8 +212,8 @@ export const SudokuInChatGptAndClaudePage = () => (
       <section>
         <h3>Check and solve a grid</h3>
         <p>
-          <code>solve_sudoku</code> checks whether a grid has exactly one solution, then returns
-          that solution and its Sudoku Explainer rating.
+          Find out whether a grid has exactly one solution, and get that solution with its Sudoku
+          Explainer rating.
         </p>
         <p>
           <q>
@@ -172,8 +225,8 @@ export const SudokuInChatGptAndClaudePage = () => (
       <section>
         <h3>Ask for a logical hint</h3>
         <p>
-          <code>next_hint</code> uses your puzzle and any progress you share to explain the next
-          logical placement. It uses the same techniques as the{" "}
+          Share your puzzle and your progress to learn the next step and the technique behind it.
+          The hints use the same techniques as the{" "}
           <Link href={solverPageMetadata.path}>step-by-step solver</Link>.
         </p>
         <p>
@@ -182,43 +235,12 @@ export const SudokuInChatGptAndClaudePage = () => (
       </section>
     </div>
 
-    <h2>Set up Suuudokuuu</h2>
-    <div className="chat-sudoku__setup">
-      <section id={chatGptSetupAnchor}>
-        <h3>ChatGPT</h3>
-        <p>
-          Open the{" "}
-          <a href={SITE_LINKS.CHATGPT_PLUGIN} rel="noopener noreferrer" target="_blank">
-            Suuudokuuu plugin page
-          </a>
-          , add the plugin, and ask ChatGPT for a Sudoku.
-        </p>
-      </section>
-      <section id={claudeSetupAnchor}>
-        <h3>Claude</h3>
-        <p className="chat-sudoku__menu">Settings → Connectors → Add custom connector</p>
-        <p>
-          Server address: <code className="chat-sudoku__endpoint">{MCP_URL}</code>
-        </p>
-        <p>
-          Name the connector Suuudokuuu, enter the server address, and choose{" "}
-          <strong>No sign in</strong> if prompted. Add the connector, enable it in your chat, and
-          ask Claude for a Sudoku. Menu labels can vary by workspace.
-        </p>
-        <p>
-          <a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp">
-            Claude setup help
-          </a>
-        </p>
-      </section>
-    </div>
-
     <h2>Privacy</h2>
     <p>
-      The Suuudokuuu server uses the puzzle and any progress you share to answer the tool request
-      and does not store a copy. Your chat host controls conversation retention and any widget state
-      it saves. See the <Link href={privacyPolicyPageMetadata.path}>Suuudokuuu privacy policy</Link>{" "}
-      for details.
+      The Suuudokuuu server uses the puzzle and any progress you share to answer your request and
+      does not store a copy. ChatGPT or Claude decides how long your conversation and the state of
+      the board are kept. See the{" "}
+      <Link href={privacyPolicyPageMetadata.path}>Suuudokuuu privacy policy</Link> for details.
     </p>
 
     <FaqPage heading="Sudoku in ChatGPT and Claude FAQ" entries={FAQ_ENTRIES} />

@@ -320,6 +320,10 @@ msgstr "পরিচিতি"
 msgid "Add the plugin first"
 msgstr "আগে প্লাগইনটি যোগ করুন"
 
+#: src/product/util/build-chat-play-labels.util.ts
+msgid "Add to Claude"
+msgstr "Claude-এ যোগ করুন"
+
 #: src/lesson/screen/how-to-play-page.screen.tsx
 msgid "After that, look at a single blank cell and cross off every digit that already appears in its row, its column and its box. If only one digit survives, that is a <0>naked single</0>, and it can be placed immediately. If a cell still has several candidates left, check whether one of those candidates cannot go anywhere else in the same unit — that is a <1>hidden single</1>, and it is just as safe to place. Together these two patterns solve most of an easy puzzle without any deeper reasoning."
 msgstr "এরপর একটিমাত্র ফাঁকা ঘর দেখুন এবং তার সারি, কলাম ও বক্সে যে অঙ্কগুলো আগে থেকেই আছে সেগুলো কেটে দিন। শুধু একটি অঙ্ক বাকি থাকলে সেটি একটি <0>উন্মুক্ত একক</0> এবং তৎক্ষণাৎ বসানো যায়। ঘরে যদি এখনও কয়েকটি প্রার্থী থাকে, দেখুন সেগুলোর কোনোটি একই ইউনিটের আর কোথাও বসতে পারে কি না — না পারলে সেটি একটি <1>লুকানো একক</1>, যা বসানো ঠিক ততটাই নিরাপদ। এই দুটি প্যাটার্ন মিলে গভীর কোনো যুক্তি ছাড়াই সহজ ধাঁধার বেশিরভাগ সমাধান করে দেয়।"
@@ -1470,10 +1474,6 @@ msgstr "অ্যানিমেশন আবার চালান"
 msgid "Scan for missing units"
 msgstr "অনুপস্থিত ইউনিট খুঁজুন"
 
-#: src/product/util/build-chat-play-labels.util.ts
-msgid "Set up in Claude"
-msgstr "Claude-এ সেট আপ করুন"
-
 #: src/story/component/home-story.component.tsx
 msgid "Seven levels"
 msgstr "সাতটি স্তর"
@@ -1663,8 +1663,8 @@ msgid "The SE ratings are the values independent raters and the sudoku-solving c
 msgstr "SE রেটিংগুলো স্বতন্ত্র রেটার ও সুডোকু-সমাধানকারী সম্প্রদায়ের প্রকাশিত মান। Suuudokuuu-র নিজস্ব রেটার এর চেয়ে কঠিন যেকোনো কিছুর জন্য সীমাসূচক চিহ্নসহ {SE_RATING_CEILING} জানায়, তাই এই ধাঁধাগুলোর জন্য সে নিজস্ব কোনো সংখ্যা দেয় না।"
 
 #: src/chrome/component/site-footer.component.tsx
-msgid "The Suuudokuuu plugin is available in ChatGPT"
-msgstr "Suuudokuuu প্লাগইন ChatGPT-তে পাওয়া যাচ্ছে"
+msgid "The Suuudokuuu plugin is available in <0>ChatGPT</0> and in <1>Claude</1>"
+msgstr "Suuudokuuu প্লাগইন <0>ChatGPT</0>-তে এবং <1>Claude</1>-এ পাওয়া যাচ্ছে"
 
 #: src/lesson/screen/how-to-play-page.screen.tsx
 msgid "The three rules of Sudoku"
@@ -1942,6 +1942,10 @@ msgstr "হ্যাঁ। PDF বিনামূল্যে ডাউনলো
 #: src/printable/screen/printable-sudoku-page.screen.tsx
 msgid "Yes. This site places no restriction on printing or redistributing the PDFs — including handing them out in a classroom, a tutoring session or a worksheet packet."
 msgstr "হ্যাঁ। এই সাইট PDF ছাপা বা পুনর্বিতরণে কোনো বিধিনিষেধ রাখে না — শ্রেণিকক্ষে, টিউটরিং সেশনে বা ওয়ার্কশিট প্যাকেটে বিলি করাও এর মধ্যে পড়ে।"
+
+#: src/home/screen/home-page.screen.tsx
+msgid "You can also play in a chat. Add the <0>{SITE_NAME} plugin in ChatGPT or in Claude</0>, ask for a puzzle, and a playable board opens in the conversation."
+msgstr "আপনি চ্যাটেও খেলতে পারেন। <0>ChatGPT বা Claude-এ {SITE_NAME} প্লাগইন</0> যোগ করুন, একটি ধাঁধা চান, আর কথোপকথনেই খেলার মতো একটি বোর্ড খুলে যাবে।"
 
 #: src/home/screen/home-page.screen.tsx
 msgid "Your {digit} is already in. Play on right here, or pick any of seven difficulty levels in the app."

@@ -320,6 +320,10 @@ msgstr "关于"
 msgid "Add the plugin first"
 msgstr "请先添加插件"
 
+#: src/product/util/build-chat-play-labels.util.ts
+msgid "Add to Claude"
+msgstr "添加到 Claude"
+
 #: src/lesson/screen/how-to-play-page.screen.tsx
 msgid "After that, look at a single blank cell and cross off every digit that already appears in its row, its column and its box. If only one digit survives, that is a <0>naked single</0>, and it can be placed immediately. If a cell still has several candidates left, check whether one of those candidates cannot go anywhere else in the same unit — that is a <1>hidden single</1>, and it is just as safe to place. Together these two patterns solve most of an easy puzzle without any deeper reasoning."
 msgstr "接下来，看某一个空格，划掉它所在行、列和宫中已经出现的每个数字。如果只剩下一个数字，那就是<0>显性单数</0>，可以立刻填入。如果一个格子仍有多个候选数字，就检查其中某个候选数字在同一单元的其他位置是否都不能填，那就是<1>隐性单数</1>，同样可以放心填入。这两种模式合起来，不需要更深的推理就能解出大部分简单数独。"
@@ -1470,10 +1474,6 @@ msgstr "继续动画"
 msgid "Scan for missing units"
 msgstr "查找缺失的单元"
 
-#: src/product/util/build-chat-play-labels.util.ts
-msgid "Set up in Claude"
-msgstr "在 Claude 中设置"
-
 #: src/story/component/home-story.component.tsx
 msgid "Seven levels"
 msgstr "七个难度"
@@ -1663,8 +1663,8 @@ msgid "The SE ratings are the values independent raters and the sudoku-solving c
 msgstr "SE 评级是独立评级者和解题社区公布的数值。Suuudokuuu 自己的评级器对更难的题目报告 {SE_RATING_CEILING} 并附带上限标记，所以不会为这些题目给出自己的数字。"
 
 #: src/chrome/component/site-footer.component.tsx
-msgid "The Suuudokuuu plugin is available in ChatGPT"
-msgstr "Suuudokuuu 插件已在 ChatGPT 中提供"
+msgid "The Suuudokuuu plugin is available in <0>ChatGPT</0> and in <1>Claude</1>"
+msgstr "Suuudokuuu 插件已在 <0>ChatGPT</0> 和 <1>Claude</1> 中提供"
 
 #: src/lesson/screen/how-to-play-page.screen.tsx
 msgid "The three rules of Sudoku"
@@ -1942,6 +1942,10 @@ msgstr "是的。PDF 免费下载，无需账号，没有水印，并附有每�
 #: src/printable/screen/printable-sudoku-page.screen.tsx
 msgid "Yes. This site places no restriction on printing or redistributing the PDFs — including handing them out in a classroom, a tutoring session or a worksheet packet."
 msgstr "可以。本站对打印或再分发这些 PDF 没有任何限制，包括在课堂、辅导课或练习册中发放。"
+
+#: src/home/screen/home-page.screen.tsx
+msgid "You can also play in a chat. Add the <0>{SITE_NAME} plugin in ChatGPT or in Claude</0>, ask for a puzzle, and a playable board opens in the conversation."
+msgstr "你也可以在聊天中玩。<0>在 ChatGPT 或 Claude 中添加 {SITE_NAME} 插件</0>，说你想要一道题，对话中就会打开一个可以直接玩的盘面。"
 
 #: src/home/screen/home-page.screen.tsx
 msgid "Your {digit} is already in. Play on right here, or pick any of seven difficulty levels in the app."

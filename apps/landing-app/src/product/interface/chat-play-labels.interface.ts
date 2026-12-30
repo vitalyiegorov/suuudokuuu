@@ -1,5 +1,5 @@
 export interface ChatPlayLabelsInterface {
   readonly playInChatGpt: string;
-  readonly setUpInClaude: string;
+  readonly addToClaude: string;
   readonly addPluginFirst: string;
 }

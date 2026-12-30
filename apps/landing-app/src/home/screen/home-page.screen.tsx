@@ -18,6 +18,7 @@ import { activateLocale } from "../../i18n/util/activate-locale.util.ts";
 import { glossaryPageMetadata } from "../../lesson/metadata/glossary-page.metadata.ts";
 import { howToPlayPageMetadata } from "../../lesson/metadata/how-to-play-page.metadata.ts";
 import { ChatPlayButtons } from "../../product/component/chat-play-buttons.component.tsx";
+import { sudokuInChatGptAndClaudePageMetadata } from "../../product/metadata/sudoku-in-chat-gpt-and-claude-page.metadata.ts";
 import { whySuuudokuuuPageMetadata } from "../../product/metadata/why-suuudokuuu-page.metadata.ts";
 import { buildChatPlayLabels } from "../../product/util/build-chat-play-labels.util.ts";
 import { FaqPage } from "../../seo/component/faq-page.component.tsx";
@@ -165,6 +166,15 @@ export const HomePage = ({ locale }: Props) => {
                   why {SITE_NAME} is built this way
                 </Link>{" "}
                 for the full, verifiable case.
+              </Trans>
+            </p>
+            <p>
+              <Trans>
+                You can also play in a chat. Add the{" "}
+                <Link href={buildLocalizedPagePath(sudokuInChatGptAndClaudePageMetadata)}>
+                  {SITE_NAME} plugin in ChatGPT or in Claude
+                </Link>
+                , ask for a puzzle, and a playable board opens in the conversation.
               </Trans>
             </p>
             <ChatPlayButtons

@@ -1504,17 +1504,13 @@ a.technique-embed__action {
 }
 
 .chat-sudoku__tools q,
-.chat-sudoku__menu {
+.chat-sudoku__setup q {
   color: var(--landing-text-color);
 }
 
 #solution,
 .chat-sudoku__setup section {
   scroll-margin-top: var(--landing-header-offset);
-}
-
-.chat-sudoku__endpoint {
-  overflow-wrap: anywhere;
 }
 
 @media (min-width: 43rem) {
