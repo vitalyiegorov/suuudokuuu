@@ -8,8 +8,6 @@ export { buildDifficultyPlayUrl } from "./difficulty/util/build-difficulty-play-
 export { homePageMetadata } from "./home/metadata/home-page.metadata.ts";
 export { DEFAULT_LOCALE } from "./i18n/constant/default-locale.constant.ts";
 export { SUPPORTED_LOCALES } from "./i18n/constant/supported-locales.constant.ts";
-export { CHAT_PLAY_LINKS } from "./product/constant/chat-play-links.constant.ts";
-export { ChatHostEnum } from "./product/enum/chat-host.enum.ts";
 export { AI_CRAWLER_USER_AGENTS } from "./seo/constant/ai-crawler-user-agents.constant.ts";
 export { SCHEMA_CONTEXT } from "./seo/constant/schema-context.constant.ts";
 export { resolvePageHeadline } from "./seo/util/resolve-page-headline.util.ts";

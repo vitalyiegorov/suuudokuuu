@@ -1,5 +1,10 @@
 import { expect, test } from "@playwright/test";
-import { SITE_ORIGIN, TECHNIQUE_PAGES, easySudokuPageMetadata } from "@suuudokuuu/landing-app/site";
+import {
+  SITE_LINKS,
+  SITE_ORIGIN,
+  TECHNIQUE_PAGES,
+  easySudokuPageMetadata,
+} from "@suuudokuuu/landing-app/site";
 
 import { fetchPageHtml } from "../../src/website/util/fetch-page-html.util.ts";
 
@@ -19,7 +24,7 @@ test("serves translated chat actions and the plugin link label in the Spanish ho
   const html = await fetchPageHtml(request, "/es");
 
   expect(html).toContain(">Juega en ChatGPT</a>");
-  expect(html).toContain(">Añádelo a Claude</a>");
+  expect(html).toContain(">Añadir a Claude</a>");
   expect(html).toContain(">Añade primero el plugin</a>");
 });
 
@@ -55,7 +60,10 @@ test("opens the live board with its labels in the page language", async ({ page 
   await expect(page.getByRole("grid", { name: "Tablero de sudoku interactivo" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Juega en Fácil en la app completa" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Juega en ChatGPT" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Añádelo a Claude" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Añadir a Claude" })).toHaveAttribute(
+    "href",
+    SITE_LINKS.CLAUDE_PLUGIN,
+  );
   await expect(page.getByRole("link", { name: "Añade primero el plugin" })).toBeVisible();
 });
 

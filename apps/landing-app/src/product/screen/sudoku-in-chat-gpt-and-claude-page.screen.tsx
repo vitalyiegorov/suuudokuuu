@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { SITE_AUTHOR_NAME } from "../../@generic/constant/site-author-name.constant.ts";
 import { SITE_LINKS } from "../../@generic/constant/site-links.constant.ts";
 import { SITE_NAME } from "../../@generic/constant/site-name.constant.ts";
 import { dailySudokuPageMetadata } from "../../daily/metadata/daily-sudoku-page.metadata.ts";
@@ -11,15 +12,14 @@ import { FaqPage } from "../../seo/component/faq-page.component.tsx";
 import { HowTo } from "../../seo/component/how-to.component.tsx";
 import { PageHeader } from "../../seo/component/page-header.component.tsx";
 import { solverPageMetadata } from "../../solver/metadata/solver-page.metadata.ts";
-import { CHAT_PLAY_LINKS } from "../constant/chat-play-links.constant.ts";
-import { ChatHostEnum } from "../enum/chat-host.enum.ts";
+import { aboutPageMetadata } from "../metadata/about-page.metadata.ts";
 import { privacyPolicyPageMetadata } from "../metadata/privacy-policy-page.metadata.ts";
 import { sudokuInChatGptAndClaudePageMetadata } from "../metadata/sudoku-in-chat-gpt-and-claude-page.metadata.ts";
 
 const SAMPLE_PUZZLE =
   "530070000600195000098000060800060003400803001700020006060000280000419005000080079";
-const chatGptSetupAnchor = CHAT_PLAY_LINKS[ChatHostEnum.CHATGPT].setupAnchor;
-const claudeSetupAnchor = CHAT_PLAY_LINKS[ChatHostEnum.CLAUDE].setupAnchor;
+const CHATGPT_SETUP_ANCHOR = "chatgpt";
+const CLAUDE_SETUP_ANCHOR = "claude";
 
 const BREADCRUMBS = [
   { label: "Home", path: homePageMetadata.path },
@@ -31,8 +31,8 @@ const HOW_TO_STEPS = [
     name: "Add the plugin",
     text: (
       <>
-        Add Suuudokuuu once, in <a href={`#${chatGptSetupAnchor}`}>ChatGPT</a> or in{" "}
-        <a href={`#${claudeSetupAnchor}`}>Claude</a>.
+        Add Suuudokuuu once, in <a href={`#${CHATGPT_SETUP_ANCHOR}`}>ChatGPT</a> or in{" "}
+        <a href={`#${CLAUDE_SETUP_ANCHOR}`}>Claude</a>.
       </>
     ),
   },
@@ -79,8 +79,12 @@ const FAQ_ENTRIES = [
   },
   {
     question: "Who makes the plugin?",
-    answer:
-      "The developer of Suuudokuuu. In Claude’s directory it carries the Community label, which marks plugins from third-party developers. OpenAI and Anthropic do not sponsor or endorse it.",
+    answer: (
+      <>
+        <Link href={aboutPageMetadata.path}>{SITE_AUTHOR_NAME}</Link>, the independent developer of
+        Suuudokuuu. OpenAI and Anthropic do not sponsor or endorse it.
+      </>
+    ),
   },
 ];
 
@@ -127,7 +131,7 @@ export const SudokuInChatGptAndClaudePage = () => (
 
     <h2>Add Suuudokuuu to your chat</h2>
     <div className="chat-sudoku__setup">
-      <section id={chatGptSetupAnchor}>
+      <section id={CHATGPT_SETUP_ANCHOR}>
         <h3>ChatGPT</h3>
         <ol>
           <li>
@@ -146,7 +150,7 @@ export const SudokuInChatGptAndClaudePage = () => (
           region and workspace.
         </p>
       </section>
-      <section id={claudeSetupAnchor}>
+      <section id={CLAUDE_SETUP_ANCHOR}>
         <h3>Claude</h3>
         <ol>
           <li>
@@ -154,7 +158,8 @@ export const SudokuInChatGptAndClaudePage = () => (
             <a href={SITE_LINKS.CLAUDE_PLUGIN} rel="noopener noreferrer" target="_blank">
               Suuudokuuu plugin in Claude
             </a>
-            , sign in if asked, and press <strong>Add</strong>.
+            , sign in if asked, and press <strong>Add</strong>. If Suuudokuuu shows as not connected
+            under Connectors, connect it there.
           </li>
           <li>
             Start a chat and ask: <q>Use Suuudokuuu to open today’s daily Sudoku.</q>

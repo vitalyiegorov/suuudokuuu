@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { CHAT_PLAY_LINKS, ChatHostEnum, SITE_LINKS } from "@suuudokuuu/landing-app/site";
+import { SITE_LINKS } from "@suuudokuuu/landing-app/site";
 
 const mobileWidth = 390;
 const desktopWidth = 1280;
@@ -11,6 +11,11 @@ test("shares the puzzle currently shown on the daily board", async ({ page }) =>
   await expect(page.getByRole("link", { name: "Add the plugin first" })).toHaveAttribute(
     "href",
     SITE_LINKS.CHATGPT_PLUGIN,
+  );
+
+  await expect(page.getByRole("link", { name: "Add to Claude" })).toHaveAttribute(
+    "href",
+    SITE_LINKS.CLAUDE_PLUGIN,
   );
 
   const chatGptLink = page.getByRole("link", { name: "Play in ChatGPT" });
@@ -40,10 +45,7 @@ test("shares the puzzle currently shown on the daily board", async ({ page }) =>
   await expect.poll(readBoard).not.toBe(originalPuzzle);
 
   const prompt = encodeURIComponent(`Use Suuudokuuu to play this Sudoku: ${await readBoard()}`);
-  await expect(chatGptLink).toHaveAttribute(
-    "href",
-    `${CHAT_PLAY_LINKS[ChatHostEnum.CHATGPT].promptUrl}${prompt}`,
-  );
+  await expect(chatGptLink).toHaveAttribute("href", `https://chatgpt.com/?q=${prompt}`);
 });
 
 test("links both plugins from the chat page and the footer", async ({ page }) => {
