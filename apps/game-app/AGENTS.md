@@ -372,7 +372,7 @@ bun run typecheck --filter=@suuudokuuu/game-app && bun run lint
 
 The type check script of this package is still called `ts`, because its scripts are part of the native fingerprint. The root `typecheck` runs it.
 
-Run `bun run test` from the root when scoring, persistence services, or other domain logic in `progress` changes; the app itself has no unit tests. Run the e2e suite (`e2e/AGENTS.md`) when routes, selectors, deep links, sharing, or end screens change.
+Run `bun run test --filter=@suuudokuuu/progress` when scoring, persistence services, or other domain logic in `progress` changes; the app itself has no unit tests. When routes, selectors, deep links, sharing, or end screens change, update the e2e tests (`e2e/AGENTS.md`); CI runs the suite.
 
 ## Running On A Local Simulator
 

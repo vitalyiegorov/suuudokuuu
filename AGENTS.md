@@ -37,12 +37,12 @@ bun run deps:dedupe
 Council rounds come first: while a code or UI/UX council iterates, nobody runs lint, type checks, tests or proof builds, and only what visibly doesn't work gets fixed on the way. When the final judge ships, or when the work needs no council and is complete, run this validation sequence once from the root, before the push:
 
 ```bash
-bun run format && bun run typecheck && bun run lint && bun run deadcode && bun run cpd
+bun run format && bun run typecheck && bun run lint
 ```
 
-The `pre-commit` hook only formats and lints the staged files. The `pre-push` hook rejects direct pushes to `main` and version tags, runs `bun run typecheck`, `bun run deadcode` and `bun run cpd`, then uploads Git LFS objects.
+Also run the unit tests you added or changed. CI runs the builds, the E2E tests and every whole suite, so don't run those locally first. Run one only to reproduce a CI failure, or for what CI doesn't cover.
 
-Run `bun run test` when behavior, algorithms, serialization, persistence, scoring, or app flows change. Run package-specific tests when the blast radius is narrow.
+The `pre-commit` hook only formats and lints the staged files. The `pre-push` hook rejects direct pushes to `main` and version tags, runs `bun run typecheck`, `bun run deadcode` and `bun run cpd`, then uploads Git LFS objects.
 
 Tooling: Bun 1.5 (`packageManager` and `engines.bun`) installs, runs scripts, tests, lints, type-checks and formats; Node 26 (`.nvmrc`) still runs Expo, Metro, Next.js and the script entrypoints invoked with `node`. Every dependency is pinned exactly except Expo-managed packages, which keep the range `expo install` writes, and `bunfig.toml` delays new releases by one day. `bun run lint` goes through Turborepo, so an unchanged second run comes from the cache, and runs two passes: `bun lint --type-aware` over the whole repo from `.oxlintrc.json`, then `bun run lint:effect`, which type-checks every `tsconfig.json` with `effect-tsgo tsrs --noEmit` and reports the `@effect/tsgo` rules listed in `tsconfig.effect-rules.json`. There is no ESLint or Oxlint package. React and React Compiler rules run natively (write Reanimated shared values with `.set()` so the compiler rules understand them), and rules without a native port run as JS plugins (ESLint plugins, plus local rules in `eslint-rules/`). Type-aware rules cover `.ts`, `.tsx`, `.mts`, and `.cts` files. `void` does not bypass promise rejection checks, and unused suppressions are errors. `bun run format` runs `bun fmt` from `.oxfmtrc.json`, the standard's settings, which also sort `package.json` files. `bun run typecheck` type-checks with `bun check`. Workspace packages have no build: `exports` points at `src`, and Metro, Next.js, esbuild and Bun compile it. Rules that are off are recorded in `docs/lint-rejected-rules.md`. The `typescript` package name resolves to `@typescript/typescript6` so tools that load the compiler JS API keep working.
 
