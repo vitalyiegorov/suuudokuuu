@@ -221,7 +221,7 @@ Persisted state is SQLite owned by Effect v4 services in `@suuudokuuu/progress`.
 
 ## Move Classification
 
-Every correct placement is classified exactly once by `classifyTimelineMove`, against the board as it was before the move, but never before the digit is on screen. `subscribeMoves` hands the save and the classification (`CurrentRunService.classifyMove`, which labels the latest matching unlabeled Cell event and counts the technique) to `CurrentRunService.writeAfter(awaitNextPaint, ...)`, which runs both in one transaction after the next paint. A mistake is written the same way. Every other write of the run goes through the same queue and first releases a write that is still waiting, so writes keep their call order, and pausing, leaving, finishing or starting another run never loses one. A new method of `CurrentRunService` that writes the run must go through `write`. The result rides the timeline event as `technique`, and `gameStateToString` writes those techniques into the encoded state as the encoder's technique trailer, so a finished game keeps its labels without a migration: `encodedState` is opaque to the persisted shape, and a record written by an older build simply lacks the stream.
+Every correct placement is classified exactly once by `classifyTimelineMove`, against the board as it was before the move, and only the winning move before its digit is on screen. `subscribeMoves` hands the save and the classification (`CurrentRunService.classifyMove`, which labels the latest matching unlabeled Cell event and counts the technique) to `CurrentRunService.writeAfter(awaitNextPaint, ...)`, which runs both in one transaction after the next paint. A mistake is written the same way. The winning move is written at once, because a paused clock or a hidden window draws no frame and the result screen waits for that save. Every other write of the run goes through the same queue and first releases a write that is still waiting, so writes keep their call order, and pausing, leaving, finishing or starting another run never loses one. A new method of `CurrentRunService` that writes the run must go through `write`, or through `serialize` when it opens its own transaction. The result rides the timeline event as `technique`, and `gameStateToString` writes those techniques into the encoded state as the encoder's technique trailer, so a finished game keeps its labels without a migration: `encodedState` is opaque to the persisted shape, and a record written by an older build simply lacks the stream.
 
 Consumers therefore prefer the stored technique and only fall back to re-deriving it:
 
@@ -230,7 +230,7 @@ Consumers therefore prefer the stored technique and only fall back to re-derivin
 
 `interactiveTechniqueOrder` from `@suuudokuuu/techniques` is for classification that has to answer inside a frame, not for every derivation:
 
-- `classifyTimelineMove` uses it. It runs right after the paint that shows a played cell, so the full registry would still block the JS thread for most of a second on a hard board.
+- `classifyTimelineMove` uses it. It runs right after the paint that shows a played cell, or at once for the winning move, so the full registry would still block the JS thread for most of a second on a hard board.
 - `getSudokuAtStep` uses it for the one step being scrubbed, for the same reason.
 - `getRunTechniqueEvents` uses it too, through `classifyTimelineMove`, for the legacy-record fallback: a move without a stored technique is reclassified on the interactive ladder.
 
