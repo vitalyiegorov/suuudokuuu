@@ -833,6 +833,15 @@ msgstr "Fermer l’aperçu de configuration"
 msgid "Display"
 msgstr "Affichage"
 
+#: src/shell/component/support-ukraine-button.component.tsx
+msgid "Donate"
+msgstr "Donner"
+
+#: src/setting/component/settings-app-footer.component.tsx
+#: src/shell/component/support-ukraine-button.component.tsx
+msgid "Donate to Ukraine"
+msgstr "Donner à l’Ukraine"
+
 #: src/play/component/game-mark-pad.component.tsx
 msgid "Done"
 msgstr "Terminé"
@@ -2319,11 +2328,6 @@ msgstr "Grille de sudoku, 9 cellules sur 9"
 #: src/@generic/constant/technique-labels.constant.ts
 msgid "Sue de Coq"
 msgstr "Sue de Coq"
-
-#: src/setting/component/settings-app-footer.component.tsx
-#: src/shell/component/support-ukraine-button.component.tsx
-msgid "Support Ukraine"
-msgstr "Soutenir l'Ukraine"
 
 #: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Surface border"

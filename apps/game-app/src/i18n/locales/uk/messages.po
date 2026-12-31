@@ -833,6 +833,15 @@ msgstr "Закрити підказку налаштування"
 msgid "Display"
 msgstr "Відображення"
 
+#: src/shell/component/support-ukraine-button.component.tsx
+msgid "Donate"
+msgstr "Донат"
+
+#: src/setting/component/settings-app-footer.component.tsx
+#: src/shell/component/support-ukraine-button.component.tsx
+msgid "Donate to Ukraine"
+msgstr "Донат на підтримку України"
+
 #: src/play/component/game-mark-pad.component.tsx
 msgid "Done"
 msgstr "Готово"
@@ -2319,11 +2328,6 @@ msgstr "Дошка судоку, 9 на 9 клітинок"
 #: src/@generic/constant/technique-labels.constant.ts
 msgid "Sue de Coq"
 msgstr "Сью де Кок"
-
-#: src/setting/component/settings-app-footer.component.tsx
-#: src/shell/component/support-ukraine-button.component.tsx
-msgid "Support Ukraine"
-msgstr "Підтримати Україну"
 
 #: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Surface border"

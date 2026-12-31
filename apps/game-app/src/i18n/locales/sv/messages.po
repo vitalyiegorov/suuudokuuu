@@ -831,6 +831,15 @@ msgstr "Stäng introduktionsrutan"
 msgid "Display"
 msgstr "Visning"
 
+#: src/shell/component/support-ukraine-button.component.tsx
+msgid "Donate"
+msgstr "Donera"
+
+#: src/setting/component/settings-app-footer.component.tsx
+#: src/shell/component/support-ukraine-button.component.tsx
+msgid "Donate to Ukraine"
+msgstr "Donera till Ukraina"
+
 #: src/play/component/game-mark-pad.component.tsx
 msgid "Done"
 msgstr "Klar"
@@ -2317,11 +2326,6 @@ msgstr "Sudokubräde, 9 gånger 9 rutor"
 #: src/@generic/constant/technique-labels.constant.ts
 msgid "Sue de Coq"
 msgstr "Sue de Coq"
-
-#: src/setting/component/settings-app-footer.component.tsx
-#: src/shell/component/support-ukraine-button.component.tsx
-msgid "Support Ukraine"
-msgstr "Stöd Ukraina"
 
 #: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Surface border"

@@ -831,6 +831,15 @@ msgstr "سیٹ اپ کی جھلک بند کریں"
 msgid "Display"
 msgstr "ڈسپلے"
 
+#: src/shell/component/support-ukraine-button.component.tsx
+msgid "Donate"
+msgstr "عطیہ کریں"
+
+#: src/setting/component/settings-app-footer.component.tsx
+#: src/shell/component/support-ukraine-button.component.tsx
+msgid "Donate to Ukraine"
+msgstr "یوکرین کے لیے عطیہ کریں"
+
 #: src/play/component/game-mark-pad.component.tsx
 msgid "Done"
 msgstr "ہو گیا"
@@ -2317,11 +2326,6 @@ msgstr "سوڈوکو بورڈ، 9 ضرب 9 خانے"
 #: src/@generic/constant/technique-labels.constant.ts
 msgid "Sue de Coq"
 msgstr "سو ڈی کوک"
-
-#: src/setting/component/settings-app-footer.component.tsx
-#: src/shell/component/support-ukraine-button.component.tsx
-msgid "Support Ukraine"
-msgstr "یوکرین کی حمایت کریں"
 
 #: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Surface border"

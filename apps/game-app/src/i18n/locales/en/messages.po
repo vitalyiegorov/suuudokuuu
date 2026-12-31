@@ -833,6 +833,15 @@ msgstr "Dismiss setup spotlight"
 msgid "Display"
 msgstr "Display"
 
+#: src/shell/component/support-ukraine-button.component.tsx
+msgid "Donate"
+msgstr "Donate"
+
+#: src/setting/component/settings-app-footer.component.tsx
+#: src/shell/component/support-ukraine-button.component.tsx
+msgid "Donate to Ukraine"
+msgstr "Donate to Ukraine"
+
 #: src/play/component/game-mark-pad.component.tsx
 msgid "Done"
 msgstr "Done"
@@ -2319,11 +2328,6 @@ msgstr "Sudoku board, 9 by 9 cells"
 #: src/@generic/constant/technique-labels.constant.ts
 msgid "Sue de Coq"
 msgstr "Sue de Coq"
-
-#: src/setting/component/settings-app-footer.component.tsx
-#: src/shell/component/support-ukraine-button.component.tsx
-msgid "Support Ukraine"
-msgstr "Support Ukraine"
 
 #: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Surface border"

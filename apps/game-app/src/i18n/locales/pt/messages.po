@@ -831,6 +831,15 @@ msgstr "Fechar o destaque da configuração"
 msgid "Display"
 msgstr "Tela"
 
+#: src/shell/component/support-ukraine-button.component.tsx
+msgid "Donate"
+msgstr "Doar"
+
+#: src/setting/component/settings-app-footer.component.tsx
+#: src/shell/component/support-ukraine-button.component.tsx
+msgid "Donate to Ukraine"
+msgstr "Doar para a Ucrânia"
+
 #: src/play/component/game-mark-pad.component.tsx
 msgid "Done"
 msgstr "Concluir"
@@ -2317,11 +2326,6 @@ msgstr "Tabuleiro de sudoku, 9 por 9 células"
 #: src/@generic/constant/technique-labels.constant.ts
 msgid "Sue de Coq"
 msgstr "Sue de Coq"
-
-#: src/setting/component/settings-app-footer.component.tsx
-#: src/shell/component/support-ukraine-button.component.tsx
-msgid "Support Ukraine"
-msgstr "Apoiar a Ucrânia"
 
 #: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Surface border"

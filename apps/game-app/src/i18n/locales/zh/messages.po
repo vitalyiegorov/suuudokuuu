@@ -831,6 +831,15 @@ msgstr "关闭设置提示"
 msgid "Display"
 msgstr "显示"
 
+#: src/shell/component/support-ukraine-button.component.tsx
+msgid "Donate"
+msgstr "捐款"
+
+#: src/setting/component/settings-app-footer.component.tsx
+#: src/shell/component/support-ukraine-button.component.tsx
+msgid "Donate to Ukraine"
+msgstr "为乌克兰捐款"
+
 #: src/play/component/game-mark-pad.component.tsx
 msgid "Done"
 msgstr "完成"
@@ -2317,11 +2326,6 @@ msgstr "数独棋盘，9 乘 9 单元格"
 #: src/@generic/constant/technique-labels.constant.ts
 msgid "Sue de Coq"
 msgstr "Sue de Coq"
-
-#: src/setting/component/settings-app-footer.component.tsx
-#: src/shell/component/support-ukraine-button.component.tsx
-msgid "Support Ukraine"
-msgstr "支持乌克兰"
 
 #: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Surface border"

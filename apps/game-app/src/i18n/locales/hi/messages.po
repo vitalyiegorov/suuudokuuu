@@ -831,6 +831,15 @@ msgstr "सेटअप की झलक बंद करें"
 msgid "Display"
 msgstr "डिस्प्ले"
 
+#: src/shell/component/support-ukraine-button.component.tsx
+msgid "Donate"
+msgstr "दान करें"
+
+#: src/setting/component/settings-app-footer.component.tsx
+#: src/shell/component/support-ukraine-button.component.tsx
+msgid "Donate to Ukraine"
+msgstr "यूक्रेन के लिए दान करें"
+
 #: src/play/component/game-mark-pad.component.tsx
 msgid "Done"
 msgstr "हो गया"
@@ -2317,11 +2326,6 @@ msgstr "सुडोकू बोर्ड, 9 गुणा 9 सेल"
 #: src/@generic/constant/technique-labels.constant.ts
 msgid "Sue de Coq"
 msgstr "सू दे कॉक"
-
-#: src/setting/component/settings-app-footer.component.tsx
-#: src/shell/component/support-ukraine-button.component.tsx
-msgid "Support Ukraine"
-msgstr "यूक्रेन का समर्थन करें"
 
 #: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Surface border"

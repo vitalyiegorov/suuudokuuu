@@ -831,6 +831,15 @@ msgstr "Tutup sorotan penyiapan"
 msgid "Display"
 msgstr "Tampilan"
 
+#: src/shell/component/support-ukraine-button.component.tsx
+msgid "Donate"
+msgstr "Donasi"
+
+#: src/setting/component/settings-app-footer.component.tsx
+#: src/shell/component/support-ukraine-button.component.tsx
+msgid "Donate to Ukraine"
+msgstr "Donasi untuk Ukraina"
+
 #: src/play/component/game-mark-pad.component.tsx
 msgid "Done"
 msgstr "Selesai"
@@ -2317,11 +2326,6 @@ msgstr "Papan sudoku, 9 kali 9 sel"
 #: src/@generic/constant/technique-labels.constant.ts
 msgid "Sue de Coq"
 msgstr "Sue de Coq"
-
-#: src/setting/component/settings-app-footer.component.tsx
-#: src/shell/component/support-ukraine-button.component.tsx
-msgid "Support Ukraine"
-msgstr "Dukung Ukraina"
 
 #: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Surface border"

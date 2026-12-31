@@ -831,6 +831,15 @@ msgstr "إغلاق تلميح الإعداد"
 msgid "Display"
 msgstr "العرض"
 
+#: src/shell/component/support-ukraine-button.component.tsx
+msgid "Donate"
+msgstr "تبرّع"
+
+#: src/setting/component/settings-app-footer.component.tsx
+#: src/shell/component/support-ukraine-button.component.tsx
+msgid "Donate to Ukraine"
+msgstr "تبرّع لأوكرانيا"
+
 #: src/play/component/game-mark-pad.component.tsx
 msgid "Done"
 msgstr "تم"
@@ -2317,11 +2326,6 @@ msgstr "لوحة سودوكو، 9 في 9 خلايا"
 #: src/@generic/constant/technique-labels.constant.ts
 msgid "Sue de Coq"
 msgstr "سو دي كوك"
-
-#: src/setting/component/settings-app-footer.component.tsx
-#: src/shell/component/support-ukraine-button.component.tsx
-msgid "Support Ukraine"
-msgstr "دعم أوكرانيا"
 
 #: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Surface border"

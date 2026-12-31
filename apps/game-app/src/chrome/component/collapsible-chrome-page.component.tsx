@@ -6,10 +6,7 @@ import { Platform, View, useWindowDimensions } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import {
-  CollapsibleHeader,
   CollapsibleHeaderBackdrop,
-  CollapsibleHeaderSlot,
-  CollapsibleHeaderTitleSlot,
   ScreenChromeFrame,
   ScreenChromeScrollView,
 } from "@rnw-community/react-native-screen-chrome";
@@ -21,8 +18,7 @@ import { TabBarHeightContext } from "../context/tab-bar-height.context.ts";
 import { useBackdropRecompositeRef } from "../hook/use-backdrop-recomposite-ref.hook.ts";
 import { CollapsibleChromePageStyles as styles } from "../style/collapsible-chrome-page.style.ts";
 
-import { ChromeTitle } from "./chrome-title.component.tsx";
-import { HeaderBackButton } from "./header-back-button.component.tsx";
+import { CollapsibleChromePageHeader } from "./collapsible-chrome-page-header.component.tsx";
 import { ScreenChromeThemeProvider } from "./screen-chrome-theme-provider.component.tsx";
 import { TabBarFade } from "./tab-bar-fade.component.tsx";
 
@@ -75,18 +71,10 @@ export const CollapsibleChromePage = (props: Props) => {
       : 0;
   const contentInsetBottom = collapseRoom + barInsetBottom;
   const marginHorizontal = Math.max(0, (width - CollapsibleChromePageCapWidth) / 2);
-  const contentColumnStyle = { marginHorizontal };
-  const expandedTitleLayerStyles = [
-    styles.expandedTitleLayer,
-    isTabRoot && styles.tabRootExpandedTitleLayer,
-    isDefined(trailing) && styles.expandedTitleLayerWithTrailing,
-    contentColumnStyle,
-  ];
   const columnStyles = [styles.column, contentContainerStyle];
   const handleContentSizeChange = (_width: number, newHeight: number) => {
     setContentHeight(newHeight - collapseRoom);
   };
-  const persistentLayerStyles = [styles.persistentLayer, contentColumnStyle];
 
   return (
     <View ref={backdropRecompositeRef} style={styles.frame} {...tabProps}>
@@ -109,20 +97,12 @@ export const CollapsibleChromePage = (props: Props) => {
 
           <CollapsibleHeaderBackdrop scrollAnimation={HeaderBackdropScrollAnimation} />
 
-          <CollapsibleHeader
-            collapsedContentContainerStyle={styles.titleLayer}
-            expandedContentContainerStyle={expandedTitleLayerStyles}
-            persistentContentContainerStyle={persistentLayerStyles}
-          >
-            <CollapsibleHeaderSlot>
-              {isTabRoot ? null : <HeaderBackButton style={styles.backButton} />}
-            </CollapsibleHeaderSlot>
-            <CollapsibleHeaderTitleSlot>
-              <ChromeTitle title={title} variant="title" />
-              <ChromeTitle title={title} variant="label" />
-            </CollapsibleHeaderTitleSlot>
-            <CollapsibleHeaderSlot>{trailing}</CollapsibleHeaderSlot>
-          </CollapsibleHeader>
+          <CollapsibleChromePageHeader
+            isTabRoot={isTabRoot}
+            marginHorizontal={marginHorizontal}
+            title={title}
+            trailing={trailing}
+          />
 
           {footer}
         </ScreenChromeFrame>

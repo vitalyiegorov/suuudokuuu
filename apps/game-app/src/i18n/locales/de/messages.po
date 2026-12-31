@@ -833,6 +833,15 @@ msgstr "Einrichtungshinweis schließen"
 msgid "Display"
 msgstr "Anzeige"
 
+#: src/shell/component/support-ukraine-button.component.tsx
+msgid "Donate"
+msgstr "Spenden"
+
+#: src/setting/component/settings-app-footer.component.tsx
+#: src/shell/component/support-ukraine-button.component.tsx
+msgid "Donate to Ukraine"
+msgstr "Spenden für die Ukraine"
+
 #: src/play/component/game-mark-pad.component.tsx
 msgid "Done"
 msgstr "Fertig"
@@ -2319,11 +2328,6 @@ msgstr "Sudoku-Brett, 9 mal 9 Zellen"
 #: src/@generic/constant/technique-labels.constant.ts
 msgid "Sue de Coq"
 msgstr "Sue de Coq"
-
-#: src/setting/component/settings-app-footer.component.tsx
-#: src/shell/component/support-ukraine-button.component.tsx
-msgid "Support Ukraine"
-msgstr "Ukraine unterstützen"
 
 #: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Surface border"
