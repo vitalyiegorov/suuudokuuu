@@ -46,7 +46,7 @@ export const subscribeMoves = (
     const moveSaveFiber = appRuntime.runFork(
       Effect.flatMap(CurrentRunService, (currentRunService) =>
         currentRunService.writeAfter(
-          awaitNextPaint,
+          move.scoredCells.isWon ? Effect.void : awaitNextPaint,
           Effect.andThen(currentRunService.save(savedMove), classification),
         ),
       ).pipe(Effect.tapCause(logErrorCause)),

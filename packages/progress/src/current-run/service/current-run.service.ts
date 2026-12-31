@@ -51,7 +51,7 @@ export class CurrentRunService extends Context.Service<CurrentRunService>()(
   "@suuudokuuu/progress/CurrentRunService",
   {
     make: Effect.gen(function* () {
-      const { write, writeAfter } = yield* makeRunWrites;
+      const { serialize, write, writeAfter } = yield* makeRunWrites;
       const currentRunRepository = yield* CurrentRunRepository;
       const playerStatsService = yield* PlayerStatsService;
       const finishedRunService = yield* FinishedRunService;
@@ -225,7 +225,7 @@ export class CurrentRunService extends Context.Service<CurrentRunService>()(
         finish: (isWon: boolean, isChallenge: boolean) =>
           FiberSet.run(
             finishingRuns,
-            write(finishedRunService.record(isWon, isChallenge)).pipe(Effect.orDie),
+            serialize(finishedRunService.record(isWon, isChallenge)).pipe(Effect.orDie),
           ).pipe(Effect.flatMap(Fiber.join)),
         writeAfter: <A, E>(delay: Effect.Effect<unknown>, writes: Effect.Effect<A, never, E>) =>
           writeAfter(delay, writes).pipe(Effect.orDie),

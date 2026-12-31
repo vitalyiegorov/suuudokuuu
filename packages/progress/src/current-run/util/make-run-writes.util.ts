@@ -14,11 +14,13 @@ export const makeRunWrites = Effect.gen(function* () {
   const deferredWrite = MutableRef.make(Latch.makeUnsafe());
   const releaseDeferredWrite = Effect.suspend(() => MutableRef.get(deferredWrite).open);
 
+  const serialize = <Success, Failure, Services>(
+    effect: Effect.Effect<Success, Failure, Services>,
+  ) => Effect.andThen(releaseDeferredWrite, turn.withPermit(effect));
+
   const write = <Success, Failure, Services>(effect: Effect.Effect<Success, Failure, Services>) =>
     Effect.flatMap(Effect.serviceOption(sql.transactionService), (transaction) =>
-      Option.isSome(transaction)
-        ? atomically(effect)
-        : Effect.andThen(releaseDeferredWrite, turn.withPermit(atomically(effect))),
+      Option.isSome(transaction) ? effect : serialize(atomically(effect)),
     );
 
   const writeAfter = <Success, Failure, Services, DelayServices>(
@@ -35,5 +37,5 @@ export const makeRunWrites = Effect.gen(function* () {
       );
     });
 
-  return { write, writeAfter };
+  return { serialize, write, writeAfter };
 });
