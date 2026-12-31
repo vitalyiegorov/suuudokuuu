@@ -4,7 +4,7 @@ import { StyleSheet } from "react-native-unistyles";
 import { getTileColumnCount } from "../util/get-tile-column-count.util.ts";
 
 const TileSize = 58;
-const LabelWidth = 78;
+const LabelWidth = 74;
 const FullSizeWordLength = 10;
 
 export const AppTileStyles = StyleSheet.create((theme, rt) => ({
