@@ -1,4 +1,4 @@
-import { use } from "react";
+import { use, useState } from "react";
 import { View, useWindowDimensions } from "react-native";
 
 import {
@@ -46,10 +46,17 @@ export const CollapsibleChromePage = (props: Props) => {
 
   const backdropRecompositeRef = useBackdropRecompositeRef();
   const tabBarHeight = use(TabBarHeightContext);
-  const { width } = useWindowDimensions();
+  const { height, width } = useWindowDimensions();
+  const [contentHeight, setContentHeight] = useState(0);
 
   const isTabRoot = isDefined(tabBarHeight);
+  const overflow = contentHeight - height;
+  const collapseRoom =
+    overflow > 0 && overflow < AppScreenChromeConfig.collapseEnd
+      ? AppScreenChromeConfig.collapseEnd - overflow
+      : 0;
   const contentInsetBottom =
+    collapseRoom +
     (isDefined(footer) ? FooterContentInset : 0) +
     (isTabRoot ? tabBarHeight + TabBarContentGap : 0);
   const marginHorizontal = Math.max(0, (width - CollapsibleChromePageCapWidth) / 2);
@@ -61,6 +68,9 @@ export const CollapsibleChromePage = (props: Props) => {
     contentColumnStyle,
   ];
   const columnStyles = [styles.column, contentContainerStyle];
+  const handleContentSizeChange = (_width: number, newHeight: number) => {
+    setContentHeight(newHeight - collapseRoom);
+  };
   const persistentLayerStyles = [styles.persistentLayer, contentColumnStyle];
 
   return (
@@ -73,6 +83,7 @@ export const CollapsibleChromePage = (props: Props) => {
               contentInsetBottom={contentInsetBottom}
               contentInsetMode="additive"
               contentInsetTop={ScreenChromeContentInsetTop}
+              onContentSizeChange={handleContentSizeChange}
               showsVerticalScrollIndicator={false}
               style={styles.scrollView}
               testID={testID}
