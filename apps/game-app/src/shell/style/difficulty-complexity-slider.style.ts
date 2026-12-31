@@ -1,5 +1,7 @@
 import { StyleSheet } from "react-native-unistyles";
 
+const OptionLabelFontSize = 12;
+
 export const DifficultyComplexitySliderStyles = StyleSheet.create((theme) => ({
   description: { flexShrink: 1, textAlign: "end" },
   header: {
@@ -14,7 +16,7 @@ export const DifficultyComplexitySliderStyles = StyleSheet.create((theme) => ({
     height: 24,
     width: "100%",
   },
-  optionLabel: { textAlign: "center" },
+  optionLabel: { fontSize: OptionLabelFontSize, textAlign: "center" },
   panel: (isShortScreen: boolean) => ({
     gap: isShortScreen ? theme.spacing.xs : theme.spacing.md,
     width: "100%",

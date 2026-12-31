@@ -7,6 +7,7 @@ import { View } from "react-native";
 
 import { isDefined, isNotEmptyString } from "@rnw-community/shared";
 
+import { CompactScreenHeightConstant } from "../../@generic/constant/compact-screen-height.constant.ts";
 import { ShortScreenHeightConstant } from "../../@generic/constant/short-screen-height.constant.ts";
 import { getBrand } from "../../@generic/util/get-brand.util.ts";
 import { getDifficultyMessage } from "../../@generic/util/get-difficulty-message.util.ts";
@@ -26,8 +27,6 @@ import { HomeScreenSelectorsEnum } from "../enum/home-screen-selectors.enum.ts";
 import { StoreIntentSchema } from "../schema/store-intent.schema.ts";
 import { HomeScreenStyles as styles } from "../style/home-screen.style.ts";
 
-const CompactScreenHeight = 600;
-
 export const HomeScreen = () => {
   const { t } = useLingui();
   const params = useLocalSearchParams<{
@@ -36,7 +35,7 @@ export const HomeScreen = () => {
   }>();
   const { height } = useAppLayout();
   const isShortScreen = height < ShortScreenHeightConstant;
-  const isCompactScreen = height < CompactScreenHeight;
+  const isCompactScreen = height < CompactScreenHeightConstant;
   const {
     lastGameChallengeMode: isChallengeMode,
     lastGameDifficulty: difficulty,

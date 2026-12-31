@@ -7,7 +7,6 @@ import { ThemeContext } from "../../theme/context/theme.context.ts";
 import { MainTabLayoutSelectorsEnum } from "../enum/main-tab-layout-selectors.enum.ts";
 
 const PlayIcon = { default: "play", selected: "play.fill" } as const;
-const DailyIcon = { default: "calendar", selected: "calendar.circle.fill" } as const;
 const StatsIcon = { default: "chart.bar", selected: "chart.bar.fill" } as const;
 const SettingsIcon = { default: "gearshape", selected: "gearshape.fill" } as const;
 
@@ -42,7 +41,7 @@ export const NativeTabLayout = () => {
           testID={MainTabLayoutSelectorsEnum.Daily}
         >
           <NativeTabs.Trigger.Label>{t`Daily`}</NativeTabs.Trigger.Label>
-          <NativeTabs.Trigger.Icon md="event" sf={DailyIcon} />
+          <NativeTabs.Trigger.Icon md="event" sf="calendar" />
         </NativeTabs.Trigger>
 
         <NativeTabs.Trigger

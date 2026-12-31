@@ -21,8 +21,9 @@ interface Props {
 const OptionCount = Difficulties.length;
 const LastOptionIndex = OptionCount - 1;
 const getSlotWidth = (optionSpan: number) => `${(optionSpan / OptionCount) * 100}%` as const;
-const EdgeSlotStyle = { maxWidth: getSlotWidth(1.7), minWidth: getSlotWidth(1.5) };
-const LabelSlotWidths = [1, 1.8, 1.4, 1.8, 1.4, 1.8, 1].map(getSlotWidth);
+const EdgeSlotStyle = { maxWidth: getSlotWidth(1.8), minWidth: getSlotWidth(1.5) };
+const UpperSlotWidth = getSlotWidth(1.8);
+const LowerSlotWidth = getSlotWidth(1.4);
 
 const getLabelSlotAlignment = (visualIndex: number, hasRoom: boolean): ViewStyle => {
   if (!hasRoom && visualIndex === 0) {
@@ -37,7 +38,7 @@ const getLabelSlotAlignment = (visualIndex: number, hasRoom: boolean): ViewStyle
     alignItems: "center",
     left: `${((visualIndex + 0.5) / OptionCount) * 100}%`,
     transform: [{ translateX: "-50%" }],
-    width: LabelSlotWidths[visualIndex],
+    width: visualIndex % 2 === 1 ? UpperSlotWidth : LowerSlotWidth,
   };
 };
 
