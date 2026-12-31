@@ -42,7 +42,12 @@ export const AllScenes: Scene[] = [
   },
   { deepLink: `suuudokuuu://history/Infinity/${SeededInfinityCompletedAt}`, name: "infinity" },
   { name: "import" },
-  { deepLink: "suuudokuuu://game", name: "board", sceneState: "board", seedDifficulty: "Nightmare" },
+  {
+    deepLink: "suuudokuuu://game",
+    name: "board",
+    sceneState: "board",
+    seedDifficulty: "Nightmare",
+  },
 ];
 
 const LocaleIdentifiers: Record<string, string> = {

@@ -76,7 +76,7 @@ Store images and videos under `apps/game-app/fastlane/` are Git LFS objects: ins
   `submit.production.android.track` in `eas.json` and resolve the version code
   with `google_play_track_version_codes` (supply cannot infer one when it
   uploads no binary).
-- `e2e/support/suuudokuuu/media.ts` - the only store capture, run by CI and locally from Linux against the simlock farm.
+- `e2e/support/suuudokuuu/media.ts` and `scenes.ts` - the only store capture, run by CI and locally from Linux against the simlock farm.
 - `tests/app-tests/scripts/screenshot-scenes.ts` defines all sixteen scenes: thirteen deep-link scenes and three the capture drives through gameplay or the photo picker.
 - `.github/workflows/native-publish.yml` - store publish; `fastlane
   store_preflight` gates both jobs; metadata pushes after each `eas submit`;

@@ -2,7 +2,7 @@
 
 The canonical reference for producing the committed App Store and Play Store
 screenshot sets. Read this before touching the e2e media capture
-(`e2e/media.config.ts`, `e2e/media/`, `e2e/support/suuudokuuu/media.ts`), the
+(`e2e/media.config.ts`, `e2e/media/`, `e2e/support/suuudokuuu/media.ts` and `scenes.ts`), the
 scene list in `tests/app-tests/scripts/screenshot-scenes.ts`, or
 `apps/game-app/fastlane/screenshots/`. The store-media skill
 (`.agents/skills/store-media/SKILL.md`) owns listing texts, captions, design
@@ -96,7 +96,8 @@ Each cell is one e2e test (`Media.capture` in `media.ts`):
    fully rated history for all seven difficulties; the scene databases add the
    in-progress run their scene shows.
 4. **Drive the scene and shoot.** A deep-link scene opens its link and waits
-   for the screen's root selector; `win`, `pause`, `import` and `app-preview`
+   for the screen's root selector, then runs its optional `prepare` step (open a
+   hint, step a replay, select a cell, scroll); `win`, `pause`, `import` and `app-preview`
    play, background, or pick a photo instead. The cell then settles for 6 s
    and takes the still.
 

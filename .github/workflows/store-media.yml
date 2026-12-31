@@ -10,6 +10,7 @@ on:
       - e2e/support/suuudokuuu/media.ts
       - e2e/support/suuudokuuu/plan.ts
       - e2e/support/suuudokuuu/preview.ts
+      - e2e/support/suuudokuuu/scenes.ts
       - tests/app-tests/scripts/compose-app-preview.ts
 
 concurrency:

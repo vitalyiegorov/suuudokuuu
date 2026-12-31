@@ -684,7 +684,7 @@ compose_one() {
 }
 
 compose_combo() {
-  local device="$1" scene="$2" appearance="$3" layout="$4" out_name="$5"
+  local device="$1" scene="$2" appearance="$3" out_name="$4"
   local left_src right_src
   if [[ "$scene" == "16-import" ]]; then
     left_src="$DESIGN_DIR/import-viewfinder.png"
@@ -807,7 +807,7 @@ compose_combo() {
   mkdir -p "$OUT_DIR"
   cp "$work/final.png" "$OUT_DIR/$out_name"
 
-  echo "wrote $OUT_DIR/$out_name (${canvas_w}x${canvas_h}), layout $layout, headline: \"$headline\""
+  echo "wrote $OUT_DIR/$out_name (${canvas_w}x${canvas_h}), headline: \"$headline\""
 }
 
 # device | scene | appearance | layout | output filename
@@ -817,7 +817,7 @@ SCENES_LIGHT=(
   "combo|16-import|light|B|02_iphone_import.png"
   "iphone|14-challenge-live|light|A|03_iphone_challenge-live.png"
   "iphone|02-hell|light|B|04_iphone_hell.png"
-  "combo|05-customization|light|A|05_iphone_customization.png"
+  "combo|05-customization|light|B|05_iphone_customization.png"
   "iphone|07-replay|light|B|06_iphone_replay.png"
   "iphone|10-stats|light|A|07_iphone_stats.png"
   "iphone|15-infinity|light|B|08_iphone_infinity.png"
@@ -860,7 +860,7 @@ SCENES_DARK=(
   "combo|16-import|dark|B|02_iphone_import.png"
   "iphone|14-challenge-live|dark|A|03_iphone_challenge-live.png"
   "iphone|02-hell|dark|B|04_iphone_hell.png"
-  "combo|05-customization|dark|A|05_iphone_customization.png"
+  "combo|05-customization|dark|B|05_iphone_customization.png"
   "iphone|07-replay|dark|B|06_iphone_replay.png"
   "iphone|10-stats|dark|A|07_iphone_stats.png"
   "iphone|15-infinity|dark|B|08_iphone_infinity.png"
@@ -911,7 +911,7 @@ run_variant() {
       fi
     fi
     if [[ "$device" == "combo" ]]; then
-      compose_combo "iphone" "$scene" "$appearance" "$layout" "$out_name"
+      compose_combo "iphone" "$scene" "$appearance" "$out_name"
     else
       compose_one "$device" "$scene" "$appearance" "$layout" "$out_name"
     fi
@@ -936,7 +936,7 @@ run_android() {
       continue
     fi
     if [[ "$device" == "combo" ]]; then
-      compose_combo "android" "$scene" "$appearance" "$layout" "$out_name"
+      compose_combo "android" "$scene" "$appearance" "$out_name"
     else
       compose_one "$device" "$scene" "$appearance" "$layout" "$out_name"
     fi

@@ -154,46 +154,23 @@ phone set carries `16-import` second and drops `06-rival` and `15-infinity`.
 The script (requires ImageMagick 7, `magick` on `PATH`, and the frame assets
 above) uses Inter Black from
 `apps/game-app/node_modules/@expo-google-fonts/inter/900Black/Inter_900Black.ttf`
-and implements the researched design system
-documented in full in `design/README.md`'s "Design system" section — the
-short version:
+and implements the "Design system" section of `design/README.md`, which holds
+the sizes, colors and layout rules. In short:
 
 - Reads a headline from `design/<locale>/title.strings` and a matching
   descriptor from `design/<locale>/subtitle.strings`, both keyed by scene
-  name. The headline is Inter Black, auto-sized to 9-11% of canvas width and
-  shrunk to fit a 90% text safe zone; the descriptor is the same font at
-  50-60% of the headline's size, rendered at 75% opacity.
+  name.
 - Resizes each raw capture to exactly fill the real device frame's
-  transparent screen cutout, then layers the frame PNG on top so its own
-  bezel — including the real rounded-corner overlap — covers the
-  screenshot's square corners. Nothing is cropped: the capture always fills
-  the cutout exactly, and the frame only ever adds bezel around it.
-- Scales that framed device (bezel and all) to 74-78% of canvas _height_
-  (not width — see "Design system" for why), horizontally centered, with a
-  soft blurred drop shadow composited beneath it. The two-device combo scene
-  scales each device to 62% instead, positioning the pair with enough overlap
-  to fit the canvas width.
-- Alternates two layouts by scene position — text-top/device-bottom and
-  device-top/text-bottom — so the gallery has scroll rhythm instead of one
-  repeated template, except where two shots are a deliberate connected pair
-  (the challenge shots), which share a layout on purpose.
-- Places the device directly against the caption stack with a small, fixed
-  gap instead of independently anchoring text and device to opposite canvas
-  edges — the composition reads as one cohesive unit, not a caption-island
-  floating apart from a device-island.
-- Every headline renders in the variant's text color (near-black `#0A0A0A`
-  on the light canvas, near-white `#F5F5F5` on the dark one) with no
-  per-scene accent. An earlier version of this design rendered a small
-  two-color underline bar under every headline as a fixed brand mark; it
-  read as a decorative afterthought rather than a premium signal and was
-  removed — typography hierarchy alone now carries the brand.
+  transparent screen cutout, then layers the frame PNG on top. Nothing is
+  cropped: the frame only ever adds bezel around the capture.
+- Alternates text-top and device-top layouts, so the gallery has scroll
+  rhythm. The two-device pictures always carry their caption at the bottom.
 - Writes output at the exact source resolution so `deliver` slots each image
   correctly, into `variants/<variant>/ios/<locale>/`, overwriting that
   variant's existing locale set.
 
 The curated scene manifests (which raw capture, which appearance, which
-layout variant, which device height fraction, which output filename, in
-what order) are a store-listing decision and live directly in the
+layout variant, which output filename, in what order) are a store-listing decision and live directly in the
 `SCENES_LIGHT`/`SCENES_DARK` arrays in `compose-screenshots.sh`, not in a
 separate config — edit them there to change ordering, swap scenes, or
 change the layout rhythm, and keep the two manifests mirrored.
