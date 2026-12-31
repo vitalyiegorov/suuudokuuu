@@ -1,13 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
-import { use } from "react";
 import { ScrollView } from "react-native";
 
-import { isDefined } from "@rnw-community/shared";
-
 import { SheetFrame } from "../../chrome/component/sheet-frame.component.tsx";
-import { GameContext } from "../../game/context/game.context.ts";
-import { useConfirmRunReplacement } from "../../game/hook/use-confirm-run-replacement.hook.ts";
-import { ImportCellPad } from "../component/import-cell-pad.component.tsx";
 import { ImportDock } from "../component/import-dock.component.tsx";
 import { ImportHeader } from "../component/import-header.component.tsx";
 import { ImportReviewBoard } from "../component/import-review-board.component.tsx";
@@ -27,61 +21,34 @@ interface Props {
 
 export const ImportScreen = ({ initialText }: Props) => {
   const { t } = useLingui();
-  const { createFromImport } = use(GameContext);
-  const confirmRunReplacement = useConfirmRunReplacement();
   const review = useImportReview(initialText);
-  const { state, puzzleAtom, puzzleString, input } = review;
+  const { state, puzzleAtom, puzzleString } = review;
   const { entryString, isPasteMissed, isGridMissed, isRecognizing, isTyping, selectedCellIndex } =
     state;
   const assessment = useImportAssessment(puzzleAtom, puzzleString, entryString);
   const { uniqueAssessment, wrongCellIndexes } = assessment;
   const hasBoard = assessment.hasDigits || isTyping || isRecognizing;
   const layout = useImportLayout(hasBoard);
-  const { boardGeometry, controlsWidth, isWide } = layout;
   const { handlePaste, handlePhotos, handleReset, handleScan, handleType } =
     useImportSources(review);
   const { handleScroll, scrollRef } = useImportScroll(layout, selectedCellIndex);
 
-  const isPadDisabled = !isDefined(selectedCellIndex);
-  const isPlayDisabled = !isDefined(uniqueAssessment) || isRecognizing;
   const contentStyles = [
     styles.content(layout.isCompact),
     !hasBoard && styles.sourcesContent(layout.isCompact),
   ];
 
-  const handlePlay = () => {
-    if (isDefined(uniqueAssessment)) {
-      confirmRunReplacement(() => createFromImport(puzzleString, uniqueAssessment, entryString));
-    }
-  };
-
   const status = (
     <ImportStatus
       assessment={assessment}
-      guidanceLineCount={layout.guidanceLineCount}
-      lineCount={layout.statusLineCount}
+      layout={layout}
       puzzleString={puzzleString}
       review={state}
     />
   );
 
-  const dock = (
-    <ImportDock
-      height={layout.dockHeight}
-      insetBottom={layout.dockInset}
-      isPlayDisabled={isPlayDisabled}
-      onPlay={handlePlay}
-      width={controlsWidth}
-    >
-      <ImportCellPad
-        isDisabled={isPadDisabled}
-        onInput={input}
-        rowHeight={layout.padRowHeight}
-        rowCount={layout.padRowCount}
-        width={controlsWidth}
-      />
-    </ImportDock>
-  );
+  const dock = <ImportDock layout={layout} review={review} uniqueAssessment={uniqueAssessment} />;
+  const wideDock = layout.isWide ? dock : null;
 
   return (
     <SheetFrame accessibilityLabel={t`Import a puzzle`} detents={layout.detents}>
@@ -99,13 +66,10 @@ export const ImportScreen = ({ initialText }: Props) => {
       >
         {hasBoard ? (
           <ImportReviewBoard
-            controlsWidth={controlsWidth}
-            dock={isWide ? dock : null}
+            dock={wideDock}
             conflictCellIndexes={wrongCellIndexes}
-            geometry={boardGeometry}
+            layout={layout}
             review={review}
-            statusHeight={layout.statusHeight}
-            statusWidth={layout.statusWidth}
           >
             {status}
           </ImportReviewBoard>
@@ -120,7 +84,7 @@ export const ImportScreen = ({ initialText }: Props) => {
           </ImportSources>
         )}
       </ScrollView>
-      {hasBoard && !isWide ? dock : null}
+      {hasBoard && !layout.isWide ? dock : null}
     </SheetFrame>
   );
 };

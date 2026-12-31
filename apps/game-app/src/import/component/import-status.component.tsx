@@ -17,6 +17,7 @@ import { ImportStatusStyles as styles } from "../style/import-status.style.ts";
 import { ImportReviewGuidance } from "./import-review-guidance.component.tsx";
 
 import type { useImportAssessment } from "../hook/use-import-assessment.hook.ts";
+import type { useImportLayout } from "../hook/use-import-layout.hook.ts";
 import type { ImportReviewStateInterface } from "../interface/import-review-state.interface.ts";
 import type { MessageDescriptor } from "@lingui/core";
 
@@ -75,18 +76,14 @@ interface Props {
     | "selectedCellIndex"
     | "uncertainCellIndexes"
   >;
-  readonly guidanceLineCount: number;
-  readonly lineCount: number;
+  readonly layout: Pick<
+    ReturnType<typeof useImportLayout>,
+    "guidanceLineCount" | "statusLineCount"
+  >;
   readonly puzzleString: string;
 }
 
-export const ImportStatus = ({
-  assessment,
-  guidanceLineCount,
-  lineCount,
-  puzzleString,
-  review,
-}: Props) => {
+export const ImportStatus = ({ assessment, layout, puzzleString, review }: Props) => {
   const { boardAssessed: assessed, hasDigits, isCheckFailed, uniqueAssessment } = assessment;
   const { entryString, isRecognizing } = review;
   const uncertainCellCount = review.uncertainCellIndexes.length;
@@ -147,7 +144,7 @@ export const ImportStatus = ({
         {isRecognizing ? <ActivityIndicator color={color} size={20} style={styles.icon} /> : null}
         <AppFitText
           minimumFontScale={0.5}
-          numberOfLines={lineCount}
+          numberOfLines={layout.statusLineCount}
           style={textStyles}
           variant="label"
         >
@@ -159,7 +156,7 @@ export const ImportStatus = ({
         clueString={puzzleString}
         entryString={entryString}
         lead={detailLead}
-        lineCount={guidanceLineCount}
+        lineCount={layout.guidanceLineCount}
       />
     </>
   );

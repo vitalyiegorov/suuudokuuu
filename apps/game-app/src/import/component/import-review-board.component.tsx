@@ -7,40 +7,40 @@ import { ImportScreenStyles as styles } from "../style/import-screen.style.ts";
 import { ImportBoard } from "./import-board.component.tsx";
 import { ImportCellKind } from "./import-cell-kind.component.tsx";
 
-import type { BoardGeometryInterface } from "../../game/interface/board-geometry.interface.ts";
+import type { useImportLayout } from "../hook/use-import-layout.hook.ts";
 import type { useImportReview } from "../hook/use-import-review.hook.ts";
 import type { ReactNode } from "react";
 
 interface Props {
   readonly children: ReactNode;
-  readonly controlsWidth: number;
   readonly dock: ReactNode;
   readonly conflictCellIndexes: readonly number[];
-  readonly geometry: BoardGeometryInterface;
+  readonly layout: Pick<
+    ReturnType<typeof useImportLayout>,
+    "boardGeometry" | "controlsWidth" | "statusHeight" | "statusWidth"
+  >;
   readonly review: Pick<
     ReturnType<typeof useImportReview>,
     "puzzleString" | "selectCell" | "state" | "toggleEntry"
   >;
-  readonly statusHeight: number;
-  readonly statusWidth: number;
 }
 
 export const ImportReviewBoard = ({
   children,
-  controlsWidth,
   dock,
   conflictCellIndexes,
-  geometry,
+  layout,
   review,
-  statusHeight,
-  statusWidth,
 }: Props) => {
   const { state, puzzleString, selectCell, toggleEntry } = review;
-  const statusSlotStyles = [styles.statusSlot, { height: statusHeight, width: statusWidth }];
+  const statusSlotStyles = [
+    styles.statusSlot,
+    { height: layout.statusHeight, width: layout.statusWidth },
+  ];
 
   const board = (
     <ImportBoard
-      geometry={geometry}
+      geometry={layout.boardGeometry}
       review={state}
       conflictCellIndexes={conflictCellIndexes}
       onSelectCell={selectCell}
@@ -55,7 +55,7 @@ export const ImportReviewBoard = ({
           onToggle={toggleEntry}
           puzzleString={puzzleString}
           review={state}
-          width={controlsWidth}
+          width={layout.controlsWidth}
         />
       </View>
     </View>
