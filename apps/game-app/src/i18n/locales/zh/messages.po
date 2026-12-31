@@ -2744,6 +2744,10 @@ msgid "Wrong value. Mistake {mistakeCount} of {maxMistakes}."
 msgstr "数值错误。第 {mistakeCount} 次错误，共 {maxMistakes} 次。"
 
 #: src/play/hook/use-game-engine-events.hook.ts
+msgid "Wrong value. Mistake {mistakeCount}."
+msgstr "数值错误。第 {mistakeCount} 次错误。"
+
+#: src/play/hook/use-game-engine-events.hook.ts
 msgid "Wrong value. Too many mistakes, the run is over."
 msgstr "数值错误。错误次数过多，本局结束。"
 

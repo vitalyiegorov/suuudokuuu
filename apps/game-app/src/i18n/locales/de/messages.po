@@ -2746,6 +2746,10 @@ msgid "Wrong value. Mistake {mistakeCount} of {maxMistakes}."
 msgstr "Falscher Wert. Fehler {mistakeCount} von {maxMistakes}."
 
 #: src/play/hook/use-game-engine-events.hook.ts
+msgid "Wrong value. Mistake {mistakeCount}."
+msgstr "Falscher Wert. Fehler {mistakeCount}."
+
+#: src/play/hook/use-game-engine-events.hook.ts
 msgid "Wrong value. Too many mistakes, the run is over."
 msgstr "Falscher Wert. Zu viele Fehler, die Partie ist vorbei."
 

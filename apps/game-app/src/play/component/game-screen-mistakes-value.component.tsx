@@ -1,7 +1,8 @@
 import { AppText } from "@suuudokuuu/ui";
-import { type StyleProp, Text, type TextStyle } from "react-native";
 
-import { GameScreenSelectorsEnum } from "../enum/game-screen-selectors.enum.ts";
+import { getMistakesValueText } from "../../@generic/util/get-mistakes-value-text.util.ts";
+
+import type { StyleProp, TextStyle } from "react-native";
 
 interface Props {
   readonly maxMistakes: number;
@@ -28,9 +29,7 @@ export const GameScreenMistakesValue = ({
       tone={tone}
       variant="label"
     >
-      <Text testID={GameScreenSelectorsEnum.MistakesCount}>{mistakes}</Text>
-      <Text>/</Text>
-      <Text testID={GameScreenSelectorsEnum.MaxMistakesAllowed}>{maxMistakes}</Text>
+      {getMistakesValueText(mistakes, maxMistakes)}
     </AppText>
   );
 };

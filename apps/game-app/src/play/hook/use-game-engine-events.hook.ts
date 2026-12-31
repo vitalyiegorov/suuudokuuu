@@ -1,5 +1,9 @@
 import { msg } from "@lingui/core/macro";
-import { CurrentRunService } from "@suuudokuuu/progress";
+import {
+  CurrentRunService,
+  isOutOfMistakes,
+  RelaxedMaxMistakesConstant,
+} from "@suuudokuuu/progress";
 import * as Effect from "effect/Effect";
 import * as FiberSet from "effect/FiberSet";
 import * as MutableRef from "effect/MutableRef";
@@ -80,8 +84,12 @@ const subscribeResults = (
       ).pipe(Effect.tapCause(logErrorCause)),
     );
     const mistakeCount = mistake.mistakes;
-    if (mistakeCount < maxMistakes) {
-      announce(t(msg`Wrong value. Mistake ${mistakeCount} of ${maxMistakes}.`));
+    if (!isOutOfMistakes(mistakeCount, maxMistakes)) {
+      const mistakeText =
+        maxMistakes < RelaxedMaxMistakesConstant
+          ? msg`Wrong value. Mistake ${mistakeCount} of ${maxMistakes}.`
+          : msg`Wrong value. Mistake ${mistakeCount}.`;
+      announce(t(mistakeText));
       haptics[0](Haptics.NotificationFeedbackType.Error);
 
       return;
