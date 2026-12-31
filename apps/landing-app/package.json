@@ -1,6 +1,6 @@
 {
   "name": "@suuudokuuu/landing-app",
-  "version": "2.57.1",
+  "version": "2.58.0",
   "private": true,
   "description": "Static Next.js content and SEO surface for www.suuudokuuu.com",
   "exports": {

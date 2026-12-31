@@ -3,6 +3,18 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.58.0](https://github.com/vitalyiegorov/suuudokuuu/compare/v2.57.1...v2.58.0) (2026-12-31)
+
+
+### Features
+
+* **landing-app:** stand with Ukraine badge, closing section and readme banner ([#1118](https://github.com/vitalyiegorov/suuudokuuu/issues/1118)) ([49df92e](https://github.com/vitalyiegorov/suuudokuuu/commit/49df92e249194ccef962835ae40a586b5c831429))
+
+
+### Bug Fixes
+
+* **game-app:** fit the iPad sheets, fix Android Back and five more faults ([#1116](https://github.com/vitalyiegorov/suuudokuuu/issues/1116)) ([4ca10d9](https://github.com/vitalyiegorov/suuudokuuu/commit/4ca10d909e11068ac6abc3beb3b27ae0252e47e6))
+
 ## [2.57.1](https://github.com/vitalyiegorov/suuudokuuu/compare/v2.57.0...v2.57.1) (2026-12-31)
 
 
