@@ -52,12 +52,17 @@ const CHAIN_CELLS = [
   [4, 2],
   [5, 1],
 ] as const;
+const SHIFTED_ENTRIES = "17429";
+const ENTRY_ROW = 5;
+const ENTRY_COLUMN = 2;
+const ENTRY_SHIFT = 7;
 const READS = [
   { isSmooth: true, quality: HIGH_QUALITY },
   { isSmooth: false, quality: 75 },
 ];
 
 interface SceneInterface {
+  readonly weight?: string;
   readonly name: string;
   readonly page: string;
   readonly board: string;
@@ -161,7 +166,7 @@ const drawCell = (context: SKRSContext2D, scene: SceneInterface, cell: number): 
 
   if (PUZZLE[cell] !== ".") {
     context.fillStyle = ink;
-    context.font = `${Math.round(CELL_SIZE * DIGIT_SIZE_RATIO)}px sans-serif`;
+    context.font = `${scene.weight ?? "normal"} ${Math.round(CELL_SIZE * DIGIT_SIZE_RATIO)}px sans-serif`;
     context.fillText(PUZZLE.charAt(cell), left + CELL_SIZE / 2, top + CELL_SIZE / 2 + 1);
   } else if (scene.pencil !== null) {
     context.fillStyle = scene.pencil;
@@ -283,21 +288,56 @@ describe("recognizeGrid on a chain of boxed candidates", () => {
   });
 });
 
-it("should keep a single oversized blue entry on an unmarked board", () => {
-  const digit = new SeededRandom(1).pick(["2", "4", "7", "9"]);
-  const canvas = renderScene({
-    ...CHAIN_SCENE,
-    pencil: null,
-    drawOverlay: (context) => {
-      context.fillStyle = "#145adb";
-      context.font = "45px sans-serif";
-      context.fillText(digit, BOARD_X + CELL_SIZE / 2, BOARD_Y + CELL_SIZE / 2);
-    },
-  });
-  const resized = drawCanvasRegion(canvas, WHOLE_IMAGE_REGION, true);
+it.each(READS)(
+  "should keep thin off-center entries beside bold clues and a chain at %o",
+  ({ isSmooth, quality }) => {
+    const canvas = renderScene({
+      ...CHAIN_SCENE,
+      weight: "bold",
+      drawOverlay: (context) => {
+        drawBoxedChain(context);
+        context.fillStyle = "#145adb";
+        context.font = `${Math.round(CELL_SIZE * DIGIT_SIZE_RATIO)}px sans-serif`;
+        Array.from(SHIFTED_ENTRIES).forEach((digit, column) => {
+          context.fillText(
+            digit,
+            BOARD_X + (ENTRY_COLUMN + column + PIXEL_OFFSET) * CELL_SIZE + ENTRY_SHIFT,
+            BOARD_Y + (ENTRY_ROW + PIXEL_OFFSET) * CELL_SIZE,
+          );
+        });
+      },
+      pencil: null,
+    });
+    const first = ENTRY_ROW * GRID_SIZE + ENTRY_COLUMN;
 
-  expect(recognizeGrid(readCanvasImage(resized, HIGH_QUALITY))).toMatchObject({
-    kind: GridRecognitionKindEnum.RECOGNIZED,
-    puzzleString: `${digit}${PUZZLE.slice(1)}`,
-  });
-});
+    expect(
+      recognizeGrid(
+        readCanvasImage(drawCanvasRegion(canvas, WHOLE_IMAGE_REGION, isSmooth), quality),
+      ),
+    ).toMatchObject({
+      kind: GridRecognitionKindEnum.RECOGNIZED,
+      puzzleString: `${PUZZLE.slice(0, first)}${SHIFTED_ENTRIES}${PUZZLE.slice(first + SHIFTED_ENTRIES.length)}`,
+    });
+  },
+);
+
+it.each(["2", "4", "7", "9"])(
+  "should keep a single oversized blue %s on an unmarked board",
+  (digit) => {
+    const canvas = renderScene({
+      ...CHAIN_SCENE,
+      pencil: null,
+      drawOverlay: (context) => {
+        context.fillStyle = "#145adb";
+        context.font = "45px sans-serif";
+        context.fillText(digit, BOARD_X + CELL_SIZE / 2, BOARD_Y + CELL_SIZE / 2);
+      },
+    });
+    const resized = drawCanvasRegion(canvas, WHOLE_IMAGE_REGION, true);
+
+    expect(recognizeGrid(readCanvasImage(resized, HIGH_QUALITY))).toMatchObject({
+      kind: GridRecognitionKindEnum.RECOGNIZED,
+      puzzleString: `${digit}${PUZZLE.slice(1)}`,
+    });
+  },
+);

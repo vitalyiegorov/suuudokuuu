@@ -20,11 +20,10 @@ const hasAnnotation = ({ pieces }: CellInkType): boolean =>
   pieces.some(
     ({ minX, minY, maxX, maxY }) =>
       ((minX === 0 || maxX === LAST_PIXEL) && (minY === 0 || maxY === LAST_PIXEL)) ||
-      (pieces.length > 1 &&
-        pieces.some(
-          (inside) =>
-            inside.minX > minX && inside.maxX < maxX && inside.minY > minY && inside.maxY < maxY,
-        )),
+      pieces.some(
+        (inside) =>
+          inside.minX > minX && inside.maxX < maxX && inside.minY > minY && inside.maxY < maxY,
+      ),
   );
 
 const countCorePixels = (data: Uint8Array, cell: number, height: number): number => {
@@ -59,10 +58,14 @@ const isScattered = ({ bounds, pieces }: CellInkType, height: number): boolean =
   const offsetX = Math.abs(minX + maxX - LAST_PIXEL) / 2;
   const offsetY = Math.abs(minY + maxY - LAST_PIXEL) / 2;
 
+  const isWhole =
+    pieces.length === 1 && minX > 0 && minY > 0 && maxX < LAST_PIXEL && maxY < LAST_PIXEL;
+
   return (
-    pieces.length >= 3 ||
-    maxX - minX + 1 > MAXIMUM_DIGIT_ASPECT * (maxY - minY + 1) ||
-    Math.max(offsetX, offsetY) >= height / 4
+    !isWhole &&
+    (pieces.length >= 3 ||
+      maxX - minX + 1 > MAXIMUM_DIGIT_ASPECT * (maxY - minY + 1) ||
+      Math.max(offsetX, offsetY) >= height / 4)
   );
 };
 
