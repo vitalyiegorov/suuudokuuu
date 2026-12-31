@@ -321,18 +321,20 @@ requested.
    bash apps/game-app/fastlane/screenshots/design/compose-play-artwork.sh
    ```
 
+   The second script needs the raw dark Android `01-hero-board` capture of all
+   13 locales.
+
    The screenshot composer requires ImageMagick 7, Inter Black at
    `apps/game-app/node_modules/@expo-google-fonts/inter/900Black/`,
    and frameit device frames (download once with
    `fastlane frameit download_frames`). It composes both iOS variants and the
    Play phone set; pass `android` as the second argument to compose only the
-   Play phone set. The artwork composer recreates previous feature graphics
-   and the app icon for all Play locales. Preserve the approved #472 feature
-   graphics when refreshing icons; the composer overwrites them.
+   Play phone set. The artwork composer
+   writes the feature graphic and the app icon of all Play locales.
 
 3. Commit the final assets:
    - iOS: `fastlane/screenshots/variants/<variant>/ios/<ios-locale>/*.png`,
-     9 iPhone images (1320×2868) and 6 landscape iPad images (2752×2064) per
+     10 iPhone images (1320×2868) and 6 landscape iPad images (2752×2064) per
      locale, in both appearance variants (`light` and `dark`) across 11
      locales. The
      `ios_screenshots` lane reads the deployed variant from
@@ -340,13 +342,9 @@ requested.
      points `deliver`'s `screenshots_path` at that variant's directory;
      `SCREENSHOT_VARIANT=light|dark` overrides it for a one-off upload.
    - Android: `fastlane/metadata/android/<locale>/images/` contains 8 phone
-     screenshots at 1080×1920, `featureGraphic.png` at 1024×500, and
-     `icon.png` at 512×512 for each of 13 locales. The screenshot composer
-     frames Pixel 5 captures and fits them to the Play phone canvas. The
-     feature graphics use localized “Know your real level.” / “Rated
-     solves. Tracked techniques.” copy alongside an actual technique and
-     progress statistics crop. Matching localized App Store captures serve
-     eleven locales; Bengali and Urdu use their localized Play captures.
+     screenshots, six 7-inch and six 10-inch tablet screenshots at 1080×1920,
+     `featureGraphic.png` at 1024×500, and `icon.png` at 512×512 for each of 13
+     locales. "Creative artwork" below describes the feature graphic.
      The icon is resized from `apps/game-app/assets/icon.png`, preserving the
      app icon's Ukraine flag colors.
 4. Upload happens only on request: check "Also upload the committed store
@@ -362,11 +360,10 @@ Current artwork targets:
 
 - iOS: 6.9" iPhone screenshots at 1320×2868 and 13" iPad landscape screenshots
   at 2752×2064.
-- Play Store: phone screenshots at 1080×1920, a 1024×500 feature graphic, and
-  a 512×512 app icon.
-- Tablet screenshots and recorded app preview videos are not currently part
-  of the committed artwork. App previews are optional; capture and review them
-  as a separate task.
+- Play Store: phone and tablet screenshots at 1080×1920, a 1024×500 feature
+  graphic, and a 512×512 app icon.
+- Recorded app preview videos are optional; capture and review them as a
+  separate task.
 
 Primary references: [Apple screenshot specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications),
 [Apple app preview specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/app-preview-specifications),
@@ -421,8 +418,8 @@ and `feature.strings` files. Preserve the existing source and locale mapping
 for each listing.
 
 The header's existing hero-board crop is 968×968 at x=176, y=868 in
-`01_iphone_hero-board.png`; other locales have different caption heights and
-board positions. Preserve the header layout and its captured digits, pencil
+`01_iphone_hero-board.png` of version 2.57.0; other locales have different
+caption heights and board positions. Preserve the header layout and its captured digits, pencil
 marks, and UI proportions.
 
 Event filenames and dimensions stay as listed above. Their Infinity artwork

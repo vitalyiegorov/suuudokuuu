@@ -29,15 +29,17 @@ SIMLOCK_URL=https://simlock.vitaliiyehorov.dev SIMLOCK_TOKEN=<token> E2E_APP_PAT
   SCREENSHOT_DEVICE='iPhone 17 Pro Max' SCREENSHOT_LOCALES=de SCREENSHOT_APPEARANCES=light,dark \
   npx e2e run --config media.config.ts --target ios
 
+#    The theme picture of every language also needs the en `editor` and the uk `themes` capture.
+
 # 2. Android (Pixel 6, API 35 google_apis):
 SIMLOCK_URL=https://simlock.vitaliiyehorov.dev SIMLOCK_TOKEN=<token> E2E_APP_PATH=<path>/app-release.apk E2E_WORKERS=2 \
-  SCREENSHOT_PLATFORM=android SCREENSHOT_LOCALES=de \
+  SCREENSHOT_PLATFORM=android SCREENSHOT_LOCALES=de SCREENSHOT_APPEARANCES=light,dark \
   npx e2e run --config media.config.ts --target android
 
 # 3. iPad landscape, both appearances: step 1 with
 #    SCREENSHOT_DEVICE='iPad Pro 13-inch (M5)' SCREENSHOT_SCENES=hero-board,hell,challenge-live,editor,infinity,home
 #    Play tablets, dark only: step 2, once with SCREENSHOT_TABLET=7 and once with SCREENSHOT_TABLET=10, and
-#    SCREENSHOT_SCENES=hero-board,import,challenge-live,editor,replay,stats
+#    SCREENSHOT_SCENES=hero-board,challenge-live,editor,replay,stats, plus import for the 7-inch run, which both sets use
 
 # 4. Hand the raws to compose and compose the store sets (staging dir, swap-on-success):
 cd .. && rsync -a e2e/.e2e/media/raw/ apps/game-app/fastlane/screenshots/raw/
@@ -181,15 +183,14 @@ app runs, so they always match the current schema:
 - `screenshotSettings` in the seed script is the settings row (the
   `black-and-white` theme); the capture overwrites its language, appearance
   and last difficulty per cell, and the theme where the scene has a `seedTheme`.
-  It also marks the last days up to the capture day as played, so the streak
-  is never out of date.
-- Each scene database adds one `current_run`, decoded from a share link so that
-  every digit and note is one the engine produced: `screenshot-hero` a Hard
+- Each scene database adds one `current_run`, with the digits and timeline decoded from
+  a share link. Notes, marks and eliminations are set in the script and belong to
+  that board, so change them together: `screenshot-hero` a Hard
   board whose next hint is an X-Wing, `screenshot-hell` a Hell board whose next
   hint is a forcing chain, `screenshot-board` a Nightmare board with notes and
   color marks, `screenshot-challenge-live` an accepted challenge mid-race
   with the player ahead, and `screenshot-preview` the Medium
-  board the App Store preview plays, with the timer hidden. `screenshot` has no
+  board the App Store preview plays, a plain grid with the timer hidden. `screenshot` has no
   run.
 
 Change the data there, regenerate with

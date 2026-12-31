@@ -43,8 +43,6 @@ const HELL_HINT_PAGE = 8;
 const REPLAY_MOVE = 22;
 const INFINITY_MOVE = 16;
 const BELOW_HEADER = { android: 0.15, ios: 0.19 };
-const PLAY_STREAK_DAYS = 12;
-const DAY_MS = 86_400_000;
 const WIN_CHALLENGE =
   "suuudokuuu://shared/_KGP________9____qXF6FFdMjBWGhJIN-CMqSm5omCUw0KFUm6-t2HxLUAuYMCP-";
 
@@ -93,7 +91,11 @@ interface Scene {
   readonly run: (media: Media, cell: Cell) => Promise<void>;
 }
 
-const deepLinkScene = (name: string, readyId: string): Scene => {
+const deepLinkScene = (
+  name: string,
+  readyId: string,
+  prepare?: (ctx: Ctx) => Promise<void>,
+): Scene => {
   const scene = AllScenes.find((candidate) => candidate.name === name);
   if (scene?.deepLink === undefined) {
     throw new Error(`${name} is not a deep-link scene`);
@@ -109,49 +111,25 @@ const deepLinkScene = (name: string, readyId: string): Scene => {
     run: async ({ ctx }) => {
       await openLink(ctx, link);
       await expectId(ctx, readyId, WAIT_SLOW);
+      await prepare?.(ctx);
     },
   };
 };
 
-const hintScene = (name: string, hintPage: number): Scene => {
-  const scene = deepLinkScene(name, "GameScreenSelectors.Root");
-
-  return {
-    ...scene,
-    run: async (media, cell) => {
-      await scene.run(media, cell);
-      await tapId(media.ctx, "HintButtonSelectors.Root");
-      for (let page = 1; page < hintPage; page += 1) {
-        await tapId(media.ctx, "HintPanelSelectors.NextButton");
-      }
-    },
-  };
+const openHint = (shownPage: number) => async (ctx: Ctx): Promise<void> => {
+  await tapId(ctx, "HintButtonSelectors.Root");
+  for (let page = 1; page < shownPage; page += 1) {
+    await tapId(ctx, "HintPanelSelectors.NextButton");
+  }
 };
 
-const tappedCellScene = (name: string, tappedCell: string): Scene => {
-  const scene = deepLinkScene(name, "GameScreenSelectors.Root");
+const tapCell = (cell: string) => (ctx: Ctx): Promise<void> =>
+  tapId(ctx, `CellSelectors.Cell.${cell}`);
 
-  return {
-    ...scene,
-    run: async (media, cell) => {
-      await scene.run(media, cell);
-      await tapId(media.ctx, `CellSelectors.Cell.${tappedCell}`);
-    },
-  };
-};
-
-const replayScene = (name: string, shownMove: number): Scene => {
-  const scene = deepLinkScene(name, "ReplayControlsSelectors.Root");
-
-  return {
-    ...scene,
-    run: async (media, cell) => {
-      await scene.run(media, cell);
-      for (let move = 0; move < shownMove; move += 1) {
-        await tapId(media.ctx, "ReplayControlsSelectors.NextButton");
-      }
-    },
-  };
+const replayTo = (shownMove: number) => async (ctx: Ctx): Promise<void> => {
+  for (let move = 0; move < shownMove; move += 1) {
+    await tapId(ctx, "ReplayControlsSelectors.NextButton");
+  }
 };
 
 async function dragBelowHeader(ctx: Ctx, rootId: string, testId: string): Promise<void> {
@@ -165,35 +143,29 @@ async function dragBelowHeader(ctx: Ctx, rootId: string, testId: string): Promis
   await ctx.screen.swipe({ from, to: { x: from.x, y: from.y - distance }, duration: 1_500 });
 }
 
-const STATS = deepLinkScene("stats", "HistoryScreenSelectors.Root");
-
 const SCENES: Record<string, Scene> = {
-  "hero-board": hintScene("hero-board", HERO_HINT_PAGE),
-  hell: hintScene("hell", HELL_HINT_PAGE),
-  board: tappedCellScene("board", "6-1"),
+  "hero-board": deepLinkScene("hero-board", "GameScreenSelectors.Root", openHint(HERO_HINT_PAGE)),
+  hell: deepLinkScene("hell", "GameScreenSelectors.Root", openHint(HELL_HINT_PAGE)),
+  board: deepLinkScene("board", "GameScreenSelectors.Root", tapCell("6-1")),
   themes: deepLinkScene("themes", "themes-screen"),
   editor: deepLinkScene("editor", "theme-editor-screen"),
   rival: deepLinkScene("rival", "ChallengeAcceptScreenSelectors.Root"),
-  replay: replayScene("replay", REPLAY_MOVE),
+  replay: deepLinkScene("replay", "ReplayControlsSelectors.Root", replayTo(REPLAY_MOVE)),
   settings: deepLinkScene("settings", "SettingsScreenSelectors.Root"),
   home: deepLinkScene("home", "HomeScreenSelectors.Root"),
-  stats: {
-    ...STATS,
-    run: async (media, cell) => {
-      await STATS.run(media, cell);
-      await scrollDown(media.ctx);
-      await sleep(SETTLE_MS);
-      await dragBelowHeader(
-        media.ctx,
-        "HistoryScreenSelectors.Root",
-        "HistorySolverProfileSelectors.HardestSolve",
-      );
-    },
-  },
+  stats: deepLinkScene("stats", "HistoryScreenSelectors.Root", async (ctx) => {
+    await scrollDown(ctx);
+    await sleep(SETTLE_MS);
+    await dragBelowHeader(
+      ctx,
+      "HistoryScreenSelectors.Root",
+      "HistorySolverProfileSelectors.HardestSolve",
+    );
+  }),
   scoring: deepLinkScene("scoring", "ScoringScreenSelectors.Root"),
   history: deepLinkScene("history", "HistoryGamesScreenSelectors.Root"),
-  "challenge-live": tappedCellScene("challenge-live", "4-4"),
-  infinity: replayScene("infinity", INFINITY_MOVE),
+  "challenge-live": deepLinkScene("challenge-live", "GameScreenSelectors.Root", tapCell("4-4")),
+  infinity: deepLinkScene("infinity", "ReplayControlsSelectors.Root", replayTo(INFINITY_MOVE)),
   win: {
     run: async ({ ctx }) => {
       await openSharedChallenge(ctx, WIN_CHALLENGE);
@@ -258,14 +230,6 @@ function sceneDatabase(cell: Cell, seed: Scene["seed"]): Buffer {
         Number(cell.appearance === "dark"),
         seed?.difficulty ?? DefaultSeedDifficulty,
         seed?.theme ?? null,
-      );
-    const today = Math.floor(Date.now() / DAY_MS);
-    database
-      .prepare("UPDATE player_stats SET played_day_numbers = ?")
-      .run(
-        JSON.stringify(
-          Array.from({ length: PLAY_STREAK_DAYS }, (_, index) => today - PLAY_STREAK_DAYS + 1 + index),
-        ),
       );
     database.close();
 

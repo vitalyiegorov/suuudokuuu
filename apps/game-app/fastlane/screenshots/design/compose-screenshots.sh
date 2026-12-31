@@ -547,7 +547,7 @@ cover_resize_handle() {
 }
 
 compose_one() {
-  local device="$1" scene="$2" appearance="$3" layout="$4" out_name="$5" caption_key="${6:-$scene}"
+  local device="$1" scene="$2" appearance="$3" layout="$4" out_name="$5"
   local src
   if [[ "$device" == "android" ]]; then
     src="$(raw_source_for "$ANDROID_RAW_DIR" "" "$appearance" "$scene")"
@@ -557,8 +557,8 @@ compose_one() {
   wait_for_capture "$src"
 
   local headline descriptor
-  headline="$(headline_for "$caption_key")"
-  descriptor="$(descriptor_for "$caption_key")"
+  headline="$(headline_for "$scene")"
+  descriptor="$(descriptor_for "$scene")"
 
   # A concurrent capture run can rewrite a raw file mid-run; re-reading its
   # dimensions can otherwise briefly observe a stale or half-written file
@@ -810,7 +810,7 @@ compose_combo() {
   echo "wrote $OUT_DIR/$out_name (${canvas_w}x${canvas_h}), layout $layout, headline: \"$headline\""
 }
 
-# device | scene | appearance | layout | output filename | caption key (optional, defaults to scene)
+# device | scene | appearance | layout | output filename
 # Curated store order: see README.md "Curated store ordering".
 SCENES_LIGHT=(
   "iphone|01-hero-board|light|A|01_iphone_hero-board.png"
@@ -840,7 +840,7 @@ SCENES_ANDROID=(
   "combo|16-import|dark|B|02_phone_import.png"
   "android|14-challenge-live|dark|A|03_phone_challenge-live.png"
   "android|02-hell|dark|B|04_phone_hell.png"
-  "android|04-editor|dark|A|05_phone_customization.png|04-editor"
+  "android|04-editor|dark|A|05_phone_customization.png"
   "android|07-replay|dark|B|06_phone_replay.png"
   "android|10-stats|dark|A|07_phone_stats.png"
   "android|17-board|light|B|08_phone_hero-board-light.png"
@@ -850,7 +850,7 @@ SCENES_TABLET=(
   "android|01-hero-board|dark|A|01_tablet_hero-board.png"
   "combo|16-import|dark|B|02_tablet_import.png"
   "android|14-challenge-live|dark|A|03_tablet_challenge-live.png"
-  "android|04-editor|dark|B|04_tablet_customization.png|04-editor"
+  "android|04-editor|dark|B|04_tablet_customization.png"
   "android|07-replay|dark|A|05_tablet_replay.png"
   "android|10-stats|dark|B|06_tablet_stats.png"
 )
@@ -874,10 +874,9 @@ SCENES_DARK=(
   "ipad-landscape|09-home|dark|B|26_ipad_home.png"
 )
 
-# The captions that set the shared headline size: every manifest entry's
-# caption key, or its scene when it has none.
+# The captions that set the shared headline size.
 caption_scenes() {
-  printf '%s\n' "$@" | awk -F'|' '{ print $6 == "" ? $2 : $6 }' | sort -u | tr '\n' ' '
+  printf '%s\n' "$@" | cut -d'|' -f2 | sort -u | tr '\n' ' '
 }
 
 run_variant() {
@@ -900,9 +899,9 @@ run_variant() {
 
   OUT_DIR="$STAGE_ROOT/$variant-ios-$LOCALE"
   mkdir -p "$OUT_DIR"
-  local entry device scene appearance layout out_name caption_key
+  local entry device scene appearance layout out_name
   for entry in "${scenes[@]}"; do
-    IFS='|' read -r device scene appearance layout out_name caption_key <<<"$entry"
+    IFS='|' read -r device scene appearance layout out_name <<<"$entry"
     if [[ -n "$SCENE_FILTER" && "$scene" != "$SCENE_FILTER" ]]; then
       continue
     fi
@@ -914,7 +913,7 @@ run_variant() {
     if [[ "$device" == "combo" ]]; then
       compose_combo "iphone" "$scene" "$appearance" "$layout" "$out_name"
     else
-      compose_one "$device" "$scene" "$appearance" "$layout" "$out_name" "$caption_key"
+      compose_one "$device" "$scene" "$appearance" "$layout" "$out_name"
     fi
   done
 
@@ -930,16 +929,16 @@ run_android() {
   OUT_DIR="$STAGE_ROOT/$images_folder-$PLAY_LOCALE"
 
   mkdir -p "$OUT_DIR"
-  local entry device scene appearance layout out_name caption_key
+  local entry device scene appearance layout out_name
   for entry in "$@"; do
-    IFS='|' read -r device scene appearance layout out_name caption_key <<<"$entry"
+    IFS='|' read -r device scene appearance layout out_name <<<"$entry"
     if [[ -n "$SCENE_FILTER" && "$scene" != "$SCENE_FILTER" ]]; then
       continue
     fi
     if [[ "$device" == "combo" ]]; then
       compose_combo "android" "$scene" "$appearance" "$layout" "$out_name"
     else
-      compose_one "$device" "$scene" "$appearance" "$layout" "$out_name" "$caption_key"
+      compose_one "$device" "$scene" "$appearance" "$layout" "$out_name"
     fi
   done
 

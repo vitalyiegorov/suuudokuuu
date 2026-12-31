@@ -100,34 +100,19 @@ the current screenshot output is made by `compose-screenshots.sh`.
 
 ## Play feature artwork
 
-The Play feature graphic is a 1024×500 dark `#101010` composition that carries
-the App Store statistics promise: “Know your real level.” and “Rated solves.
-Tracked techniques.” The headline uses two lines beside actual framed
-gameplay and statistics phones. The statistics phone sits in front so its
-technique arsenal and progress remain visible.
-
-Sources are `variants/dark/ios/<locale>/01_iphone_hero-board.png` and
-`08_iphone_stats.png`, both 1320×2868. The phone's size and place depend on
-the localized caption, so the script removes the background with a connected
-corner flood fill and takes the tallest part that remains, which is the framed
-phone. Gameplay is resized to 365px high at `+594+82`, and statistics to 400px
-high at `+750+50`. Review the complete bezels and absence of source captions
-whenever the screenshots are reframed.
-
-Eleven locales use their matching App Store UI captures. Bengali and Urdu
-use the English phone captures because Apple has no matching screenshot
-locales; their banner headlines and descriptor remain fully localized.
+The Play feature graphic is a 1024×500 dark `#101010` composition. The
+"Creative artwork" section of `../../README.md` says what it shows. It needs
+the raw dark Android `01-hero-board` capture of all 13 locales.
 
 Localized copy is kept in `design/<locale>/feature.strings`; all 13 Play
 locales have exactly `headline-first`, `headline-second`, and `values` keys,
-reusing the existing localized `10-stats` title and subtitle verbatim.
-The brand wordmark and Latin/Cyrillic headlines use bundled Inter Black 900;
-the values line uses bundled Inter Regular 400. Arabic, Nastaliq Urdu,
+reusing the localized `01-hero-board` title and subtitle verbatim.
+The brand wordmark and Latin/Cyrillic text use bundled Inter Black 900. Arabic, Nastaliq Urdu,
 Devanagari, Bengali, and Simplified Chinese use the corresponding Noto fonts.
 Sudoku numerals and interface details are preserved in the screenshot crops.
 librsvg/Pango shapes the text through an isolated fontconfig configuration.
 Regeneration requires ImageMagick 7 (`magick`), librsvg (`rsvg-convert`),
-fontconfig (`fc-match`), the bundled Inter fonts, and available system Noto
+fontconfig (`fc-match`), the bundled Inter font, and available system Noto
 fonts for those scripts. The renderer checks the script fonts before rendering.
 
 `compose-play-artwork.sh` generates the feature graphic and 512×512 RGBA icon
