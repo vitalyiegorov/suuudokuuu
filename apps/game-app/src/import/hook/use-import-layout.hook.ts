@@ -9,6 +9,7 @@ import { useState } from "react";
 import { Platform, useWindowDimensions } from "react-native";
 import { useUnistyles } from "react-native-unistyles";
 
+import { IsPadConstant } from "../../@generic/constant/is-pad.constant.ts";
 import { ShortScreenHeightConstant } from "../../@generic/constant/short-screen-height.constant.ts";
 import { gameGetBoardGeometry } from "../../game/util/game-get-board-geometry.util.ts";
 import { useSettings } from "../../preference/hook/use-settings.hook.ts";
@@ -20,7 +21,7 @@ const ImportWebDetent = 0.975;
 const ImportDetent = Platform.OS === "web" ? ImportWebDetent : 1;
 const CanSheetGrow = Platform.OS !== "android";
 const ImportBoardSideMax = Platform.OS === "web" ? 480 : 720;
-const ImportWideWindowMin = 900;
+const ImportWideWindowMin = IsPadConstant ? 1000 : 900;
 const ImportWideBoardSideMax = 560;
 const ImportWideControlsWidth = 280;
 const ImportWidePadRowHeight = 56;
