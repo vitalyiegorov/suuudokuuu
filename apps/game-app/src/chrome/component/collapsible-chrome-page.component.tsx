@@ -52,7 +52,7 @@ export const CollapsibleChromePage = (props: Props) => {
   const isTabRoot = isDefined(tabBarHeight);
   const overflow = contentHeight - height;
   const collapseRoom =
-    overflow >= 1 && overflow < AppScreenChromeConfig.collapseEnd
+    overflow >= 0.5 && overflow < AppScreenChromeConfig.collapseEnd
       ? AppScreenChromeConfig.collapseEnd - overflow
       : 0;
   const contentInsetBottom =
