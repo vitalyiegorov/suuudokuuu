@@ -1,4 +1,5 @@
 import { useAtom } from "@effect/atom-react/Hooks";
+import { RegistryContext } from "@effect/atom-react/RegistryContext";
 import { findHintStepScript, HintLevelEnum } from "@suuudokuuu/field-core";
 import { SolutionTechniqueEnum } from "@suuudokuuu/techniques";
 import * as Effect from "effect/Effect";
@@ -30,11 +31,12 @@ const gameStartHintStepScript = (engine: FieldEngine, stepScript: StepScriptInte
 
 export const useHintSearch = () => {
   const { engine } = use(GameContext);
+  const registry = use(RegistryContext);
   const searchFiberRef = useRef<Fiber.Fiber<void> | null>(null);
   const [isSearchingHint, setIsSearchingHint] = useAtom(hintSearchAtom);
 
   const searchHint = (beforeSearch: () => void = emptyFn) => {
-    if (isSearchingHint || isDefined(searchFiberRef.current)) {
+    if (registry.get(hintSearchAtom)) {
       return;
     }
 
