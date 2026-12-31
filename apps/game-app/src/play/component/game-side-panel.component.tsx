@@ -33,7 +33,11 @@ export const GameSidePanel = ({
     <GameStatusBlock />
     <GameRunHud />
     <View onLayout={onControlsLayout} style={styles.panelInputArea}>
-      <ScrollView contentContainerStyle={numpadStyles.scrollContent} style={numpadStyles.scroll}>
+      <ScrollView
+        contentContainerStyle={numpadStyles.scrollContent}
+        showsVerticalScrollIndicator={false}
+        style={numpadStyles.scroll}
+      >
         {children}
       </ScrollView>
       <GameInputTools />
