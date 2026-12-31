@@ -1,5 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
-import { AppPressable } from "@suuudokuuu/ui";
+import { AppPressable, getLongestWordLength } from "@suuudokuuu/ui";
 import { use } from "react";
 import { View, useWindowDimensions } from "react-native";
 
@@ -29,9 +29,6 @@ const shapeWidthRatio = 1.6;
 const buttonInsetWidth = 16;
 const buttonCount = 3;
 const clearButtonCount = 2;
-
-const getLongestWordLength = (label: string): number =>
-  Math.max(...label.split(" ").map((word) => word.length));
 
 const getLabelSize = (
   layout: GameMarkPadLayoutInterface,

@@ -5,11 +5,11 @@ import { getTileColumnCount } from "../util/get-tile-column-count.util.ts";
 
 const TileSize = 58;
 const LabelLineCount = 2;
+const FullSizeWordLength = 10;
 
 export const AppTileStyles = StyleSheet.create((theme, rt) => ({
   column: {
     alignItems: "center",
-    paddingHorizontal: theme.spacing.xs / 2,
     width: `${100 / getTileColumnCount(rt.screen.width, rt.fontScale)}%`,
   },
   count: { fontVariant: ["tabular-nums"], textTransform: "none" },
@@ -19,12 +19,13 @@ export const AppTileStyles = StyleSheet.create((theme, rt) => ({
       LabelLineCount *
       Math.min(rt.fontScale, CompactMaxFontSizeMultiplierConstant),
   },
-  label: {
+  label: (longestWordLength: number) => ({
     alignSelf: "stretch",
+    fontSize: theme.text.overline.fontSize * Math.min(1, FullSizeWordLength / longestWordLength),
     marginTop: theme.spacing.sm,
     textAlign: "center",
     textTransform: "none",
-  },
+  }),
   tile: {
     alignItems: "center",
     backgroundColor: theme.colors.surface.raised,
