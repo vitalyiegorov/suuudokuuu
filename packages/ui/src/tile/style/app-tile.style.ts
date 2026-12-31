@@ -1,22 +1,25 @@
-import { Breakpoints } from "@suuudokuuu/theme";
+import { CompactMaxFontSizeMultiplierConstant } from "@suuudokuuu/theme";
 import { StyleSheet } from "react-native-unistyles";
 
+import { getTileColumnCount } from "../util/get-tile-column-count.util.ts";
+
 const TileSize = 58;
-const ColumnMaxWidth = 96;
+const LabelWidth = 74;
+const FullSizeWordLength = 10;
 
 export const AppTileStyles = StyleSheet.create((theme, rt) => ({
   column: {
-    alignItems: "flex-start",
-    maxWidth: ColumnMaxWidth,
-    paddingEnd: theme.spacing.md,
-    width: rt.screen.width < Breakpoints.sm ? "33.33%" : "25%",
+    alignItems: "center",
+    width: `${100 / getTileColumnCount(rt.screen.width, rt.fontScale)}%`,
   },
   count: { fontVariant: ["tabular-nums"], textTransform: "none" },
-  label: {
-    alignSelf: "stretch",
+  label: (longestWordLength: number) => ({
+    fontSize: theme.text.overline.fontSize * Math.min(1, FullSizeWordLength / longestWordLength),
     marginTop: theme.spacing.sm,
+    maxWidth: LabelWidth * Math.min(rt.fontScale, CompactMaxFontSizeMultiplierConstant),
+    textAlign: "center",
     textTransform: "none",
-  },
+  }),
   tile: {
     alignItems: "center",
     backgroundColor: theme.colors.surface.raised,

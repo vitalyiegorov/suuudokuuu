@@ -5,13 +5,11 @@ import { AppButton, AppCard } from "@suuudokuuu/ui";
 import { isDefined, isNotEmptyArray } from "@rnw-community/shared";
 
 import { CollapsibleChromePage } from "../../chrome/component/collapsible-chrome-page.component.tsx";
-import { ScreenChromeWashAlphaContext } from "../../chrome/context/screen-chrome-wash-alpha.context.ts";
 import { useConfirmRunReplacement } from "../../game/hook/use-confirm-run-replacement.hook.ts";
 import { useResumeGame } from "../../game/hook/use-resume-game.hook.ts";
 import { DailyNextPuzzleBar } from "../component/daily-next-puzzle-bar.component.tsx";
 import { DailyRecentSolves } from "../component/daily-recent-solves.component.tsx";
 import { DailyShareButton } from "../component/daily-share-button.component.tsx";
-import { DailyStreakPill } from "../component/daily-streak-pill.component.tsx";
 import { DailyTodayResult } from "../component/daily-today-result.component.tsx";
 import { DailyTodaySummary } from "../component/daily-today-summary.component.tsx";
 import { DailyWeekCard } from "../component/daily-week-card.component.tsx";
@@ -72,7 +70,6 @@ export const DailyScreen = () => {
     (dailyResult) => dailyResult.dailyDayNumber === todayDayNumber,
   );
   const recentDays = dailyGetCompletedDays(completedDayNumbers, todayDayNumber, dailyResults);
-  const streakPill = <DailyStreakPill isTodaySolved={isCompleted} streak={streak} />;
   const shareButton = isDefined(todayResult) ? (
     <DailyShareButton encodedState={todayResult.encodedState} />
   ) : null;
@@ -96,27 +93,25 @@ export const DailyScreen = () => {
   );
 
   return (
-    <ScreenChromeWashAlphaContext value={1}>
-      <CollapsibleChromePage
-        contentContainerStyle={styles.scrollContent}
-        testID={DailyScreenSelectorsEnum.Root}
-        title={t`Daily`}
-        trailing={streakPill}
-      >
-        <AppCard style={styles.todayCard}>
-          {todayContent}
-          {action}
-        </AppCard>
+    <CollapsibleChromePage
+      contentContainerStyle={styles.scrollContent}
+      testID={DailyScreenSelectorsEnum.Root}
+      title={t`Daily`}
+    >
+      <AppCard style={styles.todayCard}>
+        {todayContent}
+        {action}
+      </AppCard>
 
-        <DailyWeekCard
-          bestStreak={bestStreak}
-          completedDayNumbers={completedDayNumbers}
-          firstGameDayNumber={firstGameDayNumber}
-          todayDayNumber={todayDayNumber}
-        />
+      <DailyWeekCard
+        bestStreak={bestStreak}
+        completedDayNumbers={completedDayNumbers}
+        firstGameDayNumber={firstGameDayNumber}
+        streak={streak}
+        todayDayNumber={todayDayNumber}
+      />
 
-        {isNotEmptyArray(recentDays) ? <DailyRecentSolves days={recentDays} /> : null}
-      </CollapsibleChromePage>
-    </ScreenChromeWashAlphaContext>
+      {isNotEmptyArray(recentDays) ? <DailyRecentSolves days={recentDays} /> : null}
+    </CollapsibleChromePage>
   );
 };

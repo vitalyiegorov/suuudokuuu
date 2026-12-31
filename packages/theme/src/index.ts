@@ -17,6 +17,7 @@ export { MaxFontSizeMultiplierConstant } from "./theme/constant/max-font-size-mu
 export { MetricMinimumFontScaleConstant } from "./theme/constant/metric-minimum-font-scale.constant.ts";
 export type { ParsedColorInterface } from "./theme/interface/parsed-color.interface.ts";
 export { compositeColors } from "./theme/util/composite-colors.util.ts";
+export { getAccentFill } from "./theme/util/get-accent-fill.util.ts";
 export { getContrastRatio } from "./theme/util/get-contrast-ratio.util.ts";
 export { getHighlightedMarkTint } from "./theme/util/get-highlighted-mark-tint.util.ts";
 export { getMarkTints } from "./theme/util/get-mark-tints.util.ts";

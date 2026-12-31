@@ -31,9 +31,12 @@ msgid "{awaySeconds}s away"
 msgstr "{awaySeconds}s ausente"
 
 #: src/daily/component/daily-streak-summary.component.tsx
-#: src/daily/component/daily-week-card.component.tsx
 msgid "{bestStreak, plural, one {Best streak: # day} other {Best streak: # days}}"
 msgstr "{bestStreak, plural, one {Melhor sequência: # dia} other {Melhor sequência: # dias}}"
+
+#: src/daily/component/daily-week-card.component.tsx
+msgid "{bestStreak, plural, one {Best: # day} other {Best: # days}}"
+msgstr "{bestStreak, plural, one {Melhor: # dia} other {Melhor: # dias}}"
 
 #: src/game/util/game-get-step-narration.util.ts
 msgid "{cell} cannot be {values}"
@@ -135,10 +138,13 @@ msgstr "{revealCount, plural, one {# revelação} many {# revelações} other {#
 msgid "{score, plural, one {# point} other {# points}}"
 msgstr "{score, plural, one {# ponto} other {# pontos}}"
 
-#: src/daily/component/daily-streak-pill.component.tsx
 #: src/daily/component/daily-streak-summary.component.tsx
 msgid "{streak, plural, one {# day streak} other {# day streak}}"
 msgstr "{streak, plural, one {Sequência de # dia} other {Sequência de # dias}}"
+
+#: src/daily/component/daily-week-card.component.tsx
+msgid "{streak, plural, one {Streak: # day} other {Streak: # days}}"
+msgstr "{streak, plural, one {Sequência: # dia} other {Sequência: # dias}}"
 
 #: src/import/component/import-status.component.tsx
 msgid "{uncertainCellCount, plural, one {Check the dotted digit} other {Check the # dotted digits}}"
@@ -359,6 +365,10 @@ msgstr "Jogue rápido para reduzir penalidades de tempo"
 msgid "Be wise, be smart, be quick..."
 msgstr "Pense bem, jogue rápido..."
 
+#: src/history/component/history-difficulties.component.tsx
+msgid "Best"
+msgstr "Melhor"
+
 #: src/history/component/history-games-summary-band.component.tsx
 #: src/history/component/history-progress-box.component.tsx
 msgid "Best score"
@@ -373,7 +383,6 @@ msgstr "Para a melhor pontuação e o melhor tempo, só contam as vitórias sem 
 msgid "Best technique"
 msgstr "Melhor técnica"
 
-#: src/history/component/history-difficulties.component.tsx
 #: src/history/component/history-difficulty.component.tsx
 #: src/history/component/history-games-summary-band.component.tsx
 msgid "Best time"
@@ -2308,12 +2317,8 @@ msgstr "Tabuleiro de sudoku, 9 por 9 células"
 msgid "Sue de Coq"
 msgstr "Sue de Coq"
 
-#: src/shell/component/support-ukraine-pill.component.tsx
-msgid "Support"
-msgstr "Apoiar"
-
 #: src/setting/component/settings-app-footer.component.tsx
-#: src/shell/component/support-ukraine-pill.component.tsx
+#: src/shell/component/support-ukraine-button.component.tsx
 msgid "Support Ukraine"
 msgstr "Apoiar a Ucrânia"
 

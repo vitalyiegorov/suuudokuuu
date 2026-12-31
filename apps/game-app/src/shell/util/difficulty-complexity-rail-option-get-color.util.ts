@@ -1,4 +1,7 @@
 import { DifficultyEnum } from "@suuudokuuu/generator";
+import { getReadableColor } from "@suuudokuuu/theme";
+
+import { applyColorAlpha } from "../../@generic/util/apply-color-alpha.util.ts";
 
 import type { ThemeInterface } from "@suuudokuuu/theme";
 
@@ -12,7 +15,11 @@ export const difficultyComplexityRailOptionGetColor = (
   }
 
   if (isSelected && difficulty === DifficultyEnum.Infinity) {
-    return theme.colors.accent;
+    return getReadableColor(
+      applyColorAlpha(theme.colors.accent, 1),
+      theme.colors.text.primary,
+      theme.colors.background,
+    );
   }
 
   if (isSelected) {

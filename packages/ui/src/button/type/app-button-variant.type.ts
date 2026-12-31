@@ -1,1 +1,1 @@
-export type AppButtonVariantType = "danger" | "plain" | "primary" | "secondary";
+export type AppButtonVariantType = "accent" | "danger" | "plain" | "primary" | "secondary";

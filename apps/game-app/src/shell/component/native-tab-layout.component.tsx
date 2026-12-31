@@ -2,12 +2,11 @@ import { useLingui } from "@lingui/react/macro";
 import { NativeTabs } from "expo-router/unstable-native-tabs";
 import { use } from "react";
 
-import { TabBarInsetContext } from "../../chrome/context/tab-bar-inset.context.ts";
+import { TabBarHeightContext } from "../../chrome/context/tab-bar-height.context.ts";
 import { ThemeContext } from "../../theme/context/theme.context.ts";
 import { MainTabLayoutSelectorsEnum } from "../enum/main-tab-layout-selectors.enum.ts";
 
 const PlayIcon = { default: "play", selected: "play.fill" } as const;
-const DailyIcon = { default: "calendar", selected: "calendar.circle.fill" } as const;
 const StatsIcon = { default: "chart.bar", selected: "chart.bar.fill" } as const;
 const SettingsIcon = { default: "gearshape", selected: "gearshape.fill" } as const;
 
@@ -17,7 +16,7 @@ export const NativeTabLayout = () => {
   const labelStyle = { color: theme.colors.text.hint };
 
   return (
-    <TabBarInsetContext value={64}>
+    <TabBarHeightContext value={0}>
       <NativeTabs
         backgroundColor={theme.colors.background}
         blurEffect="systemChromeMaterial"
@@ -42,7 +41,7 @@ export const NativeTabLayout = () => {
           testID={MainTabLayoutSelectorsEnum.Daily}
         >
           <NativeTabs.Trigger.Label>{t`Daily`}</NativeTabs.Trigger.Label>
-          <NativeTabs.Trigger.Icon md="event" sf={DailyIcon} />
+          <NativeTabs.Trigger.Icon md="event" sf="calendar" />
         </NativeTabs.Trigger>
 
         <NativeTabs.Trigger
@@ -63,6 +62,6 @@ export const NativeTabLayout = () => {
           <NativeTabs.Trigger.Icon md="settings" sf={SettingsIcon} />
         </NativeTabs.Trigger>
       </NativeTabs>
-    </TabBarInsetContext>
+    </TabBarHeightContext>
   );
 };

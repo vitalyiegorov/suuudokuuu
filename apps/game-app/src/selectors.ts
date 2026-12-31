@@ -14,7 +14,6 @@ export { DailyWeekCardSelectorsEnum } from "./daily/enum/daily-week-card-selecto
 export { DailyNextPuzzleBarSelectorsEnum } from "./daily/enum/daily-next-puzzle-bar-selectors.enum.ts";
 export { DailyRecentSolvesSelectorsEnum } from "./daily/enum/daily-recent-solves-selectors.enum.ts";
 export { DailyShareButtonSelectorsEnum } from "./daily/enum/daily-share-button-selectors.enum.ts";
-export { DailyStreakPillSelectorsEnum } from "./daily/enum/daily-streak-pill-selectors.enum.ts";
 export { DailyTodayResultSelectorsEnum } from "./daily/enum/daily-today-result-selectors.enum.ts";
 export { DailyTodayResultStatsSelectorsEnum } from "./daily/enum/daily-today-result-stats-selectors.enum.ts";
 export { DailyTodaySummarySelectorsEnum } from "./daily/enum/daily-today-summary-selectors.enum.ts";

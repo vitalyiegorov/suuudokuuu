@@ -458,7 +458,7 @@ test("replays a reveal hint as a badged Guess and counts it on the history card"
 
   await page.getByTestId(CompletedGameItemSelectorsEnum.ReplayButton).click();
   await page.getByTestId(ReplayControlsSelectorsEnum.NextButton).click();
-  await expect(page.getByTestId(ReplayTechniqueSelectorsEnum.Technique)).toHaveText("Guess 9");
+  await expect(page.getByTestId(ReplayTechniqueSelectorsEnum.Technique)).toHaveText("Guess9");
   await expect(page.getByTestId(ReplayTechniqueSelectorsEnum.HintBadge)).toHaveText("via hint");
 
   await page.getByTestId(ReplayControlsSelectorsEnum.NextButton).click();

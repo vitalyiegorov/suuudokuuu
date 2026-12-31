@@ -18,6 +18,7 @@ export const AppButtonStyles = StyleSheet.create((theme) => ({
     textAlign: "center",
     variants: {
       variant: {
+        accent: { color: appButtonGetTextColor(theme, "accent") },
         danger: { color: appButtonGetTextColor(theme, "danger") },
         plain: { color: appButtonGetTextColor(theme, "plain") },
         primary: { color: appButtonGetTextColor(theme, "primary") },

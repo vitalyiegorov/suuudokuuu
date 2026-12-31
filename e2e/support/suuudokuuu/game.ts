@@ -94,7 +94,7 @@ async function openScreen(ctx: Ctx, url: string, rootId: string): Promise<void> 
 }
 
 export const openDaily = (ctx: Ctx) =>
-  openScreen(ctx, "suuudokuuu://daily", "DailyStreakPillSelectors.Root");
+  openScreen(ctx, "suuudokuuu://daily", "DailyScreenSelectors.Root");
 
 export const openHistory = (ctx: Ctx) =>
   openScreen(ctx, "suuudokuuu://history", "HistoryScreenSelectors.Root");

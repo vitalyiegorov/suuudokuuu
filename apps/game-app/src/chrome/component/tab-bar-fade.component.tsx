@@ -1,17 +1,28 @@
-import { Platform } from "react-native";
+import { useWindowDimensions } from "react-native";
+import { SafeAreaInsetsContext, useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { EdgeFade } from "@rnw-community/react-native-screen-chrome";
 
-import { ScreenChromeWashAlphaContext } from "../context/screen-chrome-wash-alpha.context.ts";
+import { CompactScreenHeightConstant } from "../../@generic/constant/compact-screen-height.constant.ts";
+import { AppScreenChromeConfig } from "../constant/app-screen-chrome-config.constant.ts";
 
-import { ScreenChromeThemeProvider } from "./screen-chrome-theme-provider.component.tsx";
+interface Props {
+  readonly tabBarHeight: number;
+}
 
-const TabBarFadeHeight = Platform.select({ ios: 44, web: 104, default: 124 });
+export const TabBarFade = ({ tabBarHeight }: Props) => {
+  const insets = useSafeAreaInsets();
+  const isCompactScreen = useWindowDimensions().height < CompactScreenHeightConstant;
+  const { bottomFadeHeight } = AppScreenChromeConfig;
+  const fadeHeight = isCompactScreen ? bottomFadeHeight / 3 : bottomFadeHeight;
+  const fadeInsets = {
+    ...insets,
+    bottom: insets.bottom + tabBarHeight - fadeHeight / 2,
+  };
 
-export const TabBarFade = () => (
-  <ScreenChromeWashAlphaContext value={1}>
-    <ScreenChromeThemeProvider>
-      <EdgeFade height={TabBarFadeHeight} position="bottom" />
-    </ScreenChromeThemeProvider>
-  </ScreenChromeWashAlphaContext>
-);
+  return (
+    <SafeAreaInsetsContext value={fadeInsets}>
+      <EdgeFade height={fadeHeight} position="bottom" />
+    </SafeAreaInsetsContext>
+  );
+};

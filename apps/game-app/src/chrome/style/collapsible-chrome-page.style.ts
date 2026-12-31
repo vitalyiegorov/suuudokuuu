@@ -28,6 +28,7 @@ export const CollapsibleChromePageStyles = StyleSheet.create({
     paddingStart: titleGutter,
     paddingTop: AppScreenChromeLayoutConfig.headerTopInset,
   },
+  expandedTitleLayerWithTrailing: { paddingEnd: titleGutter },
   frame: {
     flex: 1,
   },
@@ -41,15 +42,6 @@ export const CollapsibleChromePageStyles = StyleSheet.create({
   },
   scrollView: {
     width: "100%",
-  },
-  staticRow: {
-    gap: SpacingConstant.md,
-    paddingHorizontal: AppScreenChromeLayoutConfig.contentHorizontalPadding,
-    paddingTop: AppScreenChromeLayoutConfig.headerTopInset,
-  },
-  staticTitle: {
-    alignItems: "flex-start",
-    flex: 1,
   },
   tabRootExpandedTitleLayer: {
     paddingStart: AppScreenChromeLayoutConfig.contentHorizontalPadding,

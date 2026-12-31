@@ -1,3 +1,4 @@
+import { applyColorAlpha } from "../../@generic/util/apply-color-alpha.util.ts";
 import { ChallengeTechniqueTierEnum } from "../enum/challenge-technique-tier.enum.ts";
 
 import type { ThemeInterface } from "@suuudokuuu/theme";
@@ -13,7 +14,7 @@ const tierColorResolvers: Record<
 > = {
   default: {
     [ChallengeTechniqueTierEnum.Guess]: (theme) => theme.colors.danger,
-    [ChallengeTechniqueTierEnum.Advanced]: (theme) => theme.colors.accent,
+    [ChallengeTechniqueTierEnum.Advanced]: (theme) => applyColorAlpha(theme.colors.accent, 1),
     [ChallengeTechniqueTierEnum.Clever]: (theme) => theme.colors.text.primary,
     [ChallengeTechniqueTierEnum.Basic]: (theme) => theme.colors.candidate.text,
   },

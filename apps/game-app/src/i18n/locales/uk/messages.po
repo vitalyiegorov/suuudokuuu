@@ -33,9 +33,12 @@ msgid "{awaySeconds}s away"
 msgstr "{awaySeconds}с поза грою"
 
 #: src/daily/component/daily-streak-summary.component.tsx
-#: src/daily/component/daily-week-card.component.tsx
 msgid "{bestStreak, plural, one {Best streak: # day} other {Best streak: # days}}"
 msgstr "{bestStreak, plural, one {Найкраща серія: # день} few {Найкраща серія: # дні} many {Найкраща серія: # днів} other {Найкраща серія: # дня}}"
+
+#: src/daily/component/daily-week-card.component.tsx
+msgid "{bestStreak, plural, one {Best: # day} other {Best: # days}}"
+msgstr "{bestStreak, plural, one {Найкраща: # день} few {Найкраща: # дні} many {Найкраща: # днів} other {Найкраща: # дня}}"
 
 #: src/game/util/game-get-step-narration.util.ts
 msgid "{cell} cannot be {values}"
@@ -137,10 +140,13 @@ msgstr "{revealCount, plural, one {# розкриття} few {# розкритт
 msgid "{score, plural, one {# point} other {# points}}"
 msgstr "{score, plural, one {# бал} few {# бали} many {# балів} other {# бала}}"
 
-#: src/daily/component/daily-streak-pill.component.tsx
 #: src/daily/component/daily-streak-summary.component.tsx
 msgid "{streak, plural, one {# day streak} other {# day streak}}"
 msgstr "{streak, plural, one {Серія # день} few {Серія # дні} many {Серія # днів} other {Серія # дня}}"
+
+#: src/daily/component/daily-week-card.component.tsx
+msgid "{streak, plural, one {Streak: # day} other {Streak: # days}}"
+msgstr "{streak, plural, one {Серія: # день} few {Серія: # дні} many {Серія: # днів} other {Серія: # дня}}"
 
 #: src/import/component/import-status.component.tsx
 msgid "{uncertainCellCount, plural, one {Check the dotted digit} other {Check the # dotted digits}}"
@@ -361,6 +367,10 @@ msgstr "Грайте швидко, щоб зменшити штрафи за ч�
 msgid "Be wise, be smart, be quick..."
 msgstr "Думайте мудро, грайте швидко..."
 
+#: src/history/component/history-difficulties.component.tsx
+msgid "Best"
+msgstr "Найкраще"
+
 #: src/history/component/history-games-summary-band.component.tsx
 #: src/history/component/history-progress-box.component.tsx
 msgid "Best score"
@@ -375,7 +385,6 @@ msgstr "Для визначення рекорду й найкращого ча�
 msgid "Best technique"
 msgstr "Найкраща техніка"
 
-#: src/history/component/history-difficulties.component.tsx
 #: src/history/component/history-difficulty.component.tsx
 #: src/history/component/history-games-summary-band.component.tsx
 msgid "Best time"
@@ -1072,7 +1081,7 @@ msgstr "Хардкор"
 #: src/history/component/history-games-summary-band.component.tsx
 #: src/history/component/history-progress-box.component.tsx
 msgid "Hardcore wins"
-msgstr "Хардкор-перемоги"
+msgstr "Перемоги в хардкорі"
 
 #: src/history/component/history-solver-profile.component.tsx
 msgid "Hardest solve"
@@ -2310,12 +2319,8 @@ msgstr "Дошка судоку, 9 на 9 клітинок"
 msgid "Sue de Coq"
 msgstr "Сью де Кок"
 
-#: src/shell/component/support-ukraine-pill.component.tsx
-msgid "Support"
-msgstr "Підтримати"
-
 #: src/setting/component/settings-app-footer.component.tsx
-#: src/shell/component/support-ukraine-pill.component.tsx
+#: src/shell/component/support-ukraine-button.component.tsx
 msgid "Support Ukraine"
 msgstr "Підтримати Україну"
 

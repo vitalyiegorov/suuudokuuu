@@ -14,7 +14,7 @@ export default defineConfig({
   use: {
     ...devices["Desktop Chrome"],
     baseURL: `http://127.0.0.1:${port}`,
-    viewport: { width: 393, height: 852 },
+    viewport: { width: 393, height: 1000 },
   },
   webServer: {
     command: `cd ${gameApp} && bun run expo export --platform=web --output-dir=dist-catalogue && cd - && bun run serve --single --listen ${port} ${gameApp}/dist-catalogue`,

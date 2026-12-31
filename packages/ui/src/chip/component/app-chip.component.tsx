@@ -15,7 +15,6 @@ interface Props extends Pick<TextProps, "numberOfLines">, Pick<ViewProps, "style
   readonly text: string;
   readonly textTestID?: string | undefined;
   readonly tone?: "hint" | "primary";
-  readonly trailing?: ReactNode;
 }
 
 export const AppChip = ({
@@ -27,7 +26,6 @@ export const AppChip = ({
   text,
   textTestID,
   tone = "primary",
-  trailing,
 }: Props) => {
   const chipStyles = [styles.chip, isSelected && styles.selected, style];
   const textTone = isSelected ? "inverse" : tone;
@@ -47,7 +45,6 @@ export const AppChip = ({
       >
         {text}
       </AppText>
-      {trailing}
     </View>
   );
 };

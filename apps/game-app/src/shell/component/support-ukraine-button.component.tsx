@@ -1,15 +1,13 @@
 import { useLingui } from "@lingui/react/macro";
-import { AppChip, AppPressable } from "@suuudokuuu/ui";
+import { AppPressable } from "@suuudokuuu/ui";
 import { Link } from "expo-router";
 
 import { donationLinkConstant } from "../../@generic/constant/donation-link.constant.ts";
 import { UkraineFlagIcon } from "../../chrome/component/ukraine-flag-icon.component.tsx";
-import { SupportUkrainePillStyles as styles } from "../style/support-ukraine-pill.style.ts";
+import { SupportUkraineButtonStyles as styles } from "../style/support-ukraine-button.style.ts";
 
-export const SupportUkrainePill = () => {
+export const SupportUkraineButton = () => {
   const { t } = useLingui();
-
-  const flag = <UkraineFlagIcon />;
 
   return (
     <Link asChild href={donationLinkConstant}>
@@ -18,7 +16,7 @@ export const SupportUkrainePill = () => {
         accessibilityRole="link"
         style={styles.pressable}
       >
-        <AppChip text={t`Support`} trailing={flag} />
+        <UkraineFlagIcon />
       </AppPressable>
     </Link>
   );

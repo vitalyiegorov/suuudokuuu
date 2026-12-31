@@ -9,7 +9,7 @@ import { emptyFn } from "@rnw-community/shared";
 import { CatalogueSelectorsEnum } from "../enum/catalogue-selectors.enum.ts";
 import { CatalogueStyles as styles } from "../style/catalogue.style.ts";
 
-const Variants = ["primary", "secondary", "danger", "plain"] as const;
+const Variants = ["primary", "secondary", "accent", "danger", "plain"] as const;
 const Sizes = ["sm", "md", "lg"] as const;
 
 export const CatalogueButtons = () => {

@@ -8,6 +8,7 @@ export const ChallengeRaceBadgeStyles = StyleSheet.create({
     borderRadius: RadiusConstant.pill,
     borderWidth: 1,
     flexDirection: "row",
+    flexShrink: 1,
     gap: SpacingConstant.sm,
     maxWidth: "100%",
     paddingStart: SpacingConstant.xs + SpacingConstant.xs / 2,

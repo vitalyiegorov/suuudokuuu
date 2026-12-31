@@ -27,5 +27,6 @@ export { AppProgressBar } from "./progress-bar/component/app-progress-bar.compon
 export { AppToggle } from "./toggle/component/app-toggle.component.tsx";
 export { useAppLayout } from "./layout/hook/use-app-layout.hook.ts";
 export { appLayoutScreenIsWide } from "./layout/util/app-layout-screen-is-wide.util.ts";
+export { getLongestWordLength } from "./text/util/get-longest-word-length.util.ts";
 export { resolveUnistyleForAnimated } from "./toggle/util/resolve-unistyle-for-animated.util.ts";
 export { ReduceMotionContext } from "./press/context/reduce-motion.context.ts";

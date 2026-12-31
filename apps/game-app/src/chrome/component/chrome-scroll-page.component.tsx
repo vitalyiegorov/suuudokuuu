@@ -11,7 +11,6 @@ import {
 import { ShortScreenHeightConstant } from "../../@generic/constant/short-screen-height.constant.ts";
 import { AppScreenChromeConfig } from "../constant/app-screen-chrome-config.constant.ts";
 import { AppScreenChromeLayoutConfig } from "../constant/app-screen-chrome-layout-config.constant.ts";
-import { ScreenChromeWashAlphaContext } from "../context/screen-chrome-wash-alpha.context.ts";
 import { useBackdropRecompositeRef } from "../hook/use-backdrop-recomposite-ref.hook.ts";
 import { ChromeScrollPageStyles as styles } from "../style/chrome-scroll-page.style.ts";
 
@@ -59,35 +58,33 @@ export const ChromeScrollPage = ({ backdrop, children, footer, testID }: Props) 
   ];
 
   return (
-    <ScreenChromeWashAlphaContext value={1}>
-      <View ref={backdropRecompositeRef} style={styles.frame} testID={testID}>
-        <ScreenChromeThemeProvider>
-          <ScreenChromeFrame>
-            {backdrop}
+    <View ref={backdropRecompositeRef} style={styles.frame} testID={testID}>
+      <ScreenChromeThemeProvider>
+        <ScreenChromeFrame>
+          {backdrop}
 
-            <View style={styles.content}>
-              <ScreenChromeScrollView
-                contentContainerStyle={scrollContentStyles}
-                contentInsetBottom={stickyContentInset}
-                contentInsetMode="additive"
-                contentInsetTop={contentInsetTop}
-                showsVerticalScrollIndicator={false}
-                style={styles.scrollView}
-              >
-                {children}
-              </ScreenChromeScrollView>
-            </View>
-            <EdgeFade
-              height={AppScreenChromeConfig.topFadeHeight}
-              position="top"
-              scrollAnimation={TopFadeScrollAnimation}
-            />
-            <StickyFooterBand contentStyle={styles.footer} edgeFadeProps={footerEdgeFadeProps}>
-              <View onLayout={handleFooterLayout}>{footer}</View>
-            </StickyFooterBand>
-          </ScreenChromeFrame>
-        </ScreenChromeThemeProvider>
-      </View>
-    </ScreenChromeWashAlphaContext>
+          <View style={styles.content}>
+            <ScreenChromeScrollView
+              contentContainerStyle={scrollContentStyles}
+              contentInsetBottom={stickyContentInset}
+              contentInsetMode="additive"
+              contentInsetTop={contentInsetTop}
+              showsVerticalScrollIndicator={false}
+              style={styles.scrollView}
+            >
+              {children}
+            </ScreenChromeScrollView>
+          </View>
+          <EdgeFade
+            height={AppScreenChromeConfig.topFadeHeight}
+            position="top"
+            scrollAnimation={TopFadeScrollAnimation}
+          />
+          <StickyFooterBand contentStyle={styles.footer} edgeFadeProps={footerEdgeFadeProps}>
+            <View onLayout={handleFooterLayout}>{footer}</View>
+          </StickyFooterBand>
+        </ScreenChromeFrame>
+      </ScreenChromeThemeProvider>
+    </View>
   );
 };

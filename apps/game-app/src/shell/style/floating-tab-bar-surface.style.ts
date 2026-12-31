@@ -10,6 +10,7 @@ export const FloatingTabBarSurfaceStyles = StyleSheet.create({
     borderWidth: 1,
     maxWidth: FloatingTabBarMaxWidth,
     overflow: "hidden",
+    padding: 0,
     width: "100%",
   },
 });
