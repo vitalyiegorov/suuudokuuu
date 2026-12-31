@@ -121,7 +121,8 @@ describe("deferred current run writes", () => {
       const service = yield* CurrentRunService;
       const moveFiber = yield* placeUnseen(save(firstMove));
 
-      yield* service.finish(true, false, Fiber.join(moveFiber));
+      yield* service.finish(true, false);
+      yield* Fiber.join(moveFiber);
 
       const completedGames = yield* Effect.flatMap(CompletedGameService, (games) => games.findAll);
       expect(completedGames).toHaveLength(1);

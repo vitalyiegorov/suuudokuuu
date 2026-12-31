@@ -35,5 +35,5 @@ export const makeRunWrites = Effect.gen(function* () {
       );
     });
 
-  return { releaseDeferredWrite, write, writeAfter };
+  return { write, writeAfter };
 });

@@ -110,7 +110,7 @@ const subscribeResults = (
           ),
         ),
         Effect.flatMap(CurrentRunService, (currentRunService) =>
-          currentRunService.finish(false, hasRival, Effect.exit(pendingWrites)),
+          currentRunService.finish(false, hasRival),
         ),
       ),
     );

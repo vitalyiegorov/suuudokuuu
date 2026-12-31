@@ -1,4 +1,5 @@
 import { getFieldCell } from "@suuudokuuu/generator";
+import { useIsFocused } from "expo-router";
 import { use, useRef } from "react";
 
 import { isDefined } from "@rnw-community/shared";
@@ -56,6 +57,7 @@ export const useKeyboardControls = (
   onExit: OnEventFn<void>,
 ) => {
   const { engine } = use(GameContext);
+  const isFocused = useIsFocused();
   const canMarkCells = useCanMarkCells();
   const canUseHistory = useCanUseHistory();
   const findCommandAction = useCommandShortcuts();
@@ -93,6 +95,10 @@ export const useKeyboardControls = (
   const handleKeyPress = ({
     nativeEvent: { key },
   }: NativeSyntheticEvent<{ readonly key: string }>) => {
+    if (!isFocused) {
+      return;
+    }
+
     const commandAction = engine.getSnapshot().isWon ? null : findCommandAction(key.toLowerCase());
 
     if (!isDefined(commandAction)) {
@@ -102,6 +108,10 @@ export const useKeyboardControls = (
     }
   };
   const handleKeyDown = ({ nativeEvent }: KeyDownEvent) => {
+    if (!isFocused) {
+      return;
+    }
+
     isKeyRepeatRef.current = nativeEvent.repeat === true;
 
     if (canUseHistory && gameIsHistoryShortcut(nativeEvent)) {

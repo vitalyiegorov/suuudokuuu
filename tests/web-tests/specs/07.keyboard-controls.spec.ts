@@ -7,6 +7,7 @@ import {
   HintPanelSelectorsEnum,
   HomeScreenSelectorsEnum,
   PauseScreenSelectorsEnum,
+  SharedScreenSelectorsEnum,
 } from "@suuudokuuu/game-app/selectors";
 
 import { getCellTestId } from "../src/game/util/get-cell-test-id.util.ts";
@@ -16,8 +17,16 @@ import { startNewGame } from "../src/game/util/start-new-game.util.ts";
 import { SharedLinksConstant } from "../src/share/constant/shared-links.constant.ts";
 import { acceptSharedChallenge } from "../src/share/util/accept-shared-challenge.util.ts";
 import { openSharedChallenge } from "../src/share/util/open-shared-challenge.util.ts";
+import { openSharedPuzzle } from "../src/share/util/open-shared-puzzle.util.ts";
+
+declare global {
+  interface Window {
+    releaseFrames: () => void;
+  }
+}
 
 const winningChallengeResultTimeoutMilliseconds = 5000;
+const heldSaveWaitMilliseconds = 500;
 const wrongCellY = 0;
 const wrongCellX = 4;
 
@@ -61,8 +70,46 @@ test("opens a hint with the H key and pauses with the P key", async ({ page }) =
   await page.keyboard.press("Escape");
   await expect(page.getByTestId(HintPanelSelectorsEnum.Root)).not.toBeVisible();
 
-  await page.keyboard.press("p");
+  await page.keyboard.down("p");
   await expect(page.getByTestId(PauseScreenSelectorsEnum.Root)).toBeVisible();
+  await page.keyboard.down("p");
+  await page.keyboard.up("p");
+  await expect(page.getByTestId(PauseScreenSelectorsEnum.Root)).toBeVisible();
+});
+
+test("shows a placed digit before its score and saves both when paused before a paint", async ({
+  page,
+}) => {
+  await openSharedPuzzle(page, SharedLinksConstant.revealHintPuzzle);
+  await page.getByTestId(SharedScreenSelectorsEnum.ConfirmButton).click();
+  await expect(page.getByTestId(GameScreenSelectorsEnum.Root)).toBeVisible();
+  const cell = page.getByTestId(getCellTestId(0, 1));
+  const score = page.getByTestId(GameScreenSelectorsEnum.Score);
+  await cell.click();
+  await page.evaluate(() => {
+    const paint = window.requestAnimationFrame.bind(window);
+    const heldFrames: FrameRequestCallback[] = [];
+    window.requestAnimationFrame = (callback) => heldFrames.push(callback);
+    window.releaseFrames = () => {
+      window.requestAnimationFrame = paint;
+      for (const callback of heldFrames) {
+        paint(callback);
+      }
+    };
+  });
+
+  await page.getByTestId(getValueButtonTestId(1)).click();
+  await expect(cell).toHaveAttribute("aria-label", "Row 1, column 2, 1");
+  await page.waitForTimeout(heldSaveWaitMilliseconds);
+  await expect(score).toHaveText("0");
+
+  await page.keyboard.press("p");
+  await expect(page.getByTestId(PauseScreenSelectorsEnum.ScoreValue)).not.toHaveText("0");
+
+  await page.evaluate(() => window.releaseFrames());
+  await page.getByTestId(PauseScreenSelectorsEnum.ResumeButton).click();
+  await expect(cell).toHaveAttribute("aria-label", "Row 1, column 2, 1");
+  await expect(score).not.toHaveText("0");
 });
 
 test("toggles pencil mode with Space and the N key, and marks a pencil candidate with Shift+Digit without switching modes", async ({

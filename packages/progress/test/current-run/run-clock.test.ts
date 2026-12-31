@@ -232,9 +232,11 @@ describe("run clock", () => {
       Effect.gen(function* () {
         const currentRunService = yield* startRun(false);
         const pendingWrites = yield* Deferred.make<boolean>();
-        const finishFiber = yield* Effect.forkChild(
-          currentRunService.finish(true, false, Deferred.await(pendingWrites)),
+        yield* Effect.forkChild(
+          currentRunService.writeAfter(Effect.void, Deferred.await(pendingWrites)),
+          { startImmediately: true },
         );
+        const finishFiber = yield* Effect.forkChild(currentRunService.finish(true, false));
 
         yield* Effect.yieldNow;
         yield* Fiber.interrupt(finishFiber);
