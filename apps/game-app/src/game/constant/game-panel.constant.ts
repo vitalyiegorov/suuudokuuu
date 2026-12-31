@@ -9,5 +9,6 @@ export const GamePanelConstant = {
   horizontalPadding,
   sideWidth,
   toolsSlotReservedHeight: PanelControlConstant.primarySize + SpacingConstant.sm,
+  wideMinHeight: 528,
   wideRowWidth: sideWidth - horizontalPadding * 2,
 };

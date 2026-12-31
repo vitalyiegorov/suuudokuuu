@@ -11,6 +11,7 @@ import { gameToggleCellCandidate } from "../util/game-toggle-cell-candidate.util
 import { gameToggleInputMode } from "../util/game-toggle-input-mode.util.ts";
 
 import { useCanMarkCells } from "./use-can-mark-cells.hook.ts";
+import { useCommandShortcuts } from "./use-command-shortcuts.hook.ts";
 import { useCurrentRunValue } from "./use-current-run-value.hook.ts";
 import { useHistoryShortcut } from "./use-history-shortcut.hook.ts";
 
@@ -22,6 +23,7 @@ const ARROW_KEYS = new Set(["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"]);
 const CONTROL_SELECTOR = 'a,button,[role="button"],[role="switch"],[role="togglebutton"]';
 const PRESS_KEYS = new Set([" ", "Enter"]);
 const DIGIT_CODE_PATTERN = /^(?:Digit|Numpad)([1-9])$/u;
+const LETTER_CODE_PATTERN = /^Key([A-Z])$/u;
 
 const isEditableTarget = (target: EventTarget | null): boolean =>
   target instanceof HTMLElement &&
@@ -135,6 +137,7 @@ export const useKeyboardControls = (
   const canToggleAutoCandidates = useCurrentRunValue(({ maxMistakes }) => maxMistakes > 0);
 
   const canMarkCells = useCanMarkCells();
+  const findCommandAction = useCommandShortcuts();
 
   useHistoryShortcut(engine);
 
@@ -176,7 +179,11 @@ export const useKeyboardControls = (
       }
 
       const markAction = canMarkCells ? findMarkAction(engine, event) : null;
-      const keyAction = findFocusedControlAction(event) ?? markAction ?? findKeyAction(event);
+      const keyAction =
+        findFocusedControlAction(event) ??
+        markAction ??
+        findCommandAction(LETTER_CODE_PATTERN.exec(event.code)?.[1]?.toLowerCase() ?? "") ??
+        findKeyAction(event);
 
       if (isDefined(keyAction)) {
         event.preventDefault();
@@ -214,5 +221,6 @@ export const useKeyboardControls = (
     onExit,
     canToggleAutoCandidates,
     canMarkCells,
+    findCommandAction,
   ]);
 };

@@ -4,13 +4,14 @@ import { TextInput } from "react-native";
 import { KeyboardInputStyles as styles } from "../style/keyboard-input.style.ts";
 
 import type { OnEventFn } from "@rnw-community/shared";
-import type { NativeSyntheticEvent, TextInputInstance } from "react-native";
+import type { KeyDownEvent, NativeSyntheticEvent, TextInputInstance } from "react-native";
 
 interface Props {
+  readonly onKeyDown: OnEventFn<KeyDownEvent>;
   readonly onKeyPress: OnEventFn<NativeSyntheticEvent<{ readonly key: string }>>;
 }
 
-export const KeyboardInput = ({ onKeyPress }: Props) => {
+export const KeyboardInput = ({ onKeyDown, onKeyPress }: Props) => {
   const hiddenInputRef = useRef<TextInputInstance>(null);
 
   useEffect(() => {
@@ -28,6 +29,7 @@ export const KeyboardInput = ({ onKeyPress }: Props) => {
       caretHidden
       disableKeyboardShortcuts
       onBlur={handleBlur}
+      onKeyDown={onKeyDown}
       onKeyPress={onKeyPress}
       ref={hiddenInputRef}
       showSoftInputOnFocus={false}

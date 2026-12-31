@@ -1,18 +1,23 @@
 import { getFieldCell } from "@suuudokuuu/generator";
-import { use } from "react";
+import { useIsFocused } from "expo-router";
+import { use, useRef } from "react";
 
 import { isDefined } from "@rnw-community/shared";
 
 import { KeyboardInput } from "../component/keyboard-input.component.tsx";
 import { GameContext } from "../context/game.context.ts";
 import { gameFindMarkKeyAction } from "../util/game-find-mark-key-action.util.ts";
+import { gameGetHistoryControls } from "../util/game-get-history-controls.util.ts";
+import { gameIsHistoryShortcut } from "../util/game-is-history-shortcut.util.ts";
 import { gameToggleInputMode } from "../util/game-toggle-input-mode.util.ts";
 
 import { useCanMarkCells } from "./use-can-mark-cells.hook.ts";
+import { useCanUseHistory } from "./use-can-use-history.hook.ts";
+import { useCommandShortcuts } from "./use-command-shortcuts.hook.ts";
 
 import type { OnEventFn } from "@rnw-community/shared";
 import type { CellInterface, Sudoku } from "@suuudokuuu/generator";
-import type { NativeSyntheticEvent } from "react-native";
+import type { KeyDownEvent, NativeSyntheticEvent } from "react-native";
 
 const ArrowKeysConstant = new Set(["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"]);
 
@@ -52,10 +57,12 @@ export const useKeyboardControls = (
   onExit: OnEventFn<void>,
 ) => {
   const { engine } = use(GameContext);
+  const isFocused = useIsFocused();
   const canMarkCells = useCanMarkCells();
-  const handleKeyPress = ({
-    nativeEvent: { key },
-  }: NativeSyntheticEvent<{ readonly key: string }>) => {
+  const canUseHistory = useCanUseHistory();
+  const findCommandAction = useCommandShortcuts();
+  const isKeyRepeatRef = useRef(false);
+  const handleBoardKey = (key: string) => {
     const { isWon, selectedCell, stepScript } = engine.getSnapshot();
 
     if (isWon) {
@@ -85,5 +92,35 @@ export const useKeyboardControls = (
     }
   };
 
-  return <KeyboardInput onKeyPress={handleKeyPress} />;
+  const handleKeyPress = ({
+    nativeEvent: { key },
+  }: NativeSyntheticEvent<{ readonly key: string }>) => {
+    if (!isFocused) {
+      return;
+    }
+
+    const commandAction = engine.getSnapshot().isWon ? null : findCommandAction(key.toLowerCase());
+
+    if (!isDefined(commandAction)) {
+      handleBoardKey(key);
+    } else if (!isKeyRepeatRef.current) {
+      commandAction();
+    }
+  };
+  const handleKeyDown = ({ nativeEvent }: KeyDownEvent) => {
+    if (!isFocused) {
+      return;
+    }
+
+    isKeyRepeatRef.current = nativeEvent.repeat === true;
+
+    if (canUseHistory && gameIsHistoryShortcut(nativeEvent)) {
+      const { handleUndo, handleRedo } = gameGetHistoryControls(engine);
+      const applyHistoryStep = nativeEvent.shiftKey ? handleRedo : handleUndo;
+
+      applyHistoryStep();
+    }
+  };
+
+  return <KeyboardInput onKeyDown={handleKeyDown} onKeyPress={handleKeyPress} />;
 };

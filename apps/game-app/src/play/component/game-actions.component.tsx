@@ -11,6 +11,7 @@ import { emptyFn } from "@rnw-community/shared";
 
 import { GameContext } from "../../game/context/game.context.ts";
 import { useCurrentRunValue } from "../../game/hook/use-current-run-value.hook.ts";
+import { useGamePause } from "../../game/hook/use-game-pause.hook.ts";
 import { gameGetHiddenProps } from "../../game/util/game-get-hidden-props.util.ts";
 import { runCurrentRunCommand } from "../../game/util/run-current-run-command.util.ts";
 import { ThemeContext } from "../../theme/context/theme.context.ts";
@@ -36,15 +37,7 @@ export const GameActions = ({ onExit }: Props) => {
   const isNarrowScreen = useAppLayout().width < NarrowScreenWidth;
   const buttonSize = isNarrowScreen ? "sm" : "md";
   const exitLabel = isChallengeRun ? t`Stop this run` : t`Home`;
-
-  const handlePause = () => {
-    const openPauseScreen = () => router.replace("/pause");
-
-    void runCurrentRunCommand((currentRunService) => currentRunService.pause()).then(
-      openPauseScreen,
-      openPauseScreen,
-    );
-  };
+  const handlePause = useGamePause();
 
   const handleOpenSettings = () => {
     void runCurrentRunCommand((currentRunService) => currentRunService.pause(false)).catch(emptyFn);

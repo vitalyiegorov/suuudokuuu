@@ -5,7 +5,6 @@ import {
   RelaxedMaxMistakesConstant,
 } from "@suuudokuuu/progress";
 import * as Effect from "effect/Effect";
-import * as FiberSet from "effect/FiberSet";
 import * as MutableRef from "effect/MutableRef";
 import * as Option from "effect/Option";
 import * as Haptics from "expo-haptics";
@@ -19,6 +18,7 @@ import { logErrorCause } from "../../@generic/util/log-error-cause.util.ts";
 import { ChallengeLossReasonEnum } from "../../challenge/enum/challenge-loss-reason.enum.ts";
 import { finishGameOnce } from "../../game/util/finish-game-once.util.ts";
 import { appRuntime } from "../../storage/runtime/app.runtime.ts";
+import { awaitNextPaint } from "../util/await-next-paint.util.ts";
 import { requestStoreReview } from "../util/request-store-review.util.ts";
 import { subscribeMoves } from "../util/subscribe-moves.util.ts";
 
@@ -80,7 +80,7 @@ const subscribeResults = (
     const { hasRival, haptics, maxMistakes, router, t } = eventStateRef.current;
     appRuntime.runFork(
       Effect.flatMap(CurrentRunService, (currentRunService) =>
-        currentRunService.mistake(mistake.cell),
+        currentRunService.writeAfter(awaitNextPaint, currentRunService.mistake(mistake.cell)),
       ).pipe(Effect.tapCause(logErrorCause)),
     );
     const mistakeCount = mistake.mistakes;
@@ -110,7 +110,7 @@ const subscribeResults = (
           ),
         ),
         Effect.flatMap(CurrentRunService, (currentRunService) =>
-          currentRunService.finish(false, hasRival, Effect.exit(pendingWrites)),
+          currentRunService.finish(false, hasRival),
         ),
       ),
     );
@@ -130,12 +130,9 @@ const subscribeEngine = Effect.fn("useGameEngineEvents.subscribeEngine")(functio
   fieldRef: RefObject<FieldRefInterface | null>,
   eventStateRef: RefObject<GameEventStateInterface>,
 ) {
-  const pendingClassifications = yield* FiberSet.make<unknown, never>();
   const lastMoveSave = MutableRef.make<Effect.Effect<unknown>>(Effect.void);
-  const pendingWrites = Effect.suspend(() =>
-    Effect.andThen(MutableRef.get(lastMoveSave), FiberSet.awaitEmpty(pendingClassifications)),
-  );
-  const unsubscribeMoves = subscribeMoves(engine, pendingClassifications, lastMoveSave);
+  const pendingWrites = Effect.suspend(() => MutableRef.get(lastMoveSave));
+  const unsubscribeMoves = subscribeMoves(engine, lastMoveSave);
   const unsubscribeFeedback = engine.on("moveApplied", (move) => {
     eventStateRef.current.haptics[0](Haptics.NotificationFeedbackType.Success);
     fieldRef.current?.triggerCellSuccess(move.cell);
@@ -151,7 +148,7 @@ const subscribeEngine = Effect.fn("useGameEngineEvents.subscribeEngine")(functio
       unsubscribeFeedback();
       unsubscribeMistakeFeedback();
       unsubscribeResults();
-    }).pipe(Effect.andThen(FiberSet.awaitEmpty(pendingClassifications))),
+    }),
   );
 
   if (engine.getSnapshot().isWon) {

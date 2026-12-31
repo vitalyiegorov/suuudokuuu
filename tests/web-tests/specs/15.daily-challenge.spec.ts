@@ -183,6 +183,7 @@ test("solving today’s puzzle records its result and swaps the call to action f
   await launchHome(page);
   await openDailyTab(page);
   const lastDigit = await solveUntilLastDigit(page);
+  await waitForIdleDatabase(page);
   await page.clock.pauseAt(todayTime);
   const messagesBeforeWin = await waitForIdleDatabase(page);
   await takeExecutedCodeCount(profiler);

@@ -4,7 +4,10 @@ import {
   CandidateInputItemSelectorsEnum,
   ChallengeResultScreenSelectorsEnum,
   GameScreenSelectorsEnum,
+  HintPanelSelectorsEnum,
   HomeScreenSelectorsEnum,
+  PauseScreenSelectorsEnum,
+  SharedScreenSelectorsEnum,
 } from "@suuudokuuu/game-app/selectors";
 
 import { getCellTestId } from "../src/game/util/get-cell-test-id.util.ts";
@@ -14,8 +17,12 @@ import { startNewGame } from "../src/game/util/start-new-game.util.ts";
 import { SharedLinksConstant } from "../src/share/constant/shared-links.constant.ts";
 import { acceptSharedChallenge } from "../src/share/util/accept-shared-challenge.util.ts";
 import { openSharedChallenge } from "../src/share/util/open-shared-challenge.util.ts";
+import { openSharedPuzzle } from "../src/share/util/open-shared-puzzle.util.ts";
 
 const winningChallengeResultTimeoutMilliseconds = 5000;
+const heldSaveWaitMilliseconds = 300;
+const heldSaveStartTime = new Date("2026-10-05T09:30:00.000Z");
+const heldSavePauseTime = new Date("2026-10-05T09:31:00.000Z");
 const wrongCellY = 0;
 const wrongCellX = 4;
 
@@ -47,6 +54,48 @@ test("escape goes to the play screen and keeps the run", async ({ page }) => {
 
   await page.getByTestId(HomeScreenSelectorsEnum.ResumeButton).click();
   await expect(page.getByTestId(GameScreenSelectorsEnum.Root)).toBeVisible();
+});
+
+test("opens a hint with the H key and pauses with the P key", async ({ page }) => {
+  await launchHome(page);
+  await startNewGame(page);
+
+  await page.keyboard.press("h");
+  await expect(page.getByTestId(HintPanelSelectorsEnum.Root)).toBeVisible();
+
+  await page.keyboard.press("Escape");
+  await expect(page.getByTestId(HintPanelSelectorsEnum.Root)).not.toBeVisible();
+
+  await page.keyboard.down("p");
+  await expect(page.getByTestId(PauseScreenSelectorsEnum.Root)).toBeVisible();
+  await page.keyboard.down("p");
+  await page.keyboard.up("p");
+  await expect(page.getByTestId(PauseScreenSelectorsEnum.Root)).toBeVisible();
+});
+
+test("shows a placed digit before its score and saves both when paused before a paint", async ({
+  page,
+}) => {
+  await page.clock.install({ time: heldSaveStartTime });
+  await openSharedPuzzle(page, SharedLinksConstant.revealHintPuzzle);
+  await page.getByTestId(SharedScreenSelectorsEnum.ConfirmButton).click();
+  await expect(page.getByTestId(GameScreenSelectorsEnum.Root)).toBeVisible();
+  const cell = page.getByTestId(getCellTestId(0, 1));
+  const score = page.getByTestId(GameScreenSelectorsEnum.Score);
+  await cell.click();
+  await page.clock.pauseAt(heldSavePauseTime);
+  await page.getByTestId(getValueButtonTestId(1)).click();
+  await expect(cell).toHaveAttribute("aria-label", "Row 1, column 2, 1");
+  await page.waitForTimeout(heldSaveWaitMilliseconds);
+  await expect(score).toHaveText("0");
+
+  await page.keyboard.press("p");
+  await expect(page.getByTestId(PauseScreenSelectorsEnum.ScoreValue)).not.toHaveText("0");
+
+  await page.clock.resume();
+  await page.getByTestId(PauseScreenSelectorsEnum.ResumeButton).click();
+  await expect(cell).toHaveAttribute("aria-label", "Row 1, column 2, 1");
+  await expect(score).not.toHaveText("0");
 });
 
 test("toggles pencil mode with Space and the N key, and marks a pencil candidate with Shift+Digit without switching modes", async ({

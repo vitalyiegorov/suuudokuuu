@@ -64,14 +64,16 @@ export const GameScreenStyles = StyleSheet.create((theme, rt) => ({
   },
   panelArea: (boardSize: number) => {
     const isWideLayout = appLayoutScreenIsWide(rt.screen);
-    const widePanelAreaHeight = boardSize > 0 ? boardSize : "100%";
+    const widePanelAreaMaxHeight =
+      boardSize > 0 ? Math.max(boardSize, GamePanelConstant.wideMinHeight) : "100%";
 
     return {
       alignSelf: "center",
       flexShrink: 0,
       gap: theme.spacing.sm,
-      height: isWideLayout ? widePanelAreaHeight : gameGetNumpadHeight(rt.screen.width),
+      height: isWideLayout ? "100%" : gameGetNumpadHeight(rt.screen.width),
       justifyContent: isWideLayout ? "space-between" : "flex-start",
+      maxHeight: isWideLayout ? widePanelAreaMaxHeight : "100%",
       paddingHorizontal: GamePanelConstant.horizontalPadding,
       width: isWideLayout ? GamePanelConstant.sideWidth : "100%",
     };

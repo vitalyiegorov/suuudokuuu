@@ -42,3 +42,21 @@ for (const { digitSize, ...portrait } of [
     await expect(digit).toHaveCSS("width", "88px");
   });
 }
+
+test("shows every digit without scrolling in an 800×600 window", async ({ page }) => {
+  await page.setViewportSize({ width: 800, height: 600 });
+  await launchHome(page);
+  await startNewGame(page);
+  for (const value of [1, 2, 3, 4, 5, 6, 7, 8, 9]) {
+    await expect(page.getByTestId(getValueButtonTestId(value))).toBeInViewport({ ratio: 1 });
+  }
+  const numpadOverflow = await page.getByTestId(getValueButtonTestId(9)).evaluate((digit) => {
+    let scroller = digit.parentElement;
+    while (scroller && getComputedStyle(scroller).overflowY !== "auto") {
+      scroller = scroller.parentElement;
+    }
+
+    return scroller && scroller.scrollHeight - scroller.clientHeight;
+  });
+  expect(numpadOverflow).toBe(0);
+});

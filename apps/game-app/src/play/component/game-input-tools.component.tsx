@@ -13,6 +13,7 @@ import { RedoButton } from "../../game/component/redo-button.component.tsx";
 import { UndoButton } from "../../game/component/undo-button.component.tsx";
 import { GameContext } from "../../game/context/game.context.ts";
 import { useCanMarkCells } from "../../game/hook/use-can-mark-cells.hook.ts";
+import { useCanUseHistory } from "../../game/hook/use-can-use-history.hook.ts";
 import { useCurrentRunValue } from "../../game/hook/use-current-run-value.hook.ts";
 import { useGameSnapshot } from "../../game/hook/use-game-snapshot.hook.ts";
 import { gameGetHiddenProps } from "../../game/util/game-get-hidden-props.util.ts";
@@ -29,9 +30,7 @@ export const GameInputTools = () => {
   const isWideLayout = sizeClass === "wide";
   const canMarkCells = useCanMarkCells();
   const isHardcoreRun = useCurrentRunValue((currentRun) => currentRun.maxMistakes === 0);
-  const canUseHistoryControls = useCurrentRunValue(
-    (currentRun) => !currentRun.isChallengeRun && currentRun.maxMistakes !== 0,
-  );
+  const canUseHistoryControls = useCanUseHistory();
 
   useFocusEffect(
     useCallback(() => {
