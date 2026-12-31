@@ -7,18 +7,17 @@
  * trailing 。 in this locale. See ../README.md "Design system" for the
  * two-tier text rules. */
 
-"01-hero-board" = "每条提示都点明技巧";
-"01-hero-board-dark" = "完整深色模式，毫不妥协";
-"01-hero-board-light" = "完整浅色模式，同样专注";
+"01-hero-board" = "提示逐步讲解";
+"17-board" = "四种颜色，四种形状";
 "02-hell" = "强制链破解，不靠运气";
-"04-editor" = "逐格设计每一种颜色";
+"04-editor" = "设计你自己的主题";
 "05-customization" = "颜色随心，13 种语言";
-"06-rival" = "真实对局，反作弊验证";
-"07-replay" = "看清你是如何解开的";
+"06-rival" = "同一道题，争取比对手更快";
+"07-replay" = "看清每一步背后的技巧";
 "09-home" = "七种难度，从新手到无限";
 "10-stats" = "每局都有评级，每种技巧都记录";
-"14-challenge-live" = "记录每一种解题技巧";
+"14-challenge-live" = "每一步都看得见谁领先";
 
-"15-infinity" = "100 道世界纪录谜题，SE 10+。";
+"15-infinity" = "100 道超高难度谜题，SE 10+";
 
 "16-import" = "纸上的进度一并带入";

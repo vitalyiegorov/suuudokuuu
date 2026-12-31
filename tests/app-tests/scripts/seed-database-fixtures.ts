@@ -7,7 +7,7 @@ import {
   TimelineEventKindEnum,
   applyCellEventsToField,
 } from "@suuudokuuu/encoder";
-import { DifficultyEnum } from "@suuudokuuu/generator";
+import { CellMarkEnum, DifficultyEnum } from "@suuudokuuu/generator";
 import {
   BackupService,
   CurrentRunService,
@@ -16,7 +16,7 @@ import {
   ThemeEnum,
   initialCurrentRun,
 } from "@suuudokuuu/progress";
-import { SolutionTechniqueEnum } from "@suuudokuuu/techniques";
+import { SolutionTechniqueEnum, isSolutionTechnique } from "@suuudokuuu/techniques";
 import { makeTestSqlLayer } from "@suuudokuuu/test-kit";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -38,6 +38,14 @@ const MillisecondsPerSecond = 1000;
 const SeedFinishedAtMs = Date.parse("2026-01-01T12:00:00Z");
 const ScreenshotChallengeLink =
   "_KAOADKxQxGAEwAiG0eSR7tZLUwnibscwQ0-A5fIIKC45kkWcIIQQQRgYUgCGSyNYgAAAAAAAAAAAAASWSrfOcD6yrHa0SAMNhPEITYFvbWxiFMlBQUFBQUFBQUFBQUFBQUFCQkFAgICAgICBQIFCQIJCQUFCQkFAgICAgICAgICAgICAgICAgICAgICAgIA";
+const ScreenshotHeroLink =
+  "_NAOSAVJYEAM4WaEY18qJemkvAF0_HcsDZhmaZa6n5I6jxlnqcegBYaKGkhw0gSDkhKBWDqACAAASIxDDDDDDDDDDDJEA";
+const ScreenshotHellLink =
+  "_NANgiIAQECyCRBgEDhAFAP1RY0FuHbiU1oT2z8g7VcQxAgGUDBtFscFYLqEhLhQeTN1aZk0KtzRpsVgDUUgC9AHVowXQBeBagBAAAKcohhhhhhhhhhhhhhiBiCBhhkA";
+const ScreenshotBoardLink =
+  "_NANBKQiWAKJMcGWQQKF9MmsYNZgdFhg0cmmonPDHAvA43KCOMkkaUAE0tJII2Va_vanwQBaEKlCpMQNFEhwwoNKkBY8iOGFSI0mRGkQg4AQAACcIIYYYQYYYQQYYQQQQIQYIYYIYYYY";
+const ScreenshotRaceLink =
+  "_NAOADKxQxGAEwAiG0eSR7tZLUwniYOGPpKtaw5JuLhT2rJKpIrooppgCnLqGD5If2OD0DOrBEgCCBAQYMIDAgwQIGCBgQQIGEBgwYEECBgj2oAQAACAIIYYYQQQQQQQQQIQQQQQIIQIQIYYYYA";
 
 const screenshotSettings: SettingsType = {
   hasVibration: true,
@@ -68,6 +76,26 @@ const screenshotSettings: SettingsType = {
 const fixturesDirectory = join(import.meta.dirname, "..", "fixtures");
 const databasesDirectory = join(fixturesDirectory, "databases");
 const screenshotRival = new GameStateSerializer().decodeState(ScreenshotChallengeLink);
+
+const startedRun = (link: string): Partial<CurrentRunType> => {
+  const { difficulty, elapsedTime, field, rating, score, techniques, timelineEvents } =
+    new GameStateSerializer().decodeState(link);
+  const cellTechniques = (techniques ?? []).values();
+
+  return {
+    sudokuString: applyCellEventsToField(field, timelineEvents),
+    ...(isDefined(difficulty) && { difficulty: Object.values(DifficultyEnum)[difficulty] }),
+    rating: rating / RatingWireScale,
+    score,
+    elapsedTime,
+    timelineEvents: timelineEvents.map((event) => {
+      const technique =
+        event.kind === TimelineEventKindEnum.Cell ? cellTechniques.next().value : null;
+
+      return { ...event, ...(isSolutionTechnique(technique) && { technique }) };
+    }),
+  };
+};
 
 const seedChallengeHistory = Effect.fn("seedChallengeHistory")(function* (
   link: string,
@@ -133,57 +161,30 @@ const fixtures = new Map<string, Effect.Effect<void, never, Layer.Success<typeof
   ["rated-history", seedChallengeHistory(RatedChallengeLink, false)],
   ["rated-result", seedChallengeHistory(RatedChallengeLink, true)],
   ["screenshot", seedScreenshot(screenshotSettings)],
+  ["screenshot-hero", seedScreenshot(screenshotSettings, startedRun(ScreenshotHeroLink))],
   [
-    "screenshot-hero",
+    "screenshot-hell",
     seedScreenshot(screenshotSettings, {
-      sudokuString:
-        "9.31........48.2.9...5.....69..........2....8.5...79.4......7.321...6..........4.",
-      difficulty: DifficultyEnum.Nightmare,
-      rating: 8,
-      elapsedTime: 12,
-      candidates: { "4-4": [2, 5, 8], "2-6": [1, 4], "6-2": [3, 7, 9] },
-      timelineEvents: [
-        {
-          kind: TimelineEventKindEnum.Cell,
-          cellIndex: 0,
-          value: 9,
-          ts: 6,
-          technique: SolutionTechniqueEnum.PointingPair,
-        },
-      ],
+      ...startedRun(ScreenshotHellLink),
+      eliminatedCandidates: { "2-6": [7], "0-3": [1], "6-1": [7], "6-2": [7], "6-8": [7], "5-1": [1], "5-4": [1], "7-0": [5], "7-1": [5], "7-2": [5], "0-7": [9], "4-5": [1], "2-1": [6, 8], "2-2": [6, 8], "4-4": [6] },
+    }),
+  ],
+  [
+    "screenshot-board",
+    seedScreenshot(screenshotSettings, {
+      ...startedRun(ScreenshotBoardLink),
+      candidates: { "0-3": [2, 9], "0-6": [3, 5], "2-3": [7, 8], "2-7": [7, 8], "3-7": [6, 7], "3-8": [6, 7], "5-3": [2, 8], "5-5": [2, 8], "6-7": [6, 9], "6-8": [4, 6], "7-1": [4, 9], "7-4": [3, 9], "7-5": [3, 9], "8-1": [6, 9], "8-6": [3, 5] },
+      cellMarks: { "2-3": CellMarkEnum.BLUE, "2-7": CellMarkEnum.BLUE, "3-7": CellMarkEnum.PURPLE, "3-8": CellMarkEnum.PURPLE, "5-3": CellMarkEnum.YELLOW, "5-5": CellMarkEnum.YELLOW, "7-4": CellMarkEnum.ORANGE, "7-5": CellMarkEnum.ORANGE },
     }),
   ],
   [
     "screenshot-challenge-live",
     seedScreenshot(screenshotSettings, {
-      sudokuString:
-        "9...........18..2.8.34...1.5....63...6...84..........9..85..........7...3....98.4",
-      difficulty: DifficultyEnum.Nightmare,
-      elapsedTime: 45,
+      ...startedRun(ScreenshotRaceLink),
       challengeState: ScreenshotChallengeLink,
       challengeTimelineEvents: screenshotRival.timelineEvents,
       challengeTime: screenshotRival.elapsedTime,
       isChallengeRun: true,
-    }),
-  ],
-  [
-    "screenshot-infinity",
-    seedScreenshot(screenshotSettings, {
-      sudokuString:
-        "800000000003600000070090200050007000000045700000100030001000068008500010090000400",
-      difficulty: DifficultyEnum.Infinity,
-      rating: 10.7,
-      elapsedTime: 12,
-      candidates: { "4-4": [2, 5, 8] },
-      timelineEvents: [
-        {
-          kind: TimelineEventKindEnum.Cell,
-          cellIndex: 0,
-          value: 8,
-          ts: 6,
-          technique: SolutionTechniqueEnum.HiddenSingle,
-        },
-      ],
     }),
   ],
   [

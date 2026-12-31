@@ -13,29 +13,30 @@ appearance variants. Each of the 11 Apple locales has 10 iPhone screenshots at
 1320×2868 and 6 landscape iPad screenshots at 2752×2064. Output is staged and
 replaces a committed set only after every scene for that variant succeeds.
 The `all` command also composes the Play sets: 8 phone screenshots at
-1080×1920 for each of 13 Google Play locales. The `tablet` command composes 5
+1080×1920 for each of 13 Google Play locales. The `tablet` command composes 6
 screenshots at 1080×1920 into each Play locale's 7" and 10" tablet sets. The
 `duo` command composes the iPhone Duo sets described in `../README.md`.
 
 The iPhone order is:
 
-1. `01-hero-board` — airy Nightmare board with pencil marks.
-2. `02-hell` — a real forcing-chain puzzle.
-3. `16-import` — a camera viewfinder next to the app's review sheet for the same paper puzzle.
-4. `06-rival` — challenge acceptance and the competitive premise.
-5. `14-challenge-live` — the matching mid-race story beat.
-6. `05-customization` — the two-phone theme editor and Ukrainian theme list.
-7. `07-replay` — move-by-move replay.
-8. `10-stats` — progress and technique statistics.
-9. `09_iphone_infinity.png` — the bundled extreme-difficulty Infinity tier.
-10. `01-hero-board` — the same board in the opposite appearance.
+1. `01-hero-board` — an open hint that explains an X-Wing on a Hard board.
+2. `16-import` — a camera viewfinder next to the app's review sheet for the same paper puzzle.
+3. `14-challenge-live` — a race against a shared run, with the player ahead.
+4. `02-hell` — a Hell board with an open forcing-chain hint.
+5. `05-customization` — the two-phone theme editor and Ukrainian theme list.
+6. `07-replay` — move-by-move replay.
+7. `10-stats` — the rating chart and technique statistics.
+8. `15-infinity` — the replay of a finished Infinity game with its SE rating.
+9. `06-rival` — accepting a challenge, with the rival's result to beat.
+10. `17-board` — a board with all four color marks, in the opposite appearance.
 
-The iPad set contains `01-hero-board`, `02-hell`, `14-challenge-live`,
-`04-editor`, `25_ipad_infinity.png`, and `26_ipad_home.png`. It omits the
-two-phone combo and uses the solo editor. The Android set follows the iPhone story through the
-first four scenes, uses the solo editor in the customization slot, then replay
-and stats, and closes with the hero board in light appearance. The exact
-manifests, filenames, appearance choices, and layouts are authoritative in
+The iPad set contains `01-hero-board`, `14-challenge-live`, `02-hell`,
+`04-editor`, `15-infinity` and `09-home`. It omits the two-phone combos and
+uses the solo editor. The Play phone set, capped at eight, drops
+`06-rival` and `15-infinity` and uses the solo editor in the
+customization slot. The Play tablet set holds `01-hero-board`, `16-import`,
+`14-challenge-live`, the editor, replay and stats. The exact manifests,
+filenames, appearance choices, and layouts are authoritative in
 `compose-screenshots.sh`.
 
 The two iOS variants mirror each other scene for scene. Only the closing
@@ -53,8 +54,10 @@ and draws the detection outline and shutter. The right screen is the
 localized app capture from the same fixture, including its handwritten
 entries. iOS uses the existing frame masks and Google Play uses two frameless
 screens. The scanner sits higher so the review sheet can overlap it while
-leaving the paper grid and shutter visible. The wider iPhone Duo and Play
-canvases use a smaller vertical offset and less overlap.
+leaving the paper grid and shutter visible. The iPhone Duo canvas uses a
+smaller vertical offset. For the Play tablet set the script cuts a strip of
+blank paper out of the viewfinder, so it gets a tablet's shape. Both tablet sets use
+the 7" import capture, because the sheet leaves a third of a 10" screen empty.
 
 After recapturing the import scene, pass its ID as the third argument to
 replace only the import shot in each set.
@@ -70,17 +73,23 @@ bash apps/game-app/fastlane/screenshots/design/compose-screenshots.sh en-US duo 
 - Near-flat screenshot canvases: light `#F7F7F7` to `#F1F1F1`, dark `#141414`
   to `#0E0E0E`. These screenshot backgrounds use a restrained gradient.
 - Two-tier centered screenshot captions use Inter Black headline and smaller
-  descriptor, sized to fit within 90% of the canvas width. Text is near-black
+  descriptor, sized to fit within 90% of the canvas width. All headlines
+  of a set share one size and line height, set by the longest one, and so do its
+  descriptors, so nothing jumps while a player swipes. Text is near-black
   on light and near-white on dark, with no accent bar.
 - App Store screenshots use frameit device-frame PNGs and retain the capture's
   dimensions for the intended device slot. Google Play screenshots show the
-  capture without a device frame and reserve at most 20% of the canvas height
-  for captions, including the outer margin.
+  capture without a device frame, with rounded corners and a thin edge, and
+  reserve at most 20% of the canvas height for captions, including the outer
+  margin.
+- The device fills the room the caption leaves, up to 92% of the canvas width.
+- iPadOS draws a resize handle in the corner of a capture. The composer paints
+  over it.
 - iOS devices have a soft shadow. Alternating text-top/device-bottom layouts
-  provide scroll rhythm. The challenge acceptance/live pair shares one layout.
+  provide scroll rhythm.
 - The customization image pairs the colorful editor with the Ukrainian theme
-  list. The hero stays airy and early in the story; there is no win/confetti
-  image.
+  list. The hero shows a hint that teaches, because that is what the app does
+  better than others; there is no win/confetti image.
 
 Captions live in `design/<locale>/title.strings` and
 `design/<locale>/subtitle.strings`, keyed by scene. The composer uses the
@@ -98,13 +107,12 @@ gameplay and statistics phones. The statistics phone sits in front so its
 technique arsenal and progress remain visible.
 
 Sources are `variants/dark/ios/<locale>/01_iphone_hero-board.png` and
-`08_iphone_stats.png`, both 1320×2868. Gameplay is cropped at x124 with a
-1072×2240 rectangle; its y coordinate follows the center top frame edge
-because localized captions change the phone position. Statistics uses a
-1032×2220 crop at `+152+32`. Exterior background is removed by a connected
-corner flood fill. Gameplay is resized to 365px high at `+594+82`, and
-statistics to 400px high at `+750+50`. Review the complete bezels and absence
-of source captions whenever the screenshots are reframed.
+`08_iphone_stats.png`, both 1320×2868. The phone's size and place depend on
+the localized caption, so the script removes the background with a connected
+corner flood fill and takes the tallest part that remains, which is the framed
+phone. Gameplay is resized to 365px high at `+594+82`, and statistics to 400px
+high at `+750+50`. Review the complete bezels and absence of source captions
+whenever the screenshots are reframed.
 
 Eleven locales use their matching App Store UI captures. Bengali and Urdu
 use the English phone captures because Apple has no matching screenshot

@@ -150,7 +150,7 @@ def verify_rgb_screenshot(path)
 end
 
 def expected_iphone_filenames(variant)
-  filenames = %w[hero-board hell import challenge-accept challenge-live customization replay stats infinity].each_with_index.map do |scene, index|
+  filenames = %w[hero-board import challenge-live hell customization replay stats infinity challenge-accept].each_with_index.map do |scene, index|
     format("%02d_iphone_%s.png", index + 1, scene)
   end
   filenames << "10_iphone_hero-board-#{variant == 'dark' ? 'light' : 'dark'}.png"
@@ -182,7 +182,7 @@ def verify_ios_screenshot_slots(path)
   variant = File.basename(File.dirname(path))
   UI.user_error!("Unknown iOS screenshot variant #{variant} at #{path}") unless ["dark", "light"].include?(variant)
   expected_filenames = expected_iphone_filenames(variant)
-  expected_filenames.concat(%w[hero-board hell challenge-live editor infinity home].each_with_index.map do |scene, index|
+  expected_filenames.concat(%w[hero-board challenge-live hell editor infinity home].each_with_index.map do |scene, index|
     format("%02d_ipad_%s.png", index + 21, scene)
   end)
   metadata_locales = Dir.children(IOS_METADATA_PATH).select { |locale| File.directory?(File.join(IOS_METADATA_PATH, locale)) }.sort
@@ -231,7 +231,7 @@ def verify_android_artwork(path = ANDROID_METADATA_PATH)
 
   metadata_locales.each do |locale|
     images_path = File.join(path, locale, "images")
-    { "phoneScreenshots" => 8, "sevenInchScreenshots" => 5, "tenInchScreenshots" => 5 }.each do |folder, expected_count|
+    { "phoneScreenshots" => 8, "sevenInchScreenshots" => 6, "tenInchScreenshots" => 6 }.each do |folder, expected_count|
       folder_path = File.join(images_path, folder)
       verify_store_directory("Play #{folder} for #{locale}", folder_path)
       screenshots = Dir.children(folder_path).sort

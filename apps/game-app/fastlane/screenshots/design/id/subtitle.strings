@@ -6,18 +6,17 @@
  * caption stack never grows taller than expected. See ../README.md "Design
  * system" for the two-tier text rules. */
 
-"01-hero-board" = "Setiap petunjuk menyebut tekniknya.";
-"01-hero-board-dark" = "Mode gelap penuh. Tanpa kompromi.";
-"01-hero-board-light" = "Mode terang penuh. Fokus sama.";
+"01-hero-board" = "Petunjuk menjelaskan tiap langkah.";
+"17-board" = "Empat warna, empat bentuk.";
 "02-hell" = "Rantai paksa, bukan tebakan.";
-"04-editor" = "Atur setiap warna, sel demi sel.";
+"04-editor" = "Buat temamu sendiri.";
 "05-customization" = "Semua warna milikmu. 13 bahasa.";
-"06-rival" = "Permainan asli, terverifikasi antikecurangan.";
-"07-replay" = "Lihat persis cara kamu menyelesaikannya.";
+"06-rival" = "Teka-teki sama. Kalahkan waktunya.";
+"07-replay" = "Lihat teknik di balik tiap langkah.";
 "09-home" = "Tujuh tingkat, dari Pemula sampai Tak Terhingga.";
 "10-stats" = "Tiap solusi dinilai. Tiap teknik tercatat.";
-"14-challenge-live" = "Setiap teknik tercatat.";
+"14-challenge-live" = "Lihat siapa yang unggul di tiap langkah.";
 
-"15-infinity" = "100 teka-teki rekor dunia. SE 10+. Kebanyakan tak pernah menyelesaikan satu pun.";
+"15-infinity" = "100 teka-teki tingkat tersulit. SE 10+.";
 
 "16-import" = "Progresmu ikut terbawa.";

@@ -384,20 +384,15 @@ and the 1024×1024 board sits at x=2240, y=384. Search artwork covers all
 twelve App Store locales. Captions use Inter and script-specific Noto fonts,
 with right-to-left shaping where needed.
 
-Play feature graphics use committed localized `08_iphone_stats.png`
-screenshots as their source, showing actual technique and progress stats
-instead of a generic board. For bn-BD and ur, use the committed localized
-`07_phone_stats.png` Play phone screenshots. The English proof crop is
-850×940 at x=235, y=498, resized to 304×336 at x=552, y=82; keep the copy
-inside the central 70% of the composition. Preserve the existing
-thirteen-locale Play feature graphic mapping. Arabic Play stats retain the
-existing capture alignment; recapture is tracked in #447. The localized
-search hint is a fresh authentic RTL capture.
+Play feature graphics show the raw Android `01-hero-board` capture of each
+locale without a device frame, cropped so that the highlighted cells and the
+hint text both stay visible, next to the caption of `01-hero-board`. Never
+show an iPhone there. The copy is in `feature.strings`, split into two lines.
 
 The event artwork is a reusable Infinity template: a native vector off-white
 ∞ over a flat near-black background, with the authentic Infinity board at
-24% opacity and clipped inside the symbol. The English source is
-`09_iphone_infinity.png`, cropped at 920×920 from x=200, y=626. Keep the
+24% opacity and clipped inside the symbol. The English source is the
+`09_iphone_infinity.png` of version 2.57.0, cropped at 920×920 from x=200, y=626. Keep the
 artwork free of baked-in event names, text, logos, and heavy red accents.
 “Infinity Challenge” appears only in a review mockup; no qualifying event
 has been identified, and it is not a real event name or a promised release.

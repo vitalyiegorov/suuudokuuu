@@ -6,18 +6,17 @@
  * caption stack never grows taller than expected. See ../README.md "Design
  * system" for the two-tier text rules. */
 
-"01-hero-board" = "Cada pista nombra la técnica.";
-"01-hero-board-dark" = "Modo oscuro completo. Sin concesiones.";
-"01-hero-board-light" = "Modo claro completo. Mismo foco.";
+"01-hero-board" = "Sugerencias que explican cada paso.";
+"17-board" = "Cuatro colores, cuatro formas.";
 "02-hell" = "Cadenas forzadas, sin adivinar.";
-"04-editor" = "Diseña cada color, celda a celda.";
+"04-editor" = "Crea tu propio tema.";
 "05-customization" = "Todos los colores tuyos. 13 idiomas.";
-"06-rival" = "Partida real, verificada por el antitrampas.";
-"07-replay" = "Mira exactamente cómo lo resolviste.";
+"06-rival" = "El mismo puzle. Bate su tiempo.";
+"07-replay" = "Y la técnica detrás de cada una.";
 "09-home" = "Siete dificultades, de Novato a Infinito.";
 "10-stats" = "Cada partida valorada. Cada técnica registrada.";
-"14-challenge-live" = "Cada técnica queda registrada.";
+"14-challenge-live" = "Mira quién va ganando en cada jugada.";
 
-"15-infinity" = "100 puzles récord mundial. SE 10+. Casi nadie termina uno.";
+"15-infinity" = "100 de los puzles más difíciles. SE 10+.";
 
 "16-import" = "Tu progreso viene contigo.";

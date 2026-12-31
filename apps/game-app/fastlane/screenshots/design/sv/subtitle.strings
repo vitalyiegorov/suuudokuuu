@@ -6,18 +6,17 @@
  * caption stack never grows taller than expected. See ../README.md "Design
  * system" for the two-tier text rules. */
 
-"01-hero-board" = "Varje tips namnger tekniken.";
-"01-hero-board-dark" = "Fullt mörkt läge. Inga kompromisser.";
-"01-hero-board-light" = "Fullt ljust läge. Samma fokus.";
+"01-hero-board" = "Ledtrådar förklarar steg för steg.";
+"17-board" = "Fyra färger, fyra former.";
 "02-hell" = "Tvingande kedjor, inga gissningar.";
-"04-editor" = "Välj varje färg, ruta för ruta.";
+"04-editor" = "Skapa ditt eget tema.";
 "05-customization" = "Alla färger dina. 13 språk.";
-"06-rival" = "En äkta runda, anticheat-verifierad.";
-"07-replay" = "Se exakt hur du löste den.";
+"06-rival" = "Samma pussel. Slå rivalens tid.";
+"07-replay" = "Och tekniken bakom varje drag.";
 "09-home" = "Sju nivåer, från Nybörjare till Oändlighet.";
 "10-stats" = "Varje lösning betygsatt. Varje teknik loggad.";
-"14-challenge-live" = "Varje teknik registreras.";
+"14-challenge-live" = "Se vem som leder, drag för drag.";
 
-"15-infinity" = "100 världsrekordpussel. SE 10+. De flesta klarar aldrig ett enda.";
+"15-infinity" = "100 av de svåraste pusslen. SE 10+.";
 
 "16-import" = "Dina framsteg följer med.";

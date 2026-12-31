@@ -6,18 +6,17 @@
  * caption stack never grows taller than expected. See ../README.md "Design
  * system" for the two-tier text rules. */
 
-"01-hero-board" = "Chaque indice nomme la technique.";
-"01-hero-board-dark" = "Mode sombre complet. Aucun compromis.";
-"01-hero-board-light" = "Mode clair complet. Même concentration.";
+"01-hero-board" = "Des indices qui expliquent chaque étape.";
+"17-board" = "Quatre couleurs, quatre formes.";
 "02-hell" = "Des chaînes forcées, sans deviner.";
-"04-editor" = "Composez chaque couleur, case par case.";
+"04-editor" = "Créez votre propre thème.";
 "05-customization" = "Toutes les couleurs. 13 langues.";
-"06-rival" = "Une vraie partie, vérifiée anti-triche.";
-"07-replay" = "Voyez exactement comment vous avez résolu.";
+"06-rival" = "La même grille. Son temps à battre.";
+"07-replay" = "Et la technique derrière chacun.";
 "09-home" = "Sept difficultés, de Novice à Infini.";
 "10-stats" = "Chaque partie notée. Chaque technique suivie.";
-"14-challenge-live" = "Chaque technique est enregistrée.";
+"14-challenge-live" = "Voyez qui mène, coup par coup.";
 
-"15-infinity" = "100 grilles record mondial. SE 10+. La plupart n'en finissent aucune.";
+"15-infinity" = "100 des grilles les plus dures. SE 10+.";
 
 "16-import" = "Votre progression vous suit.";

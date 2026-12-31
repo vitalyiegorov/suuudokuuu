@@ -6,4 +6,4 @@ Marcas de cor, um design claro e um jogo mais calmo.
 • Um número errado fica claro na hora, e toques rápidos não se perdem.
 • Um sudoku compartilhado pergunta antes de substituir seu jogo.
 • A importação lê mais fotos e textos.
-• Corrigido: tela branca após vencer e links perdidos ao abrir o app.
+• Corrigido: tela branca após vencer e botão Voltar que fechava o app.

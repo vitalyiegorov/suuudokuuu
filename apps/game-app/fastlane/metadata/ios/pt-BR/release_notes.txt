@@ -6,3 +6,4 @@ Marcas de cor, um design claro e um jogo mais calmo.
 • Um número errado fica claro na hora, e toques rápidos não se perdem.
 • Um sudoku compartilhado pergunta antes de substituir seu jogo.
 • A importação lê mais fotos e textos, e o tabuleiro dela cabe em telas pequenas e com texto grande.
+• No iPad, a importação e os ajustes aparecem por inteiro, e os jogos no modo Relaxado nunca terminam por erros.

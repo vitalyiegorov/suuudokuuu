@@ -6,4 +6,4 @@ Farbmarkierungen, ein klares Design und ein ruhigeres Spiel.
 • Eine falsche Ziffer fällt sofort auf, schnelles Tippen zählt.
 • Ein geteiltes Rätsel fragt, bevor es dein Spiel ersetzt.
 • Der Import liest mehr Fotos und Texte.
-• Behoben: weißer Bildschirm nach einem Sieg und verlorene Links beim Start.
+• Behoben: weißer Bildschirm nach Siegen, „Zurück“ schloss die App.

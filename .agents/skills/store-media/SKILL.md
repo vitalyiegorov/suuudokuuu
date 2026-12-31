@@ -140,19 +140,18 @@ Screenshots, end to end:
   because Apple ships no black 17 Pro Max; iPad uses the 12.9" 4th-gen frame
   scaled 0.7%). Soft drop shadow.
 - Tight caption-device gap (1.6% canvas height), text within 90% width.
-- Two alternating layouts (text-top / device-top); the challenge pair
-  (accept + live) intentionally shares one layout to read as a story.
+- Two alternating layouts (text-top / device-top).
 - Output dims must EXACTLY match capture dims (slots are assigned by
   resolution, see Store requirements).
-- Set curation (user decisions): NO win/confetti shot; hero = airy
-  fresh Nightmare board with pencil marks (not a nearly-solved board);
-  challenge = two-shot story with anticheat + technique + live wording;
+- Set curation: NO win/confetti shot (user decision); hero = a Hard board
+  with an open hint that explains an X-Wing (not a nearly-solved board);
+  the live race sits third and the accept screen, a dialog, second to last;
   themes + languages merged into one two-device combo (EN editor + UK
   themes); replay uses the redesigned screen; one closing opposite-mode
   shot per variant (dark closer in the light set, light closer in the dark
-  set - caption keys `01-hero-board-dark`/`01-hero-board-light`); the photo
-  import shot (`16-import`) sits third, and the Play phone set, capped at
-  eight, drops `14-challenge-live` for it.
+  set - caption key `17-board`); the photo import shot (`16-import`) sits
+  second, and the Play phone set, capped at eight, drops `06-rival` and
+  `15-infinity`; Infinity is a replay whose header shows the SE rating.
 - Captures are clipped to the frame's enclosed screen cutout (flood-fill
   mask in `frame_capture`) - the cutout bounding box overlaps the frame's
   transparent outer corners, so an unmasked square capture pokes past the

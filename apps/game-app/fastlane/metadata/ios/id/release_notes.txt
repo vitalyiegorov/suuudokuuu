@@ -6,3 +6,4 @@ Tanda warna, satu desain yang jelas, dan permainan lebih tenang.
 • Angka yang salah langsung terlihat; ketukan cepat tidak hilang.
 • Sudoku yang dibagikan bertanya dulu sebelum mengganti permainanmu.
 • Impor membaca lebih banyak foto dan teks, dan papannya pas di layar kecil dan teks besar.
+• Di iPad, impor dan pengaturan tampil utuh, dan permainan Santai tidak pernah berakhir karena kesalahan.

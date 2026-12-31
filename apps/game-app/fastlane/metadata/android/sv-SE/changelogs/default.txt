@@ -6,4 +6,4 @@ Färgmarkeringar, en tydlig design och ett lugnare spel.
 • En felaktig siffra syns direkt, och snabba tryck går inte förlorade.
 • Ett delat pussel frågar innan det ersätter ditt spel.
 • Importen läser fler foton och texter.
-• Rättat: vit skärm efter en vinst och länkar som försvann vid start.
+• Rättat: vit skärm efter en vinst och att Bakåt stängde appen.
