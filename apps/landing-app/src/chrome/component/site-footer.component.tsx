@@ -5,6 +5,7 @@ import { SITE_LICENSE } from "../../@generic/constant/site-license.constant.ts";
 import { SITE_LINKS } from "../../@generic/constant/site-links.constant.ts";
 import { SITE_NAME } from "../../@generic/constant/site-name.constant.ts";
 import { StoreBadges } from "../../product/component/store-badges.component.tsx";
+import { UkraineLink } from "../../product/component/ukraine-link.component.tsx";
 import { StoreBadgeCampaignEnum } from "../../product/enum/store-badge-campaign.enum.ts";
 import { whySuuudokuuuPageMetadata } from "../../product/metadata/why-suuudokuuu-page.metadata.ts";
 
@@ -31,6 +32,7 @@ export const SiteFooter = () => (
             </a>
           </Trans>
         </p>
+        <UkraineLink className="site-footer__ukraine" />
       </div>
       <SiteFooterNav />
     </div>

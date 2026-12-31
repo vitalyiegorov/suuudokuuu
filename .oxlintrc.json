@@ -1021,6 +1021,7 @@
         "apps/landing-app/src/story/component/{home-story,story-headline,story-hint,story-levels,story-scene}.component.tsx",
         "apps/landing-app/src/chrome/component/*.tsx",
         "apps/landing-app/src/product/component/store-badges.component.tsx",
+        "apps/landing-app/src/product/component/ukraine-link.component.tsx",
         "apps/landing-app/src/difficulty/component/difficulty-{playable,live}-board.component.tsx",
         "apps/landing-app/src/difficulty/screen/*.tsx",
         "apps/landing-app/src/famous-puzzle/{component,screen}/*.tsx",

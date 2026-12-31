@@ -512,6 +512,14 @@ msgstr "¿Funciona sin conexión?"
 msgid "Does Suuudokuuu offer a large-print version of this booklet?"
 msgstr "¿Ofrece Suuudokuuu una versión en letra grande de este cuaderno?"
 
+#: src/home/component/ukraine-section.component.tsx
+msgid "Donate to Come Back Alive"
+msgstr "Dona a Come Back Alive"
+
+#: src/home/component/ukraine-section.component.tsx
+msgid "Donate to Come Back Alive, opens in a new tab"
+msgstr "Dona a Come Back Alive, se abre en una pestaña nueva"
+
 #: src/printable/component/printable-download-card.component.tsx
 msgid "Download {title} (PDF)"
 msgstr "Descargar {title} (PDF)"
@@ -1470,6 +1478,10 @@ msgstr "Sudokus récord como Everest y AI Escargot, impresos tal como se publica
 msgid "Resume motion"
 msgstr "Reanudar animación"
 
+#: src/home/component/ukraine-section.component.tsx
+msgid "russia must lose. Ukraine must win."
+msgstr "rusia debe perder. Ucrania debe ganar."
+
 #: src/lesson/screen/how-to-play-page.screen.tsx
 msgid "Scan for missing units"
 msgstr "Busca unidades con celdas vacías"
@@ -1525,6 +1537,14 @@ msgstr "Código en GitHub"
 #: src/printable/screen/printable-hard-sudoku-page.screen.tsx
 msgid "Spotting fish and wings reliably? Move up to the <0>printable Nightmare sudoku booklet</0> for chains and coloring. Step back to <1>printable Medium sudoku</1> for intersections and subsets only, or play Hard on a screen at the <2>Hard sudoku lander</2>."
 msgstr "¿Detectas los fish y los wings con fiabilidad? Sube al <0>cuaderno de sudoku Pesadilla para imprimir</0> para trabajar con cadenas y coloreado. Vuelve al <1>sudoku intermedio para imprimir</1> si prefieres solo intersecciones y subconjuntos, o juega Difícil en pantalla en la <2>página de sudoku difícil</2>."
+
+#: src/product/component/ukraine-link.component.tsx
+msgid "Stand with Ukraine"
+msgstr "Apoya a Ucrania"
+
+#: src/product/component/ukraine-link.component.tsx
+msgid "Stand with Ukraine: donate to Come Back Alive, opens in a new tab"
+msgstr "Apoya a Ucrania: dona a Come Back Alive, se abre en una pestaña nueva"
 
 #: src/home/screen/home-page.screen.tsx
 msgid "Stuck on a puzzle?"
@@ -1693,6 +1713,10 @@ msgstr "Consejos para resolver con anotaciones a lápiz"
 #: src/home/screen/home-page.screen.tsx
 msgid "Type or paste the grid into the <0>step-by-step sudoku solver</0> and it will name every move — Hidden Single, Naked Pair, X-Wing — instead of just filling the board in. It checks that your puzzle has exactly one solution first, and it runs entirely in your browser."
 msgstr "Escribe o pega la cuadrícula en el <0>solucionador de sudoku paso a paso</0> y te dirá el nombre de cada movimiento (único oculto, par desnudo, X-Wing) en lugar de limitarse a rellenar el tablero. Primero comprueba que tu sudoku tenga una única solución, y funciona por completo en tu navegador."
+
+#: src/home/component/ukraine-section.component.tsx
+msgid "Ukraine is defending its people and its freedom. Every dollar helps its defenders."
+msgstr "Ucrania defiende a su gente y su libertad. Cada dólar ayuda a quienes la defienden."
 
 #: src/seo/component/updated-date.component.tsx
 msgid "Updated <0>{formattedDate}</0>"

@@ -512,6 +512,14 @@ msgstr "Чи працює без інтернету?"
 msgid "Does Suuudokuuu offer a large-print version of this booklet?"
 msgstr "Чи пропонує Suuudokuuu версію цієї збірки великим друком?"
 
+#: src/home/component/ukraine-section.component.tsx
+msgid "Donate to Come Back Alive"
+msgstr "Задонатити фонду «Повернись живим»"
+
+#: src/home/component/ukraine-section.component.tsx
+msgid "Donate to Come Back Alive, opens in a new tab"
+msgstr "Задонатити фонду «Повернись живим», відкриється в новій вкладці"
+
 #: src/printable/component/printable-download-card.component.tsx
 msgid "Download {title} (PDF)"
 msgstr "Завантажити PDF: {title}"
@@ -1470,6 +1478,10 @@ msgstr "Рекордні головоломки, як-от Everest та AI Escar
 msgid "Resume motion"
 msgstr "Відновити рух"
 
+#: src/home/component/ukraine-section.component.tsx
+msgid "russia must lose. Ukraine must win."
+msgstr "росія має програти. Україна має перемогти."
+
 #: src/lesson/screen/how-to-play-page.screen.tsx
 msgid "Scan for missing units"
 msgstr "Шукайте групи, де не вистачає однієї цифри"
@@ -1525,6 +1537,14 @@ msgstr "Вихідний код на GitHub"
 #: src/printable/screen/printable-hard-sudoku-page.screen.tsx
 msgid "Spotting fish and wings reliably? Move up to the <0>printable Nightmare sudoku booklet</0> for chains and coloring. Step back to <1>printable Medium sudoku</1> for intersections and subsets only, or play Hard on a screen at the <2>Hard sudoku lander</2>."
 msgstr "Впевнено бачите риби й крила? Перейдіть до <0>збірки судоку «Кошмар» для друку</0> — ланцюги й розфарбування. Поверніться до <1>середнього судоку для друку</1> — лише перетини й підмножини, або грайте в «Важкий» на екрані на <2>сторінці важкого судоку</2>."
+
+#: src/product/component/ukraine-link.component.tsx
+msgid "Stand with Ukraine"
+msgstr "Підтримайте Україну"
+
+#: src/product/component/ukraine-link.component.tsx
+msgid "Stand with Ukraine: donate to Come Back Alive, opens in a new tab"
+msgstr "Підтримайте Україну: задонатьте фонду «Повернись живим», відкриється в новій вкладці"
 
 #: src/home/screen/home-page.screen.tsx
 msgid "Stuck on a puzzle?"
@@ -1693,6 +1713,10 @@ msgstr "Поради щодо розв’язування з олівцевим�
 #: src/home/screen/home-page.screen.tsx
 msgid "Type or paste the grid into the <0>step-by-step sudoku solver</0> and it will name every move — Hidden Single, Naked Pair, X-Wing — instead of just filling the board in. It checks that your puzzle has exactly one solution first, and it runs entirely in your browser."
 msgstr "Введіть або вставте сітку в <0>покроковий розв’язувач судоку</0>, і він назве кожен хід — Hidden Single, Naked Pair, X-Wing — замість того, щоб просто заповнити дошку. Спершу він перевіряє, що в головоломки рівно один розв’язок, і працює повністю у вашому браузері."
+
+#: src/home/component/ukraine-section.component.tsx
+msgid "Ukraine is defending its people and its freedom. Every dollar helps its defenders."
+msgstr "Україна захищає своїх людей і свою свободу. Кожна гривня допомагає її захисникам."
 
 #: src/seo/component/updated-date.component.tsx
 msgid "Updated <0>{formattedDate}</0>"

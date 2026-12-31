@@ -181,6 +181,7 @@ Use `.filter(isDefined)` only when the mapped array can actually contain nullish
 - Use `<Trans>` for direct JSX text children.
 - Prefer `<Trans>` in JSX: `<Trans>Score</Trans>` instead of `{t\`Score\`}`.
 - Use `plural(...)` from Lingui macros for count-sensitive user-facing text instead of concatenating counts with fixed singular/plural labels.
+- Always write "russia" and "russian" in lowercase, also at the start of a sentence, in every text, commit and PR, and in every translation whose script has letter case (German: "russland").
 - Do not call `i18n.t()`. Use `t`, `<Trans>`, `msg`, or `plural` macros so extraction stays static.
 - After changing user-facing app text, run `bun run i18n:sync` from the root or `bun run --cwd apps/game-app i18n:sync` for the app only.
 - Before PRs, run `bun run i18n:check` to prove `messages.po` and generated `messages.ts` files under `apps/game-app/src/i18n/locales` are current.
