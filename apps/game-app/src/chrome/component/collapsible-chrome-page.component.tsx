@@ -2,7 +2,6 @@ import { use } from "react";
 import { View, useWindowDimensions } from "react-native";
 
 import {
-  SCREEN_CHROME_DEFAULT_CONFIG,
   CollapsibleHeader,
   CollapsibleHeaderBackdrop,
   CollapsibleHeaderSlot,
@@ -38,10 +37,7 @@ interface Props {
 const FooterContentInset = 96;
 const TabBarContentGap = 56;
 const HeaderBackdropScrollAnimation = {
-  opacityInputRange: [
-    SCREEN_CHROME_DEFAULT_CONFIG.collapseStart,
-    SCREEN_CHROME_DEFAULT_CONFIG.smallTitleStart,
-  ],
+  opacityInputRange: [AppScreenChromeConfig.collapseStart, AppScreenChromeConfig.smallTitleStart],
 } as const;
 const ScreenChromeContentInsetTop = AppScreenChromeConfig.headerHeight + 8;
 

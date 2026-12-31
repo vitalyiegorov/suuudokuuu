@@ -5,6 +5,10 @@ import { AppScreenChromeLayoutConfig } from "./app-screen-chrome-layout-config.c
 export const AppScreenChromeConfig = {
   headerHeight:
     SCREEN_CHROME_DEFAULT_CONFIG.headerHeight + AppScreenChromeLayoutConfig.headerTopInset,
+  collapseStart: 0,
+  smallTitleStart: 16,
+  largeTitleEnd: 24,
+  collapseEnd: 32,
   intensity: 22,
   maxBlurIntensity: 22,
   topFadeHeight: 112,
