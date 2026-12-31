@@ -6,12 +6,12 @@ import * as FiberSet from "effect/FiberSet";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 
-import { makeAtomically } from "../../@generic/util/make-atomically.util.ts";
 import { PlayerStatsService } from "../../player-stats/service/player-stats.service.ts";
 import { RunTimeline } from "../class/run-timeline.class.ts";
 import { initialCurrentRun } from "../constant/initial-current-run.constant.ts";
 import { RunPhaseEnum } from "../enum/run-phase.enum.ts";
 import { CurrentRunRepository } from "../repository/current-run.repository.ts";
+import { makeRunWrites } from "../util/make-run-writes.util.ts";
 
 import { FinishedRunService } from "./finished-run.service.ts";
 
@@ -51,7 +51,7 @@ export class CurrentRunService extends Context.Service<CurrentRunService>()(
   "@suuudokuuu/progress/CurrentRunService",
   {
     make: Effect.gen(function* () {
-      const atomically = yield* makeAtomically;
+      const { releaseDeferredWrite, write, writeAfter } = yield* makeRunWrites;
       const currentRunRepository = yield* CurrentRunRepository;
       const playerStatsService = yield* PlayerStatsService;
       const finishedRunService = yield* FinishedRunService;
@@ -81,7 +81,7 @@ export class CurrentRunService extends Context.Service<CurrentRunService>()(
       });
       const tickClock = Effect.flatMap(Clock.currentTimeMillis, currentRunRepository.tick);
       const updateRunWithStats = (statsMove: StatsMoveType) =>
-        atomically(Effect.andThen(tickClock, applyStatsMove(statsMove))).pipe(Effect.orDie);
+        write(Effect.andThen(tickClock, applyStatsMove(statsMove))).pipe(Effect.orDie);
       const updateRun = (update: (run: CurrentRunType) => CurrentRunType) =>
         updateRunWithStats((run, counts) => [update(run), counts]);
       const returnToCurrentRun = Effect.flatMap(Clock.currentTimeMillis, (nowMs) =>
@@ -92,7 +92,7 @@ export class CurrentRunService extends Context.Service<CurrentRunService>()(
 
       const reset = Effect.andThen(
         FiberSet.awaitEmpty(finishingRuns),
-        atomically(Effect.tap(currentRunRepository.get, () => currentRunRepository.remove)),
+        write(Effect.tap(currentRunRepository.get, () => currentRunRepository.remove)),
       ).pipe(Effect.orDie);
 
       return {
@@ -109,18 +109,21 @@ export class CurrentRunService extends Context.Service<CurrentRunService>()(
             | "sudokuString"
           > &
             Partial<CurrentRunType>,
-        ) => currentRunRepository.save({ ...initialCurrentRun, ...setup }),
+        ) =>
+          write(currentRunRepository.save({ ...initialCurrentRun, ...setup })).pipe(Effect.orDie),
         load: Effect.fn("CurrentRunService.load")(function* (run: CurrentRunType) {
           const nowMs = yield* Clock.currentTimeMillis;
           const needsWallClock = run.challengeState !== "" || run.isChallengeRun;
 
-          yield* currentRunRepository.save(
-            restartRunClock(
-              resumeRun({ ...run, ...(needsWallClock && { wallClockStartMs: nowMs }) }),
-              nowMs,
+          yield* write(
+            currentRunRepository.save(
+              restartRunClock(
+                resumeRun({ ...run, ...(needsWallClock && { wallClockStartMs: nowMs }) }),
+                nowMs,
+              ),
             ),
           );
-        }),
+        }, Effect.orDie),
         enter: <A, E, R>(storeRun: Effect.Effect<void>, openRun: Effect.Effect<A, E, R>) =>
           Effect.uninterruptible(
             Effect.andThen(
@@ -150,18 +153,18 @@ export class CurrentRunService extends Context.Service<CurrentRunService>()(
 
             return isBriefAway;
           },
-          atomically,
+          write,
           Effect.orDie,
         ),
         resume: Effect.flatMap(Clock.currentTimeMillis, (nowMs) =>
-          atomically(
+          write(
             applyStatsMove((run, counts) => [
               run.phase === RunPhaseEnum.FINISHED ? run : restartRunClock(resumeRun(run), nowMs),
               counts,
             ]),
           ),
         ).pipe(Effect.orDie),
-        tick: tickClock,
+        tick: write(tickClock).pipe(Effect.orDie),
         stopClock: updateRun((run) =>
           run.isChallengeRun ? run : { ...run, clockCheckpointMs: 0 },
         ),
@@ -189,7 +192,7 @@ export class CurrentRunService extends Context.Service<CurrentRunService>()(
 
             return { isChallengeRun, shouldRunTimer };
           },
-          atomically,
+          write,
           Effect.orDie,
         ),
         returnToRun: returnToCurrentRun,
@@ -226,8 +229,14 @@ export class CurrentRunService extends Context.Service<CurrentRunService>()(
         ) =>
           FiberSet.run(
             finishingRuns,
-            Effect.andThen(pendingWrites, finishedRunService.record(isWon, isChallenge)),
+            releaseDeferredWrite.pipe(
+              Effect.andThen(pendingWrites),
+              Effect.andThen(write(finishedRunService.record(isWon, isChallenge))),
+              Effect.orDie,
+            ),
           ).pipe(Effect.flatMap(Fiber.join)),
+        writeAfter: <A, E>(delay: Effect.Effect<unknown>, writes: Effect.Effect<A, never, E>) =>
+          writeAfter(delay, writes).pipe(Effect.orDie),
       };
     }),
   },
