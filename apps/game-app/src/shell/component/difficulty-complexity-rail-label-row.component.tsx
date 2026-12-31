@@ -27,7 +27,8 @@ interface Props {
 const OptionCount = Difficulties.length;
 const LastOptionIndex = OptionCount - 1;
 const getSlotWidth = (optionSpan: number) => `${(optionSpan / OptionCount) * 100}%` as const;
-const SlotStyle = { minWidth: getSlotWidth(1.4) };
+const SlotSpan = 1.4;
+const SlotStyle = { minWidth: getSlotWidth(SlotSpan) };
 const MaxLabelFontSize = 12;
 const LabelGap = 10;
 const CharacterWidthRatio = 0.57;

@@ -51,9 +51,10 @@ export const HomeScreen = () => {
   const difficultyLabel = t(getDifficultyMessage(difficulty));
   const mistakesTitle = t(getMistakesTypeText(maxMistakes));
   const challengeSummarySuffix = isChallengeMode ? ` · ${t`Challenge`}` : "";
+  const buttonSize = isCompactScreen ? "md" : "lg";
   const playActions = (
     <HomeScreenPlayActions
-      buttonSize={isCompactScreen ? "md" : "lg"}
+      buttonSize={buttonSize}
       setupSummary={`${difficultyLabel} · ${mistakesTitle}${challengeSummarySuffix}`}
     />
   );
