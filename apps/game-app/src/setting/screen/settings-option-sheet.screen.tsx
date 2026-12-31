@@ -9,7 +9,9 @@ import { useWindowDimensions } from "react-native";
 import { isDefined } from "@rnw-community/shared";
 
 import { HomeHrefConstant } from "../../@generic/constant/home-href.constant.ts";
+import { IsPadConstant } from "../../@generic/constant/is-pad.constant.ts";
 import { SheetFrame } from "../../chrome/component/sheet-frame.component.tsx";
+import { getSheetReferenceHeight } from "../../chrome/util/get-sheet-reference-height.util.ts";
 import { SettingsOptionSheet } from "../component/settings-option-sheet.component.tsx";
 import { useSettingsOptionSheetConfig } from "../hook/use-settings-option-sheet-config.hook.ts";
 
@@ -17,6 +19,7 @@ const BaseContentHeight = 124;
 const CompactMaxOptionCount = 4;
 const DetentPrecision = 100;
 const ExpandedDetent = 0.88;
+const FullDetent = 1;
 const MaxInitialDetent = 0.64;
 const MinInitialDetent = 0.32;
 const MinimumScreenHeight = 1;
@@ -27,12 +30,13 @@ const getAllowedDetents = (optionCount: number, screenHeight: number, fontScale:
   const contentHeight = (BaseContentHeight + RowMinHeight * optionCount) * textScale;
   const measuredScreenHeight = Math.max(screenHeight, MinimumScreenHeight);
   const unclampedDetent = contentHeight / measuredScreenHeight;
-  const maximumDetent =
+  const windowDetent =
     textScale > CompactMaxFontSizeMultiplierConstant ? ExpandedDetent : MaxInitialDetent;
+  const maximumDetent = IsPadConstant ? FullDetent : windowDetent;
   const boundedDetent = Math.min(Math.max(unclampedDetent, MinInitialDetent), maximumDetent);
   const initialDetent = Math.ceil(boundedDetent * DetentPrecision) / DetentPrecision;
 
-  if (optionCount <= CompactMaxOptionCount || initialDetent === ExpandedDetent) {
+  if (optionCount <= CompactMaxOptionCount || initialDetent >= ExpandedDetent) {
     return [initialDetent];
   }
 
@@ -60,7 +64,7 @@ export const SettingsOptionSheetScreen = () => {
   return (
     <SheetFrame
       accessibilityLabel={config.title}
-      detents={getAllowedDetents(config.items.length, height, fontScale)}
+      detents={getAllowedDetents(config.items.length, getSheetReferenceHeight(height), fontScale)}
       isContentSized
     >
       <SettingsOptionSheet

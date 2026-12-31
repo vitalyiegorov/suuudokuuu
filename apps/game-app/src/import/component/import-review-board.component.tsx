@@ -44,7 +44,12 @@ export const ImportReviewBoard = ({
       <View style={statusSlotStyles}>
         {children}
         <View style={styles.cellKind}>
-          <ImportCellKind onToggle={toggleEntry} puzzleString={puzzleString} review={state} />
+          <ImportCellKind
+            onToggle={toggleEntry}
+            puzzleString={puzzleString}
+            review={state}
+            width={geometry.boardSize}
+          />
         </View>
       </View>
     </>

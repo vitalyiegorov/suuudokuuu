@@ -7,7 +7,7 @@ export const ImportCellPadStyles = StyleSheet.create((theme) => ({
     direction: "ltr",
     flexDirection: "row",
     height,
-    justifyContent: "space-around",
+    justifyContent: "space-between",
     width: "100%",
   }),
   circle: {

@@ -9,10 +9,12 @@ import { ImportEntryKindStyles as styles } from "../style/import-entry-kind.styl
 interface Props {
   readonly isEntry: boolean;
   readonly onToggle: () => void;
+  readonly width: number;
 }
 
-export const ImportEntryKind = ({ isEntry, onToggle }: Props) => {
+export const ImportEntryKind = ({ isEntry, onToggle, width }: Props) => {
   const { t } = useLingui();
+  const containerStyles = [styles.container, { width }];
   const clueTestId = isEntry
     ? ImportScreenSelectorsEnum.EntryToggleButton
     : ImportScreenSelectorsEnum.EntryActiveButton;
@@ -24,7 +26,7 @@ export const ImportEntryKind = ({ isEntry, onToggle }: Props) => {
   const handleSelectEntry = isEntry ? emptyFn : onToggle;
 
   return (
-    <AppChoice accessibilityLabel={t`Selected digit`} style={styles.container}>
+    <AppChoice accessibilityLabel={t`Selected digit`} style={containerStyles}>
       <AppChoiceItem
         isSelected={!isEntry}
         onSelect={handleSelectClue}

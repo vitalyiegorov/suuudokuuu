@@ -37,11 +37,13 @@ export const ImportScreen = ({ initialText }: Props) => {
   const { uniqueAssessment, wrongCellIndexes } = assessment;
   const hasBoard = assessment.hasDigits || isTyping || isRecognizing;
   const layout = useImportLayout(hasBoard);
-  const { boardGeometry, columnWidth, dockHeight } = layout;
+  const { boardGeometry, dockHeight } = layout;
+  const { boardSize } = boardGeometry;
   const { handlePaste, handlePhotos, handleReset, handleScan, handleType } =
     useImportSources(review);
   const { handleScroll, scrollRef } = useImportScroll(layout, selectedCellIndex);
 
+  const isPadDisabled = !isDefined(selectedCellIndex);
   const isPlayDisabled = !isDefined(uniqueAssessment) || isRecognizing;
   const contentStyles = [
     styles.content(layout.isCompact),
@@ -98,9 +100,9 @@ export const ImportScreen = ({ initialText }: Props) => {
           height={dockHeight}
           isPlayDisabled={isPlayDisabled}
           onPlay={handlePlay}
-          width={columnWidth}
+          width={boardSize}
         >
-          <ImportCellPad isDisabled={!isDefined(selectedCellIndex)} onInput={input} />
+          <ImportCellPad isDisabled={isPadDisabled} onInput={input} width={boardSize} />
         </ImportDock>
       ) : null}
     </SheetFrame>
