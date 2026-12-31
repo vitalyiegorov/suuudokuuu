@@ -24,10 +24,10 @@ None.
 ## Council review
 ### Round 1
 Reviewer suggested 10/10.
-Final judge: ship 9.5/10 at abc1234`;
+Final judge: ship 8.5/10 at abc1234`;
 
 test("checks a draft without its council verdict", () => {
-  const unjudged = body.replace("Final judge: ship 9.5/10 at abc1234", "Pending.");
+  const unjudged = body.replace("Final judge: ship 8.5/10 at abc1234", "Pending.");
   assert.deepEqual(parsePullRequest({ title, head, body: unjudged, draft: true }, repository), {
     issues: [closedIssue],
     notes: "Checkout now validates addresses.",
@@ -141,8 +141,8 @@ test("requires real sections, reviewed commit, passing verdict and no skip instr
     ["abc1234", "abc1235"],
     ["abc1234", "abc123"],
     ["ship", "reject"],
-    ["9.5/10", "10.1/10"],
-    ["9.5/10", "9/10"],
+    ["8.5/10", "10.1/10"],
+    ["8.5/10", "8.4/10"],
     ["## Verification", "## Other heading"],
     ["None.", "[skip actions]"],
   ]) {
