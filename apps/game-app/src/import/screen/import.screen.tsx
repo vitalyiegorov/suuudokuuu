@@ -37,8 +37,7 @@ export const ImportScreen = ({ initialText }: Props) => {
   const { uniqueAssessment, wrongCellIndexes } = assessment;
   const hasBoard = assessment.hasDigits || isTyping || isRecognizing;
   const layout = useImportLayout(hasBoard);
-  const { boardGeometry, dockHeight } = layout;
-  const { boardSize } = boardGeometry;
+  const { boardGeometry, controlsWidth, isWide } = layout;
   const { handlePaste, handlePhotos, handleReset, handleScan, handleType } =
     useImportSources(review);
   const { handleScroll, scrollRef } = useImportScroll(layout, selectedCellIndex);
@@ -60,6 +59,24 @@ export const ImportScreen = ({ initialText }: Props) => {
     <ImportStatus assessment={assessment} puzzleString={puzzleString} review={state} />
   );
 
+  const dock = (
+    <ImportDock
+      height={layout.dockHeight}
+      insetBottom={layout.dockInset}
+      isPlayDisabled={isPlayDisabled}
+      onPlay={handlePlay}
+      width={controlsWidth}
+    >
+      <ImportCellPad
+        isDisabled={isPadDisabled}
+        onInput={input}
+        rowHeight={layout.padRowHeight}
+        rowLength={layout.padRowLength}
+        width={controlsWidth}
+      />
+    </ImportDock>
+  );
+
   return (
     <SheetFrame accessibilityLabel={t`Import a puzzle`} detents={layout.detents}>
       <ImportHeader isResetVisible={hasBoard} onReset={handleReset} />
@@ -76,6 +93,8 @@ export const ImportScreen = ({ initialText }: Props) => {
       >
         {hasBoard ? (
           <ImportReviewBoard
+            controlsWidth={controlsWidth}
+            dock={isWide ? dock : null}
             conflictCellIndexes={wrongCellIndexes}
             geometry={boardGeometry}
             review={review}
@@ -95,16 +114,7 @@ export const ImportScreen = ({ initialText }: Props) => {
           </ImportSources>
         )}
       </ScrollView>
-      {hasBoard ? (
-        <ImportDock
-          height={dockHeight}
-          isPlayDisabled={isPlayDisabled}
-          onPlay={handlePlay}
-          width={boardSize}
-        >
-          <ImportCellPad isDisabled={isPadDisabled} onInput={input} width={boardSize} />
-        </ImportDock>
-      ) : null}
+      {hasBoard && !isWide ? dock : null}
     </SheetFrame>
   );
 };

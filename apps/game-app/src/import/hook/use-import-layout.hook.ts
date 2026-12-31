@@ -9,9 +9,7 @@ import { useState } from "react";
 import { Platform, useWindowDimensions } from "react-native";
 import { useUnistyles } from "react-native-unistyles";
 
-import { IsPadConstant } from "../../@generic/constant/is-pad.constant.ts";
 import { ShortScreenHeightConstant } from "../../@generic/constant/short-screen-height.constant.ts";
-import { getSheetReferenceHeight } from "../../chrome/util/get-sheet-reference-height.util.ts";
 import { gameGetBoardGeometry } from "../../game/util/game-get-board-geometry.util.ts";
 import { useSettings } from "../../preference/hook/use-settings.hook.ts";
 import { ImportHeaderHeightConstant } from "../constant/import-header-height.constant.ts";
@@ -21,7 +19,13 @@ import type { LayoutChangeEvent } from "react-native";
 const ImportWebDetent = 0.975;
 const ImportDetent = Platform.OS === "web" ? ImportWebDetent : 1;
 const CanSheetGrow = Platform.OS !== "android";
-const ImportBoardSideMax = 480;
+const ImportBoardSideMax = Platform.OS === "web" ? 480 : 640;
+const ImportWideWindowMin = 900;
+const ImportWideBoardSideMax = 560;
+const ImportWideControlsWidth = 280;
+const ImportSingleRowFrameMin = 560;
+const ImportSingleRowWindowHeightMin = 900;
+const ImportPadKeyCount = 10;
 const ImportBoardCellSizeMin = 26;
 const ImportBoardSideMin = defaultSudokuConfig.fieldSize * ImportBoardCellSizeMin;
 const ImportStatusLinesHeight = 44;
@@ -30,7 +34,6 @@ const ImportSourceRowCount = 3;
 const ImportSourcesHeight =
   ControlSizeConstant.lg + ControlSizeConstant.md * ImportSourceRowCount + ControlSizeConstant.lg;
 
-const PadSourcesHeightTolerance = 1.2;
 const ImportBoardGeometryOptions = {
   reservedHeight: 0,
   fieldSize: defaultSudokuConfig.fieldSize,
@@ -53,7 +56,12 @@ export const useImportLayout = (hasBoard: boolean) => {
   const canStatusWrap = Platform.OS === "web" && !isCompact;
   const statusLinesHeight = ImportStatusLinesHeight + (canStatusWrap ? ImportStatusWrapHeight : 0);
   const statusHeight = gap * 2 + statusLinesHeight * statusFontScale + ControlSizeConstant.sm;
-  const frameSide = Math.min(window.width - SpacingConstant.md * 2, ImportBoardSideMax);
+  const isWide =
+    Platform.OS !== "web" && window.width >= ImportWideWindowMin && window.width > window.height;
+  const frameSide = Math.min(
+    window.width - SpacingConstant.md * 2,
+    isWide ? ImportWideBoardSideMax : ImportBoardSideMax,
+  );
   const frameGeometry = {
     ...ImportBoardGeometryOptions,
     cellMargin,
@@ -61,25 +69,27 @@ export const useImportLayout = (hasBoard: boolean) => {
     availableHeight: frameSide,
   };
   const frameWidth = gameGetBoardGeometry(frameGeometry).boardSize;
-  const dockHeight = pressHeight * 3 + gap * 2 + rt.insets.bottom;
+  const dockInset = isWide ? 0 : gap + rt.insets.bottom;
+  const isSingleRow =
+    !isWide &&
+    frameSide >= ImportSingleRowFrameMin &&
+    window.height >= ImportSingleRowWindowHeightMin;
+  const padRowCount = isSingleRow ? 1 : 2;
+  const padRowHeight = isWide || isSingleRow ? ControlSizeConstant.lg : pressHeight;
+  const dockHeight = padRowHeight * padRowCount + pressHeight + gap + dockInset;
   const contentHeight = headerHeight + frameWidth + statusHeight + contentInset * 2 + dockHeight;
   const sourcesHeight =
     headerHeight + ImportSourcesHeight * fontScale + SpacingConstant.lg * 2 + SpacingConstant.md;
   const topInset = Platform.OS === "web" ? 0 : rt.insets.top;
-  const maximumSheetHeight = getSheetReferenceHeight(window.height) - topInset;
+  const maximumSheetHeight = window.height - topInset;
   const fullSheetHeight = maximumSheetHeight * ImportDetent;
-  const isPhoneSheet = Platform.OS !== "web" && frameSide < ImportBoardSideMax;
-  const calculatedSheetHeight = isPhoneSheet
-    ? fullSheetHeight
-    : Math.min(contentHeight, fullSheetHeight);
-  const sheetHeight = Math.min(
-    IsPadConstant ? window.height - topInset : calculatedSheetHeight,
-    measuredSheetHeight ?? calculatedSheetHeight,
-  );
-  const maximumSourcesHeight = sourcesHeight * (IsPadConstant ? PadSourcesHeightTolerance : 1);
-  const areaHeight = sheetHeight - headerHeight - dockHeight - contentInset * 2;
+  const calculatedSheetHeight =
+    Platform.OS === "web" ? Math.min(contentHeight, fullSheetHeight) : fullSheetHeight;
+  const sheetHeight = Math.min(calculatedSheetHeight, measuredSheetHeight ?? calculatedSheetHeight);
+  const areaHeight =
+    sheetHeight - headerHeight - contentInset * 2 - (isWide ? rt.insets.bottom : dockHeight);
   const boardSide = Math.floor(
-    Math.max(ImportBoardSideMin, Math.min(frameSide, areaHeight - statusHeight)),
+    Math.max(ImportBoardSideMin, Math.min(frameSide, areaHeight - (isWide ? 0 : statusHeight))),
   );
   const boardGeometry = gameGetBoardGeometry({
     ...frameGeometry,
@@ -90,9 +100,9 @@ export const useImportLayout = (hasBoard: boolean) => {
   const shownSheetHeight = isFullSheet ? calculatedSheetHeight : sourcesHeight;
   const detents = [Math.min(shownSheetHeight / maximumSheetHeight, ImportDetent)];
   const handleScrollLayout = ({ nativeEvent: { layout } }: LayoutChangeEvent) => {
-    const newSheetHeight = layout.y + layout.height + (hasBoard ? dockHeight : 0);
+    const newSheetHeight = layout.y + layout.height + (hasBoard && !isWide ? dockHeight : 0);
 
-    if (Math.floor(newSheetHeight - rt.insets.bottom) > maximumSourcesHeight) {
+    if (Math.floor(newSheetHeight - rt.insets.bottom) > sourcesHeight) {
       setMeasuredSheetHeight(newSheetHeight);
     }
   };
@@ -101,11 +111,16 @@ export const useImportLayout = (hasBoard: boolean) => {
   return {
     areaHeight,
     boardGeometry,
+    controlsWidth: isWide ? ImportWideControlsWidth : boardGeometry.boardSize,
     detents,
     dockHeight,
+    dockInset,
     isCompact,
+    isWide,
+    padRowHeight,
+    padRowLength: ImportPadKeyCount / padRowCount,
     scrollLayoutProps,
     statusHeight,
-    statusWidth: frameSide,
+    statusWidth: isWide ? ImportWideControlsWidth : frameSide,
   };
 };

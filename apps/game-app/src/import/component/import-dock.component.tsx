@@ -14,16 +14,24 @@ interface Props {
   readonly children: ReactNode;
   readonly width: number;
   readonly height: number;
+  readonly insetBottom: number;
   readonly isPlayDisabled: boolean;
   readonly onPlay: () => void;
 }
 
-export const ImportDock = ({ children, width, height, isPlayDisabled, onPlay }: Props) => {
+export const ImportDock = ({
+  children,
+  width,
+  height,
+  insetBottom,
+  isPlayDisabled,
+  onPlay,
+}: Props) => {
   const { t } = useLingui();
   const { isCreatingGame } = use(GameContext);
 
   const isShortScreen = useAppLayout().height < ShortScreenHeightConstant;
-  const dockStyles = [styles.dock, { width, height }];
+  const dockStyles = [styles.dock, { width, height, paddingBottom: insetBottom }];
   const playButtonSize = isShortScreen ? "sm" : "md";
 
   return (
