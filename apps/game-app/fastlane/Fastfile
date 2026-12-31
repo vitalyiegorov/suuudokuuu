@@ -39,6 +39,33 @@ def app_store_version
   JSON.parse(File.read(File.join(APP_DIR, "package.json"))).fetch("version")
 end
 
+def ios_store_app
+  app_store_connect_api_key(
+    key_id: ENV["EXPO_ASC_KEY_ID"],
+    issuer_id: ENV["EXPO_ASC_ISSUER_ID"],
+    key_filepath: ENV["EXPO_ASC_API_KEY_PATH"]
+  )
+  app = Spaceship::ConnectAPI::App.find("com.vitalyiegorov.suuudokuuu")
+  UI.user_error!("App not found in App Store Connect") unless app
+  app
+end
+
+PROTECTED_IOS_STATES = %w[WAITING_FOR_REVIEW IN_REVIEW PENDING_DEVELOPER_RELEASE].freeze
+
+def skip_ios_store_upload?(content, lane_name)
+  versions = ios_store_app.get_app_store_versions(filter: { platform: "IOS", appVersionState: PROTECTED_IOS_STATES.join(",") })
+  target = app_store_version
+  version = versions.find { |candidate| candidate.version_string != target }
+  return false unless version
+
+  message = "App Store version #{version.version_string} is #{version.app_version_state}. " \
+            "The #{content} for #{target} were NOT uploaded. After #{version.version_string} is released, " \
+            "run `fastlane ios #{lane_name}` from apps/game-app at the #{target} commit."
+  UI.important(message)
+  $stdout.puts "::warning::#{message}" if ENV["GITHUB_ACTIONS"] == "true"
+  true
+end
+
 def ios_screenshots_path
   deployed_variants = JSON.parse(File.read(File.join(FASTLANE_DIR, "screenshots", "deployed-variant.json")))
   screenshot_variant = ENV.fetch("SCREENSHOT_VARIANT", deployed_variants.fetch("ios"))
@@ -316,11 +343,7 @@ platform :ios do
   end
 
   lane :ios_metadata do
-    app_store_connect_api_key(
-      key_id: ENV["EXPO_ASC_KEY_ID"],
-      issuer_id: ENV["EXPO_ASC_ISSUER_ID"],
-      key_filepath: ENV["EXPO_ASC_API_KEY_PATH"]
-    )
+    next if skip_ios_store_upload?("store texts", "ios_metadata")
 
     deliver(
       app_version: app_store_version,
@@ -349,10 +372,7 @@ platform :ios do
     UI.success("Preview validated: en-US IPHONE_67, #{resolution.join('x')}, #{duration}s")
     next if options[:dry_run].to_s == "true"
 
-    app_store_connect_api_key(key_id: ENV["EXPO_ASC_KEY_ID"], issuer_id: ENV["EXPO_ASC_ISSUER_ID"], key_filepath: ENV["EXPO_ASC_API_KEY_PATH"])
-    app = Spaceship::ConnectAPI::App.find("com.vitalyiegorov.suuudokuuu")
-    UI.user_error!("App not found in App Store Connect") unless app
-    version = app.get_edit_app_store_version(platform: "IOS")
+    version = ios_store_app.get_edit_app_store_version(platform: "IOS")
     UI.user_error!("Create the next release version before uploading previews") unless version && version.version_string == app_store_version
     UI.user_error!("Version #{version.version_string} is #{version.app_version_state}; upload before review submission") unless %w[PREPARE_FOR_SUBMISSION DEVELOPER_REJECTED REJECTED].include?(version.app_version_state)
     UI.user_error!("The editable version needs an en-US localization before preview upload") unless version.get_app_store_version_localizations.any? { |localization| localization.locale == "en-US" }
@@ -375,11 +395,7 @@ platform :ios do
   end
 
   lane :ios_screenshots do
-    app_store_connect_api_key(
-      key_id: ENV["EXPO_ASC_KEY_ID"],
-      issuer_id: ENV["EXPO_ASC_ISSUER_ID"],
-      key_filepath: ENV["EXPO_ASC_API_KEY_PATH"]
-    )
+    next if skip_ios_store_upload?("screenshots", "ios_screenshots")
 
     deliver(
       app_version: app_store_version,

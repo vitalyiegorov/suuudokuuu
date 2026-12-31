@@ -18,13 +18,14 @@ const padRows = [
 interface Props {
   readonly isDisabled: boolean;
   readonly onInput: (value: number) => void;
+  readonly width: number;
 }
 
-export const ImportCellPad = ({ isDisabled, onInput }: Props) => {
+export const ImportCellPad = ({ isDisabled, onInput, width }: Props) => {
   const isShortScreen = useAppLayout().height < ShortScreenHeightConstant;
   const rowHeight = isShortScreen ? ControlSizeConstant.sm : ControlSizeConstant.md;
   const rowStyles = styles.row(rowHeight);
-  const keySize = rowHeight - SpacingConstant.xs;
+  const keySize = Math.min(rowHeight, Math.floor(width / firstRowLength)) - SpacingConstant.xs;
 
   return (
     <View style={styles.pad}>

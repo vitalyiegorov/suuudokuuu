@@ -1,12 +1,11 @@
 import { DifficultyEnum } from "@suuudokuuu/generator";
-import { SettingsService } from "@suuudokuuu/progress";
+import { RelaxedMaxMistakesConstant, SettingsService } from "@suuudokuuu/progress";
 import * as Effect from "effect/Effect";
 import * as AtomRegistry from "effect/reactivity/AtomRegistry";
 import { useNavigation, useRouter } from "expo-router";
 import { useEffect } from "react";
 
 import { HomeHrefConstant } from "../../@generic/constant/home-href.constant.ts";
-import { RelaxedMaxMistakesConstant } from "../../@generic/constant/relaxed-max-mistakes.constant.ts";
 import { settingsAtom } from "../../preference/store/settings-atom.store.ts";
 import { appAtomRegistry } from "../../storage/constant/app-atom-registry.constant.ts";
 import { appRuntime } from "../../storage/runtime/app.runtime.ts";

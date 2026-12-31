@@ -831,6 +831,15 @@ msgstr "关闭设置提示"
 msgid "Display"
 msgstr "显示"
 
+#: src/shell/component/support-ukraine-button.component.tsx
+msgid "Donate"
+msgstr "捐款"
+
+#: src/setting/component/settings-app-footer.component.tsx
+#: src/shell/component/support-ukraine-button.component.tsx
+msgid "Donate to Ukraine"
+msgstr "为乌克兰捐款"
+
 #: src/play/component/game-mark-pad.component.tsx
 msgid "Done"
 msgstr "完成"
@@ -1476,6 +1485,7 @@ msgstr "最低分"
 msgid "Mistakes"
 msgstr "错误"
 
+#: src/history/component/replay-scrubber.component.tsx
 #: src/history/component/replay-step-card.component.tsx
 msgid "Move"
 msgstr "步"
@@ -2317,11 +2327,6 @@ msgstr "数独棋盘，9 乘 9 单元格"
 msgid "Sue de Coq"
 msgstr "Sue de Coq"
 
-#: src/setting/component/settings-app-footer.component.tsx
-#: src/shell/component/support-ukraine-button.component.tsx
-msgid "Support Ukraine"
-msgstr "支持乌克兰"
-
 #: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Surface border"
 msgstr "表面边框"
@@ -2742,6 +2747,10 @@ msgstr "世界纪录数独"
 #: src/play/hook/use-game-engine-events.hook.ts
 msgid "Wrong value. Mistake {mistakeCount} of {maxMistakes}."
 msgstr "数值错误。第 {mistakeCount} 次错误，共 {maxMistakes} 次。"
+
+#: src/play/hook/use-game-engine-events.hook.ts
+msgid "Wrong value. Mistake {mistakeCount}."
+msgstr "数值错误。第 {mistakeCount} 次错误。"
 
 #: src/play/hook/use-game-engine-events.hook.ts
 msgid "Wrong value. Too many mistakes, the run is over."

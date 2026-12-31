@@ -831,6 +831,15 @@ msgstr "إغلاق تلميح الإعداد"
 msgid "Display"
 msgstr "العرض"
 
+#: src/shell/component/support-ukraine-button.component.tsx
+msgid "Donate"
+msgstr "تبرّع"
+
+#: src/setting/component/settings-app-footer.component.tsx
+#: src/shell/component/support-ukraine-button.component.tsx
+msgid "Donate to Ukraine"
+msgstr "تبرّع لأوكرانيا"
+
 #: src/play/component/game-mark-pad.component.tsx
 msgid "Done"
 msgstr "تم"
@@ -1476,6 +1485,7 @@ msgstr "الحد الأدنى للنقاط"
 msgid "Mistakes"
 msgstr "أخطاء"
 
+#: src/history/component/replay-scrubber.component.tsx
 #: src/history/component/replay-step-card.component.tsx
 msgid "Move"
 msgstr "النقلة"
@@ -2317,11 +2327,6 @@ msgstr "لوحة سودوكو، 9 في 9 خلايا"
 msgid "Sue de Coq"
 msgstr "سو دي كوك"
 
-#: src/setting/component/settings-app-footer.component.tsx
-#: src/shell/component/support-ukraine-button.component.tsx
-msgid "Support Ukraine"
-msgstr "دعم أوكرانيا"
-
 #: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Surface border"
 msgstr "حد السطح"
@@ -2742,6 +2747,10 @@ msgstr "ألغاز قياسية عالمية"
 #: src/play/hook/use-game-engine-events.hook.ts
 msgid "Wrong value. Mistake {mistakeCount} of {maxMistakes}."
 msgstr "قيمة خاطئة. الخطأ {mistakeCount} من {maxMistakes}."
+
+#: src/play/hook/use-game-engine-events.hook.ts
+msgid "Wrong value. Mistake {mistakeCount}."
+msgstr "قيمة خاطئة. الخطأ {mistakeCount}."
 
 #: src/play/hook/use-game-engine-events.hook.ts
 msgid "Wrong value. Too many mistakes, the run is over."

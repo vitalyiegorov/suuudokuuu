@@ -1,3 +1,4 @@
+import { isOutOfMistakes } from "@suuudokuuu/progress";
 import { View } from "react-native";
 
 import { useCurrentRun } from "../../game/hook/use-current-run.hook.ts";
@@ -12,7 +13,7 @@ export const GameStatusBlock = () => {
   const elapsedTime = useElapsedTime();
   const { hasTimer } = useSettings();
 
-  const isLastMistakeLeft = maxMistakes - mistakes <= 1;
+  const isLastMistakeLeft = isOutOfMistakes(mistakes + 1, maxMistakes);
 
   return (
     <View style={styles.statusBlock}>

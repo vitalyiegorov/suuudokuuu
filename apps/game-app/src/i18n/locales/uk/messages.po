@@ -833,6 +833,15 @@ msgstr "Закрити підказку налаштування"
 msgid "Display"
 msgstr "Відображення"
 
+#: src/shell/component/support-ukraine-button.component.tsx
+msgid "Donate"
+msgstr "Донат"
+
+#: src/setting/component/settings-app-footer.component.tsx
+#: src/shell/component/support-ukraine-button.component.tsx
+msgid "Donate to Ukraine"
+msgstr "Донат на підтримку України"
+
 #: src/play/component/game-mark-pad.component.tsx
 msgid "Done"
 msgstr "Готово"
@@ -1478,6 +1487,7 @@ msgstr "Мінімальні бали"
 msgid "Mistakes"
 msgstr "Помилки"
 
+#: src/history/component/replay-scrubber.component.tsx
 #: src/history/component/replay-step-card.component.tsx
 msgid "Move"
 msgstr "Хід"
@@ -2319,11 +2329,6 @@ msgstr "Дошка судоку, 9 на 9 клітинок"
 msgid "Sue de Coq"
 msgstr "Сью де Кок"
 
-#: src/setting/component/settings-app-footer.component.tsx
-#: src/shell/component/support-ukraine-button.component.tsx
-msgid "Support Ukraine"
-msgstr "Підтримати Україну"
-
 #: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Surface border"
 msgstr "Межа поверхні"
@@ -2744,6 +2749,10 @@ msgstr "Світові рекорди"
 #: src/play/hook/use-game-engine-events.hook.ts
 msgid "Wrong value. Mistake {mistakeCount} of {maxMistakes}."
 msgstr "Неправильне значення. Помилка {mistakeCount} з {maxMistakes}."
+
+#: src/play/hook/use-game-engine-events.hook.ts
+msgid "Wrong value. Mistake {mistakeCount}."
+msgstr "Неправильне значення. Помилка {mistakeCount}."
 
 #: src/play/hook/use-game-engine-events.hook.ts
 msgid "Wrong value. Too many mistakes, the run is over."

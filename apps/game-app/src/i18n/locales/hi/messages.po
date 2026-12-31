@@ -831,6 +831,15 @@ msgstr "सेटअप की झलक बंद करें"
 msgid "Display"
 msgstr "डिस्प्ले"
 
+#: src/shell/component/support-ukraine-button.component.tsx
+msgid "Donate"
+msgstr "दान करें"
+
+#: src/setting/component/settings-app-footer.component.tsx
+#: src/shell/component/support-ukraine-button.component.tsx
+msgid "Donate to Ukraine"
+msgstr "यूक्रेन के लिए दान करें"
+
 #: src/play/component/game-mark-pad.component.tsx
 msgid "Done"
 msgstr "हो गया"
@@ -1476,6 +1485,7 @@ msgstr "न्यूनतम स्कोर"
 msgid "Mistakes"
 msgstr "गलतियाँ"
 
+#: src/history/component/replay-scrubber.component.tsx
 #: src/history/component/replay-step-card.component.tsx
 msgid "Move"
 msgstr "चाल"
@@ -2317,11 +2327,6 @@ msgstr "सुडोकू बोर्ड, 9 गुणा 9 सेल"
 msgid "Sue de Coq"
 msgstr "सू दे कॉक"
 
-#: src/setting/component/settings-app-footer.component.tsx
-#: src/shell/component/support-ukraine-button.component.tsx
-msgid "Support Ukraine"
-msgstr "यूक्रेन का समर्थन करें"
-
 #: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Surface border"
 msgstr "सतह का बॉर्डर"
@@ -2742,6 +2747,10 @@ msgstr "विश्व रिकॉर्ड सुडोकू"
 #: src/play/hook/use-game-engine-events.hook.ts
 msgid "Wrong value. Mistake {mistakeCount} of {maxMistakes}."
 msgstr "गलत मान। {maxMistakes} में से {mistakeCount} गलती।"
+
+#: src/play/hook/use-game-engine-events.hook.ts
+msgid "Wrong value. Mistake {mistakeCount}."
+msgstr "गलत मान। गलती {mistakeCount}।"
 
 #: src/play/hook/use-game-engine-events.hook.ts
 msgid "Wrong value. Too many mistakes, the run is over."

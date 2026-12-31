@@ -5,8 +5,6 @@ export enum GameScreenSelectorsEnum {
   Time = "GameScreenSelectors.Time",
   PauseButton = "GameScreenSelectors.PauseButton",
   Score = "GameScreenSelectors.Score",
-  MaxMistakesAllowed = "GameScreenSelectors.MaxMistakesAllowed",
-  MistakesCount = "GameScreenSelectors.MistakesCount",
   Level = "GameScreenSelectors.Level",
   Rating = "GameScreenSelectors.Rating",
 }

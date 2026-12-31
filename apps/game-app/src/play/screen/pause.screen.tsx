@@ -10,6 +10,7 @@ import { getLevelRatingText } from "../../@generic/util/get-level-rating-text.ut
 import { getMistakesTypeText } from "../../@generic/util/get-mistakes-type-text.util.ts";
 import { getMistakesValueText } from "../../@generic/util/get-mistakes-value-text.util.ts";
 import { UkraineSupportCard } from "../../chrome/component/ukraine-support-card.component.tsx";
+import { useHardwareBack } from "../../chrome/hook/use-hardware-back.hook.ts";
 import { useCurrentRun } from "../../game/hook/use-current-run.hook.ts";
 import { useResumeGame } from "../../game/hook/use-resume-game.hook.ts";
 import { useShareGame } from "../../game/hook/use-share-game.hook.ts";
@@ -37,6 +38,7 @@ export const PauseScreen = () => {
   const handleResume = useResumeGame();
   const handleShare = useShareGame();
   const handleHome = () => router.dismissTo(HomeHrefConstant);
+  useHardwareBack(handleHome);
 
   const difficultyText = t(getDifficultyMessage(difficulty));
   const levelRatingText = getLevelRatingText(difficultyText, rating, isRatingCeiling);

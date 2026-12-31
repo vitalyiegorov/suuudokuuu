@@ -1,9 +1,9 @@
 import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/react/macro";
+import { RelaxedMaxMistakesConstant } from "@suuudokuuu/progress";
 import { AppChoice, AppText } from "@suuudokuuu/ui";
 import { View } from "react-native";
 
-import { RelaxedMaxMistakesConstant } from "../../@generic/constant/relaxed-max-mistakes.constant.ts";
 import { HomeScreenStyles as styles } from "../style/home-screen.style.ts";
 
 import { HomeScreenMistakesOption } from "./home-screen-mistakes-option.component.tsx";

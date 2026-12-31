@@ -65,18 +65,21 @@ test("starts with the mistake limit the player tapped last when two taps land to
   await expect(page.getByTestId(GameScreenSelectorsEnum.Root)).toContainText("0/3");
 });
 
-for (const { flagName, locale } of [
-  { flagName: "Ukraine unterstützen", locale: "de-DE" },
-  { flagName: "دعم أوكرانيا", locale: "ar" },
+for (const { flagName, locale, word } of [
+  { flagName: "Spenden für die Ukraine", locale: "de-DE", word: "Spenden" },
+  { flagName: "تبرّع لأوكرانيا", locale: "ar", word: "تبرّع" },
 ]) {
   test.describe(`home header in ${locale}`, () => {
     test.use({ locale, viewport: { width: 315, height: 568 } });
 
-    test("keeps the whole title clear of the flag on a narrow phone", async ({ page }) => {
+    test("keeps the whole title clear of the donation link on a narrow phone", async ({ page }) => {
       await launchHome(page);
 
       const title = page.getByRole("heading", { name: "suuudokuuu" });
       const flag = page.getByRole("link", { name: flagName });
+
+      await expect(flag).toHaveText(word);
+
       const getEdges = (element: Element) => {
         const { left, right } = element.getBoundingClientRect();
 

@@ -19,12 +19,14 @@ export { CustomThemeService } from "./custom-theme/service/custom-theme.service.
 export type { CustomThemeType } from "./custom-theme/type/custom-theme.type.ts";
 
 export { initialCurrentRun } from "./current-run/constant/initial-current-run.constant.ts";
+export { RelaxedMaxMistakesConstant } from "./current-run/constant/relaxed-max-mistakes.constant.ts";
 export { RunPhaseEnum } from "./current-run/enum/run-phase.enum.ts";
 export { CurrentRunService } from "./current-run/service/current-run.service.ts";
 export type { CurrentRunType } from "./current-run/type/current-run.type.ts";
 export type { TimelineEventType } from "./current-run/type/timeline-event.type.ts";
 export { gameStateToString } from "./current-run/util/game-state-to-string.util.ts";
 export { getSudokuProgress } from "./current-run/util/get-sudoku-progress.util.ts";
+export { isOutOfMistakes } from "./current-run/util/is-out-of-mistakes.util.ts";
 export { isHintFreeRun } from "./current-run/util/is-hint-free-run.util.ts";
 export { getTimelineCellTechniques } from "./current-run/util/get-timeline-cell-techniques.util.ts";
 

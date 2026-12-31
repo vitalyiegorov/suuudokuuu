@@ -23,6 +23,7 @@ import { GameSolvedShield } from "../component/game-solved-shield.component.tsx"
 import { GameTopBar } from "../component/game-top-bar.component.tsx";
 import { GameScreenSelectorsEnum } from "../enum/game-screen-selectors.enum.ts";
 import { useGameExit } from "../hook/use-game-exit.hook.ts";
+import { useGameHardwareBack } from "../hook/use-game-hardware-back.hook.ts";
 import { useGameInput } from "../hook/use-game-input.hook.ts";
 import { GameScreenStyles as styles } from "../style/game-screen.style.ts";
 
@@ -51,6 +52,7 @@ export const GameScreen = () => {
     gameInput.handleSelectValue,
     handleExit,
   );
+  useGameHardwareBack(handleExit);
 
   const handleGameRowLayout = (event: LayoutChangeEvent) => {
     setGameRowHeight(event.nativeEvent.layout.height);

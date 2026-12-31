@@ -1,6 +1,8 @@
 import { $ } from "bun";
 import { marked } from "marked";
 
+const MinimumJudgeScore = 8.5;
+
 export function rejectSkip(text) {
   if (
     /\[(?:skip ci|ci skip|no ci|skip actions|actions skip)\]|^[ \t]*skip-checks[ \t]*:[ \t]*true/imu.test(
@@ -148,12 +150,12 @@ export function parsePullRequest({ title, body, head, draft, user }, repository)
     );
     if (
       !verdict ||
-      Number(verdict[1]) < 8.5 ||
+      Number(verdict[1]) < MinimumJudgeScore ||
       Number(verdict[1]) > 10 ||
       !head?.sha?.startsWith(verdict[2].toLowerCase())
     ) {
       throw new Error(
-        "End ## Council review with Final judge: ship <score of 8.5 or more>/10 at <PR head SHA>",
+        `End ## Council review with Final judge: ship <score of ${MinimumJudgeScore} or more>/10 at <PR head SHA>`,
       );
     }
   }

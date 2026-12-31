@@ -11,9 +11,10 @@ interface Props {
   readonly puzzleString: string;
   readonly review: ImportReviewStateInterface;
   readonly onToggle: () => void;
+  readonly width: number;
 }
 
-export const ImportCellKind = ({ puzzleString, review, onToggle }: Props) => {
+export const ImportCellKind = ({ puzzleString, review, onToggle, width }: Props) => {
   const { entryString, scannedCellIndexes, selectedCellIndex } = review;
 
   if (!isNotEmptyArray(scannedCellIndexes)) {
@@ -28,7 +29,7 @@ export const ImportCellKind = ({ puzzleString, review, onToggle }: Props) => {
     (isEntry || digitPattern.test(puzzleString.charAt(selectedCellIndex)));
 
   return isScannedDigit ? (
-    <ImportEntryKind isEntry={isEntry} onToggle={onToggle} />
+    <ImportEntryKind isEntry={isEntry} onToggle={onToggle} width={width} />
   ) : (
     <ImportLegend puzzleString={puzzleString} review={review} />
   );

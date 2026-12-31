@@ -217,7 +217,7 @@ test("solving today’s puzzle records its result and swaps the call to action f
   await expect(dailyScreen.getByTestId(DailyTodayResultStatsSelectorsEnum.Time)).not.toBeEmpty();
   await expect(dailyScreen.getByTestId(DailyTodayResultStatsSelectorsEnum.Score)).not.toBeEmpty();
   await expect(dailyScreen.getByTestId(DailyNextPuzzleBarSelectorsEnum.Countdown)).toHaveText(
-    "New puzzle in 14 hr 30 min",
+    /^New puzzle in 14\u00A0hr 30\u00A0min$/u,
   );
   await expect(dailyScreen.getByTestId(DailyShareButtonSelectorsEnum.Button)).toBeVisible();
   await expect(dailyScreen.getByTestId(DailyScreenSelectorsEnum.ActionButton)).toHaveCount(0);

@@ -831,6 +831,15 @@ msgstr "Fechar o destaque da configuração"
 msgid "Display"
 msgstr "Tela"
 
+#: src/shell/component/support-ukraine-button.component.tsx
+msgid "Donate"
+msgstr "Doar"
+
+#: src/setting/component/settings-app-footer.component.tsx
+#: src/shell/component/support-ukraine-button.component.tsx
+msgid "Donate to Ukraine"
+msgstr "Doar para a Ucrânia"
+
 #: src/play/component/game-mark-pad.component.tsx
 msgid "Done"
 msgstr "Concluir"
@@ -1476,6 +1485,7 @@ msgstr "Pontuação mínima"
 msgid "Mistakes"
 msgstr "Erros"
 
+#: src/history/component/replay-scrubber.component.tsx
 #: src/history/component/replay-step-card.component.tsx
 msgid "Move"
 msgstr "Jogada"
@@ -2317,11 +2327,6 @@ msgstr "Tabuleiro de sudoku, 9 por 9 células"
 msgid "Sue de Coq"
 msgstr "Sue de Coq"
 
-#: src/setting/component/settings-app-footer.component.tsx
-#: src/shell/component/support-ukraine-button.component.tsx
-msgid "Support Ukraine"
-msgstr "Apoiar a Ucrânia"
-
 #: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Surface border"
 msgstr "Borda da superfície"
@@ -2742,6 +2747,10 @@ msgstr "Recordes mundiais"
 #: src/play/hook/use-game-engine-events.hook.ts
 msgid "Wrong value. Mistake {mistakeCount} of {maxMistakes}."
 msgstr "Valor errado. Erro {mistakeCount} de {maxMistakes}."
+
+#: src/play/hook/use-game-engine-events.hook.ts
+msgid "Wrong value. Mistake {mistakeCount}."
+msgstr "Valor errado. Erro {mistakeCount}."
 
 #: src/play/hook/use-game-engine-events.hook.ts
 msgid "Wrong value. Too many mistakes, the run is over."

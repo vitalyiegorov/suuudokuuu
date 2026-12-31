@@ -1,8 +1,8 @@
 import { useLingui } from "@lingui/react/macro";
-import { View } from "react-native";
+import { Platform, View } from "react-native";
 import { GestureDetector } from "react-native-gesture-handler";
 
-import { isPositiveNumber } from "@rnw-community/shared";
+import { isDefined, isPositiveNumber } from "@rnw-community/shared";
 
 import { ChallengeAwayBands } from "../../challenge/component/challenge-away-bands.component.tsx";
 import { ReplayScrubberSelectorsEnum } from "../enum/replay-scrubber-selectors.enum.ts";
@@ -10,7 +10,7 @@ import { useReplayScrubberGesture } from "../hook/use-replay-scrubber-gesture.ho
 import { ReplayScrubberStyles as styles } from "../style/replay-scrubber.style.ts";
 
 import type { ChallengeAwayRangeInterface } from "../../challenge/interface/challenge-away-range.interface.ts";
-import type { AccessibilityActionEvent } from "react-native";
+import type { AccessibilityActionEvent, KeyDownEvent } from "react-native";
 
 const replayGetStepProgress = (currentStep: number, totalSteps: number): number => {
   if (!isPositiveNumber(totalSteps)) {
@@ -48,6 +48,35 @@ export const ReplayScrubber = ({ awayRanges, currentStep, onScrubStep, totalStep
     }
   };
 
+  const handleKeyDown = (event: KeyDownEvent) => {
+    const { altKey, ctrlKey, key, metaKey, shiftKey } = event.nativeEvent;
+    if (altKey || ctrlKey || metaKey || shiftKey) {
+      return;
+    }
+
+    const steps: Partial<Record<string, number>> = {
+      ArrowDown: currentStep - 1,
+      ArrowLeft: currentStep - 1,
+      ArrowRight: currentStep + 1,
+      ArrowUp: currentStep + 1,
+      End: totalSteps,
+      Home: 0,
+    };
+    const step = steps[key];
+    if (isDefined(step)) {
+      event.preventDefault();
+      onScrubStep(step);
+    }
+  };
+
+  const keyboardProps =
+    Platform.OS === "web"
+      ? {
+          "aria-valuetext": `${t`Move`} ${currentStep}/${totalSteps}`,
+          onKeyDown: handleKeyDown,
+          tabIndex: 0 as const,
+        }
+      : {};
   const stepProgress = replayGetStepProgress(currentStep, totalSteps);
   const stepProgressPercent: `${number}%` = `${stepProgress * 100}%`;
   const fillStyles = [styles.fill, { width: stepProgressPercent }];
@@ -67,6 +96,7 @@ export const ReplayScrubber = ({ awayRanges, currentStep, onScrubStep, totalStep
         onAccessibilityAction={handleAccessibilityAction}
         style={styles.hitArea}
         testID={ReplayScrubberSelectorsEnum.Root}
+        {...keyboardProps}
       >
         <View style={styles.rail} />
         <View onLayout={handleRailLayout} style={styles.track}>

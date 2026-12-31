@@ -18,6 +18,7 @@ export const DailyNextPuzzleBarStyles = StyleSheet.create((theme) => ({
   tomorrow: {
     alignItems: "center",
     flexDirection: "row",
-    gap: theme.spacing.xs,
+    flexWrap: "wrap",
+    gap: theme.spacing.sm,
   },
 }));

@@ -62,7 +62,7 @@ test("14 hint flow", async ({ suuudokuuu }) => {
     await core.tapId(ctx, "HintButtonSelectors.Root");
     await next(ctx, 3);
     await core.expectIdText(ctx, "HintPanelSelectors.ApplyButton", /^Place 4$/iu);
-    await core.tapId(ctx, "HintPanelSelectors.DismissButton");
+    await core.goBack(ctx, "HintPanelSelectors.DismissButton");
     await core.expectNoId(ctx, "HintPanelSelectors.Root");
   });
 

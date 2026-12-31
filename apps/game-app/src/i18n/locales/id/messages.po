@@ -831,6 +831,15 @@ msgstr "Tutup sorotan penyiapan"
 msgid "Display"
 msgstr "Tampilan"
 
+#: src/shell/component/support-ukraine-button.component.tsx
+msgid "Donate"
+msgstr "Donasi"
+
+#: src/setting/component/settings-app-footer.component.tsx
+#: src/shell/component/support-ukraine-button.component.tsx
+msgid "Donate to Ukraine"
+msgstr "Donasi untuk Ukraina"
+
 #: src/play/component/game-mark-pad.component.tsx
 msgid "Done"
 msgstr "Selesai"
@@ -1476,6 +1485,7 @@ msgstr "Skor minimum"
 msgid "Mistakes"
 msgstr "Kesalahan"
 
+#: src/history/component/replay-scrubber.component.tsx
 #: src/history/component/replay-step-card.component.tsx
 msgid "Move"
 msgstr "Langkah"
@@ -2317,11 +2327,6 @@ msgstr "Papan sudoku, 9 kali 9 sel"
 msgid "Sue de Coq"
 msgstr "Sue de Coq"
 
-#: src/setting/component/settings-app-footer.component.tsx
-#: src/shell/component/support-ukraine-button.component.tsx
-msgid "Support Ukraine"
-msgstr "Dukung Ukraina"
-
 #: src/setting/hook/use-theme-token-labels.hook.ts
 msgid "Surface border"
 msgstr "Garis tepi permukaan"
@@ -2742,6 +2747,10 @@ msgstr "Sudoku rekor dunia"
 #: src/play/hook/use-game-engine-events.hook.ts
 msgid "Wrong value. Mistake {mistakeCount} of {maxMistakes}."
 msgstr "Nilai salah. Kesalahan {mistakeCount} dari {maxMistakes}."
+
+#: src/play/hook/use-game-engine-events.hook.ts
+msgid "Wrong value. Mistake {mistakeCount}."
+msgstr "Nilai salah. Kesalahan {mistakeCount}."
 
 #: src/play/hook/use-game-engine-events.hook.ts
 msgid "Wrong value. Too many mistakes, the run is over."

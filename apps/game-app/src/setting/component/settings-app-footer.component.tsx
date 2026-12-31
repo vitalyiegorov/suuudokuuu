@@ -17,7 +17,7 @@ export const SettingsAppFooter = () => {
   const { appName } = getBrand();
   const version = Constants.expoConfig?.version ?? t`Unknown`;
   const versionLabel = t`${appName} · v${version}`;
-  const supportUkraineText = t`Support Ukraine`;
+  const donateText = t`Donate to Ukraine`;
   const flag = <UkraineFlagIcon />;
   const chevron = <DisclosureChevron />;
 
@@ -26,12 +26,12 @@ export const SettingsAppFooter = () => {
       <AppSection>
         <Link asChild href={donationLinkConstant}>
           <AppPressable
-            accessibilityLabel={supportUkraineText}
+            accessibilityLabel={donateText}
             accessibilityRole="link"
             focusRing="inside"
             testID={SettingsAppFooterSelectorsEnum.SupportUkraineLink}
           >
-            <AppRow title={supportUkraineText} trailing={flag} />
+            <AppRow title={donateText} trailing={flag} />
           </AppPressable>
         </Link>
         <AppDivider />

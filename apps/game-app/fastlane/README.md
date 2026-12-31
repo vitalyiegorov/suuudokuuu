@@ -201,6 +201,13 @@ GOOGLE_SERVICE_ACCOUNT_KEY_PATH=... fastlane android android_metadata
 build does not create one, so both iOS lanes pass `app_version` read from
 `apps/game-app/package.json` (the same source `app.config.js` uses).
 
+If another iOS version is `WAITING_FOR_REVIEW`, `IN_REVIEW` or
+`PENDING_DEVELOPER_RELEASE`, each lane warns and skips its upload. The
+TestFlight build stays uploaded. After that version is released, check out
+the new build’s commit and run `fastlane ios ios_metadata` from `apps/game-app`
+with the credentials above, then `fastlane ios ios_screenshots` if requested.
+No rebuild is needed.
+
 fastlane runs lane bodies from `apps/game-app/fastlane` but actions from
 `apps/game-app`, so any path a lane resolves in plain Ruby must be anchored on
 the `FASTLANE_DIR`/`APP_DIR` constants rather than written relative to the
@@ -225,7 +232,7 @@ If the store is ahead, force a higher version as the `## Releases` section of
 the root `AGENTS.md` describes, and release it first. A wrong version cannot be cleaned up afterwards: App Store Connect
 refuses to delete any version once a build exists for the platform, so the only
 correction is to fix `package.json` and re-run the lane, which makes
-`ensure_version!` rename the editable version in place.
+`ensure_version!` rename the draft in place.
 
 **Per-version and per-locale fields.** App Store precheck wants the current year
 in the copyright, so `ios_metadata` writes it at upload time and there is no

@@ -59,6 +59,12 @@ export async function tapId(ctx: Ctx, testId: string): Promise<void> {
   await byId(ctx.screen, testId).tap();
 }
 
+export async function goBack(ctx: Ctx, iosButtonId: string): Promise<void> {
+  await (ctx.device.unstable_raw.platform === "android"
+    ? ctx.device.back()
+    : tapId(ctx, iosButtonId));
+}
+
 export async function expectId(ctx: Ctx, testId: string, timeout?: number): Promise<void> {
   await expect(byId(ctx.screen, testId)).toBeVisible(
     timeout === undefined ? undefined : { timeout },
