@@ -1,5 +1,5 @@
 import { getFieldCell } from "@suuudokuuu/generator";
-import { use } from "react";
+import { use, useRef } from "react";
 
 import { isDefined } from "@rnw-community/shared";
 
@@ -59,6 +59,7 @@ export const useKeyboardControls = (
   const canMarkCells = useCanMarkCells();
   const canUseHistory = useCanUseHistory();
   const findCommandAction = useCommandShortcuts();
+  const isKeyRepeatRef = useRef(false);
   const handleBoardKey = (key: string) => {
     const { isWon, selectedCell, stepScript } = engine.getSnapshot();
 
@@ -94,13 +95,15 @@ export const useKeyboardControls = (
   }: NativeSyntheticEvent<{ readonly key: string }>) => {
     const commandAction = engine.getSnapshot().isWon ? null : findCommandAction(key.toLowerCase());
 
-    if (isDefined(commandAction)) {
-      commandAction();
-    } else {
+    if (!isDefined(commandAction)) {
       handleBoardKey(key);
+    } else if (!isKeyRepeatRef.current) {
+      commandAction();
     }
   };
   const handleKeyDown = ({ nativeEvent }: KeyDownEvent) => {
+    isKeyRepeatRef.current = nativeEvent.repeat === true;
+
     if (canUseHistory && gameIsHistoryShortcut(nativeEvent)) {
       const { handleUndo, handleRedo } = gameGetHistoryControls(engine);
       const applyHistoryStep = nativeEvent.shiftKey ? handleRedo : handleUndo;
