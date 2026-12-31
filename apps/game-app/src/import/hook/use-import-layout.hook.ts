@@ -11,7 +11,6 @@ import { useUnistyles } from "react-native-unistyles";
 
 import { IsPadConstant } from "../../@generic/constant/is-pad.constant.ts";
 import { ShortScreenHeightConstant } from "../../@generic/constant/short-screen-height.constant.ts";
-import { getSheetReferenceHeight } from "../../chrome/util/get-sheet-reference-height.util.ts";
 import { gameGetBoardGeometry } from "../../game/util/game-get-board-geometry.util.ts";
 import { useSettings } from "../../preference/hook/use-settings.hook.ts";
 import { ImportHeaderHeightConstant } from "../constant/import-header-height.constant.ts";
@@ -21,21 +20,50 @@ import type { LayoutChangeEvent } from "react-native";
 const ImportWebDetent = 0.975;
 const ImportDetent = Platform.OS === "web" ? ImportWebDetent : 1;
 const CanSheetGrow = Platform.OS !== "android";
-const ImportBoardSideMax = 480;
+const ImportWebBoardSideMax = 480;
+const ImportNativeBoardSideMax = 720;
+const ImportBoardSideMax = Platform.OS === "web" ? ImportWebBoardSideMax : ImportNativeBoardSideMax;
+const ImportPadWideWindowMin = 1000;
+const ImportAndroidWideWindowMin = 900;
+const ImportWideWindowMin = IsPadConstant ? ImportPadWideWindowMin : ImportAndroidWideWindowMin;
+const ImportWideBoardSideMax = 560;
+const ImportWideControlsWidth = 280;
+const ImportWidePad = { padRowCount: 2, padRowHeight: 56 };
+const ImportWideText = {
+  controlsWidth: ImportWideControlsWidth,
+  guidanceLineCount: 3,
+  statusLineCount: 2,
+  statusWidth: ImportWideControlsWidth,
+};
+const ImportStackedStatusLineCount = Platform.OS === "web" ? 2 : 1;
+const ImportSingleRowFrameMin = 560;
+const ImportSingleRowWindowHeightMin = 900;
 const ImportBoardCellSizeMin = 26;
 const ImportBoardSideMin = defaultSudokuConfig.fieldSize * ImportBoardCellSizeMin;
 const ImportStatusLinesHeight = 44;
 const ImportStatusWrapHeight = 18;
+const ImportWideStatusWrapHeight = 58;
 const ImportSourceRowCount = 3;
 const ImportSourcesHeight =
   ControlSizeConstant.lg + ControlSizeConstant.md * ImportSourceRowCount + ControlSizeConstant.lg;
 
-const PadSourcesHeightTolerance = 1.2;
 const ImportBoardGeometryOptions = {
   reservedHeight: 0,
   fieldSize: defaultSudokuConfig.fieldSize,
   fieldGroupSize: defaultSudokuConfig.fieldGroupWidth,
 };
+
+const getStackedPad = (frameSide: number, windowHeight: number, pressHeight: number) =>
+  frameSide >= ImportSingleRowFrameMin && windowHeight >= ImportSingleRowWindowHeightMin
+    ? { padRowCount: 1, padRowHeight: ControlSizeConstant.lg }
+    : { padRowCount: 2, padRowHeight: pressHeight };
+
+const getStackedText = (controlsWidth: number, statusWidth: number) => ({
+  controlsWidth,
+  guidanceLineCount: 1,
+  statusLineCount: ImportStackedStatusLineCount,
+  statusWidth,
+});
 
 export const useImportLayout = (hasBoard: boolean) => {
   const window = useWindowDimensions();
@@ -50,10 +78,16 @@ export const useImportLayout = (hasBoard: boolean) => {
   const headerHeight = ImportHeaderHeightConstant - (isCompact ? SpacingConstant.sm : 0);
   const contentInset = isCompact ? SpacingConstant.xs : SpacingConstant.md;
   const statusFontScale = Math.min(fontScale, CompactMaxFontSizeMultiplierConstant);
-  const canStatusWrap = Platform.OS === "web" && !isCompact;
-  const statusLinesHeight = ImportStatusLinesHeight + (canStatusWrap ? ImportStatusWrapHeight : 0);
+  const isWide =
+    Platform.OS !== "web" && window.width >= ImportWideWindowMin && window.width > window.height;
+  const webWrapHeight = Platform.OS === "web" && !isCompact ? ImportStatusWrapHeight : 0;
+  const statusLinesHeight =
+    ImportStatusLinesHeight + (isWide ? ImportWideStatusWrapHeight : webWrapHeight);
   const statusHeight = gap * 2 + statusLinesHeight * statusFontScale + ControlSizeConstant.sm;
-  const frameSide = Math.min(window.width - SpacingConstant.md * 2, ImportBoardSideMax);
+  const frameSide = Math.min(
+    window.width - SpacingConstant.md * 2,
+    isWide ? ImportWideBoardSideMax : ImportBoardSideMax,
+  );
   const frameGeometry = {
     ...ImportBoardGeometryOptions,
     cellMargin,
@@ -61,25 +95,24 @@ export const useImportLayout = (hasBoard: boolean) => {
     availableHeight: frameSide,
   };
   const frameWidth = gameGetBoardGeometry(frameGeometry).boardSize;
-  const dockHeight = pressHeight * 3 + gap * 2 + rt.insets.bottom;
+  const dockInset = isWide ? 0 : gap + rt.insets.bottom;
+  const { padRowCount, padRowHeight } = isWide
+    ? ImportWidePad
+    : getStackedPad(frameSide, window.height, pressHeight);
+  const dockHeight = padRowHeight * padRowCount + pressHeight + gap + dockInset;
   const contentHeight = headerHeight + frameWidth + statusHeight + contentInset * 2 + dockHeight;
   const sourcesHeight =
     headerHeight + ImportSourcesHeight * fontScale + SpacingConstant.lg * 2 + SpacingConstant.md;
   const topInset = Platform.OS === "web" ? 0 : rt.insets.top;
-  const maximumSheetHeight = getSheetReferenceHeight(window.height) - topInset;
+  const maximumSheetHeight = window.height - topInset;
   const fullSheetHeight = maximumSheetHeight * ImportDetent;
-  const isPhoneSheet = Platform.OS !== "web" && frameSide < ImportBoardSideMax;
-  const calculatedSheetHeight = isPhoneSheet
-    ? fullSheetHeight
-    : Math.min(contentHeight, fullSheetHeight);
-  const sheetHeight = Math.min(
-    IsPadConstant ? window.height - topInset : calculatedSheetHeight,
-    measuredSheetHeight ?? calculatedSheetHeight,
-  );
-  const maximumSourcesHeight = sourcesHeight * (IsPadConstant ? PadSourcesHeightTolerance : 1);
-  const areaHeight = sheetHeight - headerHeight - dockHeight - contentInset * 2;
+  const calculatedSheetHeight =
+    Platform.OS === "web" ? Math.min(contentHeight, fullSheetHeight) : fullSheetHeight;
+  const sheetHeight = Math.min(calculatedSheetHeight, measuredSheetHeight ?? calculatedSheetHeight);
+  const areaHeight =
+    sheetHeight - headerHeight - contentInset * 2 - (isWide ? rt.insets.bottom : dockHeight);
   const boardSide = Math.floor(
-    Math.max(ImportBoardSideMin, Math.min(frameSide, areaHeight - statusHeight)),
+    Math.max(ImportBoardSideMin, Math.min(frameSide, areaHeight - (isWide ? 0 : statusHeight))),
   );
   const boardGeometry = gameGetBoardGeometry({
     ...frameGeometry,
@@ -90,9 +123,9 @@ export const useImportLayout = (hasBoard: boolean) => {
   const shownSheetHeight = isFullSheet ? calculatedSheetHeight : sourcesHeight;
   const detents = [Math.min(shownSheetHeight / maximumSheetHeight, ImportDetent)];
   const handleScrollLayout = ({ nativeEvent: { layout } }: LayoutChangeEvent) => {
-    const newSheetHeight = layout.y + layout.height + (hasBoard ? dockHeight : 0);
+    const newSheetHeight = layout.y + layout.height + (hasBoard && !isWide ? dockHeight : 0);
 
-    if (Math.floor(newSheetHeight - rt.insets.bottom) > maximumSourcesHeight) {
+    if (Math.floor(newSheetHeight - rt.insets.bottom) > sourcesHeight) {
       setMeasuredSheetHeight(newSheetHeight);
     }
   };
@@ -103,9 +136,13 @@ export const useImportLayout = (hasBoard: boolean) => {
     boardGeometry,
     detents,
     dockHeight,
+    dockInset,
     isCompact,
+    isWide,
+    padRowHeight,
+    padRowCount,
     scrollLayoutProps,
     statusHeight,
-    statusWidth: frameSide,
+    ...(isWide ? ImportWideText : getStackedText(boardGeometry.boardSize, frameSide)),
   };
 };

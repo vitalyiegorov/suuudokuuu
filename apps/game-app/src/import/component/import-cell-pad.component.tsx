@@ -1,31 +1,31 @@
 import { defaultSudokuConfig } from "@suuudokuuu/generator";
-import { ControlSizeConstant, SpacingConstant } from "@suuudokuuu/theme";
-import { useAppLayout } from "@suuudokuuu/ui";
+import { SpacingConstant } from "@suuudokuuu/theme";
 import { View } from "react-native";
 
-import { ShortScreenHeightConstant } from "../../@generic/constant/short-screen-height.constant.ts";
 import { ImportCellPadStyles as styles } from "../style/import-cell-pad.style.ts";
 
 import { ImportCellPadButton } from "./import-cell-pad-button.component.tsx";
 
-const padValues = Array.from({ length: defaultSudokuConfig.fieldSize }, (_, index) => index + 1);
-const firstRowLength = 5;
-const padRows = [
-  padValues.slice(0, firstRowLength),
-  [...padValues.slice(firstRowLength), defaultSudokuConfig.blankCellValue],
+const padValues = [
+  ...Array.from({ length: defaultSudokuConfig.fieldSize }, (_, index) => index + 1),
+  defaultSudokuConfig.blankCellValue,
 ];
 
 interface Props {
   readonly isDisabled: boolean;
   readonly onInput: (value: number) => void;
+  readonly rowHeight: number;
+  readonly rowCount: number;
   readonly width: number;
 }
 
-export const ImportCellPad = ({ isDisabled, onInput, width }: Props) => {
-  const isShortScreen = useAppLayout().height < ShortScreenHeightConstant;
-  const rowHeight = isShortScreen ? ControlSizeConstant.sm : ControlSizeConstant.md;
+export const ImportCellPad = ({ isDisabled, onInput, rowHeight, rowCount, width }: Props) => {
+  const rowLength = padValues.length / rowCount;
+  const padRows = Array.from({ length: rowCount }, (_, index) =>
+    padValues.slice(index * rowLength, (index + 1) * rowLength),
+  );
   const rowStyles = styles.row(rowHeight);
-  const keySize = Math.min(rowHeight, Math.floor(width / firstRowLength)) - SpacingConstant.xs;
+  const keySize = Math.min(rowHeight, Math.floor(width / rowLength)) - SpacingConstant.xs;
 
   return (
     <View style={styles.pad}>

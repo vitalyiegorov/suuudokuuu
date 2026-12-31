@@ -11,7 +11,6 @@ import { isDefined } from "@rnw-community/shared";
 import { HomeHrefConstant } from "../../@generic/constant/home-href.constant.ts";
 import { IsPadConstant } from "../../@generic/constant/is-pad.constant.ts";
 import { SheetFrame } from "../../chrome/component/sheet-frame.component.tsx";
-import { getSheetReferenceHeight } from "../../chrome/util/get-sheet-reference-height.util.ts";
 import { SettingsOptionSheet } from "../component/settings-option-sheet.component.tsx";
 import { useSettingsOptionSheetConfig } from "../hook/use-settings-option-sheet-config.hook.ts";
 
@@ -23,12 +22,14 @@ const FullDetent = 1;
 const MaxInitialDetent = 0.64;
 const MinInitialDetent = 0.32;
 const MinimumScreenHeight = 1;
+const PadSheetHeight = 620;
 const RowMinHeight = 66;
 
 const getAllowedDetents = (optionCount: number, screenHeight: number, fontScale: number) => {
   const textScale = Math.min(Math.max(fontScale, 1), MaxFontSizeMultiplierConstant);
   const contentHeight = (BaseContentHeight + RowMinHeight * optionCount) * textScale;
-  const measuredScreenHeight = Math.max(screenHeight, MinimumScreenHeight);
+  const sheetHeight = IsPadConstant ? Math.min(PadSheetHeight, screenHeight) : screenHeight;
+  const measuredScreenHeight = Math.max(sheetHeight, MinimumScreenHeight);
   const unclampedDetent = contentHeight / measuredScreenHeight;
   const windowDetent =
     textScale > CompactMaxFontSizeMultiplierConstant ? ExpandedDetent : MaxInitialDetent;
@@ -64,7 +65,7 @@ export const SettingsOptionSheetScreen = () => {
   return (
     <SheetFrame
       accessibilityLabel={config.title}
-      detents={getAllowedDetents(config.items.length, getSheetReferenceHeight(height), fontScale)}
+      detents={getAllowedDetents(config.items.length, height, fontScale)}
       isContentSized
     >
       <SettingsOptionSheet

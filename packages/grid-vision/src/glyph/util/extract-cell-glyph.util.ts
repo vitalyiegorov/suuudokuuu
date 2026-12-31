@@ -313,6 +313,8 @@ export const extractCellGlyph = (
 
   return {
     glyph: sampleGlyph(darkness, bounds),
+    bounds,
+    pieces,
     strokeHeight: measureStrokeHeight(pieces),
     isLightInk,
   };

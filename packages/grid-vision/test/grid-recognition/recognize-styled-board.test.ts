@@ -7,6 +7,7 @@ import {
   drawCanvasRegion,
   readCanvasImage,
 } from "../../scripts/shared/read-canvas-region.ts";
+import { SeededRandom } from "../../scripts/shared/seeded-random.ts";
 import { GridRecognitionKindEnum, recognizeGrid } from "../../src/index.ts";
 
 import type { SKRSContext2D } from "@napi-rs/canvas";
@@ -43,12 +44,25 @@ const HINT_CARD_RADIUS = 24;
 const HINT_TEXT_OFFSET = 60;
 const TITLE_X = 40;
 const TITLE_Y = 220;
+const ARROW_SPREAD = 4;
+const HIGH_QUALITY = 90;
+const CHAIN_CELLS = [
+  [0, 0],
+  [2, 1],
+  [4, 2],
+  [5, 1],
+] as const;
+const SHIFTED_ENTRIES = "17429";
+const ENTRY_ROW = 5;
+const ENTRY_COLUMN = 2;
+const ENTRY_SHIFT = 7;
 const READS = [
-  { isSmooth: true, quality: 90 },
+  { isSmooth: true, quality: HIGH_QUALITY },
   { isSmooth: false, quality: 75 },
 ];
 
 interface SceneInterface {
+  readonly weight?: string;
   readonly name: string;
   readonly page: string;
   readonly board: string;
@@ -72,6 +86,17 @@ const drawChainLines = (context: SKRSContext2D): void => {
     context.lineTo(BOARD_X + toX, BOARD_Y + toY);
   }
   context.stroke();
+};
+
+const CHAIN_SCENE: SceneInterface = {
+  name: "chain lines drawn across digits and pencil marks",
+  page: "#ffffff",
+  board: "#ffffff",
+  line: "#222222",
+  ink: "#111111",
+  pencil: "#555555",
+  paintCell: () => null,
+  drawOverlay: drawChainLines,
 };
 
 const SCENES: SceneInterface[] = [
@@ -124,16 +149,7 @@ const SCENES: SceneInterface[] = [
       context.strokeRect(BOARD_X, BOARD_Y, BOARD_SIZE, CELL_SIZE);
     },
   },
-  {
-    name: "chain lines drawn across digits and pencil marks",
-    page: "#ffffff",
-    board: "#ffffff",
-    line: "#222222",
-    ink: "#111111",
-    pencil: "#555555",
-    paintCell: () => null,
-    drawOverlay: drawChainLines,
-  },
+  CHAIN_SCENE,
 ];
 
 const drawCell = (context: SKRSContext2D, scene: SceneInterface, cell: number): void => {
@@ -150,7 +166,7 @@ const drawCell = (context: SKRSContext2D, scene: SceneInterface, cell: number): 
 
   if (PUZZLE[cell] !== ".") {
     context.fillStyle = ink;
-    context.font = `${Math.round(CELL_SIZE * DIGIT_SIZE_RATIO)}px sans-serif`;
+    context.font = `${scene.weight ?? "normal"} ${Math.round(CELL_SIZE * DIGIT_SIZE_RATIO)}px sans-serif`;
     context.fillText(PUZZLE.charAt(cell), left + CELL_SIZE / 2, top + CELL_SIZE / 2 + 1);
   } else if (scene.pencil !== null) {
     context.fillStyle = scene.pencil;
@@ -216,3 +232,112 @@ describe("recognizeGrid on styled and annotated boards", () => {
     );
   });
 });
+
+const drawBoxedChain = (context: SKRSContext2D): void => {
+  const random = new SeededRandom(7);
+  const side = PENCIL_MARK_STEP;
+  const inset = side / 2;
+  const nodes = CHAIN_CELLS.map(([column, row]) => {
+    const shift = random.pick([-side, 0, side]);
+
+    return {
+      x: BOARD_X + (column + PIXEL_OFFSET) * CELL_SIZE + shift,
+      y: BOARD_Y + (row + PIXEL_OFFSET) * CELL_SIZE + shift,
+    };
+  });
+
+  context.lineWidth = 2;
+  nodes.forEach(({ x, y }, index) => {
+    const previous = nodes[index - 1];
+
+    context.strokeStyle = "#2a62d0";
+    context.strokeRect(x - inset, y - inset, side, side);
+    if (previous) {
+      context.save();
+      context.translate(x, y);
+      context.rotate(Math.atan2(previous.y - y, previous.x - x));
+      context.strokeStyle = "#d02a2a";
+      context.setLineDash([7, 4]);
+      context.beginPath();
+      context.moveTo(inset, 0);
+      context.lineTo(Math.hypot(previous.y - y, previous.x - x) - inset, 0);
+      context.stroke();
+      context.setLineDash([]);
+      context.beginPath();
+      context.moveTo(side, -ARROW_SPREAD);
+      context.lineTo(inset, 0);
+      context.lineTo(side, ARROW_SPREAD);
+      context.stroke();
+      context.restore();
+    }
+  });
+};
+
+describe("recognizeGrid on a chain of boxed candidates", () => {
+  const canvas = renderScene({ ...CHAIN_SCENE, drawOverlay: drawBoxedChain });
+
+  it.each([true, false])("should ignore dashed diagonal arrows with smoothing %s", (smooth) => {
+    const resized = drawCanvasRegion(canvas, WHOLE_IMAGE_REGION, smooth);
+
+    for (const quality of [HIGH_QUALITY, 70]) {
+      expect(recognizeGrid(readCanvasImage(resized, quality))).toMatchObject({
+        kind: GridRecognitionKindEnum.RECOGNIZED,
+        puzzleString: PUZZLE,
+      });
+    }
+  });
+});
+
+it.each(READS)(
+  "should keep thin off-center entries beside bold clues and a chain at %o",
+  ({ isSmooth, quality }) => {
+    const canvas = renderScene({
+      ...CHAIN_SCENE,
+      weight: "bold",
+      drawOverlay: (context) => {
+        drawBoxedChain(context);
+        context.fillStyle = "#145adb";
+        context.font = `${Math.round(CELL_SIZE * DIGIT_SIZE_RATIO)}px sans-serif`;
+        Array.from(SHIFTED_ENTRIES).forEach((digit, column) => {
+          context.fillText(
+            digit,
+            BOARD_X + (ENTRY_COLUMN + column + PIXEL_OFFSET) * CELL_SIZE + ENTRY_SHIFT,
+            BOARD_Y + (ENTRY_ROW + PIXEL_OFFSET) * CELL_SIZE,
+          );
+        });
+      },
+      pencil: null,
+    });
+    const first = ENTRY_ROW * GRID_SIZE + ENTRY_COLUMN;
+
+    expect(
+      recognizeGrid(
+        readCanvasImage(drawCanvasRegion(canvas, WHOLE_IMAGE_REGION, isSmooth), quality),
+      ),
+    ).toMatchObject({
+      kind: GridRecognitionKindEnum.RECOGNIZED,
+      puzzleString: `${PUZZLE.slice(0, first)}${SHIFTED_ENTRIES}${PUZZLE.slice(first + SHIFTED_ENTRIES.length)}`,
+    });
+  },
+);
+
+it.each(["2", "4", "7", "9"])(
+  "should keep a single oversized blue %s on an unmarked board",
+  (digit) => {
+    const canvas = renderScene({
+      ...CHAIN_SCENE,
+      pencil: null,
+      drawOverlay: (context) => {
+        context.fillStyle = "#145adb";
+        context.font = "45px sans-serif";
+        context.fillText(digit, BOARD_X + CELL_SIZE / 2, BOARD_Y + CELL_SIZE / 2);
+      },
+    });
+    const resized = drawCanvasRegion(canvas, WHOLE_IMAGE_REGION, true);
+
+    expect(recognizeGrid(readCanvasImage(resized, HIGH_QUALITY))).toMatchObject({
+      kind: GridRecognitionKindEnum.RECOGNIZED,
+      puzzleString: `${digit}${PUZZLE.slice(1)}`,
+    });
+  },
+);

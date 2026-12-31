@@ -14,10 +14,17 @@ interface Props {
   readonly clueString: string;
   readonly entryString: string;
   readonly lead: string | null;
+  readonly lineCount: number;
   readonly assessment: Pick<SerializedPuzzleInterface, "solutionString"> | null;
 }
 
-export const ImportReviewGuidance = ({ clueString, entryString, lead, assessment }: Props) => {
+export const ImportReviewGuidance = ({
+  clueString,
+  entryString,
+  lead,
+  lineCount,
+  assessment,
+}: Props) => {
   const { t } = useLingui();
   const solutionString = assessment?.solutionString ?? null;
   const entryCount = Array.from(entryString).filter((digit) => /[1-9]/u.test(digit)).length;
@@ -54,6 +61,7 @@ export const ImportReviewGuidance = ({ clueString, entryString, lead, assessment
     <AppFitText
       accessibilityLiveRegion="polite"
       minimumFontScale={0.5}
+      numberOfLines={lineCount}
       style={styles.guidance}
       testID={ImportScreenSelectorsEnum.Guidance}
       tone="hint"
