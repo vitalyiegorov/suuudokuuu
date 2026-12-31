@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.58.1](https://github.com/vitalyiegorov/suuudokuuu/compare/v2.58.0...v2.58.1) (2026-12-31)
+
+
+### chore
+
+* **game-app:** show hints, scans and races in new store pictures ([#1122](https://github.com/vitalyiegorov/suuudokuuu/issues/1122)) ([e6fafd1](https://github.com/vitalyiegorov/suuudokuuu/commit/e6fafd1c2ce82c44cdcfb182026890b552ebeafb))
+
 ## [2.58.0](https://github.com/vitalyiegorov/suuudokuuu/compare/v2.57.1...v2.58.0) (2026-12-31)
 
 
