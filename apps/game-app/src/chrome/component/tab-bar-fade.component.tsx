@@ -14,7 +14,7 @@ export const TabBarFade = ({ tabBarHeight }: Props) => {
   const insets = useSafeAreaInsets();
   const isCompactScreen = useWindowDimensions().height < CompactScreenHeightConstant;
   const { bottomFadeHeight } = AppScreenChromeConfig;
-  const fadeHeight = isCompactScreen ? bottomFadeHeight / 2 : bottomFadeHeight;
+  const fadeHeight = isCompactScreen ? bottomFadeHeight / 3 : bottomFadeHeight;
   const fadeInsets = {
     ...insets,
     bottom: insets.bottom + tabBarHeight - fadeHeight / 2,

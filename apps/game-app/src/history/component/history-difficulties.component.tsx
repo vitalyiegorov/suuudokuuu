@@ -1,5 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
-import { AppDivider, AppMetricStripItem, AppSection } from "@suuudokuuu/ui";
+import { AppDivider, AppMetricStripItem, AppSection, useAppLayout } from "@suuudokuuu/ui";
 import { Fragment } from "react";
 import { View } from "react-native";
 
@@ -16,12 +16,16 @@ interface Props {
 
 export const HistoryDifficulties = ({ difficultyStats }: Props) => {
   const { t } = useLingui();
+  const { width } = useAppLayout();
+  const bestText = t`Best`;
+  const averageText = t`Average`;
+  const columnLabelStyle = styles.columnLabel(width, Math.max(bestText.length, averageText.length));
 
   const columnLabels = (
     <View aria-hidden style={styles.columnLabels}>
       <HistoryDifficultyMetrics>
-        <AppMetricStripItem label={t`Best`} labelStyle={styles.columnLabel} />
-        <AppMetricStripItem label={t`Average`} labelStyle={styles.columnLabel} />
+        <AppMetricStripItem label={bestText} labelStyle={columnLabelStyle} />
+        <AppMetricStripItem label={averageText} labelStyle={columnLabelStyle} />
       </HistoryDifficultyMetrics>
     </View>
   );
