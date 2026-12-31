@@ -47,7 +47,7 @@ export const DifficultyComplexitySlider = ({ difficulty }: Props) => {
         <AppText variant="captionStrong">
           <Trans>Difficulty</Trans>
         </AppText>
-        <AppText numberOfLines={1} style={styles.description} tone="hint" variant="caption">
+        <AppText numberOfLines={2} style={styles.description} tone="hint" variant="caption">
           {t(DifficultyDescriptions[difficulty])}
         </AppText>
       </View>

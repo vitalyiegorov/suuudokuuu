@@ -8,6 +8,7 @@ import Settings from "lucide-react-native/icons/settings";
 import { Activity } from "react";
 import { Platform } from "react-native";
 
+import { TabBarContentGapConstant } from "../../chrome/constant/tab-bar-content-gap.constant.ts";
 import { TabBarInsetContext } from "../../chrome/context/tab-bar-inset.context.ts";
 import { FloatingTabBarConstant } from "../constant/floating-tab-bar.constant.ts";
 import { MainTabLayoutSelectorsEnum } from "../enum/main-tab-layout-selectors.enum.ts";
@@ -18,12 +19,11 @@ import type { BottomTabBarProps } from "expo-router/tabs";
 import type { ReactElement } from "react";
 import type { ColorValue } from "react-native";
 
-const FloatingTabBarContentBreathingRoom = 32;
 const FloatingTabBarOccupiedHeight =
   FloatingTabBarConstant.itemHeight +
   FloatingTabBarConstant.rowPadding * 2 +
   FloatingTabBarConstant.bottomMargin +
-  FloatingTabBarContentBreathingRoom;
+  TabBarContentGapConstant;
 
 interface TabBarIconInput {
   readonly color: ColorValue;

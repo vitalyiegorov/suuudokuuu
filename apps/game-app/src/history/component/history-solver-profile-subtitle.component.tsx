@@ -27,7 +27,7 @@ export const HistorySolverProfileSubtitle = ({ profile }: Props) => {
     : HistoryMissingValueText;
 
   return (
-    <AppText numberOfLines={1} tone="hint" variant="caption">
+    <AppText tone="hint" variant="caption">
       {t`Avg recent ${averageRecentSeText} · Most played ${mostPlayedDifficultyText}`}
     </AppText>
   );

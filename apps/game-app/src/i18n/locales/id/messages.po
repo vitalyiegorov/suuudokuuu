@@ -365,6 +365,10 @@ msgstr "Main cepat untuk mengurangi penalti waktu"
 msgid "Be wise, be smart, be quick..."
 msgstr "Berpikir cerdas, main cepat..."
 
+#: src/history/component/history-difficulties.component.tsx
+msgid "Best"
+msgstr "Terbaik"
+
 #: src/history/component/history-games-summary-band.component.tsx
 #: src/history/component/history-progress-box.component.tsx
 msgid "Best score"
@@ -379,7 +383,6 @@ msgstr "Skor terbaik dan waktu terbaik hanya ditentukan berdasarkan kemenangan t
 msgid "Best technique"
 msgstr "Teknik terbaik"
 
-#: src/history/component/history-difficulties.component.tsx
 #: src/history/component/history-difficulty.component.tsx
 #: src/history/component/history-games-summary-band.component.tsx
 msgid "Best time"

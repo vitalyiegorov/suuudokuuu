@@ -106,7 +106,7 @@ The native tabs run with `disableAutomaticContentInsets`, so UIKit never adds it
 
 ### Tab headers
 
-All four tab screens use `CollapsibleChromePage`: a large title that shrinks to the middle on scroll, with an optional small button in `trailing`. A screen never builds its own tab header. `TabBarFade` lets the content run on under the floating tab bar and fades it with the same blur and veil as the header. On iOS the safe area of a tab contains the tab bar, so `TabBarFade` takes the inset of the screen edge from the window instead; with the tab's own inset the fade would be a solid strip that cuts the content above the bar.
+All four tab screens use `CollapsibleChromePage`: a large title that shrinks to the middle on scroll, with an optional small button in `trailing`. A screen never builds its own tab header. `TabBarFade` lets the content run on under the floating tab bar and fades it with the same blur and veil as the header, at full strength from the top edge of the bar. It finds that edge from the safe area and `TabBarInsetContext`, which every tab layout sets to the height its bar adds to the safe area plus `TabBarContentGapConstant`. On iOS the safe area of a tab already contains the bar, so there the inset is only the gap.
 
 ### Animated styles
 

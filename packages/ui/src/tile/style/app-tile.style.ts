@@ -1,8 +1,10 @@
+import { CompactMaxFontSizeMultiplierConstant } from "@suuudokuuu/theme";
 import { StyleSheet } from "react-native-unistyles";
 
 import { getTileColumnCount } from "../util/get-tile-column-count.util.ts";
 
 const TileSize = 58;
+const LabelLineCount = 2;
 
 export const AppTileStyles = StyleSheet.create((theme, rt) => ({
   column: {
@@ -11,6 +13,12 @@ export const AppTileStyles = StyleSheet.create((theme, rt) => ({
     width: `${100 / getTileColumnCount(rt.screen.width, rt.fontScale)}%`,
   },
   count: { fontVariant: ["tabular-nums"], textTransform: "none" },
+  countedLabel: {
+    minHeight:
+      theme.text.overline.lineHeight *
+      LabelLineCount *
+      Math.min(rt.fontScale, CompactMaxFontSizeMultiplierConstant),
+  },
   label: {
     alignSelf: "stretch",
     marginTop: theme.spacing.sm,

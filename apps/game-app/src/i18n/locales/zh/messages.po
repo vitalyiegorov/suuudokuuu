@@ -365,6 +365,10 @@ msgstr "尽快完成以减少时间惩罚"
 msgid "Be wise, be smart, be quick..."
 msgstr "想得巧，落得快..."
 
+#: src/history/component/history-difficulties.component.tsx
+msgid "Best"
+msgstr "最佳"
+
 #: src/history/component/history-games-summary-band.component.tsx
 #: src/history/component/history-progress-box.component.tsx
 msgid "Best score"
@@ -379,7 +383,6 @@ msgstr "最高分和最佳时间只计算未使用提示的胜局。计算平均
 msgid "Best technique"
 msgstr "最佳技巧"
 
-#: src/history/component/history-difficulties.component.tsx
 #: src/history/component/history-difficulty.component.tsx
 #: src/history/component/history-games-summary-band.component.tsx
 msgid "Best time"

@@ -17,8 +17,7 @@ interface Props {
   readonly children: ReactNode;
 }
 
-const VeilAlpha = 0.85;
-const FallbackVeilAlpha = 0.92;
+const VeilAlpha = 0.95;
 
 export const ScreenChromeThemeProvider = ({ children }: Props) => {
   const { colorScheme, theme } = use(ThemeContext);
@@ -26,15 +25,11 @@ export const ScreenChromeThemeProvider = ({ children }: Props) => {
   const isDark = colorScheme === ColorSchemaEnum.Dark;
   const screenChromeColorScheme: ScreenChromeColorScheme = isDark ? "dark" : "light";
   const veilColor = applyColorAlpha(theme.colors.background, VeilAlpha);
-  const fallbackVeilColor = applyColorAlpha(theme.colors.background, FallbackVeilAlpha);
+  const veilColors = { [screenChromeColorScheme]: { solid: veilColor, wash: veilColor } };
   const screenChromeConfig: ScreenChromeConfigOverridesInterface = {
     ...AppScreenChromeConfig,
-    colors: {
-      [screenChromeColorScheme]: { solid: veilColor, wash: veilColor },
-    },
-    fallbackColors: {
-      [screenChromeColorScheme]: { solid: fallbackVeilColor, wash: fallbackVeilColor },
-    },
+    colors: veilColors,
+    fallbackColors: veilColors,
   };
 
   return (

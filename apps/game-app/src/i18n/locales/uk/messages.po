@@ -367,6 +367,10 @@ msgstr "Грайте швидко, щоб зменшити штрафи за ч�
 msgid "Be wise, be smart, be quick..."
 msgstr "Думайте мудро, грайте швидко..."
 
+#: src/history/component/history-difficulties.component.tsx
+msgid "Best"
+msgstr "Найкраще"
+
 #: src/history/component/history-games-summary-band.component.tsx
 #: src/history/component/history-progress-box.component.tsx
 msgid "Best score"
@@ -381,7 +385,6 @@ msgstr "Для визначення рекорду й найкращого ча�
 msgid "Best technique"
 msgstr "Найкраща техніка"
 
-#: src/history/component/history-difficulties.component.tsx
 #: src/history/component/history-difficulty.component.tsx
 #: src/history/component/history-games-summary-band.component.tsx
 msgid "Best time"

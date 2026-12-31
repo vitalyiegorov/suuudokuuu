@@ -21,11 +21,12 @@ export const HistoryDifficulties = ({ difficultyStats }: Props) => {
   const columnLabels = (
     <View aria-hidden style={styles.columnLabels}>
       <HistoryDifficultyMetrics>
-        {[t`Best time`, t`Average`].map((label) => (
+        {[t`Best`, t`Average`].map((label) => (
           <AppText
             key={label}
             maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
-            numberOfLines={2}
+            adjustsFontSizeToFit
+            numberOfLines={1}
             style={styles.columnLabel}
             tone="hint"
             variant="overline"

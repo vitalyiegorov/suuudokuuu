@@ -6,6 +6,7 @@ export const ReplayTechniqueStyles = StyleSheet.create((theme) => ({
     flexDirection: "row",
     gap: theme.spacing.xs,
     justifyContent: "center",
+    marginBottom: theme.spacing.xs,
     minHeight: theme.spacing.xl,
   },
 }));
