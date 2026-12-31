@@ -174,7 +174,8 @@ Screenshots, end to end:
   first version of any platform can be deleted" and "A version cannot be deleted if
   any build has been uploaded for the platform". The only correction is to fix
   `package.json` and re-run the lane: `deliver`'s `ensure_version!` renames the
-  editable version in place.
+  draft in place. Both lanes skip a different version waiting for review,
+  in review or pending developer release.
 - **Copyright must carry the current year** or precheck flags it. The
   `ios_metadata` lane writes the year at upload time, so there is no
   `copyright.txt` to keep current.
@@ -205,7 +206,7 @@ Screenshots, end to end:
   Store Connect is enough - `eas submit` only uploads the binary), the ASC API
   refuses screenshot deletion with "Can't Delete Screenshot After Submit for
   review", so `ios_screenshots`' `overwrite_screenshots: true` fails after
-  retries. Metadata pushes still go through; Google Play has no such lock.
+  retries. Same-version metadata pushes still go through; Google Play has no such lock.
   Push screenshots before submitting the version for review, or after approval
   to the next editable version; the only same-version escape is cancelling the
   review submission.
