@@ -16,6 +16,7 @@ export const AppButtonStyles = StyleSheet.create((theme) => ({
   text: {
     flexShrink: 1,
     textAlign: "center",
+    textAlignVertical: "center",
     variants: {
       variant: {
         accent: { color: appButtonGetTextColor(theme, "accent") },

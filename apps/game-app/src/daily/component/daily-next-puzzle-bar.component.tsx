@@ -16,6 +16,7 @@ import { DailyNextPuzzleBarStyles as styles } from "../style/daily-next-puzzle-b
 import type { ReactNode } from "react";
 
 const ClockIconSize = 18;
+const NoBreakSpace = "\u00A0";
 
 interface Props {
   readonly children: ReactNode;
@@ -37,8 +38,14 @@ export const DailyNextPuzzleBar = ({ children, nowMs, todayDayNumber }: Props) =
   const minutes = Math.floor(
     (secondsUntilTomorrow % TimeConstant.secondsPerHour) / TimeConstant.secondsPerMinute,
   );
-  const hoursText = t({ message: plural(hours, { one: "# hr", other: "# hr" }) });
-  const minutesText = t({ message: plural(minutes, { one: "# min", other: "# min" }) });
+  const hoursText = t({ message: plural(hours, { one: "# hr", other: "# hr" }) }).replace(
+    " ",
+    NoBreakSpace,
+  );
+  const minutesText = t({ message: plural(minutes, { one: "# min", other: "# min" }) }).replace(
+    " ",
+    NoBreakSpace,
+  );
 
   return (
     <View style={styles.root} testID={DailyNextPuzzleBarSelectorsEnum.Root}>
