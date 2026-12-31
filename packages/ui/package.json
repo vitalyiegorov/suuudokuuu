@@ -1,6 +1,6 @@
 {
   "name": "@suuudokuuu/ui",
-  "version": "2.58.0",
+  "version": "2.58.1",
   "private": true,
   "sideEffects": false,
   "exports": {
