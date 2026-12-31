@@ -512,6 +512,14 @@ msgstr "可以离线使用吗？"
 msgid "Does Suuudokuuu offer a large-print version of this booklet?"
 msgstr "Suuudokuuu 提供这本册子的大字号版本吗？"
 
+#: src/home/component/ukraine-section.component.tsx
+msgid "Donate to Come Back Alive"
+msgstr "向 Come Back Alive 捐款"
+
+#: src/home/component/ukraine-section.component.tsx
+msgid "Donate to Come Back Alive, opens in a new tab"
+msgstr "向 Come Back Alive 捐款，在新标签页中打开"
+
 #: src/printable/component/printable-download-card.component.tsx
 msgid "Download {title} (PDF)"
 msgstr "下载{title}（PDF）"
@@ -1470,6 +1478,10 @@ msgstr "Everest 和 AI Escargot 等纪录级题目，按最初发表的原样印
 msgid "Resume motion"
 msgstr "继续动画"
 
+#: src/home/component/ukraine-section.component.tsx
+msgid "russia must lose. Ukraine must win."
+msgstr "俄罗斯必须失败。乌克兰必须胜利。"
+
 #: src/lesson/screen/how-to-play-page.screen.tsx
 msgid "Scan for missing units"
 msgstr "查找缺失的单元"
@@ -1525,6 +1537,14 @@ msgstr "GitHub 源代码"
 #: src/printable/screen/printable-hard-sudoku-page.screen.tsx
 msgid "Spotting fish and wings reliably? Move up to the <0>printable Nightmare sudoku booklet</0> for chains and coloring. Step back to <1>printable Medium sudoku</1> for intersections and subsets only, or play Hard on a screen at the <2>Hard sudoku lander</2>."
 msgstr "能稳定识别鱼形和翼形了吗？升级到<0>可打印噩梦数独册子</0>，练习链和染色。也可以退回<1>可打印中等数独</1>，只练习交叉区块和数组；或者在屏幕上到<2>困难数独专页</2>玩困难。"
+
+#: src/product/component/ukraine-link.component.tsx
+msgid "Stand with Ukraine"
+msgstr "支持乌克兰"
+
+#: src/product/component/ukraine-link.component.tsx
+msgid "Stand with Ukraine: donate to Come Back Alive, opens in a new tab"
+msgstr "支持乌克兰：向 Come Back Alive 捐款，在新标签页中打开"
 
 #: src/home/screen/home-page.screen.tsx
 msgid "Stuck on a puzzle?"
@@ -1693,6 +1713,10 @@ msgstr "用铅笔做笔记标记解题的小技巧"
 #: src/home/screen/home-page.screen.tsx
 msgid "Type or paste the grid into the <0>step-by-step sudoku solver</0> and it will name every move — Hidden Single, Naked Pair, X-Wing — instead of just filling the board in. It checks that your puzzle has exactly one solution first, and it runs entirely in your browser."
 msgstr "把盘面输入或粘贴到<0>分步数独解题器</0>，它会说出每一步的名称，如隐性单数、显性数对、X-Wing，而不只是把盘面填满。它会先检查你的题目是否恰好只有一个解，而且完全在你的浏览器中运行。"
+
+#: src/home/component/ukraine-section.component.tsx
+msgid "Ukraine is defending its people and its freedom. Every dollar helps its defenders."
+msgstr "乌克兰正在保卫自己的人民和自由。每一美元都在帮助它的保卫者。"
 
 #: src/seo/component/updated-date.component.tsx
 msgid "Updated <0>{formattedDate}</0>"

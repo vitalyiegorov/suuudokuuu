@@ -512,6 +512,14 @@ msgstr "এটি কি অফলাইনে চলে?"
 msgid "Does Suuudokuuu offer a large-print version of this booklet?"
 msgstr "Suuudokuuu কি এই বুকলেটের বড় হরফের সংস্করণ দেয়?"
 
+#: src/home/component/ukraine-section.component.tsx
+msgid "Donate to Come Back Alive"
+msgstr "Come Back Alive-এ দান করুন"
+
+#: src/home/component/ukraine-section.component.tsx
+msgid "Donate to Come Back Alive, opens in a new tab"
+msgstr "Come Back Alive-এ দান করুন, নতুন ট্যাবে খুলবে"
+
 #: src/printable/component/printable-download-card.component.tsx
 msgid "Download {title} (PDF)"
 msgstr "{title} (PDF) ডাউনলোড করুন"
@@ -1470,6 +1478,10 @@ msgstr "Everest ও AI Escargot-এর মতো রেকর্ড ধাঁধ
 msgid "Resume motion"
 msgstr "অ্যানিমেশন আবার চালান"
 
+#: src/home/component/ukraine-section.component.tsx
+msgid "russia must lose. Ukraine must win."
+msgstr "রাশিয়াকে হারতে হবে। ইউক্রেনকে জিততে হবে।"
+
 #: src/lesson/screen/how-to-play-page.screen.tsx
 msgid "Scan for missing units"
 msgstr "অনুপস্থিত ইউনিট খুঁজুন"
@@ -1525,6 +1537,14 @@ msgstr "GitHub-এ সোর্স"
 #: src/printable/screen/printable-hard-sudoku-page.screen.tsx
 msgid "Spotting fish and wings reliably? Move up to the <0>printable Nightmare sudoku booklet</0> for chains and coloring. Step back to <1>printable Medium sudoku</1> for intersections and subsets only, or play Hard on a screen at the <2>Hard sudoku lander</2>."
 msgstr "ফিশ ও উইং নির্ভরযোগ্যভাবে চিনতে পারছেন? ওপরে উঠুন শৃঙ্খল ও রঙকরণের জন্য <0>ছাপার উপযোগী দুঃস্বপ্ন সুডোকু বুকলেট</0>-এ। শুধু ইন্টারসেকশন ও সাবসেটের জন্য <1>ছাপার উপযোগী মাঝারি সুডোকু</1>-তে ফিরে যান, অথবা <2>কঠিন সুডোকু পাতা</2>-য় পর্দায় কঠিন খেলুন।"
+
+#: src/product/component/ukraine-link.component.tsx
+msgid "Stand with Ukraine"
+msgstr "ইউক্রেনের পাশে দাঁড়ান"
+
+#: src/product/component/ukraine-link.component.tsx
+msgid "Stand with Ukraine: donate to Come Back Alive, opens in a new tab"
+msgstr "ইউক্রেনের পাশে দাঁড়ান: Come Back Alive-এ দান করুন, নতুন ট্যাবে খুলবে"
 
 #: src/home/screen/home-page.screen.tsx
 msgid "Stuck on a puzzle?"
@@ -1693,6 +1713,10 @@ msgstr "পেন্সিল চিহ্ন দিয়ে সমাধান
 #: src/home/screen/home-page.screen.tsx
 msgid "Type or paste the grid into the <0>step-by-step sudoku solver</0> and it will name every move — Hidden Single, Naked Pair, X-Wing — instead of just filling the board in. It checks that your puzzle has exactly one solution first, and it runs entirely in your browser."
 msgstr "গ্রিডটি টাইপ করুন বা পেস্ট করুন <0>ধাপে ধাপে সুডোকু সলভার</0>-এ, আর সে শুধু বোর্ড পূরণ না করে প্রতিটি চালের নাম বলবে — Hidden Single, Naked Pair, X-Wing। সে আগে যাচাই করে আপনার ধাঁধার ঠিক একটি সমাধান আছে কি না, এবং পুরোটাই আপনার ব্রাউজারে চলে।"
+
+#: src/home/component/ukraine-section.component.tsx
+msgid "Ukraine is defending its people and its freedom. Every dollar helps its defenders."
+msgstr "ইউক্রেন তার মানুষ ও স্বাধীনতা রক্ষা করছে। প্রতিটি ডলার তার রক্ষকদের সাহায্য করে।"
 
 #: src/seo/component/updated-date.component.tsx
 msgid "Updated <0>{formattedDate}</0>"

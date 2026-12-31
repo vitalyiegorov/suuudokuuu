@@ -512,6 +512,14 @@ msgstr "Est-ce que ça fonctionne hors ligne ?"
 msgid "Does Suuudokuuu offer a large-print version of this booklet?"
 msgstr "Suuudokuuu propose-t-il une version en gros caractères de ce recueil ?"
 
+#: src/home/component/ukraine-section.component.tsx
+msgid "Donate to Come Back Alive"
+msgstr "Faire un don à Come Back Alive"
+
+#: src/home/component/ukraine-section.component.tsx
+msgid "Donate to Come Back Alive, opens in a new tab"
+msgstr "Faire un don à Come Back Alive, s’ouvre dans un nouvel onglet"
+
 #: src/printable/component/printable-download-card.component.tsx
 msgid "Download {title} (PDF)"
 msgstr "Télécharger {title} (PDF)"
@@ -1470,6 +1478,10 @@ msgstr "Des grilles record comme Everest et AI Escargot, imprimées telles qu’
 msgid "Resume motion"
 msgstr "Reprendre l’animation"
 
+#: src/home/component/ukraine-section.component.tsx
+msgid "russia must lose. Ukraine must win."
+msgstr "La russie doit perdre. L’Ukraine doit gagner."
+
 #: src/lesson/screen/how-to-play-page.screen.tsx
 msgid "Scan for missing units"
 msgstr "Repérer les unités incomplètes"
@@ -1525,6 +1537,14 @@ msgstr "Code source sur GitHub"
 #: src/printable/screen/printable-hard-sudoku-page.screen.tsx
 msgid "Spotting fish and wings reliably? Move up to the <0>printable Nightmare sudoku booklet</0> for chains and coloring. Step back to <1>printable Medium sudoku</1> for intersections and subsets only, or play Hard on a screen at the <2>Hard sudoku lander</2>."
 msgstr "Vous repérez les fish et les wings sans erreur ? Passez au <0>recueil de sudoku Cauchemar à imprimer</0> pour les chaînes et le coloriage. Revenez au <1>sudoku Moyen à imprimer</1> pour les seules intersections et sous-ensembles, ou jouez à Difficile sur écran sur la <2>page Sudoku Difficile</2>."
+
+#: src/product/component/ukraine-link.component.tsx
+msgid "Stand with Ukraine"
+msgstr "Soutenez l’Ukraine"
+
+#: src/product/component/ukraine-link.component.tsx
+msgid "Stand with Ukraine: donate to Come Back Alive, opens in a new tab"
+msgstr "Soutenez l’Ukraine : faites un don à Come Back Alive, s’ouvre dans un nouvel onglet"
 
 #: src/home/screen/home-page.screen.tsx
 msgid "Stuck on a puzzle?"
@@ -1693,6 +1713,10 @@ msgstr "Conseils pour résoudre avec des annotations au crayon"
 #: src/home/screen/home-page.screen.tsx
 msgid "Type or paste the grid into the <0>step-by-step sudoku solver</0> and it will name every move — Hidden Single, Naked Pair, X-Wing — instead of just filling the board in. It checks that your puzzle has exactly one solution first, and it runs entirely in your browser."
 msgstr "Saisissez ou collez la grille dans le <0>solveur de sudoku pas à pas</0> et il nommera chaque coup (singleton caché, paire nue, X-Wing) au lieu de simplement remplir la grille. Il vérifie d’abord que votre grille a exactement une solution, et il s’exécute entièrement dans votre navigateur."
+
+#: src/home/component/ukraine-section.component.tsx
+msgid "Ukraine is defending its people and its freedom. Every dollar helps its defenders."
+msgstr "L’Ukraine défend son peuple et sa liberté. Chaque euro aide ses défenseurs."
 
 #: src/seo/component/updated-date.component.tsx
 msgid "Updated <0>{formattedDate}</0>"

@@ -37,6 +37,7 @@ import { nakedSinglePageMetadata } from "../../technique/metadata/naked-single-p
 import { techniquesPageMetadata } from "../../technique/metadata/techniques-page.metadata.ts";
 import { LevelBoard } from "../component/level-board.component.tsx";
 import { TechniqueTiles } from "../component/technique-tiles.component.tsx";
+import { UkraineSection } from "../component/ukraine-section.component.tsx";
 import { homePageMetadata } from "../metadata/home-page.metadata.ts";
 
 import type { LocaleType } from "../../i18n/type/locale.type.ts";
@@ -293,6 +294,7 @@ export const HomePage = ({ locale }: Props) => {
           </ul>
         </section>
         <FaqPage heading={<Trans>Frequently asked questions</Trans>} entries={faqEntries} />
+        <UkraineSection />
       </div>
     </main>
   );

@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { SITE_PLAY_URL } from "../../@generic/constant/site-play-url.constant.ts";
 import { StoreBadges } from "../../product/component/store-badges.component.tsx";
+import { UkraineLink } from "../../product/component/ukraine-link.component.tsx";
 import { StoreBadgeCampaignEnum } from "../../product/enum/store-badge-campaign.enum.ts";
 import { buildLocalizedPagePath } from "../../seo/util/build-localized-page-path.util.ts";
 import { hiddenSinglePageMetadata } from "../../technique/metadata/hidden-single-page.metadata.ts";
@@ -38,6 +39,7 @@ export const HomeStory = ({ children }: Props) => {
         <a className="story__cta" href={SITE_PLAY_URL}>
           <Trans>Play now</Trans>
         </a>
+        <UkraineLink className="story__ukraine" />
         <span aria-hidden className="story__cue" />
       </StoryScene>
       <StoryScene scene={StorySceneEnum.CUBE}>

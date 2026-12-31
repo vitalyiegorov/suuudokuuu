@@ -191,6 +191,35 @@ strong {
   margin-top: 0.75rem;
 }
 
+.ukraine-flag {
+  display: inline-block;
+  flex: none;
+  width: 1.35em;
+  height: 0.9em;
+  border-radius: 0.15em;
+  background-image: linear-gradient(#0057b7 50%, #ffd700 50%);
+}
+
+.donation-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+}
+
+.donation-link svg {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+[dir="rtl"] .donation-link svg {
+  transform: scaleX(-1);
+}
+
 .link-list,
 .technique-index {
   margin: 0 0 2rem;
@@ -300,14 +329,16 @@ strong {
 }
 
 .site-header__nav a,
-.site-footer__group a {
+.site-footer__group a,
+.site-footer__ukraine {
   color: var(--landing-muted-text-color);
   text-decoration: none;
   transition: color var(--landing-transition);
 }
 
 .site-header__nav a:hover,
-.site-footer__group a:hover {
+.site-footer__group a:hover,
+.site-footer__ukraine:hover {
   color: var(--landing-text-color);
 }
 
@@ -640,6 +671,15 @@ strong {
 .site-footer__tagline {
   margin: 0;
   font-size: 0.88rem;
+}
+
+.site-footer__ukraine {
+  margin-top: 0.5rem;
+  font-size: 0.88rem;
+}
+
+.home ~ .site-footer .site-footer__ukraine {
+  display: none;
 }
 
 .site-footer__nav {
@@ -2237,6 +2277,7 @@ body:has(.story) {
   --story-text: 1.15rem;
   --story-row: 1.1rem;
   --story-row-height: 2.75rem;
+  --story-header-edge: max(1.5rem, calc(50vw - 30.5rem));
 
   position: relative;
   background-color: #03060f;
@@ -2301,7 +2342,8 @@ body:has(.story) {
   text-wrap: balance;
 }
 
-.story__words h2 span {
+.story__words h2 span,
+.home__support h2 span {
   display: inline-block;
 }
 
@@ -2430,6 +2472,44 @@ body:has(.story) {
   display: inline-flex;
 }
 
+.story__words .story__ukraine {
+  position: absolute;
+  padding-inline: 0.75rem;
+  color: rgb(255 255 255 / 90%);
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-decoration: none;
+  translate: 0 calc(-100% - 0.9rem);
+}
+
+.story__ukraine::before {
+  position: absolute;
+  inset: 0.35rem 0;
+  z-index: -1;
+  border-radius: 999px;
+  background-color: rgb(3 6 15 / 74%);
+  content: "";
+  transition: background-color var(--landing-transition);
+}
+
+.story__ukraine:hover::before {
+  background-color: rgb(3 6 15 / 88%);
+}
+
+@media (aspect-ratio > 95/100) and (min-height: 30rem) {
+  .story__words .story__ukraine {
+    inset-block-end: 1rem;
+    inset-inline-start: var(--story-header-edge);
+    translate: none;
+  }
+}
+
+@media (aspect-ratio > 95/100) and (max-width: 42rem) {
+  .story .story__cue {
+    display: none;
+  }
+}
+
 .story__cta:hover,
 .story__play:hover,
 .home .hero__cta:hover {
@@ -2454,6 +2534,10 @@ body:has(.story) {
   border-radius: 999px;
   outline: 3px solid #ffffff;
   outline-offset: 3px;
+}
+
+.story .story__ukraine:focus-visible {
+  outline-offset: -2px;
 }
 
 .story__link {
@@ -2642,6 +2726,8 @@ body:has(.story) {
 
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 30rem) {
   .story {
+    --story-header-edge: max(1.5rem, calc(50vw - 34rem));
+
     height: calc((var(--story-windows) + 1) * 100vh);
     height: calc((var(--story-windows) + 1) * 100lvh);
   }
@@ -3347,6 +3433,21 @@ a:hover > .level-board {
 
 .home__card p {
   margin: 0;
+}
+
+.home__support .ukraine-flag {
+  margin-bottom: 0.5rem;
+  font-size: 1.25rem;
+}
+
+.home__support p {
+  text-wrap: pretty;
+}
+
+.home__support .donation-link {
+  display: inline-flex;
+  margin: 1.5rem 0 0;
+  text-decoration: none;
 }
 
 @media (min-width: 60rem) {

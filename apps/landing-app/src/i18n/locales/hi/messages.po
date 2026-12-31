@@ -512,6 +512,14 @@ msgstr "क्या यह ऑफ़लाइन चलता है?"
 msgid "Does Suuudokuuu offer a large-print version of this booklet?"
 msgstr "क्या Suuudokuuu इस बुकलेट का बड़े अक्षरों वाला संस्करण देता है?"
 
+#: src/home/component/ukraine-section.component.tsx
+msgid "Donate to Come Back Alive"
+msgstr "Come Back Alive को दान दें"
+
+#: src/home/component/ukraine-section.component.tsx
+msgid "Donate to Come Back Alive, opens in a new tab"
+msgstr "Come Back Alive को दान दें, नए टैब में खुलेगा"
+
 #: src/printable/component/printable-download-card.component.tsx
 msgid "Download {title} (PDF)"
 msgstr "{title} डाउनलोड करें (PDF)"
@@ -1470,6 +1478,10 @@ msgstr "Everest और AI Escargot जैसी रिकॉर्ड पहे�
 msgid "Resume motion"
 msgstr "गति फिर शुरू करें"
 
+#: src/home/component/ukraine-section.component.tsx
+msgid "russia must lose. Ukraine must win."
+msgstr "रूस को हारना होगा। यूक्रेन को जीतना होगा।"
+
 #: src/lesson/screen/how-to-play-page.screen.tsx
 msgid "Scan for missing units"
 msgstr "छूटे हुए अंक वाली इकाइयाँ खोजें"
@@ -1525,6 +1537,14 @@ msgstr "GitHub पर सोर्स"
 #: src/printable/screen/printable-hard-sudoku-page.screen.tsx
 msgid "Spotting fish and wings reliably? Move up to the <0>printable Nightmare sudoku booklet</0> for chains and coloring. Step back to <1>printable Medium sudoku</1> for intersections and subsets only, or play Hard on a screen at the <2>Hard sudoku lander</2>."
 msgstr "फ़िश और विंग भरोसे से पहचान लेते हैं? शृंखला और रंगाई के लिए <0>प्रिंट करने योग्य दुःस्वप्न सुडोकू बुकलेट</0> पर जाएँ। सिर्फ़ इंटरसेक्शन और सबसेट के लिए <1>प्रिंट करने योग्य मध्यम सुडोकू</1> पर लौटें, या कठिन को स्क्रीन पर <2>कठिन सुडोकू पेज</2> पर खेलें।"
+
+#: src/product/component/ukraine-link.component.tsx
+msgid "Stand with Ukraine"
+msgstr "यूक्रेन के साथ खड़े हों"
+
+#: src/product/component/ukraine-link.component.tsx
+msgid "Stand with Ukraine: donate to Come Back Alive, opens in a new tab"
+msgstr "यूक्रेन के साथ खड़े हों: Come Back Alive को दान दें, नए टैब में खुलेगा"
 
 #: src/home/screen/home-page.screen.tsx
 msgid "Stuck on a puzzle?"
@@ -1693,6 +1713,10 @@ msgstr "पेंसिल निशान से हल करने के स
 #: src/home/screen/home-page.screen.tsx
 msgid "Type or paste the grid into the <0>step-by-step sudoku solver</0> and it will name every move — Hidden Single, Naked Pair, X-Wing — instead of just filling the board in. It checks that your puzzle has exactly one solution first, and it runs entirely in your browser."
 msgstr "ग्रिड को <0>चरण-दर-चरण सुडोकू सॉल्वर</0> में टाइप या पेस्ट करें और वह सिर्फ़ बोर्ड भर देने की बजाय हर चाल का नाम बताएगा — Hidden Single, Naked Pair, X-Wing। वह पहले जाँचता है कि आपकी पहेली का ठीक एक हल है, और पूरी तरह आपके ब्राउज़र में चलता है।"
+
+#: src/home/component/ukraine-section.component.tsx
+msgid "Ukraine is defending its people and its freedom. Every dollar helps its defenders."
+msgstr "यूक्रेन अपने लोगों और अपनी आज़ादी की रक्षा कर रहा है। हर डॉलर उसके रक्षकों की मदद करता है।"
 
 #: src/seo/component/updated-date.component.tsx
 msgid "Updated <0>{formattedDate}</0>"

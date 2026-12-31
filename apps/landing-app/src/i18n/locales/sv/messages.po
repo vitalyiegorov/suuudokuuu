@@ -512,6 +512,14 @@ msgstr "Fungerar det offline?"
 msgid "Does Suuudokuuu offer a large-print version of this booklet?"
 msgstr "Erbjuder Suuudokuuu en version av det här häftet med stor stil?"
 
+#: src/home/component/ukraine-section.component.tsx
+msgid "Donate to Come Back Alive"
+msgstr "Skänk till Come Back Alive"
+
+#: src/home/component/ukraine-section.component.tsx
+msgid "Donate to Come Back Alive, opens in a new tab"
+msgstr "Skänk till Come Back Alive, öppnas i en ny flik"
+
 #: src/printable/component/printable-download-card.component.tsx
 msgid "Download {title} (PDF)"
 msgstr "Ladda ner {title} (PDF)"
@@ -1470,6 +1478,10 @@ msgstr "Rekordsudokun som Everest och AI Escargot, tryckta så som de ursprungli
 msgid "Resume motion"
 msgstr "Återuppta rörelsen"
 
+#: src/home/component/ukraine-section.component.tsx
+msgid "russia must lose. Ukraine must win."
+msgstr "ryssland måste förlora. Ukraina måste vinna."
+
 #: src/lesson/screen/how-to-play-page.screen.tsx
 msgid "Scan for missing units"
 msgstr "Leta efter enheter med saknade siffror"
@@ -1525,6 +1537,14 @@ msgstr "Källkod på GitHub"
 #: src/printable/screen/printable-hard-sudoku-page.screen.tsx
 msgid "Spotting fish and wings reliably? Move up to the <0>printable Nightmare sudoku booklet</0> for chains and coloring. Step back to <1>printable Medium sudoku</1> for intersections and subsets only, or play Hard on a screen at the <2>Hard sudoku lander</2>."
 msgstr "Hittar du fiskar och wings tillförlitligt? Gå upp till <0>häftet med sudoku att skriva ut på nivån Mardröm</0> för kedjor och färgläggning. Backa till <1>medelsvårt sudoku att skriva ut</1> för enbart skärningar och delmängder, eller spela Svår på skärmen på <2>sidan för svår sudoku</2>."
+
+#: src/product/component/ukraine-link.component.tsx
+msgid "Stand with Ukraine"
+msgstr "Stöd Ukraina"
+
+#: src/product/component/ukraine-link.component.tsx
+msgid "Stand with Ukraine: donate to Come Back Alive, opens in a new tab"
+msgstr "Stöd Ukraina: skänk till Come Back Alive, öppnas i en ny flik"
 
 #: src/home/screen/home-page.screen.tsx
 msgid "Stuck on a puzzle?"
@@ -1693,6 +1713,10 @@ msgstr "Tips för att lösa med blyertsmarkeringar"
 #: src/home/screen/home-page.screen.tsx
 msgid "Type or paste the grid into the <0>step-by-step sudoku solver</0> and it will name every move — Hidden Single, Naked Pair, X-Wing — instead of just filling the board in. It checks that your puzzle has exactly one solution first, and it runs entirely in your browser."
 msgstr "Skriv eller klistra in rutnätet i den <0>stegvisa sudokulösaren</0> så namnger den varje drag – Dold singel, Naket par, X-Wing – i stället för att bara fylla i brädet. Den kontrollerar först att ditt sudoku har exakt en lösning, och den körs helt i din webbläsare."
+
+#: src/home/component/ukraine-section.component.tsx
+msgid "Ukraine is defending its people and its freedom. Every dollar helps its defenders."
+msgstr "Ukraina försvarar sitt folk och sin frihet. Varje krona hjälper landets försvarare."
 
 #: src/seo/component/updated-date.component.tsx
 msgid "Updated <0>{formattedDate}</0>"
