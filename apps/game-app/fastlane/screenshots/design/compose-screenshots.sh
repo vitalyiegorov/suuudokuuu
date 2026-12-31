@@ -434,7 +434,7 @@ build_shadow() {
 # removed; typography hierarchy alone now carries the brand.
 build_text_stack() {
   local canvas_w="$1" canvas_h="$2" headline="$3" descriptor="$4" out="$5"
-  local effective_w cap_w sub_gap
+  local effective_w cap_w sub_gap metrics
   local headline_pt headline_top headline_h
   local descriptor_pt descriptor_top descriptor_h
 
@@ -445,8 +445,10 @@ build_text_stack() {
   fi
 
   cap_w=$(awk -v w="$canvas_w" -v f="$HEADLINE_TARGET_WIDTH_FRACTION" 'BEGIN { printf "%d", w * f }')
-  read -r headline_pt headline_top headline_h <<<"$(caption_metrics headline_for "$(awk -v w="$effective_w" -v f="$HEADLINE_POINTSIZE_FRACTION" 'BEGIN { printf "%d", w * f }')" "$cap_w")"
-  read -r descriptor_pt descriptor_top descriptor_h <<<"$(caption_metrics descriptor_for "$(awk -v p="$headline_pt" -v r="$DESCRIPTOR_SIZE_RATIO" 'BEGIN { printf "%d", p * r }')" "$cap_w")"
+  metrics="$(set -e; caption_metrics headline_for "$(awk -v w="$effective_w" -v f="$HEADLINE_POINTSIZE_FRACTION" 'BEGIN { printf "%d", w * f }')" "$cap_w")"
+  read -r headline_pt headline_top headline_h <<<"$metrics"
+  metrics="$(set -e; caption_metrics descriptor_for "$(awk -v p="$headline_pt" -v r="$DESCRIPTOR_SIZE_RATIO" 'BEGIN { printf "%d", p * r }')" "$cap_w")"
+  read -r descriptor_pt descriptor_top descriptor_h <<<"$metrics"
   sub_gap=$(awk -v h="$canvas_h" -v f="$STACK_GAP_FRACTION" 'BEGIN { printf "%d", h * f }')
 
   render_caption "$headline_pt" "1" "$headline" "$out.headline.png"
@@ -689,7 +691,7 @@ compose_combo() {
   if [[ "$scene" == "16-import" ]]; then
     left_src="$DESIGN_DIR/import-viewfinder.png"
     if [[ "$device" == "android" ]]; then
-      right_src="$(raw_source_for "${ANDROID_RAW_DIR/tablet10/tablet7}" "" "$appearance" "$scene")"
+      right_src="$(raw_source_for "${ANDROID_RAW_DIR/%tablet10\/android/tablet7/android}" "" "$appearance" "$scene")"
     else
       right_src="$(raw_source_for "$RAW_DIR" "iphone/" "$appearance" "$scene")"
     fi
@@ -719,7 +721,7 @@ compose_combo() {
   work="$(mktemp -d "$WORK_ROOT/compose-XXXXXX")"
 
   local is_tablet=false
-  if [[ "$device" == "android" && "$ANDROID_RAW_DIR" == *tablet* ]]; then
+  if [[ "$device" == "android" && "$ANDROID_RAW_DIR" =~ /tablet(7|10)/android$ ]]; then
     is_tablet=true
     magick "$left_src" \( -clone 0 -crop 1320x1500+0+0 +repage \) \
       \( -clone 0 -crop 1320x612+0+2256 +repage \) -delete 0 -append "$work/viewfinder.png"
