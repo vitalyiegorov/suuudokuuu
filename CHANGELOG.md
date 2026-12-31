@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.57.1](https://github.com/vitalyiegorov/suuudokuuu/compare/v2.57.0...v2.57.1) (2026-12-31)
+
+
+### Bug Fixes
+
+* **game-app:** keep Continue at the thumb, one header on every tab and a soft fade ([#1110](https://github.com/vitalyiegorov/suuudokuuu/issues/1110)) ([7c69922](https://github.com/vitalyiegorov/suuudokuuu/commit/7c69922a82755f4d6abf997f014e79c4ec99ce62))
+
 ## [2.57.0](https://github.com/vitalyiegorov/suuudokuuu/compare/v2.56.0...v2.57.0) (2026-12-30)
 
 
