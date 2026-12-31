@@ -62,7 +62,23 @@ test("reviews and replays a completed game from statistics", async ({ page }) =>
   await page.getByTestId(ReplayControlsSelectorsEnum.PreviousButton).click();
 
   const scrubber = page.getByTestId(ReplayScrubberSelectorsEnum.Root);
+  await page.getByTestId(ReplayShareActionSelectorsEnum.Button).press("Tab");
+  await expect(scrubber).toBeFocused();
+  await expect(scrubber).toHaveRole("slider");
+  await expect(scrubber).toHaveAccessibleName("Replay progress");
+  await expect(scrubber).toHaveAttribute("aria-valuemin", "0");
+  await expect(scrubber).toHaveAttribute("aria-valuemax", "1");
   await expect(scrubber).toHaveAttribute("aria-valuenow", "0");
+  for (const [key, step] of [
+    ["ArrowRight", "1"],
+    ["ArrowLeft", "0"],
+    ["End", "1"],
+    ["Home", "0"],
+  ] as const) {
+    await page.keyboard.press(key);
+    await expect(scrubber).toHaveAttribute("aria-valuenow", step);
+    await expect(scrubber).toHaveAttribute("aria-valuetext", `Move ${step}/1`);
+  }
 
   const scrubberBox = await scrubber.boundingBox();
   if (scrubberBox === null) {

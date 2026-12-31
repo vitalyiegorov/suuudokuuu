@@ -1,5 +1,9 @@
+import { SpacingConstant } from "@suuudokuuu/theme";
+import { useRoute } from "expo-router";
+import { useNavigationState } from "expo-router/react-navigation";
 import { use, useState } from "react";
-import { View, useWindowDimensions } from "react-native";
+import { Platform, View, useWindowDimensions } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import {
   CollapsibleHeader,
@@ -39,26 +43,37 @@ const TabBarContentGap = 56;
 const HeaderBackdropScrollAnimation = {
   opacityInputRange: [AppScreenChromeConfig.collapseStart, AppScreenChromeConfig.smallTitleStart],
 } as const;
-const ScreenChromeContentInsetTop = AppScreenChromeConfig.headerHeight + 8;
+const ScreenChromeContentInsetTop = AppScreenChromeConfig.headerHeight + SpacingConstant.sm;
 
 export const CollapsibleChromePage = (props: Props) => {
   const { children, contentContainerStyle, footer, testID, title, trailing } = props;
 
   const backdropRecompositeRef = useBackdropRecompositeRef();
   const tabBarHeight = use(TabBarHeightContext);
+  const insets = useSafeAreaInsets();
+  const { key } = useRoute();
+  const isSelected = useNavigationState(({ index, routes }) => routes[index]?.key === key);
   const { height, width } = useWindowDimensions();
   const [contentHeight, setContentHeight] = useState(0);
 
   const isTabRoot = isDefined(tabBarHeight);
+  const tabProps = Platform.OS === "web" && isTabRoot && !isSelected ? { inert: true } : {};
+  const barInsetBottom =
+    (isDefined(footer) ? FooterContentInset : 0) +
+    (isTabRoot ? tabBarHeight + TabBarContentGap : 0);
+  const scrollViewStyle = {
+    ...styles.scrollView,
+    ...(Platform.OS === "web" && {
+      scrollPaddingTop: insets.top + ScreenChromeContentInsetTop,
+      scrollPaddingBottom: barInsetBottom,
+    }),
+  };
   const overflow = contentHeight - height;
   const collapseRoom =
     overflow >= 0.5 && overflow < AppScreenChromeConfig.collapseEnd
       ? AppScreenChromeConfig.collapseEnd - overflow
       : 0;
-  const contentInsetBottom =
-    collapseRoom +
-    (isDefined(footer) ? FooterContentInset : 0) +
-    (isTabRoot ? tabBarHeight + TabBarContentGap : 0);
+  const contentInsetBottom = collapseRoom + barInsetBottom;
   const marginHorizontal = Math.max(0, (width - CollapsibleChromePageCapWidth) / 2);
   const contentColumnStyle = { marginHorizontal };
   const expandedTitleLayerStyles = [
@@ -74,7 +89,7 @@ export const CollapsibleChromePage = (props: Props) => {
   const persistentLayerStyles = [styles.persistentLayer, contentColumnStyle];
 
   return (
-    <View ref={backdropRecompositeRef} style={styles.frame}>
+    <View ref={backdropRecompositeRef} style={styles.frame} {...tabProps}>
       <ScreenChromeThemeProvider>
         <ScreenChromeFrame>
           <View style={styles.content}>
@@ -85,7 +100,7 @@ export const CollapsibleChromePage = (props: Props) => {
               contentInsetTop={ScreenChromeContentInsetTop}
               onContentSizeChange={handleContentSizeChange}
               showsVerticalScrollIndicator={false}
-              style={styles.scrollView}
+              style={scrollViewStyle}
               testID={testID}
             >
               <View style={columnStyles}>{children}</View>
