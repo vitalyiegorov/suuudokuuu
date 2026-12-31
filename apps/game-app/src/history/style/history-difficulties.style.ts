@@ -4,7 +4,7 @@ import { DisclosureChevronSizeConstant } from "../../chrome/constant/disclosure-
 
 export const HistoryDifficultiesStyles = StyleSheet.create((theme) => ({
   rows: { paddingVertical: theme.spacing.xs },
-  columnLabel: { flex: 1, textAlign: "center", textTransform: "none" },
+  columnLabel: { textTransform: "none" },
   columnLabels: {
     marginEnd: theme.spacing.sm + DisclosureChevronSizeConstant,
   },

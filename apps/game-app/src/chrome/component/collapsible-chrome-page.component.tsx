@@ -14,7 +14,7 @@ import { isDefined } from "@rnw-community/shared";
 
 import { AppScreenChromeConfig } from "../constant/app-screen-chrome-config.constant.ts";
 import { CollapsibleChromePageCapWidth } from "../constant/collapsible-chrome-page-cap-width.constant.ts";
-import { TabBarInsetContext } from "../context/tab-bar-inset.context.ts";
+import { TabBarHeightContext } from "../context/tab-bar-height.context.ts";
 import { useBackdropRecompositeRef } from "../hook/use-backdrop-recomposite-ref.hook.ts";
 import { CollapsibleChromePageStyles as styles } from "../style/collapsible-chrome-page.style.ts";
 
@@ -36,6 +36,7 @@ interface Props {
 }
 
 const FooterContentInset = 96;
+const TabBarContentGap = 56;
 const HeaderBackdropScrollAnimation = {
   opacityInputRange: [
     SCREEN_CHROME_DEFAULT_CONFIG.collapseStart,
@@ -48,11 +49,13 @@ export const CollapsibleChromePage = (props: Props) => {
   const { children, contentContainerStyle, footer, testID, title, trailing } = props;
 
   const backdropRecompositeRef = useBackdropRecompositeRef();
-  const tabBarInset = use(TabBarInsetContext);
+  const tabBarHeight = use(TabBarHeightContext);
   const { width } = useWindowDimensions();
 
-  const contentInsetBottom = (isDefined(footer) ? FooterContentInset : 0) + tabBarInset;
-  const isTabRoot = tabBarInset > 0;
+  const isTabRoot = isDefined(tabBarHeight);
+  const contentInsetBottom =
+    (isDefined(footer) ? FooterContentInset : 0) +
+    (isTabRoot ? tabBarHeight + TabBarContentGap : 0);
   const marginHorizontal = Math.max(0, (width - CollapsibleChromePageCapWidth) / 2);
   const contentColumnStyle = { marginHorizontal };
   const expandedTitleLayerStyles = [
@@ -102,7 +105,7 @@ export const CollapsibleChromePage = (props: Props) => {
           {footer}
         </ScreenChromeFrame>
 
-        {isTabRoot ? <TabBarFade /> : null}
+        {isTabRoot ? <TabBarFade tabBarHeight={tabBarHeight} /> : null}
       </ScreenChromeThemeProvider>
     </View>
   );

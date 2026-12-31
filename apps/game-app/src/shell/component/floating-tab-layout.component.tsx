@@ -8,8 +8,7 @@ import Settings from "lucide-react-native/icons/settings";
 import { Activity } from "react";
 import { Platform } from "react-native";
 
-import { TabBarContentGapConstant } from "../../chrome/constant/tab-bar-content-gap.constant.ts";
-import { TabBarInsetContext } from "../../chrome/context/tab-bar-inset.context.ts";
+import { TabBarHeightContext } from "../../chrome/context/tab-bar-height.context.ts";
 import { FloatingTabBarConstant } from "../constant/floating-tab-bar.constant.ts";
 import { MainTabLayoutSelectorsEnum } from "../enum/main-tab-layout-selectors.enum.ts";
 
@@ -19,11 +18,10 @@ import type { BottomTabBarProps } from "expo-router/tabs";
 import type { ReactElement } from "react";
 import type { ColorValue } from "react-native";
 
-const FloatingTabBarOccupiedHeight =
+const FloatingTabBarHeight =
   FloatingTabBarConstant.itemHeight +
   FloatingTabBarConstant.rowPadding * 2 +
-  FloatingTabBarConstant.bottomMargin +
-  TabBarContentGapConstant;
+  FloatingTabBarConstant.bottomMargin;
 
 interface TabBarIconInput {
   readonly color: ColorValue;
@@ -77,7 +75,7 @@ export const FloatingTabLayout = () => {
   );
 
   return (
-    <TabBarInsetContext value={FloatingTabBarOccupiedHeight}>
+    <TabBarHeightContext value={FloatingTabBarHeight}>
       <Tabs
         backBehavior="none"
         screenLayout={renderTab}
@@ -90,6 +88,6 @@ export const FloatingTabLayout = () => {
         <Tabs.Screen name="history" options={statsOptions} />
         <Tabs.Screen name="settings" options={settingsOptions} />
       </Tabs>
-    </TabBarInsetContext>
+    </TabBarHeightContext>
   );
 };

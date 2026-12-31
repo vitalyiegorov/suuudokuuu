@@ -64,7 +64,7 @@ export const DifficultyComplexityRailLabelRow = ({
 }: Props) => {
   const { i18n } = useLingui();
   const isRightToLeft = i18nIsRightToLeftLocale(i18n.locale);
-  const hasRoom = useAppLayout().width >= Breakpoints.sm;
+  const hasRoom = useAppLayout().width >= Breakpoints.md;
   const handlePress = (difficulty: DifficultyEnum) => () => {
     onPressDifficulty(difficulty);
   };

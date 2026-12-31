@@ -2,8 +2,7 @@ import { useLingui } from "@lingui/react/macro";
 import { NativeTabs } from "expo-router/unstable-native-tabs";
 import { use } from "react";
 
-import { TabBarContentGapConstant } from "../../chrome/constant/tab-bar-content-gap.constant.ts";
-import { TabBarInsetContext } from "../../chrome/context/tab-bar-inset.context.ts";
+import { TabBarHeightContext } from "../../chrome/context/tab-bar-height.context.ts";
 import { ThemeContext } from "../../theme/context/theme.context.ts";
 import { MainTabLayoutSelectorsEnum } from "../enum/main-tab-layout-selectors.enum.ts";
 
@@ -18,7 +17,7 @@ export const NativeTabLayout = () => {
   const labelStyle = { color: theme.colors.text.hint };
 
   return (
-    <TabBarInsetContext value={TabBarContentGapConstant}>
+    <TabBarHeightContext value={0}>
       <NativeTabs
         backgroundColor={theme.colors.background}
         blurEffect="systemChromeMaterial"
@@ -64,6 +63,6 @@ export const NativeTabLayout = () => {
           <NativeTabs.Trigger.Icon md="settings" sf={SettingsIcon} />
         </NativeTabs.Trigger>
       </NativeTabs>
-    </TabBarInsetContext>
+    </TabBarHeightContext>
   );
 };

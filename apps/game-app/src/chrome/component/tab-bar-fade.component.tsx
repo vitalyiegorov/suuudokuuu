@@ -1,17 +1,19 @@
-import { use } from "react";
 import { SafeAreaInsetsContext, useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { EdgeFade } from "@rnw-community/react-native-screen-chrome";
 
-import { TabBarContentGapConstant } from "../constant/tab-bar-content-gap.constant.ts";
-import { TabBarInsetContext } from "../context/tab-bar-inset.context.ts";
+interface Props {
+  readonly tabBarHeight: number;
+}
 
 const RampHeight = 96;
 
-export const TabBarFade = () => {
+export const TabBarFade = ({ tabBarHeight }: Props) => {
   const insets = useSafeAreaInsets();
-  const tabBarTop = insets.bottom + use(TabBarInsetContext) - TabBarContentGapConstant;
-  const fadeInsets = { ...insets, bottom: Math.max(0, tabBarTop - RampHeight / 2) };
+  const fadeInsets = {
+    ...insets,
+    bottom: Math.max(0, insets.bottom + tabBarHeight - RampHeight / 2),
+  };
 
   return (
     <SafeAreaInsetsContext value={fadeInsets}>

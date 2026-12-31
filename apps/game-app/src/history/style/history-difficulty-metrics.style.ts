@@ -6,9 +6,9 @@ const NarrowMetricsWidth = 132;
 const NarrowScreenWidth = 390;
 
 export const HistoryDifficultyMetricsStyles = StyleSheet.create((_theme, rt) => ({
-  metrics: {
+  metrics: (layoutWidth: number) => ({
     width:
-      (rt.screen.width < NarrowScreenWidth ? NarrowMetricsWidth : MetricsWidth) *
+      (layoutWidth < NarrowScreenWidth ? NarrowMetricsWidth : MetricsWidth) *
       Math.min(Math.max(rt.fontScale, 1), CompactMaxFontSizeMultiplierConstant),
-  },
+  }),
 }));
