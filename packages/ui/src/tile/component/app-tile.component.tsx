@@ -18,7 +18,7 @@ interface Props {
 export const AppTile = ({ children, count, label, testID }: Props) => (
   <View style={styles.column} testID={testID}>
     <View style={styles.tile}>{children}</View>
-    <AppText numberOfLines={2} style={styles.label(getLongestWordLength(label))} variant="overline">
+    <AppText style={styles.label(getLongestWordLength(label))} variant="overline">
       {label}
     </AppText>
     {isDefined(count) && (
