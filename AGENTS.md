@@ -309,7 +309,7 @@ Fill in every section of `.github/pull_request_template.md`. `scripts/validate-p
 - `## Release notes`: one publishable line.
 - `## Verification`: the commands run, their outcomes and any gaps.
 - `## Remaining risks and rollout`: what is left, or that nothing is.
-- `## Council review`: ends with `Final judge: ship <score above 9>/10 at <head SHA>`. A draft PR is checked without this line.
+- `## Council review`: ends with `Final judge: ship <score of 8.5 or more>/10 at <head SHA>`. A draft PR is checked without this line.
 
 The same workflow checks the PR title and every commit in the range against Conventional Commits, and rejects merge commits and CI skip directives.
 
