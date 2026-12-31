@@ -1,6 +1,6 @@
 import { View } from "react-native";
 
-import { isNotEmptyString } from "@rnw-community/shared";
+import { isDefined, isNotEmptyString } from "@rnw-community/shared";
 
 import { AppCard } from "../../card/component/app-card.component.tsx";
 import { AppText } from "../../text/component/app-text.component.tsx";
@@ -15,21 +15,26 @@ interface Props {
   readonly trailing?: ReactNode;
 }
 
-export const AppSection = ({ children, testID, title, trailing }: Props) => (
-  <View style={styles.section} testID={testID}>
-    {isNotEmptyString(title) && (
-      <View style={styles.header}>
-        <AppText
-          accessibilityRole="header"
-          style={styles.title}
-          tone="hint"
-          variant="captionStrong"
-        >
-          {title}
-        </AppText>
-        {trailing}
-      </View>
-    )}
-    <AppCard style={styles.card}>{children}</AppCard>
-  </View>
-);
+export const AppSection = ({ children, testID, title, trailing }: Props) => {
+  const fitProps = isDefined(trailing) && { adjustsFontSizeToFit: true, numberOfLines: 1 };
+
+  return (
+    <View style={styles.section} testID={testID}>
+      {isNotEmptyString(title) && (
+        <View style={styles.header}>
+          <AppText
+            {...fitProps}
+            accessibilityRole="header"
+            style={styles.title}
+            tone="hint"
+            variant="captionStrong"
+          >
+            {title}
+          </AppText>
+          {trailing}
+        </View>
+      )}
+      <AppCard style={styles.card}>{children}</AppCard>
+    </View>
+  );
+};

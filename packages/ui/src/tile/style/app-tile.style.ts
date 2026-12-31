@@ -20,12 +20,11 @@ export const AppTileStyles = StyleSheet.create((theme, rt) => ({
       Math.min(rt.fontScale, CompactMaxFontSizeMultiplierConstant),
   },
   label: (longestWordLength: number) => ({
-    alignSelf: "stretch",
     fontSize: theme.text.overline.fontSize * Math.min(1, FullSizeWordLength / longestWordLength),
-    marginTop: theme.spacing.sm,
     textAlign: "center",
     textTransform: "none",
   }),
+  labelRow: { alignSelf: "stretch", marginTop: theme.spacing.sm },
   tile: {
     alignItems: "center",
     backgroundColor: theme.colors.surface.raised,

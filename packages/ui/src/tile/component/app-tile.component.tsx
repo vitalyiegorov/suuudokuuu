@@ -17,14 +17,20 @@ interface Props {
 
 export const AppTile = ({ children, count, label, testID }: Props) => {
   const hasCount = isDefined(count);
-  const labelStyles = [styles.label(getLongestWordLength(label)), hasCount && styles.countedLabel];
+  const labelStyles = [styles.labelRow, hasCount && styles.countedLabel];
 
   return (
     <View style={styles.column} testID={testID}>
       <View style={styles.tile}>{children}</View>
-      <AppText numberOfLines={2} style={labelStyles} variant="overline">
-        {label}
-      </AppText>
+      <View style={labelStyles}>
+        <AppText
+          numberOfLines={2}
+          style={styles.label(getLongestWordLength(label))}
+          variant="overline"
+        >
+          {label}
+        </AppText>
+      </View>
       {hasCount && (
         <AppText style={styles.count} testID={`${testID}.Count`} tone="hint" variant="overline">
           {`×${count}`}
