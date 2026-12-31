@@ -3,22 +3,23 @@ import { useRouter } from "expo-router";
 import LucideHouse from "lucide-react-native/icons/house";
 
 import { HomeHrefConstant } from "../../@generic/constant/home-href.constant.ts";
-
-import type { GestureResponderEvent, PressableProps } from "react-native";
+import { useHardwareBack } from "../hook/use-hardware-back.hook.ts";
 
 interface Props {
   readonly accessibilityLabel: string;
   readonly testID: string;
-  readonly onPress?: PressableProps["onPress"];
+  readonly onPress?: () => void;
 }
 
 export const GameResultHomeButton = ({ accessibilityLabel, onPress, testID }: Props) => {
   const router = useRouter();
 
-  const handlePress = (event: GestureResponderEvent) => {
-    onPress?.(event);
+  const handlePress = () => {
+    onPress?.();
     router.dismissTo(HomeHrefConstant);
   };
+
+  useHardwareBack(handlePress);
 
   return (
     <AppIconButton

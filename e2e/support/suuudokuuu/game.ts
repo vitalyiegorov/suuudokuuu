@@ -5,6 +5,7 @@ import { expect } from "e2e";
 import {
   backgroundFor,
   expectId,
+  goBack,
   goHome,
   expectText,
   expectNoId,
@@ -50,7 +51,7 @@ export async function quitCurrentGame(ctx: Ctx): Promise<void> {
 
 export async function quitChallengeRun(ctx: Ctx): Promise<void> {
   const ok = ctx.screen.getByRole("button", { name: OK }).last();
-  await tapId(ctx, "GameScreenSelectors.QuitButton");
+  await goBack(ctx, "GameScreenSelectors.QuitButton");
   await expect(ok).toBeVisible();
   await retryOnce(async () => {
     await ok.tap();

@@ -35,11 +35,23 @@ test("27 pause button", async ({ suuudokuuu }) => {
   await core.phase("home keeps the run", async () => {
     const left = await core.seconds(ctx, "GameScreenSelectors.Time");
     await core.tapId(ctx, "GameScreenSelectors.PauseButton");
-    await core.tapId(ctx, "PauseScreenSelectors.HomeButton");
+    await core.expectId(ctx, "PauseScreenSelectors.Root");
+    await core.goBack(ctx, "PauseScreenSelectors.HomeButton");
     await core.expectId(ctx, "HomeScreenSelectors.Root");
     await core.tapId(ctx, "HomeScreenSelectors.ResumeButton");
     await core.expectId(ctx, "GameScreenSelectors.Root", core.WAIT_SLOW);
     expect(await core.seconds(ctx, "GameScreenSelectors.Time")).toBeGreaterThanOrEqual(left);
-    await game.quitCurrentGame(ctx);
+  });
+
+  await core.phase("leaving the game stops the clock", async () => {
+    const leftAt = Date.now();
+    const before = await core.seconds(ctx, "GameScreenSelectors.Time");
+    await core.goBack(ctx, "GameScreenSelectors.QuitButton");
+    await core.expectId(ctx, "HomeScreenSelectors.Root");
+    await sleep(PAUSE);
+    await core.tapId(ctx, "HomeScreenSelectors.ResumeButton");
+    await core.expectId(ctx, "GameScreenSelectors.Root", core.WAIT_SLOW);
+    const resumed = await core.seconds(ctx, "GameScreenSelectors.Time");
+    expect((Date.now() - leftAt) / 1000 - (resumed - before)).toBeGreaterThanOrEqual(3);
   });
 });
