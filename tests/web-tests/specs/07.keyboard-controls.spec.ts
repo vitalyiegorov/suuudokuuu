@@ -26,7 +26,8 @@ declare global {
 }
 
 const winningChallengeResultTimeoutMilliseconds = 5000;
-const heldSaveWaitMilliseconds = 500;
+const heldSaveWaitMilliseconds = 300;
+const clockPollMilliseconds = 50;
 const wrongCellY = 0;
 const wrongCellX = 4;
 
@@ -98,6 +99,12 @@ test("shows a placed digit before its score and saves both when paused before a 
     };
   });
 
+  const time = page.getByTestId(GameScreenSelectorsEnum.Time);
+  await page.waitForFunction(
+    ([element, shownTime]) => element.textContent !== shownTime,
+    [await time.elementHandle(), await time.textContent()] as const,
+    { polling: clockPollMilliseconds },
+  );
   await page.getByTestId(getValueButtonTestId(1)).click();
   await expect(cell).toHaveAttribute("aria-label", "Row 1, column 2, 1");
   await page.waitForTimeout(heldSaveWaitMilliseconds);
