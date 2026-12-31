@@ -12,7 +12,11 @@ import { useResumeGame } from "../../game/hook/use-resume-game.hook.ts";
 import { useShownRunValue } from "../../game/hook/use-shown-run-value.hook.ts";
 import { HomeScreenSelectorsEnum } from "../enum/home-screen-selectors.enum.ts";
 
-export const HomeScreenContinueRow = () => {
+interface Props {
+  readonly size: "lg" | "md";
+}
+
+export const HomeScreenContinueRow = ({ size }: Props) => {
   const { t } = useLingui();
   const currentRun = useShownRunValue(useCurrentRun());
   const { percent } = getSudokuProgress(currentRun);
@@ -29,7 +33,7 @@ export const HomeScreenContinueRow = () => {
       detail={detailsText}
       icon={Play}
       onPress={handleContinue}
-      size="lg"
+      size={size}
       testID={HomeScreenSelectorsEnum.ResumeButton}
       text={t`Continue`}
     />

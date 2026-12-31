@@ -5,6 +5,8 @@ import { AppText, useAppLayout } from "@suuudokuuu/ui";
 import { useState } from "react";
 import { View } from "react-native";
 
+import { isDefined } from "@rnw-community/shared";
+
 import { ShortScreenHeightConstant } from "../../@generic/constant/short-screen-height.constant.ts";
 import { useSaveSettings } from "../../preference/hook/use-save-settings.hook.ts";
 import { DifficultyComplexitySliderStyles as styles } from "../style/difficulty-complexity-slider.style.ts";
@@ -12,6 +14,7 @@ import { DifficultyComplexitySliderStyles as styles } from "../style/difficulty-
 import { DifficultyComplexityRail } from "./difficulty-complexity-rail.component.tsx";
 
 import type { MessageDescriptor } from "@lingui/core";
+import type { ReactNode } from "react";
 
 const DifficultyDescriptions: Record<DifficultyEnum, MessageDescriptor> = {
   [DifficultyEnum.Newbie]: msg`Gentle start`,
@@ -25,9 +28,10 @@ const DifficultyDescriptions: Record<DifficultyEnum, MessageDescriptor> = {
 
 interface Props {
   readonly difficulty: DifficultyEnum;
+  readonly trailing?: ReactNode;
 }
 
-export const DifficultyComplexitySlider = ({ difficulty }: Props) => {
+export const DifficultyComplexitySlider = ({ difficulty, trailing }: Props) => {
   const { t } = useLingui();
   const isShortScreen = useAppLayout().height < ShortScreenHeightConstant;
   const saveSettings = useSaveSettings();
@@ -41,15 +45,19 @@ export const DifficultyComplexitySlider = ({ difficulty }: Props) => {
     });
   };
 
+  const headerStyles = [styles.header, isDefined(trailing) && styles.headerWithTrailing];
+
   return (
     <View style={styles.panel(isShortScreen)}>
-      <View style={styles.header}>
+      <View style={headerStyles}>
         <AppText variant="captionStrong">
           <Trans>Difficulty</Trans>
         </AppText>
-        <AppText numberOfLines={2} style={styles.description} tone="hint" variant="caption">
-          {t(DifficultyDescriptions[difficulty])}
-        </AppText>
+        {trailing ?? (
+          <AppText numberOfLines={2} style={styles.description} tone="hint" variant="caption">
+            {t(DifficultyDescriptions[difficulty])}
+          </AppText>
+        )}
       </View>
 
       <DifficultyComplexityRail

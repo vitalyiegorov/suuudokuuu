@@ -13,8 +13,9 @@ describe("getTileColumnCount", () => {
     expect(getTileColumnCount(1280, 1)).toBe(6);
   });
 
-  it("makes room for large text, but keeps two tiles in a row", () => {
+  it("makes room for large text up to the largest size of a tile name", () => {
     expect(getTileColumnCount(402, 1.4)).toBe(3);
+    expect(getTileColumnCount(402, 3)).toBe(3);
     expect(getTileColumnCount(320, 3)).toBe(2);
   });
 });

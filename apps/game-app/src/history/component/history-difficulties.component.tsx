@@ -20,9 +20,8 @@ export const HistoryDifficulties = ({ difficultyStats }: Props) => {
   const columnLabels = (
     <View aria-hidden style={styles.columnLabels}>
       <HistoryDifficultyMetrics>
-        {[t`Best`, t`Average`].map((label) => (
-          <AppMetricStripItem key={label} label={label} labelStyle={styles.columnLabel} />
-        ))}
+        <AppMetricStripItem label={t`Best`} labelStyle={styles.columnLabel} />
+        <AppMetricStripItem label={t`Average`} labelStyle={styles.columnLabel} />
       </HistoryDifficultyMetrics>
     </View>
   );

@@ -26,13 +26,17 @@ import { HomeScreenSelectorsEnum } from "../enum/home-screen-selectors.enum.ts";
 import { StoreIntentSchema } from "../schema/store-intent.schema.ts";
 import { HomeScreenStyles as styles } from "../style/home-screen.style.ts";
 
+const CompactScreenHeight = 600;
+
 export const HomeScreen = () => {
   const { t } = useLingui();
   const params = useLocalSearchParams<{
     intent?: string | string[];
     intentVisit?: string | string[];
   }>();
-  const isShortScreen = useAppLayout().height < ShortScreenHeightConstant;
+  const { height } = useAppLayout();
+  const isShortScreen = height < ShortScreenHeightConstant;
+  const isCompactScreen = height < CompactScreenHeight;
   const {
     lastGameChallengeMode: isChallengeMode,
     lastGameDifficulty: difficulty,
@@ -50,6 +54,7 @@ export const HomeScreen = () => {
   const challengeSummarySuffix = isChallengeMode ? ` · ${t`Challenge`}` : "";
   const playActions = (
     <HomeScreenPlayActions
+      buttonSize={isCompactScreen ? "md" : "lg"}
       setupSummary={`${difficultyLabel} · ${mistakesTitle}${challengeSummarySuffix}`}
     />
   );
@@ -76,11 +81,16 @@ export const HomeScreen = () => {
           </>
         ) : null}
 
-        <HomeScreenSectionHeader>
-          <ChallengeModeSwitch />
-        </HomeScreenSectionHeader>
-
-        <DifficultyComplexitySlider difficulty={difficulty} />
+        {isCompactScreen ? (
+          <DifficultyComplexitySlider difficulty={difficulty} trailing={<ChallengeModeSwitch />} />
+        ) : (
+          <>
+            <HomeScreenSectionHeader>
+              <ChallengeModeSwitch />
+            </HomeScreenSectionHeader>
+            <DifficultyComplexitySlider difficulty={difficulty} />
+          </>
+        )}
         <HomeScreenMistakes />
 
         {hasStoreIntent ? null : (

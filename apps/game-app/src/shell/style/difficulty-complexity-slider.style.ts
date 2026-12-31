@@ -9,6 +9,7 @@ export const DifficultyComplexitySliderStyles = StyleSheet.create((theme) => ({
     justifyContent: "space-between",
     width: "100%",
   },
+  headerWithTrailing: { alignItems: "center", marginVertical: -theme.spacing.md },
   labelRow: {
     height: 24,
     width: "100%",

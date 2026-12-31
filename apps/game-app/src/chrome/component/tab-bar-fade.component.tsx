@@ -10,14 +10,14 @@ interface Props {
 
 export const TabBarFade = ({ tabBarHeight }: Props) => {
   const insets = useSafeAreaInsets();
-  const { bottomFadeHeight } = AppScreenChromeConfig;
-  const fadeTop = insets.bottom + tabBarHeight + bottomFadeHeight / 2;
-  const height = Math.min(bottomFadeHeight, fadeTop);
-  const fadeInsets = { ...insets, bottom: fadeTop - height };
+  const fadeInsets = {
+    ...insets,
+    bottom: insets.bottom + tabBarHeight - AppScreenChromeConfig.bottomFadeHeight / 2,
+  };
 
   return (
     <SafeAreaInsetsContext value={fadeInsets}>
-      <EdgeFade height={height} position="bottom" />
+      <EdgeFade position="bottom" />
     </SafeAreaInsetsContext>
   );
 };

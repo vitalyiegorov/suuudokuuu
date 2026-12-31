@@ -23,10 +23,11 @@ const SpecialTierVariants = new Map<DifficultyEnum, "accent" | "danger">([
 ]);
 
 interface Props {
+  readonly buttonSize: "lg" | "md";
   readonly setupSummary: string;
 }
 
-export const HomeScreenPlayActions = ({ setupSummary }: Props) => {
+export const HomeScreenPlayActions = ({ buttonSize, setupSummary }: Props) => {
   const { t } = useLingui();
   const { createFromSettings, isCreatingGame } = use(GameContext);
   const { lastGameDifficulty: difficulty } = useSettings();
@@ -44,7 +45,7 @@ export const HomeScreenPlayActions = ({ setupSummary }: Props) => {
       detail={setupSummary}
       isLoading={isCreatingGame}
       onPress={handleStart}
-      size="lg"
+      size={buttonSize}
       testID={HomeScreenSelectorsEnum.StartButton}
       text={startText}
       variant={variant}
@@ -59,7 +60,7 @@ export const HomeScreenPlayActions = ({ setupSummary }: Props) => {
         startButton
       )}
 
-      {isGameStarted ? <HomeScreenContinueRow /> : null}
+      {isGameStarted ? <HomeScreenContinueRow size={buttonSize} /> : null}
 
       <Link asChild href="/import">
         <AppButton
