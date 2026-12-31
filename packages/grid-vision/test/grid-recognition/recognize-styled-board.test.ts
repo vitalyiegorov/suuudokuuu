@@ -7,6 +7,7 @@ import {
   drawCanvasRegion,
   readCanvasImage,
 } from "../../scripts/shared/read-canvas-region.ts";
+import { SeededRandom } from "../../scripts/shared/seeded-random.ts";
 import { GridRecognitionKindEnum, recognizeGrid } from "../../src/index.ts";
 
 import type { SKRSContext2D } from "@napi-rs/canvas";
@@ -43,8 +44,16 @@ const HINT_CARD_RADIUS = 24;
 const HINT_TEXT_OFFSET = 60;
 const TITLE_X = 40;
 const TITLE_Y = 220;
+const ARROW_SPREAD = 4;
+const HIGH_QUALITY = 90;
+const CHAIN_CELLS = [
+  [0, 0],
+  [2, 1],
+  [4, 2],
+  [5, 1],
+] as const;
 const READS = [
-  { isSmooth: true, quality: 90 },
+  { isSmooth: true, quality: HIGH_QUALITY },
   { isSmooth: false, quality: 75 },
 ];
 
@@ -72,6 +81,17 @@ const drawChainLines = (context: SKRSContext2D): void => {
     context.lineTo(BOARD_X + toX, BOARD_Y + toY);
   }
   context.stroke();
+};
+
+const CHAIN_SCENE: SceneInterface = {
+  name: "chain lines drawn across digits and pencil marks",
+  page: "#ffffff",
+  board: "#ffffff",
+  line: "#222222",
+  ink: "#111111",
+  pencil: "#555555",
+  paintCell: () => null,
+  drawOverlay: drawChainLines,
 };
 
 const SCENES: SceneInterface[] = [
@@ -124,16 +144,7 @@ const SCENES: SceneInterface[] = [
       context.strokeRect(BOARD_X, BOARD_Y, BOARD_SIZE, CELL_SIZE);
     },
   },
-  {
-    name: "chain lines drawn across digits and pencil marks",
-    page: "#ffffff",
-    board: "#ffffff",
-    line: "#222222",
-    ink: "#111111",
-    pencil: "#555555",
-    paintCell: () => null,
-    drawOverlay: drawChainLines,
-  },
+  CHAIN_SCENE,
 ];
 
 const drawCell = (context: SKRSContext2D, scene: SceneInterface, cell: number): void => {
@@ -214,5 +225,79 @@ describe("recognizeGrid on styled and annotated boards", () => {
         });
       },
     );
+  });
+});
+
+const drawBoxedChain = (context: SKRSContext2D): void => {
+  const random = new SeededRandom(7);
+  const side = PENCIL_MARK_STEP;
+  const inset = side / 2;
+  const nodes = CHAIN_CELLS.map(([column, row]) => {
+    const shift = random.pick([-side, 0, side]);
+
+    return {
+      x: BOARD_X + (column + PIXEL_OFFSET) * CELL_SIZE + shift,
+      y: BOARD_Y + (row + PIXEL_OFFSET) * CELL_SIZE + shift,
+    };
+  });
+
+  context.lineWidth = 2;
+  nodes.forEach(({ x, y }, index) => {
+    const previous = nodes[index - 1];
+
+    context.strokeStyle = "#2a62d0";
+    context.strokeRect(x - inset, y - inset, side, side);
+    if (previous) {
+      context.save();
+      context.translate(x, y);
+      context.rotate(Math.atan2(previous.y - y, previous.x - x));
+      context.strokeStyle = "#d02a2a";
+      context.setLineDash([7, 4]);
+      context.beginPath();
+      context.moveTo(inset, 0);
+      context.lineTo(Math.hypot(previous.y - y, previous.x - x) - inset, 0);
+      context.stroke();
+      context.setLineDash([]);
+      context.beginPath();
+      context.moveTo(side, -ARROW_SPREAD);
+      context.lineTo(inset, 0);
+      context.lineTo(side, ARROW_SPREAD);
+      context.stroke();
+      context.restore();
+    }
+  });
+};
+
+describe("recognizeGrid on a chain of boxed candidates", () => {
+  const canvas = renderScene({ ...CHAIN_SCENE, drawOverlay: drawBoxedChain });
+
+  it.each([true, false])("should ignore dashed diagonal arrows with smoothing %s", (smooth) => {
+    const resized = drawCanvasRegion(canvas, WHOLE_IMAGE_REGION, smooth);
+
+    for (const quality of [HIGH_QUALITY, 70]) {
+      expect(recognizeGrid(readCanvasImage(resized, quality))).toMatchObject({
+        kind: GridRecognitionKindEnum.RECOGNIZED,
+        puzzleString: PUZZLE,
+      });
+    }
+  });
+});
+
+it("should keep a single oversized blue entry on an unmarked board", () => {
+  const digit = new SeededRandom(1).pick(["2", "4", "7", "9"]);
+  const canvas = renderScene({
+    ...CHAIN_SCENE,
+    pencil: null,
+    drawOverlay: (context) => {
+      context.fillStyle = "#145adb";
+      context.font = "45px sans-serif";
+      context.fillText(digit, BOARD_X + CELL_SIZE / 2, BOARD_Y + CELL_SIZE / 2);
+    },
+  });
+  const resized = drawCanvasRegion(canvas, WHOLE_IMAGE_REGION, true);
+
+  expect(recognizeGrid(readCanvasImage(resized, HIGH_QUALITY))).toMatchObject({
+    kind: GridRecognitionKindEnum.RECOGNIZED,
+    puzzleString: `${digit}${PUZZLE.slice(1)}`,
   });
 });
