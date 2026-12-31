@@ -1,7 +1,8 @@
+import { useAtom } from "@effect/atom-react/Hooks";
 import { findHintStepScript, HintLevelEnum } from "@suuudokuuu/field-core";
 import { SolutionTechniqueEnum } from "@suuudokuuu/techniques";
 import * as Effect from "effect/Effect";
-import { use, useEffect, useRef, useState } from "react";
+import { use, useEffect, useRef } from "react";
 
 import { emptyFn, isDefined } from "@rnw-community/shared";
 
@@ -9,6 +10,7 @@ import { logErrorCause } from "../../@generic/util/log-error-cause.util.ts";
 import { appRuntime } from "../../storage/runtime/app.runtime.ts";
 import { LoaderPaintDelayMillisecondsConstant } from "../constant/loader-paint-delay-milliseconds.constant.ts";
 import { GameContext } from "../context/game.context.ts";
+import { hintSearchAtom } from "../store/hint-search-atom.store.ts";
 import { runCurrentRunCommand } from "../util/run-current-run-command.util.ts";
 
 import type { FieldEngine, StepScriptInterface } from "@suuudokuuu/field-core";
@@ -29,10 +31,10 @@ const gameStartHintStepScript = (engine: FieldEngine, stepScript: StepScriptInte
 export const useHintSearch = () => {
   const { engine } = use(GameContext);
   const searchFiberRef = useRef<Fiber.Fiber<void> | null>(null);
-  const [isSearchingHint, setIsSearchingHint] = useState(false);
+  const [isSearchingHint, setIsSearchingHint] = useAtom(hintSearchAtom);
 
   const searchHint = (beforeSearch: () => void = emptyFn) => {
-    if (isDefined(searchFiberRef.current)) {
+    if (isSearchingHint || isDefined(searchFiberRef.current)) {
       return;
     }
 

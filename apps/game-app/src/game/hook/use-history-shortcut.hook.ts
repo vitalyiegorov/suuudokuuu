@@ -4,19 +4,15 @@ import { useEffect } from "react";
 import { emptyFn } from "@rnw-community/shared";
 
 import { gameGetHistoryControls } from "../util/game-get-history-controls.util.ts";
+import { gameIsHistoryShortcut } from "../util/game-is-history-shortcut.util.ts";
 
-import { useCurrentRunValue } from "./use-current-run-value.hook.ts";
+import { useCanUseHistory } from "./use-can-use-history.hook.ts";
 
 import type { FieldEngine } from "@suuudokuuu/field-core";
 
-const isHistoryShortcut = (event: KeyboardEvent): boolean =>
-  event.code === "KeyZ" && (event.metaKey || event.ctrlKey);
-
 export const useHistoryShortcut = (engine: FieldEngine) => {
   const isFocused = useIsFocused();
-  const canUndoMoves = useCurrentRunValue(
-    ({ isChallengeRun, maxMistakes }) => !isChallengeRun && maxMistakes !== 0,
-  );
+  const canUndoMoves = useCanUseHistory();
   const { handleUndo, handleRedo } = gameGetHistoryControls(engine);
   const canUseHistoryControls = isFocused && canUndoMoves;
 
@@ -26,7 +22,7 @@ export const useHistoryShortcut = (engine: FieldEngine) => {
     }
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (!isHistoryShortcut(event)) {
+      if (!gameIsHistoryShortcut(event)) {
         return;
       }
 

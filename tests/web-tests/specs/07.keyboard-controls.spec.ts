@@ -4,7 +4,9 @@ import {
   CandidateInputItemSelectorsEnum,
   ChallengeResultScreenSelectorsEnum,
   GameScreenSelectorsEnum,
+  HintPanelSelectorsEnum,
   HomeScreenSelectorsEnum,
+  PauseScreenSelectorsEnum,
 } from "@suuudokuuu/game-app/selectors";
 
 import { getCellTestId } from "../src/game/util/get-cell-test-id.util.ts";
@@ -47,6 +49,20 @@ test("escape goes to the play screen and keeps the run", async ({ page }) => {
 
   await page.getByTestId(HomeScreenSelectorsEnum.ResumeButton).click();
   await expect(page.getByTestId(GameScreenSelectorsEnum.Root)).toBeVisible();
+});
+
+test("opens a hint with the H key and pauses with the P key", async ({ page }) => {
+  await launchHome(page);
+  await startNewGame(page);
+
+  await page.keyboard.press("h");
+  await expect(page.getByTestId(HintPanelSelectorsEnum.Root)).toBeVisible();
+
+  await page.keyboard.press("Escape");
+  await expect(page.getByTestId(HintPanelSelectorsEnum.Root)).not.toBeVisible();
+
+  await page.keyboard.press("p");
+  await expect(page.getByTestId(PauseScreenSelectorsEnum.Root)).toBeVisible();
 });
 
 test("toggles pencil mode with Space and the N key, and marks a pencil candidate with Shift+Digit without switching modes", async ({
