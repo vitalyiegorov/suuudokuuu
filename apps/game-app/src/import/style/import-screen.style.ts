@@ -22,7 +22,7 @@ export const ImportScreenStyles = StyleSheet.create((theme, rt) => ({
     minHeight: ControlSizeConstant.sm,
   },
   wideReview: { flexDirection: "row", gap: theme.spacing.xl },
-  wideControls: { justifyContent: "space-between" },
+  wideControls: { justifyContent: "flex-end" },
   statusSlot: {
     flexShrink: 0,
     gap: theme.spacing.xs,

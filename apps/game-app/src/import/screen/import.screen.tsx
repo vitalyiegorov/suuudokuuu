@@ -56,7 +56,13 @@ export const ImportScreen = ({ initialText }: Props) => {
   };
 
   const status = (
-    <ImportStatus assessment={assessment} puzzleString={puzzleString} review={state} />
+    <ImportStatus
+      assessment={assessment}
+      guidanceLineCount={layout.guidanceLineCount}
+      lineCount={layout.statusLineCount}
+      puzzleString={puzzleString}
+      review={state}
+    />
   );
 
   const dock = (
@@ -71,7 +77,7 @@ export const ImportScreen = ({ initialText }: Props) => {
         isDisabled={isPadDisabled}
         onInput={input}
         rowHeight={layout.padRowHeight}
-        rowLength={layout.padRowLength}
+        rowCount={layout.padRowCount}
         width={controlsWidth}
       />
     </ImportDock>

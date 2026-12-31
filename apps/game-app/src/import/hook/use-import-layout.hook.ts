@@ -19,17 +19,19 @@ import type { LayoutChangeEvent } from "react-native";
 const ImportWebDetent = 0.975;
 const ImportDetent = Platform.OS === "web" ? ImportWebDetent : 1;
 const CanSheetGrow = Platform.OS !== "android";
-const ImportBoardSideMax = Platform.OS === "web" ? 480 : 640;
+const ImportBoardSideMax = Platform.OS === "web" ? 480 : 720;
 const ImportWideWindowMin = 900;
 const ImportWideBoardSideMax = 560;
 const ImportWideControlsWidth = 280;
+const ImportWidePadRowHeight = 56;
+const ImportWideGuidanceLineCount = 3;
 const ImportSingleRowFrameMin = 560;
 const ImportSingleRowWindowHeightMin = 900;
-const ImportPadKeyCount = 10;
 const ImportBoardCellSizeMin = 26;
 const ImportBoardSideMin = defaultSudokuConfig.fieldSize * ImportBoardCellSizeMin;
 const ImportStatusLinesHeight = 44;
 const ImportStatusWrapHeight = 18;
+const ImportWideStatusWrapHeight = 58;
 const ImportSourceRowCount = 3;
 const ImportSourcesHeight =
   ControlSizeConstant.lg + ControlSizeConstant.md * ImportSourceRowCount + ControlSizeConstant.lg;
@@ -53,11 +55,12 @@ export const useImportLayout = (hasBoard: boolean) => {
   const headerHeight = ImportHeaderHeightConstant - (isCompact ? SpacingConstant.sm : 0);
   const contentInset = isCompact ? SpacingConstant.xs : SpacingConstant.md;
   const statusFontScale = Math.min(fontScale, CompactMaxFontSizeMultiplierConstant);
-  const canStatusWrap = Platform.OS === "web" && !isCompact;
-  const statusLinesHeight = ImportStatusLinesHeight + (canStatusWrap ? ImportStatusWrapHeight : 0);
-  const statusHeight = gap * 2 + statusLinesHeight * statusFontScale + ControlSizeConstant.sm;
   const isWide =
     Platform.OS !== "web" && window.width >= ImportWideWindowMin && window.width > window.height;
+  const webWrapHeight = Platform.OS === "web" && !isCompact ? ImportStatusWrapHeight : 0;
+  const statusLinesHeight =
+    ImportStatusLinesHeight + (isWide ? ImportWideStatusWrapHeight : webWrapHeight);
+  const statusHeight = gap * 2 + statusLinesHeight * statusFontScale + ControlSizeConstant.sm;
   const frameSide = Math.min(
     window.width - SpacingConstant.md * 2,
     isWide ? ImportWideBoardSideMax : ImportBoardSideMax,
@@ -75,7 +78,8 @@ export const useImportLayout = (hasBoard: boolean) => {
     frameSide >= ImportSingleRowFrameMin &&
     window.height >= ImportSingleRowWindowHeightMin;
   const padRowCount = isSingleRow ? 1 : 2;
-  const padRowHeight = isWide || isSingleRow ? ControlSizeConstant.lg : pressHeight;
+  const stackedPadRowHeight = isSingleRow ? ControlSizeConstant.lg : pressHeight;
+  const padRowHeight = isWide ? ImportWidePadRowHeight : stackedPadRowHeight;
   const dockHeight = padRowHeight * padRowCount + pressHeight + gap + dockInset;
   const contentHeight = headerHeight + frameWidth + statusHeight + contentInset * 2 + dockHeight;
   const sourcesHeight =
@@ -113,14 +117,16 @@ export const useImportLayout = (hasBoard: boolean) => {
     boardGeometry,
     controlsWidth: isWide ? ImportWideControlsWidth : boardGeometry.boardSize,
     detents,
+    guidanceLineCount: isWide ? ImportWideGuidanceLineCount : 1,
     dockHeight,
     dockInset,
     isCompact,
     isWide,
     padRowHeight,
-    padRowLength: ImportPadKeyCount / padRowCount,
+    padRowCount,
     scrollLayoutProps,
     statusHeight,
+    statusLineCount: isWide || Platform.OS === "web" ? 2 : 1,
     statusWidth: isWide ? ImportWideControlsWidth : frameSide,
   };
 };

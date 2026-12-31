@@ -15,12 +15,13 @@ interface Props {
   readonly isDisabled: boolean;
   readonly onInput: (value: number) => void;
   readonly rowHeight: number;
-  readonly rowLength: number;
+  readonly rowCount: number;
   readonly width: number;
 }
 
-export const ImportCellPad = ({ isDisabled, onInput, rowHeight, rowLength, width }: Props) => {
-  const padRows = Array.from({ length: padValues.length / rowLength }, (_, index) =>
+export const ImportCellPad = ({ isDisabled, onInput, rowHeight, rowCount, width }: Props) => {
+  const rowLength = padValues.length / rowCount;
+  const padRows = Array.from({ length: rowCount }, (_, index) =>
     padValues.slice(index * rowLength, (index + 1) * rowLength),
   );
   const rowStyles = styles.row(rowHeight);

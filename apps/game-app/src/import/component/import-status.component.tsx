@@ -4,7 +4,7 @@ import { ImportedPuzzleAssessmentKindEnum } from "@suuudokuuu/puzzle-forge";
 import { AppFitText } from "@suuudokuuu/ui";
 import LucideCircleExclamationPoint from "lucide-react-native/icons/circle-exclamation-point";
 import { use } from "react";
-import { ActivityIndicator, Platform, View } from "react-native";
+import { ActivityIndicator, View } from "react-native";
 import { interpolateColor } from "react-native-reanimated";
 
 import { isDefined } from "@rnw-community/shared";
@@ -61,8 +61,6 @@ const isEditHintVisible = (
 
 const errorForegroundBlend = 0.25;
 
-const StatusLineCount = Platform.OS === "web" ? 2 : 1;
-
 interface Props {
   readonly assessment: Pick<
     ReturnType<typeof useImportAssessment>,
@@ -77,10 +75,18 @@ interface Props {
     | "selectedCellIndex"
     | "uncertainCellIndexes"
   >;
+  readonly guidanceLineCount: number;
+  readonly lineCount: number;
   readonly puzzleString: string;
 }
 
-export const ImportStatus = ({ assessment, puzzleString, review }: Props) => {
+export const ImportStatus = ({
+  assessment,
+  guidanceLineCount,
+  lineCount,
+  puzzleString,
+  review,
+}: Props) => {
   const { boardAssessed: assessed, hasDigits, isCheckFailed, uniqueAssessment } = assessment;
   const { entryString, isRecognizing } = review;
   const uncertainCellCount = review.uncertainCellIndexes.length;
@@ -141,7 +147,7 @@ export const ImportStatus = ({ assessment, puzzleString, review }: Props) => {
         {isRecognizing ? <ActivityIndicator color={color} size={20} style={styles.icon} /> : null}
         <AppFitText
           minimumFontScale={0.5}
-          numberOfLines={StatusLineCount}
+          numberOfLines={lineCount}
           style={textStyles}
           variant="label"
         >
@@ -153,6 +159,7 @@ export const ImportStatus = ({ assessment, puzzleString, review }: Props) => {
         clueString={puzzleString}
         entryString={entryString}
         lead={detailLead}
+        lineCount={guidanceLineCount}
       />
     </>
   );
