@@ -6,8 +6,13 @@ export const DailyWeekCardStyles = StyleSheet.create((theme) => ({
     paddingHorizontal: theme.spacing.sm,
     paddingVertical: theme.spacing.md,
   },
-  bestStreak: {
+  streaks: {
+    columnGap: theme.spacing.md,
+    flexDirection: "row",
+    flexWrap: "wrap",
+    justifyContent: "space-between",
     paddingHorizontal: theme.spacing.inset,
     paddingVertical: theme.spacing.md,
+    rowGap: theme.spacing.xs,
   },
 }));

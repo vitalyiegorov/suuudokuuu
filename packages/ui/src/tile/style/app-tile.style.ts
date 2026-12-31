@@ -1,20 +1,20 @@
-import { Breakpoints } from "@suuudokuuu/theme";
 import { StyleSheet } from "react-native-unistyles";
 
+import { getTileColumnCount } from "../util/get-tile-column-count.util.ts";
+
 const TileSize = 58;
-const ColumnMaxWidth = 96;
 
 export const AppTileStyles = StyleSheet.create((theme, rt) => ({
   column: {
-    alignItems: "flex-start",
-    maxWidth: ColumnMaxWidth,
-    paddingEnd: theme.spacing.md,
-    width: rt.screen.width < Breakpoints.sm ? "33.33%" : "25%",
+    alignItems: "center",
+    paddingHorizontal: theme.spacing.xs / 2,
+    width: `${100 / getTileColumnCount(rt.screen.width, rt.fontScale)}%`,
   },
   count: { fontVariant: ["tabular-nums"], textTransform: "none" },
   label: {
     alignSelf: "stretch",
     marginTop: theme.spacing.sm,
+    textAlign: "center",
     textTransform: "none",
   },
   tile: {

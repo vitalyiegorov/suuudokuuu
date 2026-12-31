@@ -14,6 +14,7 @@ import { useVibration } from "../../preference/hook/use-vibration.hook.ts";
 import { ThemeContext } from "../context/theme.context.ts";
 import { useCustomThemes } from "../hook/use-custom-themes.hook.ts";
 import { isCustomThemeId } from "../type-guard/is-custom-theme-id.type-guard.ts";
+import { createUnistylesTheme } from "../util/create-unistyles-theme.util.ts";
 import { getTheme } from "../util/get-theme.util.ts";
 import { getUnistylesThemeName } from "../util/get-unistyles-theme-name.util.ts";
 
@@ -55,14 +56,12 @@ export const ThemeProvider = ({ children }: Props) => {
 
   useEffect(() => {
     if (isDefined(activeCustomTheme)) {
-      UnistylesRuntime.updateTheme("customLight", (currentTheme) => ({
-        ...currentTheme,
-        colors: activeCustomTheme.colors[ColorSchemaEnum.Light],
-      }));
-      UnistylesRuntime.updateTheme("customDark", (currentTheme) => ({
-        ...currentTheme,
-        colors: activeCustomTheme.colors[ColorSchemaEnum.Dark],
-      }));
+      UnistylesRuntime.updateTheme("customLight", () =>
+        createUnistylesTheme(activeCustomTheme.colors[ColorSchemaEnum.Light]),
+      );
+      UnistylesRuntime.updateTheme("customDark", () =>
+        createUnistylesTheme(activeCustomTheme.colors[ColorSchemaEnum.Dark]),
+      );
     }
 
     if (UnistylesRuntime.themeName !== unistylesThemeName) {

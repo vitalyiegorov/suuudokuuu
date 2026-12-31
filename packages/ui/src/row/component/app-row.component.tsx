@@ -29,7 +29,7 @@ export const AppRow = ({
 }: Props) => {
   const rowStyles = [styles.row, density === "compact" && styles.compact, style];
   const trailingStyles = [styles.side, styles.trailing];
-  const descriptionFitProps = density === "compact" && {
+  const compactFitProps = density === "compact" && {
     adjustsFontSizeToFit: true,
     numberOfLines: 1,
   };
@@ -39,9 +39,11 @@ export const AppRow = ({
     <View style={rowStyles} testID={testID}>
       {isDefined(leading) && <View style={styles.side}>{leading}</View>}
       <View style={styles.content}>
-        <AppText variant={titleVariant}>{title}</AppText>
+        <AppText {...compactFitProps} variant={titleVariant}>
+          {title}
+        </AppText>
         {isNotEmptyString(description) && (
-          <AppText {...descriptionFitProps} tone="hint" variant="caption">
+          <AppText {...compactFitProps} tone="hint" variant="caption">
             {description}
           </AppText>
         )}

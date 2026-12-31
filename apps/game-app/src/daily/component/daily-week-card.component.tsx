@@ -60,6 +60,7 @@ interface Props {
   readonly bestStreak: number;
   readonly completedDayNumbers: readonly number[];
   readonly firstGameDayNumber: number;
+  readonly streak: number;
   readonly todayDayNumber: number;
 }
 
@@ -67,13 +68,13 @@ export const DailyWeekCard = ({
   bestStreak,
   completedDayNumbers,
   firstGameDayNumber,
+  streak,
   todayDayNumber,
 }: Props) => {
   const { t } = useLingui();
-  const streakText = isPositiveNumber(bestStreak)
-    ? t({
-        message: plural(bestStreak, { one: "Best streak: # day", other: "Best streak: # days" }),
-      })
+  const hasStreakHistory = isPositiveNumber(bestStreak);
+  const bestStreakText = hasStreakHistory
+    ? t({ message: plural(bestStreak, { one: "Best: # day", other: "Best: # days" }) })
     : t`Solve the daily puzzle every day to build a streak.`;
 
   return (
@@ -86,9 +87,14 @@ export const DailyWeekCard = ({
 
       <AppDivider inset="both" />
 
-      <View style={styles.bestStreak}>
+      <View style={styles.streaks}>
+        {hasStreakHistory ? (
+          <AppText testID={DailyWeekCardSelectorsEnum.Streak} variant="captionStrong">
+            {t({ message: plural(streak, { one: "Streak: # day", other: "Streak: # days" }) })}
+          </AppText>
+        ) : null}
         <AppText testID={DailyWeekCardSelectorsEnum.BestStreak} tone="hint" variant="captionStrong">
-          {streakText}
+          {bestStreakText}
         </AppText>
       </View>
     </AppSection>

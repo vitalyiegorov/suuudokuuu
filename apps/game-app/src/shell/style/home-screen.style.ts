@@ -15,7 +15,7 @@ export const HomeScreenStyles = StyleSheet.create((theme, rt) => ({
   fieldGroup: { gap: theme.spacing.sm, width: "100%" },
   playActions: {
     alignItems: "stretch",
-    gap: theme.spacing.xs,
+    gap: theme.spacing.sm,
     paddingTop: rt.screen.height < ShortScreenHeightConstant ? theme.spacing.xs : theme.spacing.sm,
     width: "100%",
   },

@@ -3,6 +3,7 @@ import { describe, expect, it } from "bun:test";
 import { appButtonGetTextColor } from "../../src/button/util/app-button-get-text-color.util.ts";
 
 const theme = {
+  accentFill: { background: "", text: "accent-text" },
   colors: {
     background: "",
     ink: "",
@@ -38,6 +39,7 @@ const theme = {
 
 describe("appButtonGetTextColor", () => {
   it("selects the same theme token for text, icon and loader tint in every supported variant", () => {
+    expect(appButtonGetTextColor(theme, "accent")).toBe("accent-text");
     expect(appButtonGetTextColor(theme, "danger")).toBe("danger-text");
     expect(appButtonGetTextColor(theme, "plain")).toBe("primary-text");
     expect(appButtonGetTextColor(theme, "primary")).toBe("ink-text");

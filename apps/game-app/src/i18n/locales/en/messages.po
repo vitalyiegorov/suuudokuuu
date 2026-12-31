@@ -33,9 +33,12 @@ msgid "{awaySeconds}s away"
 msgstr "{awaySeconds}s away"
 
 #: src/daily/component/daily-streak-summary.component.tsx
-#: src/daily/component/daily-week-card.component.tsx
 msgid "{bestStreak, plural, one {Best streak: # day} other {Best streak: # days}}"
 msgstr "{bestStreak, plural, one {Best streak: # day} other {Best streak: # days}}"
+
+#: src/daily/component/daily-week-card.component.tsx
+msgid "{bestStreak, plural, one {Best: # day} other {Best: # days}}"
+msgstr "{bestStreak, plural, one {Best: # day} other {Best: # days}}"
 
 #: src/game/util/game-get-step-narration.util.ts
 msgid "{cell} cannot be {values}"
@@ -137,10 +140,13 @@ msgstr "{revealCount, plural, one {# reveal} other {# reveals}}"
 msgid "{score, plural, one {# point} other {# points}}"
 msgstr "{score, plural, one {# point} other {# points}}"
 
-#: src/daily/component/daily-streak-pill.component.tsx
 #: src/daily/component/daily-streak-summary.component.tsx
 msgid "{streak, plural, one {# day streak} other {# day streak}}"
 msgstr "{streak, plural, one {# day streak} other {# day streak}}"
+
+#: src/daily/component/daily-week-card.component.tsx
+msgid "{streak, plural, one {Streak: # day} other {Streak: # days}}"
+msgstr "{streak, plural, one {Streak: # day} other {Streak: # days}}"
 
 #: src/import/component/import-status.component.tsx
 msgid "{uncertainCellCount, plural, one {Check the dotted digit} other {Check the # dotted digits}}"
@@ -2310,12 +2316,8 @@ msgstr "Sudoku board, 9 by 9 cells"
 msgid "Sue de Coq"
 msgstr "Sue de Coq"
 
-#: src/shell/component/support-ukraine-pill.component.tsx
-msgid "Support"
-msgstr "Support"
-
 #: src/setting/component/settings-app-footer.component.tsx
-#: src/shell/component/support-ukraine-pill.component.tsx
+#: src/shell/component/support-ukraine-button.component.tsx
 msgid "Support Ukraine"
 msgstr "Support Ukraine"
 

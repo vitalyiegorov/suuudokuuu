@@ -6,7 +6,6 @@ import { ScreenChromeProvider } from "@rnw-community/react-native-screen-chrome"
 import { applyColorAlpha } from "../../@generic/util/apply-color-alpha.util.ts";
 import { ThemeContext } from "../../theme/context/theme.context.ts";
 import { AppScreenChromeConfig } from "../constant/app-screen-chrome-config.constant.ts";
-import { ScreenChromeWashAlphaContext } from "../context/screen-chrome-wash-alpha.context.ts";
 
 import type {
   ScreenChromeColorScheme,
@@ -18,19 +17,16 @@ interface Props {
   readonly children: ReactNode;
 }
 
+const VeilAlpha = 0.85;
 const FallbackVeilAlpha = 0.92;
 
 export const ScreenChromeThemeProvider = ({ children }: Props) => {
   const { colorScheme, theme } = use(ThemeContext);
-  const washAlpha = use(ScreenChromeWashAlphaContext);
 
   const isDark = colorScheme === ColorSchemaEnum.Dark;
   const screenChromeColorScheme: ScreenChromeColorScheme = isDark ? "dark" : "light";
-  const veilColor = applyColorAlpha(theme.colors.background, washAlpha);
-  const fallbackVeilColor = applyColorAlpha(
-    theme.colors.background,
-    Math.max(FallbackVeilAlpha, washAlpha),
-  );
+  const veilColor = applyColorAlpha(theme.colors.background, VeilAlpha);
+  const fallbackVeilColor = applyColorAlpha(theme.colors.background, FallbackVeilAlpha);
   const screenChromeConfig: ScreenChromeConfigOverridesInterface = {
     ...AppScreenChromeConfig,
     colors: {

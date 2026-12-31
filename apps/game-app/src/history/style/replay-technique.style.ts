@@ -8,8 +8,4 @@ export const ReplayTechniqueStyles = StyleSheet.create((theme) => ({
     justifyContent: "center",
     minHeight: theme.spacing.xl,
   },
-  text: {
-    maxWidth: 180,
-    textAlign: "center",
-  },
 }));

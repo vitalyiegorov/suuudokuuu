@@ -1,5 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
-import { AppDivider, AppMetricStripItem, AppSection } from "@suuudokuuu/ui";
+import { CompactMaxFontSizeMultiplierConstant } from "@suuudokuuu/theme";
+import { AppDivider, AppSection, AppText } from "@suuudokuuu/ui";
 import { Fragment } from "react";
 import { View } from "react-native";
 
@@ -20,8 +21,18 @@ export const HistoryDifficulties = ({ difficultyStats }: Props) => {
   const columnLabels = (
     <View aria-hidden style={styles.columnLabels}>
       <HistoryDifficultyMetrics>
-        <AppMetricStripItem label={t`Best time`} />
-        <AppMetricStripItem label={t`Average`} />
+        {[t`Best time`, t`Average`].map((label) => (
+          <AppText
+            key={label}
+            maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
+            numberOfLines={2}
+            style={styles.columnLabel}
+            tone="hint"
+            variant="overline"
+          >
+            {label}
+          </AppText>
+        ))}
       </HistoryDifficultyMetrics>
     </View>
   );

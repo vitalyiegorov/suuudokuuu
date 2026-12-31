@@ -1,7 +1,9 @@
+import type { AccentFillInterface } from "./accent-fill.interface.ts";
 import type { TextStyleTokenInterface } from "./text-style-token.interface.ts";
 import type { ThemeInterface } from "./theme.interface.ts";
 
 export interface UnistylesThemeInterface {
+  readonly accentFill: AccentFillInterface;
   readonly colors: ThemeInterface["colors"];
   readonly spacing: {
     readonly xs: number;

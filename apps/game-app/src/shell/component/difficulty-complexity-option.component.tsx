@@ -26,6 +26,7 @@ export const DifficultyComplexityOption = ({ difficulty, labelStyle, onPress, st
       testID={`${DifficultyComplexityOptionSelectorsEnum.Option}.${difficulty}`}
     >
       <AppText
+        adjustsFontSizeToFit
         maxFontSizeMultiplier={DisplayMaxFontSizeMultiplierConstant}
         numberOfLines={1}
         style={labelStyle}

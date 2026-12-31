@@ -20,12 +20,10 @@ interface Props {
 
 const OptionCount = Difficulties.length;
 const LastOptionIndex = OptionCount - 1;
-const EdgeSlotSpan = 1.5;
-const SlotWidth = `${(2 / OptionCount) * 100}%` as const;
-const EdgeSlotStyle = {
-  maxWidth: SlotWidth,
-  minWidth: `${(EdgeSlotSpan / OptionCount) * 100}%`,
-} as const;
+const getSlotWidth = (optionSpan: number) => `${(optionSpan / OptionCount) * 100}%` as const;
+const EdgeSlotStyle = { maxWidth: getSlotWidth(1.6), minWidth: getSlotWidth(1.5) };
+const EdgeNeighborSlotWidth = getSlotWidth(1.35);
+const SlotWidth = getSlotWidth(1.8);
 
 const getLabelSlotAlignment = (visualIndex: number, hasRoom: boolean): ViewStyle => {
   if (!hasRoom && visualIndex === 0) {
@@ -36,11 +34,13 @@ const getLabelSlotAlignment = (visualIndex: number, hasRoom: boolean): ViewStyle
     return { ...EdgeSlotStyle, alignItems: "flex-end", right: 0 };
   }
 
+  const isEdgeNeighbor = !hasRoom && (visualIndex === 2 || visualIndex === LastOptionIndex - 2);
+
   return {
     alignItems: "center",
     left: `${((visualIndex + 0.5) / OptionCount) * 100}%`,
     transform: [{ translateX: "-50%" }],
-    width: SlotWidth,
+    width: isEdgeNeighbor ? EdgeNeighborSlotWidth : SlotWidth,
   };
 };
 

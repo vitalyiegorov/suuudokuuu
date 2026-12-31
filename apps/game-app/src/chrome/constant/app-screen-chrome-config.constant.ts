@@ -8,7 +8,7 @@ export const AppScreenChromeConfig = {
   intensity: 22,
   maxBlurIntensity: 22,
   topFadeHeight: 112,
-  bottomFadeHeight: 96,
+  bottomFadeHeight: 120,
   headerBackdropHeight: 112,
   maskStops: {
     top: {

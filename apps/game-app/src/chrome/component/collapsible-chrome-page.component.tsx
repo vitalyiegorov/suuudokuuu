@@ -8,7 +8,6 @@ import {
   CollapsibleHeaderSlot,
   CollapsibleHeaderTitleSlot,
   ScreenChromeFrame,
-  ScreenChromeHeader,
   ScreenChromeScrollView,
 } from "@rnw-community/react-native-screen-chrome";
 import { isDefined } from "@rnw-community/shared";
@@ -59,33 +58,11 @@ export const CollapsibleChromePage = (props: Props) => {
   const expandedTitleLayerStyles = [
     styles.expandedTitleLayer,
     isTabRoot && styles.tabRootExpandedTitleLayer,
+    isDefined(trailing) && styles.expandedTitleLayerWithTrailing,
     contentColumnStyle,
   ];
   const columnStyles = [styles.column, contentContainerStyle];
   const persistentLayerStyles = [styles.persistentLayer, contentColumnStyle];
-  const header = isDefined(trailing) ? (
-    <ScreenChromeHeader rowStyle={styles.staticRow} style={contentColumnStyle}>
-      <View pointerEvents="none" style={styles.staticTitle}>
-        <ChromeTitle title={title} variant="title" />
-      </View>
-      {trailing}
-    </ScreenChromeHeader>
-  ) : (
-    <CollapsibleHeader
-      collapsedContentContainerStyle={styles.titleLayer}
-      expandedContentContainerStyle={expandedTitleLayerStyles}
-      persistentContentContainerStyle={persistentLayerStyles}
-    >
-      <CollapsibleHeaderSlot>
-        {isTabRoot ? null : <HeaderBackButton style={styles.backButton} />}
-      </CollapsibleHeaderSlot>
-      <CollapsibleHeaderTitleSlot>
-        <ChromeTitle title={title} variant="title" />
-        <ChromeTitle title={title} variant="label" />
-      </CollapsibleHeaderTitleSlot>
-      <CollapsibleHeaderSlot />
-    </CollapsibleHeader>
-  );
 
   return (
     <View ref={backdropRecompositeRef} style={styles.frame}>
@@ -107,7 +84,20 @@ export const CollapsibleChromePage = (props: Props) => {
 
           <CollapsibleHeaderBackdrop scrollAnimation={HeaderBackdropScrollAnimation} />
 
-          {header}
+          <CollapsibleHeader
+            collapsedContentContainerStyle={styles.titleLayer}
+            expandedContentContainerStyle={expandedTitleLayerStyles}
+            persistentContentContainerStyle={persistentLayerStyles}
+          >
+            <CollapsibleHeaderSlot>
+              {isTabRoot ? null : <HeaderBackButton style={styles.backButton} />}
+            </CollapsibleHeaderSlot>
+            <CollapsibleHeaderTitleSlot>
+              <ChromeTitle title={title} variant="title" />
+              <ChromeTitle title={title} variant="label" />
+            </CollapsibleHeaderTitleSlot>
+            <CollapsibleHeaderSlot>{trailing}</CollapsibleHeaderSlot>
+          </CollapsibleHeader>
 
           {footer}
         </ScreenChromeFrame>

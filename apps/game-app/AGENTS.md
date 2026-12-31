@@ -106,7 +106,7 @@ The native tabs run with `disableAutomaticContentInsets`, so UIKit never adds it
 
 ### Tab headers
 
-All four tab screens use `CollapsibleChromePage`, which also fades the content under the tab bar on every platform (on iOS the safe area already contains the tab bar, so its fade is shorter); a badge beside the title goes into its `trailing` prop. With a badge the header is the static `ScreenChromeHeader` and the title stays large, because a collapsed title has no free place beside it.
+All four tab screens use `CollapsibleChromePage`: a large title that shrinks to the middle on scroll, with an optional small button in `trailing`. A screen never builds its own tab header. `TabBarFade` lets the content run on under the floating tab bar and fades it with the same blur and veil as the header. On iOS the safe area of a tab contains the tab bar, so `TabBarFade` takes the inset of the screen edge from the window instead; with the tab's own inset the fade would be a solid strip that cuts the content above the bar.
 
 ### Animated styles
 

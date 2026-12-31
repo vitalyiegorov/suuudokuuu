@@ -1,17 +1,21 @@
-import { Platform } from "react-native";
+import {
+  SafeAreaInsetsContext,
+  initialWindowMetrics,
+  useSafeAreaInsets,
+} from "react-native-safe-area-context";
 
 import { EdgeFade } from "@rnw-community/react-native-screen-chrome";
 
-import { ScreenChromeWashAlphaContext } from "../context/screen-chrome-wash-alpha.context.ts";
+export const TabBarFade = () => {
+  const insets = useSafeAreaInsets();
+  const screenEdgeInsets = {
+    ...insets,
+    bottom: Math.min(insets.bottom, initialWindowMetrics?.insets.bottom ?? insets.bottom),
+  };
 
-import { ScreenChromeThemeProvider } from "./screen-chrome-theme-provider.component.tsx";
-
-const TabBarFadeHeight = Platform.select({ ios: 44, web: 104, default: 124 });
-
-export const TabBarFade = () => (
-  <ScreenChromeWashAlphaContext value={1}>
-    <ScreenChromeThemeProvider>
-      <EdgeFade height={TabBarFadeHeight} position="bottom" />
-    </ScreenChromeThemeProvider>
-  </ScreenChromeWashAlphaContext>
-);
+  return (
+    <SafeAreaInsetsContext value={screenEdgeInsets}>
+      <EdgeFade position="bottom" />
+    </SafeAreaInsetsContext>
+  );
+};

@@ -5,7 +5,6 @@ import {
   DailyRecentSolvesSelectorsEnum,
   DailyScreenSelectorsEnum,
   DailyShareButtonSelectorsEnum,
-  DailyStreakPillSelectorsEnum,
   DailyTodayResultSelectorsEnum,
   DailyTodayResultStatsSelectorsEnum,
   DailyTodaySummarySelectorsEnum,
@@ -158,11 +157,7 @@ test("offers today’s puzzle on a fresh profile", async ({ page }) => {
 
   const dailyScreen = page.getByTestId(DailyScreenSelectorsEnum.Root);
 
-  await expect(page.getByTestId(DailyStreakPillSelectorsEnum.Streak)).toHaveText("0");
-  await expect(page.getByTestId(DailyStreakPillSelectorsEnum.Root)).toHaveAttribute(
-    "aria-label",
-    "0 day streak",
-  );
+  await expect(dailyScreen.getByTestId(DailyWeekCardSelectorsEnum.Streak)).toHaveCount(0);
   await expect(dailyScreen.getByTestId(DailyWeekCardSelectorsEnum.BestStreak)).toHaveText(
     "Solve the daily puzzle every day to build a streak.",
   );
@@ -209,7 +204,9 @@ test("solving today’s puzzle records its result and swaps the call to action f
 
   const dailyScreen = page.getByTestId(DailyScreenSelectorsEnum.Root);
 
-  await expect(page.getByTestId(DailyStreakPillSelectorsEnum.Streak)).toHaveText("1");
+  await expect(dailyScreen.getByTestId(DailyWeekCardSelectorsEnum.Streak)).toHaveText(
+    "Streak: 1 day",
+  );
   await expect(
     dailyScreen.getByTestId(`${DailyWeekDaySelectorsEnum.Root}.${todayDayNumber}`),
   ).toHaveAttribute("aria-label", /Solved today$/u);
@@ -238,7 +235,7 @@ test("daily streak labels follow a language switch without a reload", async ({ p
   const dailyScreen = page.getByTestId(DailyScreenSelectorsEnum.Root);
 
   await expect(dailyScreen.getByTestId(DailyWeekCardSelectorsEnum.BestStreak)).toHaveText(
-    "Best streak: 1 day",
+    "Best: 1 day",
   );
 
   await page.getByText("Settings", { exact: true }).click();
@@ -250,6 +247,6 @@ test("daily streak labels follow a language switch without a reload", async ({ p
 
   await page.getByTestId(MainTabLayoutSelectorsEnum.Daily).click();
   await expect(dailyScreen.getByTestId(DailyWeekCardSelectorsEnum.BestStreak)).toHaveText(
-    "Найкраща серія: 1 день",
+    "Найкраща: 1 день",
   );
 });

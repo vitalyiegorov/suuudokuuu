@@ -22,6 +22,10 @@ export const AppButtonFrameStyles = StyleSheet.create((theme) => ({
         lg: { minHeight: theme.control.lg },
       },
       variant: {
+        accent: {
+          backgroundColor: theme.accentFill.background,
+          borderColor: theme.accentFill.background,
+        },
         danger: { backgroundColor: theme.colors.danger, borderColor: theme.colors.danger },
         plain: { backgroundColor: "transparent", borderColor: "transparent" },
         primary: { backgroundColor: theme.colors.ink, borderColor: theme.colors.ink },

@@ -31,9 +31,12 @@ msgid "{awaySeconds}s away"
 msgstr "{awaySeconds}s borta"
 
 #: src/daily/component/daily-streak-summary.component.tsx
-#: src/daily/component/daily-week-card.component.tsx
 msgid "{bestStreak, plural, one {Best streak: # day} other {Best streak: # days}}"
 msgstr "{bestStreak, plural, one {Bästa svit: # dag} other {Bästa svit: # dagar}}"
+
+#: src/daily/component/daily-week-card.component.tsx
+msgid "{bestStreak, plural, one {Best: # day} other {Best: # days}}"
+msgstr "{bestStreak, plural, one {Bästa: # dag} other {Bästa: # dagar}}"
 
 #: src/game/util/game-get-step-narration.util.ts
 msgid "{cell} cannot be {values}"
@@ -135,10 +138,13 @@ msgstr "{revealCount, plural, one {# avslöjande} other {# avslöjanden}}"
 msgid "{score, plural, one {# point} other {# points}}"
 msgstr "{score, plural, one {# poäng} other {# poäng}}"
 
-#: src/daily/component/daily-streak-pill.component.tsx
 #: src/daily/component/daily-streak-summary.component.tsx
 msgid "{streak, plural, one {# day streak} other {# day streak}}"
 msgstr "{streak, plural, one {Svit på # dag} other {Svit på # dagar}}"
+
+#: src/daily/component/daily-week-card.component.tsx
+msgid "{streak, plural, one {Streak: # day} other {Streak: # days}}"
+msgstr "{streak, plural, one {Svit: # dag} other {Svit: # dagar}}"
 
 #: src/import/component/import-status.component.tsx
 msgid "{uncertainCellCount, plural, one {Check the dotted digit} other {Check the # dotted digits}}"
@@ -1070,7 +1076,7 @@ msgstr "Hardcore"
 #: src/history/component/history-games-summary-band.component.tsx
 #: src/history/component/history-progress-box.component.tsx
 msgid "Hardcore wins"
-msgstr "Hardcore-vinster"
+msgstr "Vinster i hardcore"
 
 #: src/history/component/history-solver-profile.component.tsx
 msgid "Hardest solve"
@@ -2308,12 +2314,8 @@ msgstr "Sudokubräde, 9 gånger 9 rutor"
 msgid "Sue de Coq"
 msgstr "Sue de Coq"
 
-#: src/shell/component/support-ukraine-pill.component.tsx
-msgid "Support"
-msgstr "Stöd"
-
 #: src/setting/component/settings-app-footer.component.tsx
-#: src/shell/component/support-ukraine-pill.component.tsx
+#: src/shell/component/support-ukraine-button.component.tsx
 msgid "Support Ukraine"
 msgstr "Stöd Ukraina"
 
