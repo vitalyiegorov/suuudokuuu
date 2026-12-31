@@ -8,6 +8,8 @@ import { AppTileStyles as styles } from "../style/app-tile.style.ts";
 
 import type { ReactNode } from "react";
 
+const AcronymHyphenPattern = /\b([A-Z]{1,3})-/gu;
+
 interface Props {
   readonly children: ReactNode;
   readonly count?: number;
@@ -18,8 +20,12 @@ interface Props {
 export const AppTile = ({ children, count, label, testID }: Props) => (
   <View style={styles.column} testID={testID}>
     <View style={styles.tile}>{children}</View>
-    <AppText style={styles.label(getLongestWordLength(label))} variant="overline">
-      {label}
+    <AppText
+      accessibilityLabel={label}
+      style={styles.label(getLongestWordLength(label))}
+      variant="overline"
+    >
+      {label.replace(AcronymHyphenPattern, "$1\u2011")}
     </AppText>
     {isDefined(count) && (
       <AppText style={styles.count} testID={`${testID}.Count`} tone="hint" variant="overline">

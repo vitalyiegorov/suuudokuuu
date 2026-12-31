@@ -14,19 +14,20 @@ import type { StyleProp, ViewStyle } from "react-native";
 
 interface Props {
   readonly difficulty: DifficultyEnum;
+  readonly fontSize: number;
   readonly onPress: () => void;
   readonly selectedDifficulty: DifficultyEnum;
   readonly style: StyleProp<ViewStyle>;
 }
 
 export const DifficultyComplexityRailOption = (props: Props) => {
-  const { difficulty, onPress, selectedDifficulty, style } = props;
+  const { difficulty, fontSize, onPress, selectedDifficulty, style } = props;
   const { t } = useLingui();
   const { theme } = use(ThemeContext);
   const isSelected = difficulty === selectedDifficulty;
 
   const optionLabelColor = difficultyComplexityRailOptionGetColor(theme, difficulty, isSelected);
-  const optionLabelStyles = [styles.optionLabel, { color: optionLabelColor }];
+  const optionLabelStyles = [styles.optionLabel, { color: optionLabelColor, fontSize }];
 
   return (
     <AppPressable
@@ -36,9 +37,7 @@ export const DifficultyComplexityRailOption = (props: Props) => {
       testID={`${DifficultyComplexityOptionSelectorsEnum.Option}.${difficulty}`}
     >
       <AppText
-        adjustsFontSizeToFit
         maxFontSizeMultiplier={DisplayMaxFontSizeMultiplierConstant}
-        numberOfLines={1}
         style={optionLabelStyles}
         variant="captionStrong"
       >
