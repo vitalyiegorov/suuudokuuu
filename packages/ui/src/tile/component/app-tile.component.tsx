@@ -25,7 +25,7 @@ export const AppTile = ({ children, count, label, testID }: Props) => (
       style={styles.label(getLongestWordLength(label))}
       variant="overline"
     >
-      {label.replace(AcronymHyphenPattern, "$1\u2011")}
+      {label.replace(AcronymHyphenPattern, "$1\u2011").replaceAll("-", "-\u200B")}
     </AppText>
     {isDefined(count) && (
       <AppText style={styles.count} testID={`${testID}.Count`} tone="hint" variant="overline">
