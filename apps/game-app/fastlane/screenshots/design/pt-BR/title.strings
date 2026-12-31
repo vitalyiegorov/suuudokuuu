@@ -1,8 +1,7 @@
 /* suuudokuuu — App Store screenshot captions (pt-BR, informal "você") */
 
 "01-hero-board" = "Sudoku que ensina você.";
-"01-hero-board-dark" = "Nítido também no escuro.";
-"01-hero-board-light" = "Igualmente nítido na luz.";
+"17-board" = "Marque células com cores.";
 "02-hell" = "Difícil, mas sem chute.";
 "04-editor" = "Cada cor é sua.";
 "05-customization" = "Deixe do seu jeito.";
@@ -10,8 +9,8 @@
 "07-replay" = "Reveja cada jogada.";
 "09-home" = "Escolha seu nível.";
 "10-stats" = "Saiba seu nível real.";
-"14-challenge-live" = "Corrida ao vivo.";
+"14-challenge-live" = "Dispute com um amigo.";
 
 "15-infinity" = "O modo Infinito.";
 
-"16-import" = "Escaneie qualquer sudoku.";
+"16-import" = "Escaneie um sudoku no papel.";

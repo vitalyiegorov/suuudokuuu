@@ -16,11 +16,10 @@ APP_DIR="$(cd "$DESIGN_DIR/../../.." && pwd)"
 ANDROID_METADATA_DIR="$APP_DIR/fastlane/metadata/android"
 FONT_DIR="$APP_DIR/node_modules/@expo-google-fonts/inter"
 FONT="$FONT_DIR/900Black/Inter_900Black.ttf"
-REGULAR_FONT="$FONT_DIR/400Regular/Inter_400Regular.ttf"
-IOS_SOURCE_DIR="$APP_DIR/fastlane/screenshots/variants/dark/ios"
+RAW_DIR="$APP_DIR/fastlane/screenshots/raw/android"
 ICON="$APP_DIR/assets/icon.png"
 
-for source in "$FONT" "$REGULAR_FONT" "$ICON"; do
+for source in "$FONT" "$ICON"; do
   [[ -s "$source" && -r "$source" ]] || fail "required artwork source missing or unreadable: $source"
 done
 [[ "$(magick identify -format '%m %w %h' "$ICON")" == 'PNG 1024 1024' ]] || fail 'app icon source must be a 1024x1024 PNG'
@@ -38,12 +37,10 @@ done
 STAGE_ROOT="$(mktemp -d "${TMPDIR:-/tmp}/suuudokuuu-play-artwork.XXXXXX")"
 trap 'rm -rf "$STAGE_ROOT"' EXIT
 mkdir -p "$STAGE_ROOT/fonts"
-cp "$FONT" "$REGULAR_FONT" "$STAGE_ROOT/fonts/"
+cp "$FONT" "$STAGE_ROOT/fonts/"
 for family in 'Noto Sans Arabic' 'Noto Nastaliq Urdu' 'Noto Sans Devanagari' 'Noto Sans Bengali' 'Noto Sans CJK SC'; do
-  for weight in 80 210; do
-    [[ "$(fc-match -f '%{family[0]}' "$family:weight=$weight")" == "$family" ]] || fail "required script font unavailable: $family"
-    cp "$(fc-match -f '%{file}' "$family:weight=$weight")" "$STAGE_ROOT/fonts/"
-  done
+  [[ "$(fc-match -f '%{family[0]}' "$family:weight=210")" == "$family" ]] || fail "required script font unavailable: $family"
+  cp "$(fc-match -f '%{file}' "$family:weight=210")" "$STAGE_ROOT/fonts/"
 done
 cat > "$STAGE_ROOT/fonts.conf" <<EOF
 <?xml version="1.0"?>
@@ -60,15 +57,14 @@ magick "$ICON" -resize 512x512 -colorspace sRGB -alpha on -depth 8 -strip -defin
 render_text() {
   local text="$1"
   local pointsize="$2"
-  local weight="$3"
-  local color="$4"
-  local output="$5"
+  local color="$3"
+  local output="$4"
   text="${text//&/\&amp;}"
   text="${text//</\&lt;}"
   text="${text//>/\&gt;}"
   cat > "$STAGE_ROOT/text.svg" <<EOF
 <svg xmlns="http://www.w3.org/2000/svg" width="4000" height="400">
-<text x="2000" y="200" text-anchor="middle" direction="$DIRECTION" font-family="$FAMILY" font-weight="$weight" font-size="$pointsize" fill="$color" xml:space="preserve">$text</text>
+<text x="2000" y="200" text-anchor="middle" direction="$DIRECTION" font-family="$FAMILY" font-weight="900" font-size="$pointsize" fill="$color" xml:space="preserve">$text</text>
 </svg>
 EOF
   rsvg-convert -o "$STAGE_ROOT/text.png" "$STAGE_ROOT/text.svg"
@@ -79,10 +75,7 @@ render_locale() {
   local locale_dir="$1"
   local locale
   local design_locale
-  local source_locale
-  local gameplay_source
-  local stats_source
-  local gameplay_position
+  local source
   local line
   local headline_first=''
   local headline_second=''
@@ -102,22 +95,10 @@ render_locale() {
     sv-SE) design_locale='sv' ;;
     zh-CN) design_locale='zh-Hans' ;;
   esac
-  source_locale="$design_locale"
-  case "$locale" in
-    bn-BD|ur) source_locale='en-US' ;;
-  esac
-  gameplay_source="$IOS_SOURCE_DIR/$source_locale/01_iphone_hero-board.png"
-  stats_source="$IOS_SOURCE_DIR/$source_locale/08_iphone_stats.png"
-  for source in "$gameplay_source" "$stats_source"; do
-    [[ -s "$source" && -r "$source" ]] || fail "committed iOS source missing or unreadable: $source"
-    [[ "$(magick identify -format '%m %w %h' "$source")" == 'PNG 1320 2868' ]] || fail "iOS source must be a 1320x2868 PNG: $source"
-  done
-  gameplay_position="$(magick "$gameplay_source" -crop 1x550+660+250 +repage -colorspace gray -threshold 12% txt:- | awk -F '[,:]' '/#FFFFFF/ { last=$2 } END { if (last != "") print last+250-30 }')"
-  [[ -n "$gameplay_position" && "$gameplay_position" -ge 350 && "$gameplay_position" -le 750 ]] || fail "cannot locate gameplay device frame: $source_locale"
-  magick "$gameplay_source" -crop "1072x2240+124+$gameplay_position" +repage \
-    -alpha on -fuzz 7% -fill none -draw 'alpha 0,0 floodfill' -resize x365 "$STAGE_ROOT/gameplay.png"
-  magick "$stats_source" -crop 1032x2220+152+32 +repage \
-    -alpha on -fuzz 7% -fill none -draw 'alpha 0,0 floodfill' -resize x400 "$STAGE_ROOT/stats.png"
+  source="$RAW_DIR/${locale%%-*}/dark/01-hero-board.png"
+  [[ -s "$source" && -r "$source" ]] || fail "raw Android capture missing or unreadable: $source"
+  [[ "$(magick identify -format '%m %w %h' "$source")" == 'PNG 1080 2340' ]] || fail "raw Android capture must be a 1080x2340 PNG: $source"
+  magick "$source" -crop 1080x1350+0+650 +repage -resize 400x500! -bordercolor '#5A5A5A' -border 2x0 "$STAGE_ROOT/gameplay.png"
   [[ -s "$DESIGN_DIR/$design_locale/feature.strings" ]] || fail "localized feature copy missing: $design_locale"
   while IFS= read -r line || [[ -n "$line" ]]; do
     [[ -z "$line" ]] && continue
@@ -141,8 +122,8 @@ render_locale() {
     zh-CN) FAMILY='Noto Sans CJK SC' ;;
   esac
   while true; do
-    render_text "$headline_first" "$pointsize" 900 '#FFFFFF' "$STAGE_ROOT/first.png"
-    render_text "$headline_second" "$pointsize" 900 '#FFFFFF' "$STAGE_ROOT/second.png"
+    render_text "$headline_first" "$pointsize" '#FFFFFF' "$STAGE_ROOT/first.png"
+    render_text "$headline_second" "$pointsize" '#FFFFFF' "$STAGE_ROOT/second.png"
     first_height="$(magick identify -format '%h' "$STAGE_ROOT/first.png")"
     second_height="$(magick identify -format '%h' "$STAGE_ROOT/second.png")"
     second_position=$((145 + first_height + 16))
@@ -154,7 +135,7 @@ render_locale() {
     [[ "$pointsize" -ge 36 ]] || fail "headline cannot fit without becoming too small: $design_locale"
   done
   while true; do
-    render_text "$values" "$values_pointsize" 400 '#A0A0A0' "$STAGE_ROOT/values.png"
+    render_text "$values" "$values_pointsize" '#A0A0A0' "$STAGE_ROOT/values.png"
     [[ "$(magick identify -format '%w' "$STAGE_ROOT/values.png")" -le 480 ]] && break
     values_pointsize=$((values_pointsize - 1))
     [[ "$values_pointsize" -ge 18 ]] || fail "values cannot fit without wrapping: $design_locale"
@@ -164,8 +145,7 @@ render_locale() {
     "$STAGE_ROOT/first.png" -geometry +64+145 -composite \
     "$STAGE_ROOT/second.png" -geometry "+64+$second_position" -composite \
     "$STAGE_ROOT/values.png" -geometry +64+340 -composite \
-    "$STAGE_ROOT/gameplay.png" -geometry +594+82 -composite \
-    "$STAGE_ROOT/stats.png" -geometry +750+50 -composite \
+    "$STAGE_ROOT/gameplay.png" -geometry +570+0 -composite \
     -alpha off -colorspace sRGB -depth 8 -strip -define png:color-type=2 "$STAGE_ROOT/$locale/featureGraphic.png"
   [[ "$(magick identify -format '%m %w %h %z %[png:IHDR.color_type]' "$STAGE_ROOT/$locale/featureGraphic.png")" == 'PNG 1024 500 8 2 (Truecolor)' ]] || fail "invalid rendered feature graphic: $locale"
 }

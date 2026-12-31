@@ -6,3 +6,4 @@ Color marks, one clear design and a calmer game.
 • A wrong digit is easy to see, and quick taps are no longer lost.
 • A shared puzzle asks before it replaces your running game.
 • Import reads more photos and texts, and its board fits small screens and large text.
+• On iPad, import and settings show in full, and Relaxed games never end because of mistakes.

@@ -6,3 +6,4 @@ Repères de couleur, un design clair et un jeu plus calme.
 • Un chiffre faux se voit aussitôt et les appuis rapides comptent tous.
 • Une grille partagée demande avant de remplacer votre partie.
 • L’import lit plus de photos et de textes ; sa grille tient sur les petits écrans et avec un grand texte.
+• Sur iPad, l’import et les réglages s’affichent en entier, et les parties en mode Détendu ne s’arrêtent jamais à cause des erreurs.

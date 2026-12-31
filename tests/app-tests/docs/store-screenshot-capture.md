@@ -2,7 +2,7 @@
 
 The canonical reference for producing the committed App Store and Play Store
 screenshot sets. Read this before touching the e2e media capture
-(`e2e/media.config.ts`, `e2e/media/`, `e2e/support/suuudokuuu/media.ts`), the
+(`e2e/media.config.ts`, `e2e/media/`, `e2e/support/suuudokuuu/media.ts` and `scenes.ts`), the
 scene list in `tests/app-tests/scripts/screenshot-scenes.ts`, or
 `apps/game-app/fastlane/screenshots/`. The store-media skill
 (`.agents/skills/store-media/SKILL.md`) owns listing texts, captions, design
@@ -29,15 +29,17 @@ SIMLOCK_URL=https://simlock.vitaliiyehorov.dev SIMLOCK_TOKEN=<token> E2E_APP_PAT
   SCREENSHOT_DEVICE='iPhone 17 Pro Max' SCREENSHOT_LOCALES=de SCREENSHOT_APPEARANCES=light,dark \
   npx e2e run --config media.config.ts --target ios
 
+#    The theme picture of every language also needs the en `editor` and the uk `themes` capture.
+
 # 2. Android (Pixel 6, API 35 google_apis):
 SIMLOCK_URL=https://simlock.vitaliiyehorov.dev SIMLOCK_TOKEN=<token> E2E_APP_PATH=<path>/app-release.apk E2E_WORKERS=2 \
-  SCREENSHOT_PLATFORM=android SCREENSHOT_LOCALES=de \
+  SCREENSHOT_PLATFORM=android SCREENSHOT_LOCALES=de SCREENSHOT_APPEARANCES=light,dark \
   npx e2e run --config media.config.ts --target android
 
 # 3. iPad landscape, both appearances: step 1 with
 #    SCREENSHOT_DEVICE='iPad Pro 13-inch (M5)' SCREENSHOT_SCENES=hero-board,hell,challenge-live,editor,infinity,home
 #    Play tablets, dark only: step 2, once with SCREENSHOT_TABLET=7 and once with SCREENSHOT_TABLET=10, and
-#    SCREENSHOT_SCENES=hero-board,challenge-live,editor,replay,stats
+#    SCREENSHOT_SCENES=hero-board,challenge-live,editor,replay,stats, plus import for the 7-inch run, which both sets use
 
 # 4. Hand the raws to compose and compose the store sets (staging dir, swap-on-success):
 cd .. && rsync -a e2e/.e2e/media/raw/ apps/game-app/fastlane/screenshots/raw/
@@ -71,9 +73,9 @@ captures the scenes outside the store set and records the App Store preview.
 Each cell is one e2e test (`Media.capture` in `media.ts`):
 
 1. **Prepare the device once per lease.** `Suuudokuuu.start()` sets up the
-   device (deep-link prompt, Reduce Motion, Android root); the media capture
-   adds the clean status bar and, on Android, `wm size 1080x2340` and
-   `wm density 440` for the 1080x1920 Play composition.
+   device (deep-link prompt, Reduce Motion, Android root); on Android the media
+   capture adds `wm size 1080x2340` and `wm density 440` for the 1080x1920 Play
+   composition.
 2. **Set the locale and appearance.** iOS writes `AppleLanguages` and
    `AppleLocale` to the simulator's global preferences and sets the simulator
    appearance (a native sheet's status bar follows it); Android runs
@@ -94,7 +96,8 @@ Each cell is one e2e test (`Media.capture` in `media.ts`):
    fully rated history for all seven difficulties; the scene databases add the
    in-progress run their scene shows.
 4. **Drive the scene and shoot.** A deep-link scene opens its link and waits
-   for the screen's root selector; `win`, `pause`, `import` and `app-preview`
+   for the screen's root selector, then runs its optional `prepare` step (open a
+   hint, step a replay, select a cell, scroll); `win`, `pause`, `import` and `app-preview`
    play, background, or pick a photo instead. The cell then settles for 6 s
    and takes the still.
 
@@ -144,14 +147,18 @@ what step 2 above already does.
   `build-env`. The E2E build that `mobile-e2e.yml` publishes already has it.
 - **Android leases the API 35 `google_apis` image**: it is rootable, which the
   state write needs, while the ATD image's screenshots are black.
-- **Android Hell scrolls Home.** At the initial scroll position the floating
-  tabs cover the Start puzzle button, so the `hell` scene scrolls it clear on
-  Android before the still.
+- **Wi-Fi icon:** some farm emulators do not draw the demo-mode Wi-Fi icon, so
+  part of a run can come back without it. Compare the status bars of all Android
+  captures and retake the ones that differ.
+- **Hint pages:** the `hero-board` and `hell` scenes open a real hint and tap
+  Next to a fixed page (`media.ts`). After a change of the hint search or of its
+  page order, check that the page still shows the named technique.
 - **iOS leases a full simulator** (`deviceMode: 'full'` in `media.config.ts`):
   a slimmed one has no photo library for the `import` scene. Stills come from
   the XCTest runner, which draws no Dynamic Island.
 - **Status bar:** the capture applies `simctl status_bar override` (9:41, full
-  bars, 100% battery) and Android SystemUI demo mode once per lease.
+  bars, 100% battery) and Android SystemUI demo mode before every cell, because
+  SystemUI can lose demo mode when the display size changes.
   `SCREENSHOT_STATUS_BAR=real` keeps the device clock. Mixing overridden and
   real-clock shots in one committed set looks broken; recapture the whole set
   when changing this.
@@ -168,20 +175,24 @@ what step 2 above already does.
 e2e fixtures, through the same `packages/progress` migrations and services the
 app runs, so they always match the current schema:
 
-- `fixtures/screenshot-backup.json` is a `BackupService` backup (version 1): ten
-  completed games, the rated stats of all seven difficulties, and player stats
-  with the solver profile the stats scene shows. The Newbie game completed at
-  `SeededReplayCompletedAt` (`screenshot-scenes.ts`) is the one the `replay`
-  scene opens. The seed imports it into every screenshot database.
+- `fixtures/screenshot-backup.json` is a `BackupService` backup (version 1):
+  real solved games of all seven difficulties, their rated stats, and player
+  stats with the solver profile the stats scene shows. The Hard game completed
+  at `SeededReplayCompletedAt` (`screenshot-scenes.ts`) is the one the `replay`
+  scene opens, the Infinity game completed at `SeededInfinityCompletedAt` the
+  one the `infinity` scene opens. The seed imports it into every screenshot database.
 - `screenshotSettings` in the seed script is the settings row (the
   `black-and-white` theme); the capture overwrites its language, appearance
-  and last difficulty per cell.
-- Each scene database adds one `current_run`: `screenshot-hero` the airy
-  Nightmare board with pencil marks, `screenshot-challenge-live` an accepted
-  challenge mid-race against the rival link it stores (its timeline and time
-  are decoded from that link), `screenshot-infinity` an Infinity board, and
-  `screenshot-preview` the Medium board the App Store preview plays, with the
-  timer hidden. `screenshot` has no run.
+  and last difficulty per cell, and the theme where the scene has a `seedTheme`.
+- Each scene database adds one `current_run`, with the digits and timeline decoded from
+  a share link. Notes, marks and eliminations are set in the script and belong to
+  that board, so change them together: `screenshot-hero` a Hard
+  board whose next hint is an X-Wing, `screenshot-hell` a Hell board whose next
+  hint is a forcing chain, `screenshot-board` a Nightmare board with notes and
+  color marks, `screenshot-challenge-live` an accepted challenge mid-race
+  with the player ahead, and `screenshot-preview` the Medium
+  board the App Store preview plays, a plain grid with the timer hidden. `screenshot` has no
+  run.
 
 Change the data there, regenerate with
 `bun run --cwd tests/app-tests seed:fixtures`, and commit the databases;

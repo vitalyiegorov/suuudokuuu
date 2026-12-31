@@ -6,18 +6,17 @@
  * caption stack never grows taller than expected. See ../README.md "Design
  * system" for the two-tier text rules. */
 
-"01-hero-board" = "Jeder Tipp nennt die Technik.";
-"01-hero-board-dark" = "Voller Dark Mode. Keine Kompromisse.";
-"01-hero-board-light" = "Voller Light Mode. Gleicher Fokus.";
+"01-hero-board" = "Hinweise erklären Schritt für Schritt.";
+"17-board" = "Vier Farben, vier Formen.";
 "02-hell" = "Zwangsketten lösen selbst Hölle.";
-"04-editor" = "Jede Farbe gestalten, Zelle für Zelle.";
+"04-editor" = "Gestalte dein eigenes Thema.";
 "05-customization" = "Alle Farben deine. 13 Sprachen.";
-"06-rival" = "Echter Lauf. Anticheat-geprüft.";
-"07-replay" = "Sieh genau, wie du gelöst hast.";
+"06-rival" = "Gleiches Rätsel. Schlag seine Zeit.";
+"07-replay" = "Mit der Technik hinter jedem Zug.";
 "09-home" = "Sieben Stufen, von Anfänger bis Unendlich.";
 "10-stats" = "Jede Lösung bewertet. Jede Technik erfasst.";
-"14-challenge-live" = "Jede Technik wird erfasst.";
+"14-challenge-live" = "Sieh Zug für Zug, wer vorn liegt.";
 
-"15-infinity" = "100 Weltrekord-Rätsel. SE 10+. Die meisten schaffen kein einziges.";
+"15-infinity" = "100 der schwersten Rätsel. SE 10+.";
 
 "16-import" = "Dein Fortschritt kommt mit.";

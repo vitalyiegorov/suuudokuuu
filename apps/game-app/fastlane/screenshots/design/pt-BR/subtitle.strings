@@ -6,18 +6,17 @@
  * caption stack never grows taller than expected. See ../README.md "Design
  * system" for the two-tier text rules. */
 
-"01-hero-board" = "Cada dica nomeia a técnica.";
-"01-hero-board-dark" = "Modo escuro completo. Sem concessões.";
-"01-hero-board-light" = "Modo claro completo. Mesmo foco.";
+"01-hero-board" = "Dicas que explicam cada passo.";
+"17-board" = "Quatro cores, quatro formas.";
 "02-hell" = "Cadeias forçadas, sem suposições.";
-"04-editor" = "Escolha cada cor, célula por célula.";
+"04-editor" = "Crie seu próprio tema.";
 "05-customization" = "Todas as cores suas. 13 idiomas.";
-"06-rival" = "Partida real, verificada pelo antitrapaça.";
-"07-replay" = "Veja exatamente como você resolveu.";
+"06-rival" = "O mesmo sudoku. O tempo a bater.";
+"07-replay" = "E a técnica por trás de cada uma.";
 "09-home" = "Sete dificuldades, de Iniciante a Infinito.";
 "10-stats" = "Cada partida avaliada. Cada técnica registrada.";
-"14-challenge-live" = "Cada técnica é registrada.";
+"14-challenge-live" = "Veja quem lidera, jogada a jogada.";
 
-"15-infinity" = "100 quebra-cabeças recordes mundiais. SE 10+. Quase ninguém conclui um.";
+"15-infinity" = "100 dos sudokus mais difíceis. SE 10+.";
 
 "16-import" = "Seu progresso vem junto.";

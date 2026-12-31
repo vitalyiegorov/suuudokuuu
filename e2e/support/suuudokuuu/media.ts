@@ -6,40 +6,18 @@ import { setTimeout as sleep } from "node:timers/promises";
 
 import { test as base } from "@e2e-dev/mobile";
 import { exec, mustExec } from "@mobile-ci/e2e-simlock/exec";
-import { byId } from "@mobile-ci/e2e-simlock/steps";
-import { expect } from "e2e";
 
 import {
-  AllScenes,
   DefaultSeedDifficulty,
   localeIdentifierFor,
 } from "../../../tests/app-tests/scripts/screenshot-scenes.ts";
 
-import {
-  BUNDLE_IDS,
-  backgroundFor,
-  DATABASES,
-  byText,
-  expectId,
-  openLink,
-  scrollDown,
-  scrollToId,
-  Suuudokuuu,
-  tapId,
-  WAIT_LAUNCH,
-  WAIT_SLOW,
-} from "./core.ts";
-import { acceptSharedChallenge, openSharedChallenge, startNewGame } from "./game.ts";
+import { BUNDLE_IDS, DATABASES, Suuudokuuu } from "./core.ts";
 import { fail, plan } from "./plan.ts";
-import { recordPreview } from "./preview.ts";
+import { SCENES, SETTLE_MS } from "./scenes.ts";
 
 import type { Cell } from "./plan.ts";
-
-const SETTLE_MS = 6_000;
-
-const BACKGROUNDED_MS = 3_000;
-const WIN_CHALLENGE =
-  "suuudokuuu://shared/_KGP________9____qXF6FFdMjBWGhJIN-CMqSm5omCUw0KFUm6-t2HxLUAuYMCP-";
+import type { Scene } from "./scenes.ts";
 
 const IOS_STATUS_BAR = [
   "status_bar",
@@ -77,98 +55,6 @@ const ANDROID_TABLET_DISPLAYS: Record<string, string> = {
   "10": "wm size 1600x2560 && wm density 320",
 };
 
-interface Scene {
-  readonly seed?: {
-    readonly sceneState?: string | undefined;
-    readonly difficulty?: string | undefined;
-  };
-  readonly run: (media: Media, cell: Cell) => Promise<void>;
-}
-
-const deepLinkScene = (name: string, readyId: string): Scene => {
-  const scene = AllScenes.find((candidate) => candidate.name === name);
-  if (scene?.deepLink === undefined) {
-    throw new Error(`${name} is not a deep-link scene`);
-  }
-  const link = scene.deepLink;
-
-  return {
-    seed: { sceneState: scene.sceneState, difficulty: scene.seedDifficulty },
-    run: async ({ ctx }) => {
-      await openLink(ctx, link);
-      await expectId(ctx, readyId, WAIT_SLOW);
-    },
-  };
-};
-
-const HELL = deepLinkScene("hell", "HomeScreenSelectors.Root");
-
-const SCENES: Record<string, Scene> = {
-  "hero-board": deepLinkScene("hero-board", "GameScreenSelectors.Root"),
-  hell: {
-    ...HELL,
-    run: async (media, cell) => {
-      await HELL.run(media, cell);
-      if (media.ctx.device.unstable_raw.platform === "android") {
-        await scrollToId(media.ctx, "HomeScreenSelectors.StartButton");
-        await scrollDown(media.ctx);
-      }
-    },
-  },
-  themes: deepLinkScene("themes", "themes-screen"),
-  editor: deepLinkScene("editor", "theme-editor-screen"),
-  rival: deepLinkScene("rival", "ChallengeAcceptScreenSelectors.Root"),
-  replay: deepLinkScene("replay", "ReplayControlsSelectors.Root"),
-  settings: deepLinkScene("settings", "SettingsScreenSelectors.Root"),
-  home: deepLinkScene("home", "HomeScreenSelectors.Root"),
-  stats: deepLinkScene("stats", "HistoryScreenSelectors.Root"),
-  scoring: deepLinkScene("scoring", "ScoringScreenSelectors.Root"),
-  history: deepLinkScene("history", "HistoryGamesScreenSelectors.Root"),
-  "challenge-live": deepLinkScene("challenge-live", "GameScreenSelectors.Root"),
-  infinity: deepLinkScene("infinity", "GameScreenSelectors.Root"),
-  win: {
-    run: async ({ ctx }) => {
-      await openSharedChallenge(ctx, WIN_CHALLENGE);
-      await acceptSharedChallenge(ctx);
-      await tapId(ctx, "CellSelectors.Cell.6-0");
-      await tapId(ctx, "AvailableValueItemSelectors.Button.2");
-      await expectId(ctx, "ChallengeResultScreenSelectors.OutcomeValue", WAIT_SLOW);
-    },
-  },
-  pause: {
-    run: async ({ ctx }) => {
-      await startNewGame(ctx);
-      await backgroundFor(ctx, BACKGROUNDED_MS);
-      await expectId(ctx, "PauseScreenSelectors.TimeValue");
-    },
-  },
-  import: {
-    run: async (media) => {
-      const { ctx } = media;
-      await openLink(ctx, "suuudokuuu://import");
-      await expectId(ctx, "ImportScreenSelectors.PhotosButton", WAIT_SLOW);
-      await media.importPhoto(new URL("import-photo.jpg", import.meta.url));
-      await expect(byId(ctx.screen, "ImportScreenSelectors.PlayButton")).toBeEnabled({
-        timeout: WAIT_LAUNCH,
-      });
-      await expectId(ctx, "ImportScreenSelectors.Guidance");
-    },
-  },
-  "app-preview": {
-    seed: { sceneState: "preview", difficulty: "Medium" },
-    run: async (media, cell) => {
-      const { ctx } = media;
-      await openLink(ctx, "suuudokuuu://game");
-      const resume = byText(ctx.screen, "Continue");
-      if (await resume.isVisible()) {
-        await resume.tap();
-      }
-      await expectId(ctx, "AvailableValueItemSelectors.Button.1");
-      await recordPreview(ctx, cell.path);
-    },
-  },
-};
-
 function sceneDatabase(cell: Cell, seed: Scene["seed"]): Buffer {
   const directory = mkdtempSync(join(tmpdir(), "suuudokuuu-scene-"));
   const path = join(directory, "suuudokuuu.db");
@@ -183,12 +69,13 @@ function sceneDatabase(cell: Cell, seed: Scene["seed"]): Buffer {
     const database = new DatabaseSync(path);
     database
       .prepare(
-        "UPDATE settings SET language = ?, is_dark_color_schema = ?, last_game_difficulty = ?",
+        "UPDATE settings SET language = ?, is_dark_color_schema = ?, last_game_difficulty = ?, theme = coalesce(?, theme)",
       )
       .run(
         cell.locale,
         Number(cell.appearance === "dark"),
         seed?.difficulty ?? DefaultSeedDifficulty,
+        seed?.theme ?? null,
       );
     database.close();
 
@@ -220,6 +107,7 @@ class Media extends Suuudokuuu {
           `cmd uimode night ${cell.appearance === "dark" ? "yes" : "no"}`,
         ]));
     await this.start(sceneDatabase(cell, scene.seed));
+    await this.setStatusBar(lease);
     if (process.env.SCREENSHOT_DEVICE?.startsWith("iPad") === true) {
       await this.ctx.device.unstable_raw.client.command.orientation({
         orientation: "landscape-left",
@@ -246,6 +134,9 @@ class Media extends Suuudokuuu {
         tablet === undefined ? ANDROID_PHONE_DISPLAY : ANDROID_TABLET_DISPLAYS[tablet];
       await mustExec(this.api, lease, ["shell", display ?? fail(`no ${tablet}-inch tablet`)]);
     }
+  }
+
+  private async setStatusBar(lease: string): Promise<void> {
     if (process.env.SCREENSHOT_STATUS_BAR === "real") {
       return;
     }

@@ -6,4 +6,4 @@ Color marks, one clear design and a calmer game.
 • A wrong digit is easy to see, and quick taps are no longer lost.
 • A shared puzzle asks before it replaces your running game.
 • Import reads more photos and texts.
-• Fixed: a white screen after a win, and links lost while the app starts.
+• Fixed: a white screen after a win, and Back closing the app.

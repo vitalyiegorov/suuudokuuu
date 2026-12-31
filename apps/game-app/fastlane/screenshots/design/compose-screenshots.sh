@@ -217,6 +217,10 @@ IPAD_CUTOUT_H=2048
 
 ANDROID_CANVAS_W=1080
 ANDROID_CANVAS_H=1920
+ANDROID_CORNER_RADIUS_FRACTION="0.055"
+ANDROID_EDGE_WIDTH_FRACTION="0.004"
+ANDROID_EDGE_COLOR="#5A5A5A"
+IPAD_RESIZE_HANDLE_SIZE=62
 CANVAS_OVERRIDE=""
 
 # --- Design system constants — see design/README.md "Design system" for the
@@ -243,25 +247,14 @@ set_variant_palette() {
   fi
 }
 
-# Headline point size target: 9-11% of canvas width, but on a landscape
-# canvas (iPad, wider than it is tall) sizing off the raw width produces a
-# headline far too tall for the shallow vertical band left around the
-# device. Both devices instead size off an "effective width" — the iPhone's
-# own canvas width for portrait canvases, or the iPad canvas height rescaled
-# to the iPhone's aspect ratio for landscape ones — so the iPad headline is
-# visually calibrated to the exact same proportion as the iPhone's, just
-# expressed against its own shorter vertical budget instead of its much
-# wider horizontal one.
+# The headline is 10% of the canvas width; iPad and iPhone Duo canvases use the width an iPhone of their height would have.
 IPHONE_ASPECT_W_OVER_H="0.46003051"
 HEADLINE_POINTSIZE_FRACTION="0.10"
-HEADLINE_MIN_FRACTION="0.60"
 HEADLINE_TARGET_WIDTH_FRACTION="0.90"
-HEADLINE_SHRINK_STEP=4
 DESCRIPTOR_SIZE_RATIO="0.55"
 DESCRIPTOR_OPACITY="0.75"
 
-TEXT_SIDE_MARGIN_FRACTION="0.05"
-TEXT_EDGE_MARGIN_FRACTION="0.05"
+TEXT_EDGE_MARGIN_FRACTION="0.035"
 STACK_GAP_FRACTION="0.012"
 
 # Vertical gap between the caption stack and the device frame — deliberately
@@ -273,12 +266,8 @@ STACK_GAP_FRACTION="0.012"
 # edges and letting whatever space happens to be left over become the gap.
 TEXT_DEVICE_GAP_FRACTION="0.016"
 
-DEVICE_HEIGHT_FRACTION_DEFAULT="0.74"
-DEVICE_HEIGHT_FRACTION_ENDPOINT="0.78"
-DEVICE_HEIGHT_FRACTION_COMBO="0.62"
-DEVICE_HEIGHT_FRACTION_DUO="0.93"
-DEVICE_EDGE_MARGIN_FRACTION="0.02"
-COMBO_EDGE_MARGIN_FRACTION="0.015"
+DEVICE_WIDTH_FRACTION="0.92"
+COMBO_EDGE_MARGIN_FRACTION="0.025"
 
 # Soft drop shadow under the framed device — black, low opacity, blurred,
 # offset down. Ratios are relative to canvas height so both devices get a
@@ -369,74 +358,57 @@ escape_caption_xml() {
   printf '%s' "$text"
 }
 
-# Renders one shaped caption line to a trimmed, transparent PNG. The canvas is
-# deliberately oversized (Nastaliq in particular hangs well below its baseline
-# and would otherwise clip) and trimmed back afterwards, so the caller gets the
-# same tight bounding box ImageMagick's -trim produces on the freetype path.
-render_caption_rsvg() {
-  local pointsize="$1" fill="$2" opacity="$3" text="$4" out="$5"
-  local svg canvas_w canvas_h baseline escaped
-  canvas_w=$((pointsize * 40))
-  canvas_h=$((pointsize * 4))
-  baseline=$((pointsize * 2))
-  escaped="$(escape_caption_xml "$text")"
-  svg="$WORK_ROOT/caption-$$-$RANDOM.svg"
-
-  cat >"$svg" <<EOF
-<svg xmlns="http://www.w3.org/2000/svg" width="$canvas_w" height="$canvas_h">
-<text x="$((canvas_w / 2))" y="$baseline" text-anchor="middle" direction="$CAPTION_DIRECTION"
- font-family="$CAPTION_FAMILY" font-weight="$CAPTION_WEIGHT" font-size="$pointsize"
- fill="$fill" fill-opacity="$opacity" xml:space="preserve">$escaped</text>
-</svg>
-EOF
-
-  rsvg-convert -o "$out.raw.png" "$svg"
-  magick "$out.raw.png" -trim +repage -define png:color-type=6 -depth 8 "$out"
-  rm -f "$svg" "$out.raw.png"
-}
-
-# Renders `text` at `pointsize` as an unwrapped label and prints its pixel
-# width — used by fit_headline_pointsize's shrink-to-fit loop.
-label_width() {
-  local pointsize="$1" text="$2"
-
-  if [[ "$CAPTION_ENGINE" == "rsvg" ]]; then
-    local probe
-    probe="$WORK_ROOT/probe-$$-$RANDOM.png"
-    render_caption_rsvg "$pointsize" "#000000" "1" "$text" "$probe"
-    magick identify -format "%w" "$probe"
-    rm -f "$probe"
+# Renders one caption line on a transparent layer. Only the sides are trimmed,
+# so every line of one point size has the same height and baseline. The rsvg
+# canvas is oversized because Nastaliq hangs well below its baseline.
+render_caption() {
+  local pointsize="$1" opacity="$2" text="$3" out="$4"
+  if [[ "$CAPTION_ENGINE" == "freetype" ]]; then
+    magick -background none -fill "rgba(${DESCRIPTOR_RGB},${opacity})" -font "$FONT" -pointsize "$pointsize" label:"$text" \
+      -define trim:edges=east,west -trim +repage -define png:color-type=6 -depth 8 "$out"
 
     return
   fi
 
-  magick -font "$FONT" -pointsize "$pointsize" label:"$text" -format "%w" info:
+  cat >"$out.svg" <<EOF
+<svg xmlns="http://www.w3.org/2000/svg" width="$((pointsize * 40))" height="$((pointsize * 4))">
+<text x="$((pointsize * 20))" y="$((pointsize * 2))" text-anchor="middle" direction="$CAPTION_DIRECTION"
+ font-family="$CAPTION_FAMILY" font-weight="$CAPTION_WEIGHT" font-size="$pointsize"
+ fill="$TEXT_HEX" fill-opacity="$opacity" xml:space="preserve">$(escape_caption_xml "$text")</text>
+</svg>
+EOF
+
+  rsvg-convert -o "$out.raw.png" "$out.svg"
+  magick "$out.raw.png" -define trim:edges=east,west -trim +repage -define png:color-type=6 -depth 8 "$out"
+  rm -f "$out.svg" "$out.raw.png"
 }
 
-# Shrinks the headline point size in 4px steps until it fits inside 90% of
-# canvas width, never going below 60% of the starting (max) point size.
-fit_headline_pointsize() {
-  local effective_w="$1" canvas_w="$2" text="$3"
-  local max_pt min_pt target_w pt width
-  max_pt=$(awk -v w="$effective_w" -v f="$HEADLINE_POINTSIZE_FRACTION" 'BEGIN { printf "%d", w * f }')
-  min_pt=$(awk -v m="$max_pt" -v f="$HEADLINE_MIN_FRACTION" 'BEGIN { printf "%d", m * f }')
-  target_w=$(awk -v w="$canvas_w" -v f="$HEADLINE_TARGET_WIDTH_FRACTION" 'BEGIN { printf "%d", w * f }')
-  pt="$max_pt"
-  width="$(label_width "$pt" "$text")"
-  while (( width > target_w && pt > min_pt )); do
-    pt=$((pt - HEADLINE_SHRINK_STEP))
-    if (( pt < min_pt )); then
-      pt=$min_pt
+# Prints "<point size> <top> <height>" for the headlines or descriptors
+# ($1 names their lookup function) of the current set: the largest size up to
+# $2 at which the longest one fits $3, and the rows their letters cover. All
+# pictures of a set share them, so nothing jumps while a player swipes.
+caption_metrics() {
+  local lookup="$1" pointsize="$2" max_w="$3"
+  local cache="$WORK_ROOT/metrics-$lookup-$pointsize-$max_w-$(cksum <<<"$CAPTION_SCENES" | cut -d" " -f1)"
+  local probe="$cache.png" scene pass box
+  if [[ -f "$cache" ]]; then
+    cat "$cache"
+
+    return
+  fi
+  for pass in fit measure; do
+    for scene in $CAPTION_SCENES; do
+      render_caption "$pointsize" "1" "$("$lookup" "$scene")" "$probe"
+      magick "$probe" -format '%w %@\n' info:
+    done >"$probe.boxes"
+    if [[ "$pass" == "fit" ]]; then
+      pointsize=$(awk -v p="$pointsize" -v m="$max_w" '$1 > w { w = $1 } END { printf "%d", (w > m ? p * m / w : p) }' "$probe.boxes")
     fi
-    width="$(label_width "$pt" "$text")"
   done
-  echo "$pt"
+  box="$(awk -F'[ x+]' 'NR == 1 || $5 < top { top = $5 } $5 + $3 > end { end = $5 + $3 } END { print top, end - top }' "$probe.boxes")"
+  echo "$pointsize $box" | tee "$cache"
 }
 
-# Builds the black, blurred, low-opacity shadow silhouette of a
-# transparent-canvas image (same pixel dimensions in and out) and shifts it
-# down by the configured offset, ready to composite directly onto the
-# background before the device itself.
 build_shadow() {
   local device_on_canvas="$1" canvas_w="$2" canvas_h="$3" out="$4"
   local blur offset silhouette
@@ -462,67 +434,30 @@ build_shadow() {
 # removed; typography hierarchy alone now carries the brand.
 build_text_stack() {
   local canvas_w="$1" canvas_h="$2" headline="$3" descriptor="$4" out="$5"
-  local effective_w headline_pt descriptor_pt
-  local cap_w headline_png descriptor_png
-  local headline_h descriptor_h
-  local sub_gap descriptor_y stack_h
+  local effective_w cap_w sub_gap metrics
+  local headline_pt headline_top headline_h
+  local descriptor_pt descriptor_top descriptor_h
 
-  if (( canvas_h >= canvas_w )); then
+  if [[ -z "$CANVAS_OVERRIDE" ]] && (( canvas_h >= canvas_w )); then
     effective_w="$canvas_w"
   else
     effective_w=$(awk -v h="$canvas_h" -v a="$IPHONE_ASPECT_W_OVER_H" 'BEGIN { printf "%d", h * a }')
   fi
 
-  headline_pt="$(fit_headline_pointsize "$effective_w" "$canvas_w" "$headline")"
-  descriptor_pt=$(awk -v p="$headline_pt" -v r="$DESCRIPTOR_SIZE_RATIO" 'BEGIN { printf "%d", p * r }')
   cap_w=$(awk -v w="$canvas_w" -v f="$HEADLINE_TARGET_WIDTH_FRACTION" 'BEGIN { printf "%d", w * f }')
-
-  headline_png="$WORK_ROOT/$$-headline-$RANDOM.png"
-  if [[ "$CAPTION_ENGINE" == "rsvg" ]]; then
-    render_caption_rsvg "$headline_pt" "$TEXT_HEX" "1" "$headline" "$headline_png"
-  else
-    magick -background none -fill "$TEXT_HEX" -font "$FONT" -pointsize "$headline_pt" \
-      label:"$headline" -trim +repage -define png:color-type=6 -depth 8 "$headline_png"
-  fi
-
-  descriptor_png="$WORK_ROOT/$$-descriptor-$RANDOM.png"
-  if [[ "$CAPTION_ENGINE" == "rsvg" ]]; then
-    render_caption_rsvg "$descriptor_pt" "$TEXT_HEX" "$DESCRIPTOR_OPACITY" "$descriptor" "$descriptor_png"
-  else
-    magick -background none -fill "rgba(${DESCRIPTOR_RGB},${DESCRIPTOR_OPACITY})" -font "$FONT" -pointsize "$descriptor_pt" \
-      -gravity center -size "${cap_w}x" caption:"$descriptor" -trim +repage \
-      -define png:color-type=6 -depth 8 "$descriptor_png"
-  fi
-  magick mogrify -resize "${cap_w}x>" "$headline_png" "$descriptor_png"
-  headline_h="$(magick identify -format "%h" "$headline_png")"
-  descriptor_h="$(magick identify -format "%h" "$descriptor_png")"
-
+  metrics="$(set -e; caption_metrics headline_for "$(awk -v w="$effective_w" -v f="$HEADLINE_POINTSIZE_FRACTION" 'BEGIN { printf "%d", w * f }')" "$cap_w")"
+  read -r headline_pt headline_top headline_h <<<"$metrics"
+  metrics="$(set -e; caption_metrics descriptor_for "$(awk -v p="$headline_pt" -v r="$DESCRIPTOR_SIZE_RATIO" 'BEGIN { printf "%d", p * r }')" "$cap_w")"
+  read -r descriptor_pt descriptor_top descriptor_h <<<"$metrics"
   sub_gap=$(awk -v h="$canvas_h" -v f="$STACK_GAP_FRACTION" 'BEGIN { printf "%d", h * f }')
-  if (( sub_gap < 2 )); then
-    sub_gap=2
-  fi
 
-  descriptor_y=$((headline_h + sub_gap))
-  stack_h=$((descriptor_y + descriptor_h))
-
-  magick -size "${cap_w}x${stack_h}" xc:none \
-    "$headline_png" -gravity North -geometry "+0+0" -compose Over -composite \
-    "$descriptor_png" -gravity North -geometry "+0+${descriptor_y}" -compose Over -composite \
+  render_caption "$headline_pt" "1" "$headline" "$out.headline.png"
+  render_caption "$descriptor_pt" "$DESCRIPTOR_OPACITY" "$descriptor" "$out.descriptor.png"
+  magick -size "${cap_w}x$((headline_h + sub_gap + descriptor_h))" xc:none -gravity North \
+    \( "$out.headline.png" -gravity NorthWest -crop "0x$headline_h+0+$headline_top" +repage \) -gravity North -geometry "+0+0" -compose Over -composite \
+    \( "$out.descriptor.png" -gravity NorthWest -crop "0x$descriptor_h+0+$descriptor_top" +repage \) -gravity North -geometry "+0+$((headline_h + sub_gap))" -compose Over -composite \
     -define png:color-type=6 -depth 8 "$out"
-
-  rm -f "$headline_png" "$descriptor_png"
-}
-
-fit_duo_text_stack() {
-  local stack="$1" canvas_h="$2" height_fraction="$3"
-  local max_h
-  if [[ -z "$CANVAS_OVERRIDE" ]]; then
-    return
-  fi
-  max_h=$(awk -v h="$canvas_h" -v f="$height_fraction" -v m="$TEXT_EDGE_MARGIN_FRACTION" -v g="$TEXT_DEVICE_GAP_FRACTION" 'BEGIN { printf "%d", h * (1 - 2 * m - g - f) }')
-  if (( $(magick identify -format "%h" "$stack") > max_h )); then
-    magick "$stack" -resize "x$max_h" -define png:color-type=6 -depth 8 "$stack"
-  fi
+  rm -f "$out.headline.png" "$out.descriptor.png"
 }
 
 fit_android_text_stack() {
@@ -586,8 +521,35 @@ frame_capture() {
     -define png:color-type=6 -depth 8 "$out"
 }
 
+# Google Play pictures show no device frame, so a dark capture would melt into
+# the dark canvas: round its corners and give it a thin light edge.
+round_capture() {
+  local src="$1" out="$2"
+  local width height radius edge
+  read -r width height <<<"$(magick identify -format '%w %h' "$src")"
+  radius=$(awk -v w="$width" -v f="$ANDROID_CORNER_RADIUS_FRACTION" 'BEGIN { printf "%d", w * f }')
+  edge=$(awk -v w="$width" -v f="$ANDROID_EDGE_WIDTH_FRACTION" 'BEGIN { printf "%d", w * f + 1 }')
+  magick "$src" \
+    \( -size "${width}x${height}" xc:black -fill white -draw "roundrectangle 0,0 $((width - 1)),$((height - 1)) $radius,$radius" \) \
+    -alpha off -compose CopyOpacity -composite \
+    -compose Over -fill none -stroke "$ANDROID_EDGE_COLOR" -strokewidth "$edge" \
+    -draw "roundrectangle $((edge / 2)),$((edge / 2)) $((width - 1 - edge / 2)),$((height - 1 - edge / 2)) $radius,$radius" \
+    -define png:color-type=6 -depth 8 "$out"
+}
+
+# iPadOS draws a window-resize handle over the corner of every app.
+cover_resize_handle() {
+  local src="$1" out="$2"
+  local width height left top
+  read -r width height <<<"$(magick identify -format '%w %h' "$src")"
+  left=$((width - IPAD_RESIZE_HANDLE_SIZE))
+  top=$((height - IPAD_RESIZE_HANDLE_SIZE))
+  magick "$src" -fill "$(magick "$src" -format "%[pixel:p{$left,$top}]" info:)" \
+    -draw "rectangle $left,$top $((width - 1)),$((height - 1))" "$out"
+}
+
 compose_one() {
-  local device="$1" scene="$2" appearance="$3" layout="$4" height_fraction="$5" out_name="$6" caption_key="${7:-$scene}"
+  local device="$1" scene="$2" appearance="$3" layout="$4" out_name="$5"
   local src
   if [[ "$device" == "android" ]]; then
     src="$(raw_source_for "$ANDROID_RAW_DIR" "" "$appearance" "$scene")"
@@ -597,8 +559,8 @@ compose_one() {
   wait_for_capture "$src"
 
   local headline descriptor
-  headline="$(headline_for "$caption_key")"
-  descriptor="$(descriptor_for "$caption_key")"
+  headline="$(headline_for "$scene")"
+  descriptor="$(descriptor_for "$scene")"
 
   # A concurrent capture run can rewrite a raw file mid-run; re-reading its
   # dimensions can otherwise briefly observe a stale or half-written file
@@ -675,26 +637,25 @@ compose_one() {
     -define png:color-type=2 -depth 8 "$work/bg.png"
 
   if [[ "$device" == "android" ]]; then
-    cp "$src" "$work/framed-device.png"
+    round_capture "$src" "$work/framed-device.png"
   else
+    if [[ "$device" == "ipad-landscape" ]]; then
+      cover_resize_handle "$src" "$work/screen.png"
+      src="$work/screen.png"
+    fi
     frame_capture "$src" "$frame_file" "$cutout_x" "$cutout_y" "$cutout_w" "$cutout_h" "$work/framed-device.png"
   fi
 
   build_text_stack "$canvas_w" "$canvas_h" "$headline" "$descriptor" "$work/text-stack.png"
-  fit_duo_text_stack "$work/text-stack.png" "$canvas_h" "$height_fraction"
   if [[ "$device" == "android" ]]; then
     fit_android_text_stack "$work/text-stack.png" "$canvas_h"
   fi
   local stack_h
   stack_h="$(magick identify -format "%h" "$work/text-stack.png")"
 
-  local frame_h frame_w frame_x max_frame_h
-  frame_h=$(awk -v h="$canvas_h" -v f="$height_fraction" 'BEGIN { printf "%d", h * f }')
-  max_frame_h=$(awk -v h="$canvas_h" -v s="$stack_h" -v m="$TEXT_EDGE_MARGIN_FRACTION" -v g="$TEXT_DEVICE_GAP_FRACTION" 'BEGIN { printf "%d", h * (1 - 2 * m - g) - s }')
-  if [[ "$device" == "android" ]] && (( frame_h > max_frame_h )); then
-    frame_h=$max_frame_h
-  fi
-  frame_w=$(awk -v fh="$frame_h" -v nw="$frame_native_w" -v nh="$frame_native_h" 'BEGIN { printf "%d", (fh * nw) / nh }')
+  local frame_h frame_w frame_x
+  read -r frame_w frame_h <<<"$(awk -v w="$canvas_w" -v h="$canvas_h" -v s="$stack_h" -v m="$TEXT_EDGE_MARGIN_FRACTION" -v g="$TEXT_DEVICE_GAP_FRACTION" -v f="$DEVICE_WIDTH_FRACTION" -v nw="$frame_native_w" -v nh="$frame_native_h" \
+    'BEGIN { fh = h * (1 - 2 * m - g) - s; fw = fh * nw / nh; if (fw > w * f) { fw = w * f; fh = fw * nh / nw } printf "%d %d", fw, fh }')"
   frame_x=$(( (canvas_w - frame_w) / 2 ))
 
   magick "$work/framed-device.png" -resize "${frame_w}x${frame_h}!" \
@@ -725,12 +686,12 @@ compose_one() {
 }
 
 compose_combo() {
-  local device="$1" scene="$2" appearance="$3" layout="$4" height_fraction="$5" out_name="$6"
+  local device="$1" scene="$2" appearance="$3" out_name="$4"
   local left_src right_src
   if [[ "$scene" == "16-import" ]]; then
     left_src="$DESIGN_DIR/import-viewfinder.png"
     if [[ "$device" == "android" ]]; then
-      right_src="$(raw_source_for "$ANDROID_RAW_DIR" "" "$appearance" "$scene")"
+      right_src="$(raw_source_for "${ANDROID_RAW_DIR/%tablet10\/android/tablet7/android}" "" "$appearance" "$scene")"
     else
       right_src="$(raw_source_for "$RAW_DIR" "iphone/" "$appearance" "$scene")"
     fi
@@ -759,6 +720,14 @@ compose_combo() {
   local work
   work="$(mktemp -d "$WORK_ROOT/compose-XXXXXX")"
 
+  local is_tablet=false
+  if [[ "$device" == "android" && "$ANDROID_RAW_DIR" =~ /tablet(7|10)/android$ ]]; then
+    is_tablet=true
+    magick "$left_src" \( -clone 0 -crop 1320x1500+0+0 +repage \) \
+      \( -clone 0 -crop 1320x612+0+2256 +repage \) -delete 0 -append "$work/viewfinder.png"
+    left_src="$work/viewfinder.png"
+  fi
+
   magick -size "${canvas_w}x${canvas_h}" "gradient:${BACKGROUND_TOP_HEX}-${BACKGROUND_BOTTOM_HEX}" \
     -define png:color-type=2 -depth 8 "$work/bg.png"
 
@@ -767,15 +736,17 @@ compose_combo() {
     frame_capture "$right_src" "$IPHONE_FRAME" "$IPHONE_CUTOUT_X" "$IPHONE_CUTOUT_Y" "$IPHONE_CUTOUT_W" "$IPHONE_CUTOUT_H" "$work/framed-right.png"
     left_src="$work/framed-left.png"
     right_src="$work/framed-right.png"
+  else
+    round_capture "$left_src" "$work/framed-left.png"
+    round_capture "$right_src" "$work/framed-right.png"
+    left_src="$work/framed-left.png"
+    right_src="$work/framed-right.png"
   fi
 
   local native_w native_h
   read -r native_w native_h <<<"$(magick identify -format '%w %h' "$right_src")"
 
   build_text_stack "$canvas_w" "$canvas_h" "$headline" "$descriptor" "$work/text-stack.png"
-  if [[ "$scene" != "16-import" ]]; then
-    fit_duo_text_stack "$work/text-stack.png" "$canvas_h" "$height_fraction"
-  fi
   if [[ "$device" == "android" ]]; then
     fit_android_text_stack "$work/text-stack.png" "$canvas_h"
   fi
@@ -784,42 +755,28 @@ compose_combo() {
   stack_h="$(magick identify -format "%h" "$work/text-stack.png")"
   gap=$(awk -v h="$canvas_h" -v f="$TEXT_DEVICE_GAP_FRACTION" 'BEGIN { printf "%d", h * f }')
 
-  local device_h device_w edge_margin
-  device_h=$(awk -v h="$canvas_h" -v f="$height_fraction" 'BEGIN { printf "%d", h * f }')
+  local device_h device_w edge_margin stagger
+  local stagger_percent=40
   edge_margin=$(awk -v h="$canvas_h" -v f="$COMBO_EDGE_MARGIN_FRACTION" 'BEGIN { printf "%d", h * f }')
-
-  local stagger=0
-  if [[ "$scene" == "16-import" ]]; then
-    local stagger_percent=40
-    if [[ -n "$CANVAS_OVERRIDE" ]]; then
-      stagger_percent=22
-    elif [[ "$device" == "android" ]]; then
-      stagger_percent=30
-      edge_margin=$((canvas_w * 2 / 100))
+  if [[ -n "$CANVAS_OVERRIDE" ]]; then
+    stagger_percent=22
+  elif [[ "$device" == "android" ]]; then
+    stagger_percent=41
+    if [[ "$is_tablet" == "true" ]]; then
+      stagger_percent=50
     fi
-    local max_device_h=$(((canvas_h - 2 * edge_margin - gap - stack_h) * 100 / (100 + stagger_percent)))
-    if (( device_h > max_device_h )); then
-      if [[ "$device" == "iphone" && -z "$CANVAS_OVERRIDE" ]]; then
-        stack_h=$((canvas_h - 2 * edge_margin - gap - device_h - device_h * stagger_percent / 100))
-        magick "$work/text-stack.png" -resize "x$stack_h" -define png:color-type=6 -depth 8 "$work/text-stack.png"
-      else
-        device_h="$max_device_h"
-      fi
-    fi
-    stagger=$((device_h * stagger_percent / 100))
+    edge_margin=$((canvas_w * 2 / 100))
   fi
-
+  device_h=$(((canvas_h - 2 * edge_margin - gap - stack_h) * 100 / (100 + stagger_percent)))
+  stagger=$((device_h * stagger_percent / 100))
   device_w=$((device_h * native_w / native_h))
+
   local left_x="$edge_margin"
   local right_x=$((canvas_w - edge_margin - device_w))
-  if [[ "$scene" == "16-import" ]]; then
-    local max_combo_width=$((device_w * 19 / 10))
-    if (( max_combo_width < canvas_w - 2 * edge_margin )); then
-      left_x=$(((canvas_w - max_combo_width) / 2))
-      right_x=$((left_x + max_combo_width - device_w))
-    fi
-  elif (( right_x > left_x + device_w )); then
-    right_x=$((left_x + device_w))
+  local max_combo_width=$((device_w * 19 / 10))
+  if (( max_combo_width < canvas_w - 2 * edge_margin )); then
+    left_x=$(((canvas_w - max_combo_width) / 2))
+    right_x=$((left_x + max_combo_width - device_w))
   fi
 
   magick "$left_src" -resize "${device_w}x${device_h}!" \
@@ -832,10 +789,6 @@ compose_combo() {
   block_top=$(((canvas_h - block_h) / 2))
   device_y="$block_top"
   text_y=$((block_top + device_h + stagger + gap))
-  if [[ "$device" == "android" ]] && (( text_y < canvas_h * 80 / 100 )); then
-    text_y=$((canvas_h * 80 / 100))
-    device_y=$((text_y - device_h - stagger - gap))
-  fi
 
   magick -size "${canvas_w}x${canvas_h}" xc:none \
     "$work/framed-left-scaled.png" -gravity NorthWest -geometry "+${left_x}+${device_y}" -compose Over -composite \
@@ -856,39 +809,28 @@ compose_combo() {
   mkdir -p "$OUT_DIR"
   cp "$work/final.png" "$OUT_DIR/$out_name"
 
-  echo "wrote $OUT_DIR/$out_name (${canvas_w}x${canvas_h}), layout $layout, headline: \"$headline\""
+  echo "wrote $OUT_DIR/$out_name (${canvas_w}x${canvas_h}), headline: \"$headline\""
 }
 
-# device | scene | appearance | layout | device height fraction | output filename | caption key (optional, defaults to scene)
-# Curated store order — see README.md "Curated store ordering" for
-# rationale. Layout alternates A (text top / device bottom) and B (device
-# top / text bottom) by position for scroll rhythm, with one deliberate
-# exception: the challenge pair (03, 04) shares layout A on purpose — same
-# composition, complementary copy, so the two shots read as a connected
-# two-part story instead of two unrelated scenes that happen to be adjacent.
-# The very first and very last shots in the whole gallery use the taller end
-# of the device height range (0.78), every other shot uses the shorter end
-# (0.74) — see design/README.md "Design system". The two variant manifests mirror each other:
-# every shot uses its own variant's appearance, and the closing iPhone shot
-# flips to the opposite appearance as the "also does the other mode" proof
-# (dark closer in the light set, light closer in the dark set).
+# device | scene | appearance | layout | output filename
+# Curated store order: see README.md "Curated store ordering".
 SCENES_LIGHT=(
-  "iphone|01-hero-board|light|A|$DEVICE_HEIGHT_FRACTION_ENDPOINT|01_iphone_hero-board.png"
-  "iphone|02-hell|light|B|$DEVICE_HEIGHT_FRACTION_DEFAULT|02_iphone_hell.png"
-  "combo|16-import|light|B|$DEVICE_HEIGHT_FRACTION_COMBO|03_iphone_import.png"
-  "iphone|06-rival|light|A|$DEVICE_HEIGHT_FRACTION_DEFAULT|04_iphone_challenge-accept.png"
-  "iphone|14-challenge-live|light|A|$DEVICE_HEIGHT_FRACTION_DEFAULT|05_iphone_challenge-live.png"
-  "combo|05-customization|light|B|$DEVICE_HEIGHT_FRACTION_COMBO|06_iphone_customization.png"
-  "iphone|07-replay|light|A|$DEVICE_HEIGHT_FRACTION_DEFAULT|07_iphone_replay.png"
-  "iphone|10-stats|light|B|$DEVICE_HEIGHT_FRACTION_DEFAULT|08_iphone_stats.png"
-  "iphone|15-infinity|light|B|$DEVICE_HEIGHT_FRACTION_DEFAULT|09_iphone_infinity.png"
-  "iphone|01-hero-board|dark|A|$DEVICE_HEIGHT_FRACTION_DEFAULT|10_iphone_hero-board-dark.png|01-hero-board-dark"
-  "ipad-landscape|01-hero-board|light|A|$DEVICE_HEIGHT_FRACTION_DEFAULT|21_ipad_hero-board.png"
-  "ipad-landscape|02-hell|light|B|$DEVICE_HEIGHT_FRACTION_DEFAULT|22_ipad_hell.png"
-  "ipad-landscape|14-challenge-live|light|A|$DEVICE_HEIGHT_FRACTION_DEFAULT|23_ipad_challenge-live.png"
-  "ipad-landscape|04-editor|light|B|$DEVICE_HEIGHT_FRACTION_DEFAULT|24_ipad_editor.png"
-  "ipad-landscape|15-infinity|light|B|$DEVICE_HEIGHT_FRACTION_DEFAULT|25_ipad_infinity.png"
-  "ipad-landscape|09-home|light|A|$DEVICE_HEIGHT_FRACTION_ENDPOINT|26_ipad_home.png"
+  "iphone|01-hero-board|light|A|01_iphone_hero-board.png"
+  "combo|16-import|light|B|02_iphone_import.png"
+  "iphone|14-challenge-live|light|A|03_iphone_challenge-live.png"
+  "iphone|02-hell|light|B|04_iphone_hell.png"
+  "combo|05-customization|light|B|05_iphone_customization.png"
+  "iphone|07-replay|light|B|06_iphone_replay.png"
+  "iphone|10-stats|light|A|07_iphone_stats.png"
+  "iphone|15-infinity|light|B|08_iphone_infinity.png"
+  "iphone|06-rival|light|A|09_iphone_challenge-accept.png"
+  "iphone|17-board|dark|B|10_iphone_hero-board-dark.png"
+  "ipad-landscape|01-hero-board|light|A|21_ipad_hero-board.png"
+  "ipad-landscape|14-challenge-live|light|B|22_ipad_challenge-live.png"
+  "ipad-landscape|02-hell|light|A|23_ipad_hell.png"
+  "ipad-landscape|04-editor|light|B|24_ipad_editor.png"
+  "ipad-landscape|15-infinity|light|A|25_ipad_infinity.png"
+  "ipad-landscape|09-home|light|B|26_ipad_home.png"
 )
 
 # Play carries one screenshot set rather than an appearance pair, so the Android
@@ -896,42 +838,48 @@ SCENES_LIGHT=(
 # two-device customization combo is an iPhone-only composition, so Android uses
 # the single editor shot in that slot instead.
 SCENES_ANDROID=(
-  "android|01-hero-board|dark|A|$DEVICE_HEIGHT_FRACTION_ENDPOINT|01_phone_hero-board.png"
-  "android|02-hell|dark|B|$DEVICE_HEIGHT_FRACTION_DEFAULT|02_phone_hell.png"
-  "combo|16-import|dark|B|$DEVICE_HEIGHT_FRACTION_COMBO|03_phone_import.png"
-  "android|06-rival|dark|A|$DEVICE_HEIGHT_FRACTION_DEFAULT|04_phone_challenge-accept.png"
-  "android|04-editor|dark|B|$DEVICE_HEIGHT_FRACTION_DEFAULT|05_phone_customization.png|04-editor"
-  "android|07-replay|dark|A|$DEVICE_HEIGHT_FRACTION_DEFAULT|06_phone_replay.png"
-  "android|10-stats|dark|B|$DEVICE_HEIGHT_FRACTION_DEFAULT|07_phone_stats.png"
-  "android|01-hero-board|light|A|$DEVICE_HEIGHT_FRACTION_DEFAULT|08_phone_hero-board-light.png|01-hero-board-light"
+  "android|01-hero-board|dark|A|01_phone_hero-board.png"
+  "combo|16-import|dark|B|02_phone_import.png"
+  "android|14-challenge-live|dark|A|03_phone_challenge-live.png"
+  "android|02-hell|dark|B|04_phone_hell.png"
+  "android|04-editor|dark|A|05_phone_customization.png"
+  "android|07-replay|dark|B|06_phone_replay.png"
+  "android|10-stats|dark|A|07_phone_stats.png"
+  "android|17-board|light|B|08_phone_hero-board-light.png"
 )
 
 SCENES_TABLET=(
-  "android|01-hero-board|dark|A|$DEVICE_HEIGHT_FRACTION_ENDPOINT|01_tablet_hero-board.png"
-  "android|14-challenge-live|dark|B|$DEVICE_HEIGHT_FRACTION_DEFAULT|02_tablet_challenge-live.png"
-  "android|04-editor|dark|A|$DEVICE_HEIGHT_FRACTION_DEFAULT|03_tablet_customization.png|04-editor"
-  "android|07-replay|dark|B|$DEVICE_HEIGHT_FRACTION_DEFAULT|04_tablet_replay.png"
-  "android|10-stats|dark|A|$DEVICE_HEIGHT_FRACTION_DEFAULT|05_tablet_stats.png"
+  "android|01-hero-board|dark|A|01_tablet_hero-board.png"
+  "combo|16-import|dark|B|02_tablet_import.png"
+  "android|14-challenge-live|dark|A|03_tablet_challenge-live.png"
+  "android|04-editor|dark|B|04_tablet_customization.png"
+  "android|07-replay|dark|A|05_tablet_replay.png"
+  "android|10-stats|dark|B|06_tablet_stats.png"
 )
 
 SCENES_DARK=(
-  "iphone|01-hero-board|dark|A|$DEVICE_HEIGHT_FRACTION_ENDPOINT|01_iphone_hero-board.png"
-  "iphone|02-hell|dark|B|$DEVICE_HEIGHT_FRACTION_DEFAULT|02_iphone_hell.png"
-  "combo|16-import|dark|B|$DEVICE_HEIGHT_FRACTION_COMBO|03_iphone_import.png"
-  "iphone|06-rival|dark|A|$DEVICE_HEIGHT_FRACTION_DEFAULT|04_iphone_challenge-accept.png"
-  "iphone|14-challenge-live|dark|A|$DEVICE_HEIGHT_FRACTION_DEFAULT|05_iphone_challenge-live.png"
-  "combo|05-customization|dark|B|$DEVICE_HEIGHT_FRACTION_COMBO|06_iphone_customization.png"
-  "iphone|07-replay|dark|A|$DEVICE_HEIGHT_FRACTION_DEFAULT|07_iphone_replay.png"
-  "iphone|10-stats|dark|B|$DEVICE_HEIGHT_FRACTION_DEFAULT|08_iphone_stats.png"
-  "iphone|15-infinity|dark|B|$DEVICE_HEIGHT_FRACTION_DEFAULT|09_iphone_infinity.png"
-  "iphone|01-hero-board|light|A|$DEVICE_HEIGHT_FRACTION_DEFAULT|10_iphone_hero-board-light.png|01-hero-board-light"
-  "ipad-landscape|01-hero-board|dark|A|$DEVICE_HEIGHT_FRACTION_DEFAULT|21_ipad_hero-board.png"
-  "ipad-landscape|02-hell|dark|B|$DEVICE_HEIGHT_FRACTION_DEFAULT|22_ipad_hell.png"
-  "ipad-landscape|14-challenge-live|dark|A|$DEVICE_HEIGHT_FRACTION_DEFAULT|23_ipad_challenge-live.png"
-  "ipad-landscape|04-editor|dark|B|$DEVICE_HEIGHT_FRACTION_DEFAULT|24_ipad_editor.png"
-  "ipad-landscape|15-infinity|dark|B|$DEVICE_HEIGHT_FRACTION_DEFAULT|25_ipad_infinity.png"
-  "ipad-landscape|09-home|dark|A|$DEVICE_HEIGHT_FRACTION_ENDPOINT|26_ipad_home.png"
+  "iphone|01-hero-board|dark|A|01_iphone_hero-board.png"
+  "combo|16-import|dark|B|02_iphone_import.png"
+  "iphone|14-challenge-live|dark|A|03_iphone_challenge-live.png"
+  "iphone|02-hell|dark|B|04_iphone_hell.png"
+  "combo|05-customization|dark|B|05_iphone_customization.png"
+  "iphone|07-replay|dark|B|06_iphone_replay.png"
+  "iphone|10-stats|dark|A|07_iphone_stats.png"
+  "iphone|15-infinity|dark|B|08_iphone_infinity.png"
+  "iphone|06-rival|dark|A|09_iphone_challenge-accept.png"
+  "iphone|17-board|light|B|10_iphone_hero-board-light.png"
+  "ipad-landscape|01-hero-board|dark|A|21_ipad_hero-board.png"
+  "ipad-landscape|14-challenge-live|dark|B|22_ipad_challenge-live.png"
+  "ipad-landscape|02-hell|dark|A|23_ipad_hell.png"
+  "ipad-landscape|04-editor|dark|B|24_ipad_editor.png"
+  "ipad-landscape|15-infinity|dark|A|25_ipad_infinity.png"
+  "ipad-landscape|09-home|dark|B|26_ipad_home.png"
 )
+
+# The captions that set the shared headline size.
+caption_scenes() {
+  printf '%s\n' "$@" | cut -d'|' -f2 | sort -u | tr '\n' ' '
+}
 
 run_variant() {
   local variant="$1"
@@ -940,7 +888,7 @@ run_variant() {
   local TEXT_EDGE_MARGIN_FRACTION="$TEXT_EDGE_MARGIN_FRACTION"
   local -a scenes
   if [[ -n "$CANVAS_OVERRIDE" ]]; then
-    TEXT_EDGE_MARGIN_FRACTION="0.005"
+    TEXT_EDGE_MARGIN_FRACTION="$COMBO_EDGE_MARGIN_FRACTION"
   fi
   set_variant_palette "$variant"
   if [[ "$variant" == "dark" ]]; then
@@ -949,11 +897,13 @@ run_variant() {
     scenes=("${SCENES_LIGHT[@]}")
   fi
 
+  CAPTION_SCENES="$(caption_scenes "${scenes[@]}")"
+
   OUT_DIR="$STAGE_ROOT/$variant-ios-$LOCALE"
   mkdir -p "$OUT_DIR"
-  local entry device scene appearance layout height_fraction out_name caption_key
+  local entry device scene appearance layout out_name
   for entry in "${scenes[@]}"; do
-    IFS='|' read -r device scene appearance layout height_fraction out_name caption_key <<<"$entry"
+    IFS='|' read -r device scene appearance layout out_name <<<"$entry"
     if [[ -n "$SCENE_FILTER" && "$scene" != "$SCENE_FILTER" ]]; then
       continue
     fi
@@ -961,12 +911,11 @@ run_variant() {
       if [[ "$device" == "ipad-landscape" ]]; then
         continue
       fi
-      height_fraction="$DEVICE_HEIGHT_FRACTION_DUO"
     fi
     if [[ "$device" == "combo" ]]; then
-      compose_combo "iphone" "$scene" "$appearance" "$layout" "$height_fraction" "$out_name"
+      compose_combo "iphone" "$scene" "$appearance" "$out_name"
     else
-      compose_one "$device" "$scene" "$appearance" "$layout" "$height_fraction" "$out_name" "$caption_key"
+      compose_one "$device" "$scene" "$appearance" "$layout" "$out_name"
     fi
   done
 
@@ -975,23 +924,23 @@ run_variant() {
 
 run_android() {
   local images_folder="$1"
-  local HEADLINE_MIN_FRACTION="0.01"
   ANDROID_RAW_DIR="$APP_DIR/fastlane/screenshots/raw/$2"
   shift 2
   set_variant_palette "dark"
+  CAPTION_SCENES="$(caption_scenes "$@")"
   OUT_DIR="$STAGE_ROOT/$images_folder-$PLAY_LOCALE"
 
   mkdir -p "$OUT_DIR"
-  local entry device scene appearance layout height_fraction out_name caption_key
+  local entry device scene appearance layout out_name
   for entry in "$@"; do
-    IFS='|' read -r device scene appearance layout height_fraction out_name caption_key <<<"$entry"
+    IFS='|' read -r device scene appearance layout out_name <<<"$entry"
     if [[ -n "$SCENE_FILTER" && "$scene" != "$SCENE_FILTER" ]]; then
       continue
     fi
     if [[ "$device" == "combo" ]]; then
-      compose_combo "android" "$scene" "$appearance" "$layout" "$height_fraction" "$out_name"
+      compose_combo "android" "$scene" "$appearance" "$out_name"
     else
-      compose_one "$device" "$scene" "$appearance" "$layout" "$height_fraction" "$out_name" "$caption_key"
+      compose_one "$device" "$scene" "$appearance" "$layout" "$out_name"
     fi
   done
 
@@ -1000,6 +949,7 @@ run_android() {
 
 if [[ "$VARIANT" == "tablet" ]]; then
   run_android "sevenInchScreenshots" "tablet7/android" "${SCENES_TABLET[@]}"
+  ANDROID_CORNER_RADIUS_FRACTION="0.03"
   run_android "tenInchScreenshots" "tablet10/android" "${SCENES_TABLET[@]}"
 elif [[ "$VARIANT" == "duo" ]]; then
   duo_variant="$(sed -nE 's/.*"ios": *"([a-z]+)".*/\1/p' "$APP_DIR/fastlane/screenshots/deployed-variant.json")"

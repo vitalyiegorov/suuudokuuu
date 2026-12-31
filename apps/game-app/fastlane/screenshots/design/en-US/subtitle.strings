@@ -6,18 +6,17 @@
  * caption stack never grows taller than expected. See ../README.md "Design
  * system" for the two-tier text rules. */
 
-"01-hero-board" = "Every hint names the technique.";
-"01-hero-board-dark" = "Full dark mode. Zero compromise.";
-"01-hero-board-light" = "Full light mode. Same focus.";
+"01-hero-board" = "Hints explain it step by step.";
+"17-board" = "Four colors, four shapes.";
 "02-hell" = "Forcing chains solve even Hell.";
-"04-editor" = "Design every color, cell by cell.";
+"04-editor" = "Build your own theme.";
 "05-customization" = "Every color yours. 13 languages.";
-"06-rival" = "A real run. Anticheat verified.";
-"07-replay" = "See exactly how you solved it.";
+"06-rival" = "Same puzzle. Their run to beat.";
+"07-replay" = "See the technique behind each one.";
 "09-home" = "Seven difficulties, from Newbie to Infinity.";
 "10-stats" = "Rated solves. Tracked techniques.";
-"14-challenge-live" = "Every technique tracked.";
+"14-challenge-live" = "See who’s ahead, move by move.";
 
-"15-infinity" = "100 world-record puzzles. SE 10+. Most never finish.";
+"15-infinity" = "100 of the hardest puzzles. SE 10+.";
 
 "16-import" = "Your progress comes with it.";

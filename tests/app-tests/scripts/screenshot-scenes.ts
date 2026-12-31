@@ -3,11 +3,13 @@ export interface Scene {
   name: string;
   sceneState?: string;
   seedDifficulty?: string;
+  seedTheme?: string;
 }
 
 const RivalChallengeLink =
   "suuudokuuu://shared/_KAOADKxQxGAEwAiG0eSR7tZLUwnibscwQ0-A5fIIKC45kkWcIIQQQRgYUgCGSyNYgAAAAAAAAAAAAASWSrfOcD6yrHa0SAMNhPEITYFvbWxiFMlBQUFBQUFBQUFBQUFBQUFCQkFAgICAgICBQIFCQIJCQUFCQkFAgICAgICAgICAgICAgICAgICAgICAgIA";
-const SeededReplayCompletedAt = 1786911307464;
+const SeededReplayCompletedAt = 1767071700000;
+const SeededInfinityCompletedAt = 1767125700000;
 const DefaultLocaleIdentifier = "en_US";
 
 const HomeDeepLink = "suuudokuuu://";
@@ -18,14 +20,14 @@ export const AllScenes: Scene[] = [
     deepLink: "suuudokuuu://game",
     name: "hero-board",
     sceneState: "hero",
-    seedDifficulty: "Nightmare",
+    seedDifficulty: "Hard",
   },
-  { deepLink: HomeDeepLink, name: "hell", seedDifficulty: "Hell" },
-  { deepLink: "suuudokuuu://settings/themes", name: "themes" },
-  { deepLink: "suuudokuuu://settings/themes/editor", name: "editor" },
+  { deepLink: "suuudokuuu://game", name: "hell", sceneState: "hell", seedDifficulty: "Hell" },
+  { deepLink: "suuudokuuu://settings/themes", name: "themes", seedTheme: "colorful" },
+  { deepLink: "suuudokuuu://settings/themes/editor", name: "editor", seedTheme: "colorful" },
   { name: "win" },
   { deepLink: RivalChallengeLink, name: "rival" },
-  { deepLink: `suuudokuuu://history/Newbie/${SeededReplayCompletedAt}`, name: "replay" },
+  { deepLink: `suuudokuuu://history/Hard/${SeededReplayCompletedAt}`, name: "replay" },
   { deepLink: "suuudokuuu://settings", name: "settings" },
   { deepLink: HomeDeepLink, name: "home", seedDifficulty: "Medium" },
   { deepLink: "suuudokuuu://history", name: "stats" },
@@ -38,13 +40,14 @@ export const AllScenes: Scene[] = [
     sceneState: "challenge-live",
     seedDifficulty: "Nightmare",
   },
+  { deepLink: `suuudokuuu://history/Infinity/${SeededInfinityCompletedAt}`, name: "infinity" },
+  { name: "import" },
   {
     deepLink: "suuudokuuu://game",
-    name: "infinity",
-    sceneState: "infinity",
-    seedDifficulty: "Infinity",
+    name: "board",
+    sceneState: "board",
+    seedDifficulty: "Nightmare",
   },
-  { name: "import" },
 ];
 
 const LocaleIdentifiers: Record<string, string> = {

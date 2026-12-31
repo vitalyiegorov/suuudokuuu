@@ -6,3 +6,4 @@ Farbmarkierungen, ein klares Design und ein ruhigeres Spiel.
 • Eine falsche Ziffer fällt sofort auf, schnelles Tippen zählt.
 • Ein geteiltes Rätsel fragt, bevor es dein Spiel ersetzt.
 • Der Import liest mehr Fotos und Texte, und sein Brett passt auf kleine Displays und zu großer Schrift.
+• Auf dem iPad sind Import und Einstellungen ganz zu sehen, und Spiele mit „Entspannt“ enden nie wegen Fehlern.

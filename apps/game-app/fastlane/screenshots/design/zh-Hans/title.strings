@@ -1,8 +1,7 @@
 /* suuudokuuu — App Store screenshot captions (zh-Hans) */
 
 "01-hero-board" = "会教你的数独";
-"01-hero-board-dark" = "暗夜依旧清晰";
-"01-hero-board-light" = "白天同样清晰";
+"17-board" = "用颜色标记单元格";
 "02-hell" = "再难也无需猜";
 "04-editor" = "每种颜色都归你";
 "05-customization" = "打造真正专属";
@@ -10,8 +9,8 @@
 "07-replay" = "回放每一步";
 "09-home" = "选择你的难度";
 "10-stats" = "看清你的真实水平";
-"14-challenge-live" = "实时同场竞速";
+"14-challenge-live" = "与好友竞速";
 
-"15-infinity" = "无限模式。";
+"15-infinity" = "无限模式";
 
-"16-import" = "扫描任意数独";
+"16-import" = "扫描纸上的数独";

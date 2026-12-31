@@ -6,4 +6,4 @@ Repères de couleur, un design clair et un jeu plus calme.
 • Un chiffre faux se voit aussitôt et les appuis rapides comptent tous.
 • Une grille partagée demande avant de remplacer votre partie.
 • L’import lit plus de photos et de textes.
-• Corrigé : écran blanc après une victoire, liens perdus au départ.
+• Corrigé : écran blanc après une victoire, « Retour » fermait l’app.

@@ -6,4 +6,4 @@ Marcas de color, un diseño claro y un juego más tranquilo.
 • Un número erróneo se ve enseguida y los toques rápidos no se pierden.
 • Un sudoku compartido pregunta antes de sustituir tu partida.
 • La importación lee más fotos y textos.
-• Corregido: pantalla blanca al ganar y enlaces perdidos al abrir.
+• Corregido: pantalla blanca al ganar y «Atrás» cerraba la app.
