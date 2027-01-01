@@ -24,6 +24,8 @@ import type { WarpedBoardInterface } from "../interface/warped-board.interface.t
 const {
   BLUE_LUMA_WEIGHT,
   CELL_SIZE,
+  CELL_THRESHOLD_RADIUS,
+  CELL_THRESHOLD_SENSITIVITY,
   GREEN_LUMA_WEIGHT,
   GRID_SIZE,
   LINE_BAND,
@@ -34,8 +36,6 @@ const {
   WARPED_GRID_SIZE,
 } = GRID_VISION;
 const MAXIMUM_IMAGE_SIDE = 640;
-const CELL_THRESHOLD_RADIUS = 12;
-const CELL_THRESHOLD_SENSITIVITY = 0.15;
 const FAINT_THRESHOLD_SENSITIVITY = 0.06;
 const MINIMUM_FUSED_SCORE = 8;
 const SQUARE_SIDE_TOLERANCE = 0.08;
@@ -79,12 +79,11 @@ const projectPoint = (homography: Float64Array, x: number, y: number): PointInte
   return { x: (h00 * x + h01 * y + h02) / depth, y: (h10 * x + h11 * y + h12) / depth };
 };
 
-const projectWarpedPixel = (homography: Float64Array, index: number): PointInterface =>
-  projectPoint(
-    homography,
-    (index % WARPED_GRID_SIZE) + PIXEL_CENTER,
-    Math.floor(index / WARPED_GRID_SIZE) + PIXEL_CENTER,
-  );
+const projectBoardPoint = (
+  { homography, rowOffsets }: Pick<WarpedBoardInterface, "homography" | "rowOffsets">,
+  x: number,
+  y: number,
+): PointInterface => projectPoint(homography, x, y + (rowOffsets?.[Math.floor(x)] ?? 0));
 
 const readBoard = (
   luma: GrayImageInterface,
@@ -97,7 +96,7 @@ const readBoard = (
     return null;
   }
 
-  const board = warpBoard(luma, homography);
+  const board = warpBoard(luma, homography, null);
   const isDarkInk = knownIsDarkInk ?? hasDarkInk(board);
   const gray = isDarkInk ? board : invertGray(board);
 
@@ -106,6 +105,7 @@ const readBoard = (
     homography,
     isDarkInk,
     gray,
+    rowOffsets: null,
     mask: adaptiveThreshold(gray, CELL_THRESHOLD_RADIUS, CELL_THRESHOLD_SENSITIVITY),
   };
 };
@@ -119,7 +119,9 @@ const readFaintBoard = (luma: GrayImageInterface, corners: readonly PointInterfa
 
   const mask = adaptiveThreshold(board.gray, CELL_THRESHOLD_RADIUS, FAINT_THRESHOLD_SENSITIVITY);
 
-  return scoreBoard(mask, INNER_LINES) === -Infinity ? null : { ...board, mask };
+  const faint = scoreBoard({ ...board, mask }, null, INNER_LINES);
+
+  return faint.score === -Infinity ? null : faint;
 };
 
 const refitBoard = <Board extends WarpedBoardInterface>(
@@ -127,9 +129,13 @@ const refitBoard = <Board extends WarpedBoardInterface>(
   board: Board | null,
   fitCorners: (mask: BinaryImageInterface) => PointInterface[] | null,
 ) => {
-  const corners = board === null ? null : fitCorners(keepThinInk(board.mask, LINE_BAND));
+  if (board === null || board.rowOffsets !== null) {
+    return board;
+  }
 
-  return board === null || corners === null
+  const corners = fitCorners(keepThinInk(board.mask, LINE_BAND));
+
+  return corners === null
     ? board
     : (readBoard(
         luma,
@@ -156,7 +162,11 @@ const readFusedBoard = (luma: GrayImageInterface, corners: readonly PointInterfa
         mask: {
           ...board.mask,
           data: board.mask.data.map((value, index) => {
-            const { x, y } = projectWarpedPixel(board.homography, index);
+            const { x, y } = projectBoardPoint(
+              board,
+              (index % WARPED_GRID_SIZE) + PIXEL_CENTER,
+              Math.floor(index / WARPED_GRID_SIZE) + PIXEL_CENTER,
+            );
 
             return x < left || x > right || y < top || y > bottom ? 0 : value;
           }),
@@ -166,8 +176,8 @@ const readFusedBoard = (luma: GrayImageInterface, corners: readonly PointInterfa
 
 const isSudokuBoard = (
   luma: GrayImageInterface,
-  { homography, isDarkInk }: Pick<WarpedBoardInterface, "homography" | "isDarkInk">,
-): boolean => hasNineCells(luma, isDarkInk, (x, y) => projectPoint(homography, x, y));
+  board: Pick<WarpedBoardInterface, "isDarkInk" | "homography" | "rowOffsets">,
+): boolean => hasNineCells(luma, board.isDarkInk, (x, y) => projectBoardPoint(board, x, y));
 
 const readLatticeBoard = (luma: GrayImageInterface, gray: GrayImageInterface) => {
   const lattice = findGridLattice(gray);
@@ -236,7 +246,7 @@ const findBestBoardMask = (
     )
     .map((corners) => readCandidate(luma, corners))
     .filter((board) => board !== null)
-    .map((board) => ({ ...board, score: scoreBoard(board.mask) }))
+    .map((board) => scoreBoard(board, readCandidate === readBoard ? luma : null))
     .filter((board) => board.score > -Infinity)
     .reduce<(WarpedBoardInterface & { readonly score: number }) | null>(
       (best, board) => (best === null || board.score > best.score ? board : best),

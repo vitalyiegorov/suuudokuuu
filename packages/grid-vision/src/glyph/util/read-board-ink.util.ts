@@ -147,7 +147,7 @@ class BoardInkReader {
     const { image } = this;
     const { homography } = this.board;
     const warpedX = x + PIXEL_CENTER;
-    const warpedY = y + PIXEL_CENTER;
+    const warpedY = y + PIXEL_CENTER + (this.board.rowOffsets?.[x] ?? 0);
     const depth = homography[6]! * warpedX + homography[7]! * warpedY + homography[8]!;
     const sourceX = (homography[0]! * warpedX + homography[1]! * warpedY + homography[2]!) / depth;
     const sourceY = (homography[3]! * warpedX + homography[4]! * warpedY + homography[5]!) / depth;

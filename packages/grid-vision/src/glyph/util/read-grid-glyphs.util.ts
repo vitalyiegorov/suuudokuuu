@@ -13,6 +13,66 @@ const DIGIT_HEIGHT_QUANTILE = 0.9;
 const MINIMUM_CORE_RATIO = 0.4;
 const MAXIMUM_DIGIT_ASPECT = 0.8;
 const LAST_PIXEL = CROP_SIZE - 1;
+const SLOT_OFFSET = Math.round(CELL_SIZE / 3);
+const SLOT_CENTERS = [-SLOT_OFFSET, 0, SLOT_OFFSET];
+const BOX_INSET = Math.floor(SLOT_OFFSET / 2);
+const SIDE_RADIUS = BOX_INSET - 1;
+const SIDE_SEARCH_RADIUS = 2;
+const MINIMUM_THIN_PIXELS = 4;
+const MINIMUM_BOXES = 3;
+
+const hasBoxSide = (data: Uint8Array, center: number, along: number): boolean => {
+  const across = along === 1 ? WARPED_GRID_SIZE : 1;
+
+  for (let band = -SIDE_SEARCH_RADIUS; band < SIDE_SEARCH_RADIUS; band += 1) {
+    const start = center + band * across;
+    let thin = 0;
+    let offset = -SIDE_RADIUS;
+
+    while (offset < SIDE_RADIUS) {
+      const index = start + offset * along;
+
+      if (data[index] !== 1) {
+        break;
+      }
+
+      if (data[index - 3 * across] === 0 && data[index + 3 * across] === 0) {
+        thin += 1;
+      }
+
+      offset += 1;
+    }
+
+    if (offset === SIDE_RADIUS && thin >= MINIMUM_THIN_PIXELS) {
+      return true;
+    }
+  }
+
+  return false;
+};
+
+const hasBox = (data: Uint8Array, cell: number): boolean => {
+  const x = (cell % GRID_SIZE) * CELL_SIZE + CELL_SIZE / 2;
+  const y = Math.floor(cell / GRID_SIZE) * CELL_SIZE + CELL_SIZE / 2;
+  const stride = WARPED_GRID_SIZE;
+
+  for (const row of SLOT_CENTERS) {
+    for (const column of SLOT_CENTERS) {
+      const center = (y + row) * stride + x + column;
+
+      if (
+        (row < 0 || hasBoxSide(data, center - BOX_INSET * stride, 1)) &&
+        (row > 0 || hasBoxSide(data, center + BOX_INSET * stride, 1)) &&
+        (column < 0 || hasBoxSide(data, center - BOX_INSET, stride)) &&
+        (column > 0 || hasBoxSide(data, center + BOX_INSET, stride))
+      ) {
+        return true;
+      }
+    }
+  }
+
+  return false;
+};
 
 type CellInkType = NonNullable<ReturnType<typeof readBoardInk>[number]>;
 
@@ -53,24 +113,33 @@ const countCorePixels = (data: Uint8Array, cell: number, height: number): number
   return count;
 };
 
-const isScattered = ({ bounds, pieces }: CellInkType, height: number): boolean => {
+const isWhole = ({ bounds, pieces }: CellInkType): boolean =>
+  pieces.length === 1 &&
+  bounds.minX > 0 &&
+  bounds.minY > 0 &&
+  bounds.maxX < LAST_PIXEL &&
+  bounds.maxY < LAST_PIXEL;
+
+const isScattered = (ink: CellInkType, height: number): boolean => {
+  const { bounds, pieces } = ink;
   const { minX, maxX, minY, maxY } = bounds;
   const offsetX = Math.abs(minX + maxX - LAST_PIXEL) / 2;
   const offsetY = Math.abs(minY + maxY - LAST_PIXEL) / 2;
 
-  const isWhole =
-    pieces.length === 1 && minX > 0 && minY > 0 && maxX < LAST_PIXEL && maxY < LAST_PIXEL;
-
   return (
-    !isWhole &&
+    !isWhole(ink) &&
     (pieces.length >= 3 ||
       maxX - minX + 1 > MAXIMUM_DIGIT_ASPECT * (maxY - minY + 1) ||
       Math.max(offsetX, offsetY) >= height / 4)
   );
 };
 
-const removeAnnotations = (cells: readonly (CellInkType | null)[], data: Uint8Array) => {
-  if (!cells.some((ink) => ink !== null && !ink.isLightInk && hasAnnotation(ink))) {
+const removeAnnotations = (
+  cells: readonly (CellInkType | null)[],
+  data: Uint8Array,
+  hasBoxes: boolean,
+) => {
+  if (!hasBoxes && !cells.some((ink) => ink !== null && !ink.isLightInk && hasAnnotation(ink))) {
     return cells;
   }
 
@@ -96,25 +165,45 @@ const removeAnnotations = (cells: readonly (CellInkType | null)[], data: Uint8Ar
   );
 };
 
+const findMinimumStrokeHeight = (cells: readonly (CellInkType | null)[]): number => {
+  const heights = cells.flatMap((ink) => (ink === null ? [] : [ink.strokeHeight]));
+
+  heights.sort((first, second) => first - second);
+
+  return (
+    PENCIL_MARK_HEIGHT_RATIO * (heights[Math.floor(DIGIT_HEIGHT_QUANTILE * heights.length)] ?? 0)
+  );
+};
+
 export const readGridGlyphs = (image: RgbaImageInterface, board: WarpedBoardInterface) => {
   const cleanBoard = { ...board, mask: eraseAnnotationStrokes(board.mask) };
-  const cells = readBoardInk(image, cleanBoard);
+  const readings = readBoardInk(image, cleanBoard);
+  const boxes = readings.map(
+    (ink, cell) => ink?.isLightInk !== true && hasBox(board.mask.data, cell),
+  );
+  const hasBoxes =
+    readings.filter((ink, cell) => boxes[cell] === true && (ink === null || hasAnnotation(ink)))
+      .length >= MINIMUM_BOXES;
+  const cells = hasBoxes
+    ? readings.map((ink, cell) => (boxes[cell] === true ? null : ink))
+    : readings;
   const filled = cells.filter((ink) => ink !== null);
-  const strokeHeights = filled.map((ink) => ink.strokeHeight);
+  const minimumStrokeHeight = findMinimumStrokeHeight(readings);
+  const minimumWholeHeight = hasBoxes ? findMinimumStrokeHeight(filled.filter(isWhole)) : Infinity;
   const backgroundChromas = filled.map((ink) => ink.backgroundChroma);
 
-  strokeHeights.sort((first, second) => first - second);
   backgroundChromas.sort((first, second) => first - second);
 
-  const minimumStrokeHeight =
-    PENCIL_MARK_HEIGHT_RATIO *
-    (strokeHeights[Math.floor(DIGIT_HEIGHT_QUANTILE * strokeHeights.length)] ?? 0);
   const boardChroma = backgroundChromas[Math.floor(filled.length / 2)] ?? 0;
   const digits = cells.map((ink) =>
-    ink !== null && ink.strokeHeight >= minimumStrokeHeight ? ink : null,
+    ink !== null &&
+    (ink.strokeHeight >= minimumStrokeHeight ||
+      (ink.strokeHeight >= minimumWholeHeight && isWhole(ink)))
+      ? ink
+      : null,
   );
 
-  return removeAnnotations(digits, board.mask.data).map((ink) =>
+  return removeAnnotations(digits, board.mask.data, hasBoxes).map((ink) =>
     ink === null
       ? null
       : {
