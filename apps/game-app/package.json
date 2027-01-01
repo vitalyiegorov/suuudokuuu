@@ -9,7 +9,7 @@
   },
   "scripts": {
     "android": "expo run:android",
-    "build:vercel": "node scripts/build-vercel-output.ts",
+    "build:vercel": "bun scripts/build-vercel-output.ts",
     "export:web": "expo export --platform=web",
     "i18n:compile": "lingui compile --typescript",
     "i18n:extract": "lingui extract --overwrite --clean",
@@ -18,9 +18,9 @@
     "ios:device": "LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 expo run:ios --device",
     "prebuild": "LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8 expo prebuild --clean",
     "start": "expo start --dev-client -c",
-    "store:notes": "node scripts/generate-store-release-notes.ts",
-    "dev-build:preflight": "node scripts/preflight-development-build.ts",
-    "ts": "bun check --no-script -p . && bun check --no-script -p scripts && bun check --no-script -p vercel-functions",
+    "store:notes": "bun scripts/generate-store-release-notes.ts",
+    "dev-build:preflight": "bun scripts/preflight-development-build.ts",
+    "typecheck": "bun check --no-script -p . && bun check --no-script -p scripts && bun check --no-script -p vercel-functions",
     "web": "expo start --web"
   },
   "dependencies": {

@@ -5,8 +5,6 @@
     ".agents/**",
     ".claude/**",
     ".release-please-manifest.json",
-    "apps/game-app/brand.config.js",
-    "apps/game-app/eas.json",
     "apps/landing-app/next-env.d.ts",
     "apps/landing-app/src/rating/constant/rating-sample-puzzles.constant.ts",
     "apps/mcp-app/store/**/plugin.json",

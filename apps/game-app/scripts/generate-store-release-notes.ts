@@ -1,7 +1,7 @@
-import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 
+import { $ } from "bun";
 import * as Schema from "effect/Schema";
 
 import { getErrorMessage, isNotEmptyString } from "@rnw-community/shared";
@@ -41,20 +41,8 @@ const nonShippingPathspecs = [
 const conventionalCommitPattern =
   /^(?<type>[a-z]+)(?:\((?<scope>[a-z0-9,-]+)\))?(?<breaking>!)?:\s*(?<subject>\S.*)$/iu;
 
-function runGit(args: string[]): string {
-  return execFileSync("git", args, { cwd: repositoryRootDirectory, encoding: "utf8" }).trim();
-}
-
-function getLatestTag(): string {
-  return runGit(["describe", "--tags", "--abbrev=0"]);
-}
-
-function getHeadCommit(): string {
-  return runGit(["rev-parse", "HEAD"]);
-}
-
-function getTagCommit(tag: string): string {
-  return runGit(["rev-list", "-n1", tag]);
+async function runGit(...args: string[]): Promise<string> {
+  return (await $`git ${args}`.cwd(repositoryRootDirectory).text()).trim();
 }
 
 const appPackageJsonSchema = Schema.fromJsonString(
@@ -67,8 +55,8 @@ function readAppVersion(): string {
   return Schema.decodeSync(appPackageJsonSchema)(readFileSync(appPackageJsonPath, "utf8")).version;
 }
 
-function getPreviousTag(latestTag: string): string | undefined {
-  const sortedTags = runGit(["tag", "--list", "v*", "--sort=-v:refname"])
+async function getPreviousTag(latestTag: string): Promise<string | undefined> {
+  const sortedTags = (await runGit("tag", "--list", "v*", "--sort=-v:refname"))
     .split("\n")
     .filter((tag) => tag.length > 0);
   const latestTagIndex = sortedTags.indexOf(latestTag);
@@ -77,9 +65,9 @@ function getPreviousTag(latestTag: string): string | undefined {
   return hasPreviousTag ? sortedTags[latestTagIndex + 1] : undefined;
 }
 
-function getCommitSubjects(baseRef: string | undefined, headRef: string): string[] {
+async function getCommitSubjects(baseRef: string | undefined, headRef: string): Promise<string[]> {
   const range = baseRef === undefined ? headRef : `${baseRef}..${headRef}`;
-  const log = runGit(["log", range, "--pretty=%s", "--", ".", ...nonShippingPathspecs]);
+  const log = await runGit("log", range, "--pretty=%s", "--", ".", ...nonShippingPathspecs);
 
   return log.length === 0 ? [] : log.split("\n");
 }
@@ -219,7 +207,7 @@ function writeReleaseNotesState(state: ReleaseNotesState): void {
   console.log(`  ${releaseNotesStatePath}`);
 }
 
-function checkReleaseNotesFreshness(): void {
+async function checkReleaseNotesFreshness(): Promise<void> {
   if (!existsSync(releaseNotesStatePath)) {
     console.log(
       '::warning::Store release notes have never been generated in this branch. Run "bun run --filter @suuudokuuu/game-app store:notes" locally and commit the result.',
@@ -234,7 +222,7 @@ function checkReleaseNotesFreshness(): void {
 
   let commitSubjectsSinceGeneration: string[];
   try {
-    commitSubjectsSinceGeneration = getCommitSubjects(state.generatedAtCommit, "HEAD");
+    commitSubjectsSinceGeneration = await getCommitSubjects(state.generatedAtCommit, "HEAD");
   } catch {
     console.log(
       `::warning::Store release notes state points at unknown commit ${state.generatedAtCommit}; regenerate with "bun run --filter @suuudokuuu/game-app store:notes".`,
@@ -295,18 +283,17 @@ function generateFallbackEnglishStoreReleaseNotes(
 
 async function main(): Promise<void> {
   if (process.argv.includes("--check")) {
-    checkReleaseNotesFreshness();
+    await checkReleaseNotesFreshness();
 
     return;
   }
 
-  const latestTag = getLatestTag();
-  const headCommit = getHeadCommit();
-  const isPendingRelease = headCommit !== getTagCommit(latestTag);
-  const previousTag = getPreviousTag(latestTag);
-  const baseRef = isPendingRelease ? latestTag : previousTag;
+  const latestTag = await runGit("describe", "--tags", "--abbrev=0");
+  const headCommit = await runGit("rev-parse", "HEAD");
+  const isPendingRelease = headCommit !== (await runGit("rev-list", "-n1", latestTag));
+  const baseRef = isPendingRelease ? latestTag : await getPreviousTag(latestTag);
   const headRef = isPendingRelease ? "HEAD" : latestTag;
-  const commitSubjects = getCommitSubjects(baseRef, headRef);
+  const commitSubjects = await getCommitSubjects(baseRef, headRef);
   const bullets = getReleaseNoteBullets(commitSubjects);
   const version = isPendingRelease
     ? `${readAppVersion()} (upcoming release)`

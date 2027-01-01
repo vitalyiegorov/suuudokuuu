@@ -1,7 +1,7 @@
-import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 
+import { $ } from "bun";
 import * as Schema from "effect/Schema";
 
 import { getErrorMessage } from "@rnw-community/shared";
@@ -10,7 +10,7 @@ const scriptDirectory = import.meta.dirname;
 const appDirectory = dirname(scriptDirectory);
 const easConfigurationFile = join(appDirectory, "eas.json");
 
-const jsonIndentation = 4;
+const jsonIndentation = 2;
 const localAppVersionSource = "local";
 const developmentBuildNumberPattern = /^[1-9]\d{0,3}\.[1-9]\d?$/u;
 
@@ -62,15 +62,10 @@ const setLocalAppVersionSource = (): void => {
   );
 };
 
-const readResolvedExpoConfiguration = () => {
-  const output = execFileSync(
-    "bunx",
-    ["--no-install", "expo", "config", "--type", "public", "--json"],
-    {
-      cwd: appDirectory,
-      encoding: "utf8",
-    },
-  );
+const readResolvedExpoConfiguration = async () => {
+  const output = await $`bunx --no-install expo config --type public --json`
+    .cwd(appDirectory)
+    .text();
   const documentStartIndex = output.indexOf("{");
   const documentEndIndex = output.lastIndexOf("}");
 
@@ -83,12 +78,12 @@ const readResolvedExpoConfiguration = () => {
   );
 };
 
-function main(): void {
+async function main(): Promise<void> {
   const buildNumber = readDevelopmentBuildNumber();
 
   setLocalAppVersionSource();
 
-  const resolvedBuildNumber = readResolvedExpoConfiguration().ios?.buildNumber;
+  const resolvedBuildNumber = (await readResolvedExpoConfiguration()).ios?.buildNumber;
 
   if (resolvedBuildNumber !== buildNumber) {
     throw new Error(
@@ -106,7 +101,7 @@ function main(): void {
 }
 
 try {
-  main();
+  await main();
 } catch (error: unknown) {
   console.error(getErrorMessage(error));
   process.exitCode = 1;

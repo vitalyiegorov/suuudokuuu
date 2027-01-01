@@ -16,7 +16,7 @@ bunx --no-install turbo run export:web --filter=@suuudokuuu/game-app
 bun run build:vercel
 
 bun run i18n:sync
-bun run ts
+bun run typecheck
 ```
 
 The app hosts no unit tests. Logic that needs tests lives in `@suuudokuuu/progress` or another domain package and is tested there with `bun test`.
@@ -382,8 +382,6 @@ After app changes, run from the root:
 ```bash
 bun run typecheck --filter=@suuudokuuu/game-app && bun run lint
 ```
-
-The type check script of this package is still called `ts`, because its scripts are part of the native fingerprint. The root `typecheck` runs it.
 
 Changes to the native projects belong in `native-project.config.js`, never in `app.config.js`: the native fingerprint hashes the files that `app.config.js` imports and the config it returns, but not its own code. A plugin written there would change the app without a new fingerprint, so CI would test it on an old build and an update over the air would reach apps without it.
 

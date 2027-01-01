@@ -6,13 +6,10 @@
     "typecheck": {
       "dependsOn": ["^transit"]
     },
-    "@suuudokuuu/game-app#ts": {
-      "dependsOn": ["^transit"]
-    },
     "@suuudokuuu/web-tests#typecheck": {
       "dependsOn": [
         "^transit",
-        "@suuudokuuu/game-app#ts",
+        "@suuudokuuu/game-app#typecheck",
         "@suuudokuuu/landing-app#typecheck",
         "@suuudokuuu/mcp-app#build"
       ]
