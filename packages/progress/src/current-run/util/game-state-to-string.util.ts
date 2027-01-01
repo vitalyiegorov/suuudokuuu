@@ -27,33 +27,45 @@ const shareableEventKinds = new Set<TimelineEventKindEnum>([
   TimelineEventKindEnum.Hint,
 ]);
 
-const removableEventKinds = new Set<TimelineEventKindEnum>([
+const removableEventKinds = [
+  TimelineEventKindEnum.Hint,
   TimelineEventKindEnum.Mistake,
   TimelineEventKindEnum.Away,
   TimelineEventKindEnum.Return,
-]);
+];
 
 const countEventsOfKind = (
   events: readonly TimelineEventType[],
   kind: TimelineEventKindEnum,
 ): number => events.filter((event) => event.kind === kind).length;
 
+const selectShareableEvents = (events: readonly TimelineEventType[]): Set<TimelineEventType> => {
+  const selectedEvents = events.filter((event) => shareableEventKinds.has(event.kind));
+
+  while (selectedEvents.length > TIMELINE_EVENT_COUNT_LIMIT) {
+    const counts = removableEventKinds.map((kind) => countEventsOfKind(selectedEvents, kind));
+    const mostFrequentKind = removableEventKinds[counts.indexOf(Math.max(...counts))];
+
+    selectedEvents.splice(
+      selectedEvents.findIndex((event) => event.kind === mostFrequentKind),
+      1,
+    );
+  }
+
+  return new Set(selectedEvents);
+};
+
 const toShareableTimelineEvents = (events: readonly TimelineEventType[]): TimelineEventType[] => {
+  const selectedEvents = selectShareableEvents(events);
   const shareableEvents: TimelineEventType[] = [];
   let carriedSeconds = 0;
-  let excessCount =
-    events.filter((event) => shareableEventKinds.has(event.kind)).length -
-    TIMELINE_EVENT_COUNT_LIMIT;
 
   for (const event of events) {
-    const isRemoved = excessCount > 0 && removableEventKinds.has(event.kind);
-
-    if (shareableEventKinds.has(event.kind) && !isRemoved) {
+    if (selectedEvents.has(event)) {
       shareableEvents.push({ ...event, ts: event.ts + carriedSeconds });
       carriedSeconds = 0;
     } else {
       carriedSeconds += event.ts;
-      excessCount -= isRemoved ? 1 : 0;
     }
   }
 

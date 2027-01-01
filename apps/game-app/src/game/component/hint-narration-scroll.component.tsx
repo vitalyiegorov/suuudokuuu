@@ -1,5 +1,5 @@
-import { SpacingConstant } from "@suuudokuuu/theme";
-import { useRef, useState } from "react";
+import { compositeColors, parseColor, SpacingConstant } from "@suuudokuuu/theme";
+import { use, useRef, useState } from "react";
 import {
   type LayoutChangeEvent,
   type NativeScrollEvent,
@@ -9,9 +9,11 @@ import {
   View,
 } from "react-native";
 
+import { ThemeContext } from "../../theme/context/theme.context.ts";
 import { HintStepNarrationSelectorsEnum } from "../enum/hint-step-narration-selectors.enum.ts";
 import { HintStepNarrationStyles as styles } from "../style/hint-step-narration.style.ts";
 
+import type { ThemeInterface } from "@suuudokuuu/theme";
 import type { ReactNode } from "react";
 
 interface Props {
@@ -19,14 +21,24 @@ interface Props {
 }
 
 const scrollEventThrottle = 16;
+const opaqueWhite = { red: 255, green: 255, blue: 255, alpha: 1 };
+
+const getCardFade = ({ background, surface }: ThemeInterface["colors"]): string => {
+  const page = parseColor(background) ?? opaqueWhite;
+  const { red, green, blue } = compositeColors(parseColor(surface.group) ?? page, page);
+  const channels = [red, green, blue].map(Math.round).join(", ");
+
+  return `linear-gradient(to bottom, rgba(${channels}, 0), rgba(${channels}, 1))`;
+};
 
 export const HintNarrationScroll = ({ children }: Props) => {
+  const { theme } = use(ThemeContext);
   const scrollRef = useRef<ScrollViewInstance>(null);
   const [viewportHeight, setViewportHeight] = useState(0);
   const [contentHeight, setContentHeight] = useState(0);
-  const [scrollOffset, setScrollOffset] = useState(0);
+  const [isEndReached, setIsEndReached] = useState(false);
 
-  const hasHiddenText = contentHeight - viewportHeight - scrollOffset > SpacingConstant.sm;
+  const hasHiddenText = !isEndReached && contentHeight - viewportHeight > SpacingConstant.sm;
 
   const handleLayout = (event: LayoutChangeEvent) => {
     setViewportHeight(event.nativeEvent.layout.height);
@@ -35,8 +47,12 @@ export const HintNarrationScroll = ({ children }: Props) => {
     setContentHeight(height);
     scrollRef.current?.flashScrollIndicators();
   };
-  const handleScroll = ({ nativeEvent }: NativeSyntheticEvent<NativeScrollEvent>) => {
-    setScrollOffset(nativeEvent.contentOffset.y);
+  const handleScroll = ({
+    nativeEvent: { contentOffset, contentSize, layoutMeasurement },
+  }: NativeSyntheticEvent<NativeScrollEvent>) => {
+    setIsEndReached(
+      contentSize.height - layoutMeasurement.height - contentOffset.y <= SpacingConstant.sm,
+    );
   };
 
   return (
@@ -55,7 +71,10 @@ export const HintNarrationScroll = ({ children }: Props) => {
         {children}
       </ScrollView>
       {hasHiddenText ? (
-        <View style={styles.fade} testID={HintStepNarrationSelectorsEnum.NARRATION_FADE} />
+        <View
+          style={styles.fade(getCardFade(theme.colors))}
+          testID={HintStepNarrationSelectorsEnum.NARRATION_FADE}
+        />
       ) : null}
     </View>
   );

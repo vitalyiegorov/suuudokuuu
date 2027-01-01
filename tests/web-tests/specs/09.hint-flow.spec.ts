@@ -1042,7 +1042,7 @@ test.describe("localized hint actions on a tablet", () => {
 });
 
 test.describe("a hint longer than its card", () => {
-  test.use({ locale: "uk-UA", viewport: { width: 320, height: 480 } });
+  test.use({ colorScheme: "dark", locale: "uk-UA", viewport: { width: 320, height: 480 } });
 
   test("fades the lower edge until the end of the text is reached", async ({ page }) => {
     const fade = page.getByTestId(HintStepNarrationSelectorsEnum.NARRATION_FADE);
@@ -1055,6 +1055,7 @@ test.describe("a hint longer than its card", () => {
     await page.getByTestId(HintButtonSelectorsEnum.Root).click();
 
     await expect(fade).toBeVisible();
+    await expect(fade).toHaveCSS("background-image", /rgb\(23, 23, 23\)\)$/u);
     expect(await isNarrationEndVisible(page)).toBe(true);
     await expect(fade).toHaveCount(0);
   });

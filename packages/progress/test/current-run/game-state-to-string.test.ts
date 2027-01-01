@@ -162,6 +162,29 @@ describe("gameStateToString", () => {
     expect(elapsedTime).toBe(1055);
   });
 
+  it("should keep the only mistake and the only exit of a run with too many hints", () => {
+    expect.assertions(2);
+
+    const rareEvents: TimelineEventType[] = [
+      { kind: TimelineEventKindEnum.Mistake, cellIndex: 2, value: 9, ts: 1 },
+      { kind: TimelineEventKindEnum.Away, ts: 1 },
+      { kind: TimelineEventKindEnum.Return, ts: 1 },
+    ];
+    const hints = Array.from({ length: 1100 }, (): TimelineEventType => ({
+      kind: TimelineEventKindEnum.Hint,
+      ts: 1,
+    }));
+    const { timelineEvents } = serializer.decodeState(
+      gameStateToString(
+        buildCurrentRunType([...rareEvents, ...hints, ...buildCellEvents(3)]),
+        SharedPayloadKindEnum.Handoff,
+      ),
+    );
+
+    expect(timelineEvents).toHaveLength(1023);
+    expect(timelineEvents.slice(0, 3)).toStrictEqual(rareEvents);
+  });
+
   it("should keep the auto candidates assist marker in the payload", () => {
     expect.assertions(1);
 
