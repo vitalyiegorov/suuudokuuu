@@ -47,6 +47,7 @@ tests/web-tests/test-results/
 # Expo prebuild
 apps/game-app/android
 apps/game-app/ios
+apps/game-app/modules/*/android/build
 
 *.mp4
 report.xml
