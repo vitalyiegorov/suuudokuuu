@@ -1,8 +1,9 @@
-Des indices plus clairs et des grilles plus grandes.
+Jouez au clavier, avec des indices plus clairs et des grilles plus grandes.
 
+• Clavier physique : indices, pause, notes, marques de couleur, annuler et rétablir.
 • Les indices sur une chaîne montrent toute la phrase et les derniers liens.
-• Grand texte : les stats indiquent le meilleur temps et la moyenne par difficulté.
 • Petits écrans : grilles plus grandes en partie, en défi et en relecture.
 • Sur iPad, la grille importée s’affiche en bien plus grand.
-• L’import photo confond moins souvent les notes au crayon avec des chiffres.
-• Le chiffre que vous placez s’affiche plus vite.
+• L’import photo lit mieux les pages courbées et confond moins souvent les notes au crayon avec des chiffres.
+• Les très longues parties se partagent désormais par un lien.
+• Grand texte : les statistiques indiquent le meilleur temps et la moyenne par difficulté.

@@ -1,8 +1,9 @@
-Clearer hints, better large text and bigger boards.
+Keyboard controls, clearer hints and bigger boards.
 
-• Hints on a chain show their whole sentence and the newest links.
-• Large text: each difficulty row in Statistics now labels your best and average times.
+• Hardware keyboard: hints, pause, notes, color marks, undo and redo.
+• Chain hints show the full sentence and the latest links.
 • Small screens: bigger boards in games, challenges and replays.
 • On iPad, a puzzle you import fills a much larger board.
-• Photo import mistakes fewer pencil marks for digits.
-• A digit you place appears sooner.
+• Photo import reads curved pages better and mistakes fewer pencil marks for digits.
+• Very long games can now be shared as a link, too.
+• Large text: each difficulty row in Statistics now labels your best and average times.

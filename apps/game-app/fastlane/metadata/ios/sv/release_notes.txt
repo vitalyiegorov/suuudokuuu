@@ -1,8 +1,9 @@
-Tydligare ledtrådar, bättre stor text och större bräden.
+Spela med tangentbord, tydligare ledtrådar och större bräden.
 
+• Fysiskt tangentbord: ledtrådar, paus, anteckningar, färgmarkeringar, ångra och gör om.
 • Ledtrådar om en kedja visar hela meningen och de nyaste länkarna.
-• Stor text: statistiken anger bästa tid och snitt för varje svårighetsgrad.
 • Små skärmar: större bräden i spel, utmaningar och repriser.
 • På iPad fyller ett importerat pussel ett mycket större bräde.
-• Fotoimporten tolkar färre anteckningar som siffror.
-• En siffra du placerar syns snabbare.
+• Fotoimporten läser böjda sidor bättre och tolkar färre anteckningar som siffror.
+• Mycket långa spel går nu att dela som länk.
+• Stor text: statistiken anger bästa tid och snitt för varje svårighetsgrad.

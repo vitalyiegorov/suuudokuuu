@@ -1,8 +1,9 @@
-Sugerencias más claras y tableros más grandes.
+Juega con teclado, sugerencias más claras y tableros más grandes.
 
+• Teclado físico: sugerencias, pausa, notas, marcas de color, deshacer y rehacer.
 • Las sugerencias con cadenas muestran la frase entera y los últimos enlaces.
-• Letra grande: las estadísticas indican el mejor tiempo y el promedio de cada dificultad.
 • Pantallas pequeñas: tableros más grandes en partidas, desafíos y repeticiones.
 • En el iPad, el sudoku que importas ocupa un tablero mucho mayor.
-• Al importar una foto, se confunden menos anotaciones a lápiz con números.
-• El número que pones aparece antes.
+• Al importar fotos, se leen mejor las páginas curvadas y se confunden menos notas a lápiz con números.
+• Las partidas muy largas ya se pueden compartir con un enlace.
+• Letra grande: las estadísticas indican el mejor tiempo y el promedio de cada dificultad.
