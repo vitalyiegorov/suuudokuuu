@@ -1,9 +1,8 @@
-Farbmarkierungen, ein klares Design und ein ruhigeres Spiel.
+Klarere Hinweise und größere Bretter.
 
-• Neu: Markiere Felder mit vier Farben, um einer Idee zu folgen.
-• Alle Bildschirme haben jetzt ein Design und sind besser lesbar.
-• Tipps nennen zuerst ihre Punktkosten und am Ende den Grund.
-• Eine falsche Ziffer fällt sofort auf, schnelles Tippen zählt.
-• Ein geteiltes Rätsel fragt, bevor es dein Spiel ersetzt.
-• Der Import liest mehr Fotos und Texte, und sein Brett passt auf kleine Displays und zu großer Schrift.
-• Auf dem iPad sind Import und Einstellungen ganz zu sehen, und Spiele mit „Entspannt“ enden nie wegen Fehlern.
+• Hinweise zu einer Kette zeigen den ganzen Satz und die neuesten Verbindungen.
+• Große Schrift: Die Statistik nennt Bestzeit und Schnitt bei jeder Schwierigkeit.
+• Kleine Displays: größere Bretter in Spiel, Duell und Wiederholung.
+• Auf dem iPad füllt ein importiertes Rätsel ein viel größeres Brett.
+• Beim Foto-Import werden Notizen seltener als Ziffern erkannt.
+• Eine gesetzte Ziffer erscheint schneller.

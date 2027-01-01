@@ -1,9 +1,8 @@
-Tanda warna, satu desain yang jelas, dan permainan lebih tenang.
+Petunjuk lebih jelas dan papan lebih besar.
 
-• Baru: tandai sel dengan empat warna untuk mengikuti sebuah ide.
-• Semua layar kini satu desain dan lebih mudah dibaca.
-• Petunjuk menyebutkan biayanya dalam poin, lalu alasannya.
-• Angka yang salah langsung terlihat; ketukan cepat tidak hilang.
-• Sudoku yang dibagikan bertanya dulu sebelum mengganti permainanmu.
-• Impor membaca lebih banyak foto dan teks.
-• Diperbaiki: layar putih setelah menang, tombol Kembali menutup app.
+• Petunjuk rantai menampilkan kalimat utuh dan tautan terbaru.
+• Teks besar: Statistik menyebut waktu terbaik dan rata-rata tiap tingkat kesulitan.
+• Layar kecil: papan lebih besar saat bermain, menjawab tantangan, dan memutar ulang.
+• Di tablet, sudoku yang kamu impor tampil di papan yang jauh lebih besar.
+• Saat mengimpor foto, catatan pensil lebih jarang terbaca sebagai angka.
+• Angka yang kamu isi muncul lebih cepat.

@@ -1,9 +1,8 @@
-Marcas de color, un diseño claro y un juego más tranquilo.
+Sugerencias más claras y tableros más grandes.
 
-• Nuevo: marca celdas con cuatro colores para seguir una idea.
-• Todas las pantallas comparten diseño y se leen mejor.
-• Las sugerencias dicen primero su coste en puntos y al final el motivo.
-• Un número erróneo se ve enseguida y los toques rápidos no se pierden.
-• Un sudoku compartido pregunta antes de sustituir tu partida.
-• La importación lee más fotos y textos.
-• Corregido: pantalla blanca al ganar y «Atrás» cerraba la app.
+• Las sugerencias con cadenas muestran la frase entera y los últimos enlaces.
+• Letra grande: las estadísticas indican el mejor tiempo y el promedio de cada dificultad.
+• Pantallas pequeñas: tableros más grandes en partidas, desafíos y repeticiones.
+• En tabletas, el sudoku que importas ocupa un tablero mucho mayor.
+• Al importar una foto, se confunden menos anotaciones a lápiz con números.
+• El número que pones aparece antes.

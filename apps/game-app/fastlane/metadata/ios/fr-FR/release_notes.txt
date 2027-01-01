@@ -1,9 +1,8 @@
-Repères de couleur, un design clair et un jeu plus calme.
+Des indices plus clairs et des grilles plus grandes.
 
-• Nouveau : marquez des cases avec quatre couleurs pour suivre une idée.
-• Tous les écrans partagent un même design, plus lisible.
-• Les indices annoncent leur coût en points, puis la raison.
-• Un chiffre faux se voit aussitôt et les appuis rapides comptent tous.
-• Une grille partagée demande avant de remplacer votre partie.
-• L’import lit plus de photos et de textes ; sa grille tient sur les petits écrans et avec un grand texte.
-• Sur iPad, l’import et les réglages s’affichent en entier, et les parties en mode Détendu ne s’arrêtent jamais à cause des erreurs.
+• Les indices sur une chaîne montrent toute la phrase et les derniers liens.
+• Grand texte : les stats indiquent le meilleur temps et la moyenne par difficulté.
+• Petits écrans : grilles plus grandes en partie, en défi et en relecture.
+• Sur iPad, la grille importée s’affiche en bien plus grand.
+• L’import photo confond moins souvent les notes au crayon avec des chiffres.
+• Le chiffre que vous placez s’affiche plus vite.

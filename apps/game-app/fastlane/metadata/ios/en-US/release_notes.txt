@@ -1,9 +1,8 @@
-Color marks, one clear design and a calmer game.
+Clearer hints, better large text and bigger boards.
 
-• New: mark cells with four colors to follow an idea.
-• All screens now share one design and are easier to read.
-• Hints show their cost in points first and end with the reason.
-• A wrong digit is easy to see, and quick taps are no longer lost.
-• A shared puzzle asks before it replaces your running game.
-• Import reads more photos and texts, and its board fits small screens and large text.
-• On iPad, import and settings show in full, and Relaxed games never end because of mistakes.
+• Hints on a chain show their whole sentence and the newest links.
+• Large text: each difficulty row in Statistics now labels your best and average times.
+• Small screens: bigger boards in games, challenges and replays.
+• On iPad, a puzzle you import fills a much larger board.
+• Photo import mistakes fewer pencil marks for digits.
+• A digit you place appears sooner.

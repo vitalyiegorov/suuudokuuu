@@ -1,9 +1,8 @@
-Marcas de cor, um design claro e um jogo mais calmo.
+Dicas mais claras e tabuleiros maiores.
 
-• Novo: marque células com quatro cores para seguir uma ideia.
-• Todas as telas têm agora um só design e são mais fáceis de ler.
-• As dicas mostram o custo em pontos e, no fim, o motivo.
-• Um número errado fica claro na hora, e toques rápidos não se perdem.
-• Um sudoku compartilhado pergunta antes de substituir seu jogo.
-• A importação lê mais fotos e textos, e o tabuleiro dela cabe em telas pequenas e com texto grande.
-• No iPad, a importação e os ajustes aparecem por inteiro, e os jogos no modo Relaxado nunca terminam por erros.
+• As dicas com cadeias mostram a frase inteira e as ligações mais novas.
+• Texto grande: as estatísticas indicam o melhor tempo e a média de cada dificuldade.
+• Telas pequenas: tabuleiros maiores em jogos, desafios e repetições.
+• No iPad, o sudoku importado ocupa um tabuleiro bem maior.
+• Ao importar fotos, menos anotações a lápis são confundidas com números.
+• O número que você coloca aparece mais rápido.
