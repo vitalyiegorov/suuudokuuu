@@ -5,4 +5,4 @@ Tydligare ledtrådar, bättre stor text och större bräden.
 • Små skärmar: större bräden i spel, utmaningar och repriser.
 • På iPad fyller ett importerat pussel ett mycket större bräde.
 • Fotoimporten tolkar färre anteckningar som siffror.
-• En siffra du sätter syns snabbare.
+• En siffra du placerar syns snabbare.
