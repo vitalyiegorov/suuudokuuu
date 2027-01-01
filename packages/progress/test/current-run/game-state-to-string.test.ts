@@ -138,6 +138,30 @@ describe("gameStateToString", () => {
     ]);
   });
 
+  it("should leave out the oldest mistakes of a run that has too many events for a link", () => {
+    expect.assertions(4);
+
+    const mistakes = Array.from({ length: 1024 }, (): TimelineEventType => ({
+      kind: TimelineEventKindEnum.Mistake,
+      cellIndex: 2,
+      value: 9,
+      ts: 1,
+    }));
+    const run = buildCurrentRunType([
+      { kind: TimelineEventKindEnum.Hint, ts: 1 },
+      ...mistakes,
+      ...buildCellEvents(3),
+    ]);
+    const { elapsedTime, timelineEvents } = serializer.decodeState(
+      gameStateToString(run, SharedPayloadKindEnum.Handoff),
+    );
+
+    expect(timelineEvents).toHaveLength(1023);
+    expect(timelineEvents[0]?.kind).toBe(TimelineEventKindEnum.Hint);
+    expect(timelineEvents.slice(-3)).toStrictEqual(buildCellEvents(3));
+    expect(elapsedTime).toBe(1055);
+  });
+
   it("should keep the auto candidates assist marker in the payload", () => {
     expect.assertions(1);
 

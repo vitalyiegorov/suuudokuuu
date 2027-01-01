@@ -5,7 +5,7 @@ import { isDefined, isNotEmptyArray } from "@rnw-community/shared";
 import { GRID_CELL_COUNT } from "../../@generic/constant/grid-cell-count.constant.ts";
 import { SharedPayloadKindEnum } from "../../@generic/enum/shared-payload-kind.enum.ts";
 import { TimelineEventKindEnum } from "../../@generic/enum/timeline-event-kind.enum.ts";
-import { TIMELINE_EVENTS_FORMAT } from "../constant/timeline-events-format.constant.ts";
+import { TIMELINE_EVENT_COUNT_LIMIT } from "../constant/timeline-event-count-limit.constant.ts";
 import { aggregateTrailerCodec } from "../util/aggregate-trailer-codec.util.ts";
 import { base64urlCodec } from "../util/base64url-codec.util.ts";
 import { givensCodec } from "../util/givens-codec.util.ts";
@@ -21,8 +21,6 @@ import type { DecodedGameStateInterface } from "../../@generic/interface/decoded
 import type { EncodableGameStateInterface } from "../../@generic/interface/encodable-game-state.interface.ts";
 import type { TimelineEventInterface } from "../../@generic/interface/timeline-event.interface.ts";
 
-const EVENT_COUNT_LIMIT = 2 ** TIMELINE_EVENTS_FORMAT.countBits - 1;
-
 const countCellEvents = (events: TimelineEventInterface[]): number =>
   events.filter((event) => event.kind === TimelineEventKindEnum.Cell).length;
 
@@ -32,11 +30,12 @@ export class GameStateBinaryCodecV3 {
       throw new Error("Invalid sudoku field length");
     }
 
-    if (state.timelineEvents.length > EVENT_COUNT_LIMIT) {
+    const events = state.kind === SharedPayloadKindEnum.Puzzle ? [] : state.timelineEvents;
+
+    if (events.length > TIMELINE_EVENT_COUNT_LIMIT) {
       throw new Error("Too many timeline events");
     }
 
-    const events = state.kind === SharedPayloadKindEnum.Puzzle ? [] : state.timelineEvents;
     const out = new BitOutputStream();
 
     headerCodec.write(out, state, timelineEventsCodec.hasNonCellEvents(events));

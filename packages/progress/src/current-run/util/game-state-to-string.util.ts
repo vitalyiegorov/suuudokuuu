@@ -1,6 +1,7 @@
 import {
   GameStateSerializer,
   SharedPayloadKindEnum,
+  TIMELINE_EVENT_COUNT_LIMIT,
   TimelineEventKindEnum,
 } from "@suuudokuuu/encoder";
 import { DifficultyEnum, defaultSudokuConfig } from "@suuudokuuu/generator";
@@ -26,6 +27,12 @@ const shareableEventKinds = new Set<TimelineEventKindEnum>([
   TimelineEventKindEnum.Hint,
 ]);
 
+const removableEventKinds = new Set<TimelineEventKindEnum>([
+  TimelineEventKindEnum.Mistake,
+  TimelineEventKindEnum.Away,
+  TimelineEventKindEnum.Return,
+]);
+
 const countEventsOfKind = (
   events: readonly TimelineEventType[],
   kind: TimelineEventKindEnum,
@@ -34,13 +41,19 @@ const countEventsOfKind = (
 const toShareableTimelineEvents = (events: readonly TimelineEventType[]): TimelineEventType[] => {
   const shareableEvents: TimelineEventType[] = [];
   let carriedSeconds = 0;
+  let excessCount =
+    events.filter((event) => shareableEventKinds.has(event.kind)).length -
+    TIMELINE_EVENT_COUNT_LIMIT;
 
   for (const event of events) {
-    if (shareableEventKinds.has(event.kind)) {
+    const isRemoved = excessCount > 0 && removableEventKinds.has(event.kind);
+
+    if (shareableEventKinds.has(event.kind) && !isRemoved) {
       shareableEvents.push({ ...event, ts: event.ts + carriedSeconds });
       carriedSeconds = 0;
     } else {
       carriedSeconds += event.ts;
+      excessCount -= isRemoved ? 1 : 0;
     }
   }
 
