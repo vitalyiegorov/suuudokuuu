@@ -9,6 +9,8 @@ import { useCanUseHistory } from "./use-can-use-history.hook.ts";
 
 import type { FieldEngine } from "@suuudokuuu/field-core";
 
+const LATIN_LETTER_PATTERN = /^[a-z]$/iu;
+
 export const useHistoryShortcut = (engine: FieldEngine) => {
   const isFocused = useIsFocused();
   const canUndoMoves = useCanUseHistory();
@@ -21,7 +23,11 @@ export const useHistoryShortcut = (engine: FieldEngine) => {
     }
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.code !== "KeyZ" || !(event.metaKey || event.ctrlKey)) {
+      const isUndoKey = LATIN_LETTER_PATTERN.test(event.key)
+        ? event.key.toLowerCase() === "z"
+        : event.code === "KeyZ";
+
+      if (!isUndoKey || !(event.metaKey || event.ctrlKey)) {
         return;
       }
 
