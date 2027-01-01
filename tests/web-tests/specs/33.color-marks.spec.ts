@@ -102,6 +102,22 @@ test("asks before it clears marks in Hardcore, where nothing can be undone", asy
   ]);
 });
 
+test("takes a mark back with Ctrl+Z on a keyboard that swaps Z and Y", async ({ page }) => {
+  await launchHome(page);
+  await startNewGame(page);
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("c");
+  await page.keyboard.press("Space");
+  await expectMarks(page, 1, 0);
+
+  await page.evaluate(() =>
+    window.dispatchEvent(
+      new KeyboardEvent("keydown", { code: "KeyY", ctrlKey: true, key: "z", bubbles: true }),
+    ),
+  );
+  await expectMarks(page, 0, 0);
+});
+
 test("leaves notes with one tap after the marks were switched off while marking", async ({
   page,
 }) => {

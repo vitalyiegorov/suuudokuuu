@@ -1,4 +1,3 @@
-import { useAppLayout } from "@suuudokuuu/ui";
 import { useFocusEffect } from "expo-router";
 import { use, useCallback } from "react";
 import { View } from "react-native";
@@ -26,8 +25,6 @@ export const GameInputTools = () => {
   const { engine } = use(GameContext);
   const snapshot = useGameSnapshot();
   const { isLeftHanded } = useSettings();
-  const { sizeClass, width } = useAppLayout();
-  const isWideLayout = sizeClass === "wide";
   const canMarkCells = useCanMarkCells();
   const isHardcoreRun = useCurrentRunValue((currentRun) => currentRun.maxMistakes === 0);
   const canUseHistoryControls = useCanUseHistory();
@@ -43,7 +40,7 @@ export const GameInputTools = () => {
   const areToolsHidden = isDefined(snapshot.stepScript);
   const toolsPointerEvents = areToolsHidden ? "none" : "auto";
   const toolCount = canMarkCells ? baseToolCount + 1 : baseToolCount;
-  const toolButtonStyle = styles.toolButton(isWideLayout, width, toolCount);
+  const toolButtonStyle = styles.toolButton(toolCount);
 
   return (
     <View
@@ -62,9 +59,9 @@ export const GameInputTools = () => {
         <HintButton sizeStyle={toolButtonStyle} />
       </View>
 
-      <View style={styles.modeGroup(isLeftHanded && !isWideLayout)}>
+      <View style={styles.modeGroup(isLeftHanded)}>
         {canMarkCells ? <MarkModeButton sizeStyle={toolButtonStyle} /> : null}
-        <InputModeButton sizeStyle={styles.primaryToolButton(isWideLayout, width, toolCount)} />
+        <InputModeButton sizeStyle={styles.primaryToolButton(toolCount)} />
       </View>
     </View>
   );

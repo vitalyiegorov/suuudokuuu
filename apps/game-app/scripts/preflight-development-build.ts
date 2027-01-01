@@ -10,7 +10,7 @@ const scriptDirectory = import.meta.dirname;
 const appDirectory = dirname(scriptDirectory);
 const easConfigurationFile = join(appDirectory, "eas.json");
 
-const jsonIndentation = 4;
+const jsonIndentation = 2;
 const localAppVersionSource = "local";
 const developmentBuildNumberPattern = /^[1-9]\d{0,3}\.[1-9]\d?$/u;
 

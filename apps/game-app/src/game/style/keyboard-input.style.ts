@@ -2,8 +2,8 @@ import { StyleSheet } from "react-native-unistyles";
 
 export const KeyboardInputStyles = StyleSheet.create(() => ({
   hiddenInput: {
-    height: 0,
+    height: 1,
     position: "absolute",
-    width: 0,
+    width: 1,
   },
 }));

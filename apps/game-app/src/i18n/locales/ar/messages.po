@@ -641,6 +641,7 @@ msgid "Color cells to follow an idea"
 msgstr "لوّن الخلايا لتتبّع فكرة"
 
 #: src/game/component/mark-mode-button.component.tsx
+#: src/game/hook/use-keyboard-controls.hook.tsx
 #: src/setting/component/settings-guidance-section.component.tsx
 msgid "Color marks"
 msgstr "علامات ملونة"
@@ -1144,6 +1145,7 @@ msgid "Highlight pencil marks"
 msgstr "تمييز الملاحظات بالقلم"
 
 #: src/game/component/hint-button.component.tsx
+#: src/game/hook/use-keyboard-controls.hook.tsx
 msgid "Hint"
 msgstr "تلميح"
 
@@ -1622,6 +1624,7 @@ msgid "Note {value}, {remaining, plural, one {# left to place} other {# left to 
 msgstr "{remaining, plural, zero {دوّن {value}، المتبقي #} one {دوّن {value}، المتبقي #} two {دوّن {value}، المتبقي #} few {دوّن {value}، المتبقي #} many {دوّن {value}، المتبقي #} other {دوّن {value}، المتبقي #}}"
 
 #: src/game/component/input-mode-button.component.tsx
+#: src/game/hook/use-keyboard-controls.hook.tsx
 msgid "Notes mode"
 msgstr "وضع الملاحظات"
 
@@ -1731,6 +1734,7 @@ msgstr "نفدت الأخطاء المسموحة"
 msgid "Paste"
 msgstr "لصق"
 
+#: src/game/hook/use-keyboard-controls.hook.tsx
 #: src/play/component/game-actions.component.tsx
 msgid "Pause"
 msgstr "إيقاف مؤقت"
@@ -1919,6 +1923,7 @@ msgid "Recording"
 msgstr "جارٍ التسجيل"
 
 #: src/game/component/redo-button.component.tsx
+#: src/game/hook/use-keyboard-controls.hook.tsx
 msgid "Redo"
 msgstr "إعادة"
 
@@ -2158,6 +2163,7 @@ msgid "shareable"
 msgstr "قابل للمشاركة"
 
 #: src/game/component/auto-candidates-button.component.tsx
+#: src/game/hook/use-keyboard-controls.hook.tsx
 msgid "Show all candidates"
 msgstr "إظهار كل المرشحات"
 
@@ -2604,6 +2610,7 @@ msgid "Unable to start installation"
 msgstr "تعذّر بدء التثبيت"
 
 #: src/game/component/undo-button.component.tsx
+#: src/game/hook/use-keyboard-controls.hook.tsx
 msgid "Undo"
 msgstr "تراجع"
 

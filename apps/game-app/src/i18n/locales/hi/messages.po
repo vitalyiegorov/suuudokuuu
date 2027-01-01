@@ -641,6 +641,7 @@ msgid "Color cells to follow an idea"
 msgstr "किसी विचार को परखने के लिए सेल में रंग भरें"
 
 #: src/game/component/mark-mode-button.component.tsx
+#: src/game/hook/use-keyboard-controls.hook.tsx
 #: src/setting/component/settings-guidance-section.component.tsx
 msgid "Color marks"
 msgstr "रंगीन निशान"
@@ -1144,6 +1145,7 @@ msgid "Highlight pencil marks"
 msgstr "पेंसिल नोट्स हाइलाइट करें"
 
 #: src/game/component/hint-button.component.tsx
+#: src/game/hook/use-keyboard-controls.hook.tsx
 msgid "Hint"
 msgstr "संकेत"
 
@@ -1622,6 +1624,7 @@ msgid "Note {value}, {remaining, plural, one {# left to place} other {# left to 
 msgstr "{remaining, plural, one {{value} नोट करें, # बाकी} other {{value} नोट करें, # बाकी}}"
 
 #: src/game/component/input-mode-button.component.tsx
+#: src/game/hook/use-keyboard-controls.hook.tsx
 msgid "Notes mode"
 msgstr "नोट मोड"
 
@@ -1731,6 +1734,7 @@ msgstr "गलतियों की सीमा समाप्त"
 msgid "Paste"
 msgstr "पेस्ट करें"
 
+#: src/game/hook/use-keyboard-controls.hook.tsx
 #: src/play/component/game-actions.component.tsx
 msgid "Pause"
 msgstr "रोकें"
@@ -1919,6 +1923,7 @@ msgid "Recording"
 msgstr "रिकॉर्डिंग"
 
 #: src/game/component/redo-button.component.tsx
+#: src/game/hook/use-keyboard-controls.hook.tsx
 msgid "Redo"
 msgstr "फिर से करें"
 
@@ -2158,6 +2163,7 @@ msgid "shareable"
 msgstr "शेयर करने योग्य"
 
 #: src/game/component/auto-candidates-button.component.tsx
+#: src/game/hook/use-keyboard-controls.hook.tsx
 msgid "Show all candidates"
 msgstr "सभी उम्मीदवार दिखाएँ"
 
@@ -2604,6 +2610,7 @@ msgid "Unable to start installation"
 msgstr "इंस्टॉलेशन शुरू नहीं किया जा सका"
 
 #: src/game/component/undo-button.component.tsx
+#: src/game/hook/use-keyboard-controls.hook.tsx
 msgid "Undo"
 msgstr "पूर्ववत करें"
 

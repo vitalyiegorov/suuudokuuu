@@ -641,6 +641,7 @@ msgid "Color cells to follow an idea"
 msgstr "Pinte células para seguir uma ideia"
 
 #: src/game/component/mark-mode-button.component.tsx
+#: src/game/hook/use-keyboard-controls.hook.tsx
 #: src/setting/component/settings-guidance-section.component.tsx
 msgid "Color marks"
 msgstr "Marcas de cor"
@@ -1144,6 +1145,7 @@ msgid "Highlight pencil marks"
 msgstr "Destacar anotações"
 
 #: src/game/component/hint-button.component.tsx
+#: src/game/hook/use-keyboard-controls.hook.tsx
 msgid "Hint"
 msgstr "Dica"
 
@@ -1622,6 +1624,7 @@ msgid "Note {value}, {remaining, plural, one {# left to place} other {# left to 
 msgstr "{remaining, plural, one {Anotar {value}, falta # para colocar} other {Anotar {value}, faltam # para colocar}}"
 
 #: src/game/component/input-mode-button.component.tsx
+#: src/game/hook/use-keyboard-controls.hook.tsx
 msgid "Notes mode"
 msgstr "Modo anotações"
 
@@ -1731,6 +1734,7 @@ msgstr "Sem mais erros permitidos"
 msgid "Paste"
 msgstr "Colar"
 
+#: src/game/hook/use-keyboard-controls.hook.tsx
 #: src/play/component/game-actions.component.tsx
 msgid "Pause"
 msgstr "Pausar"
@@ -1919,6 +1923,7 @@ msgid "Recording"
 msgstr "Gravando"
 
 #: src/game/component/redo-button.component.tsx
+#: src/game/hook/use-keyboard-controls.hook.tsx
 msgid "Redo"
 msgstr "Refazer"
 
@@ -2158,6 +2163,7 @@ msgid "shareable"
 msgstr "compartilhável"
 
 #: src/game/component/auto-candidates-button.component.tsx
+#: src/game/hook/use-keyboard-controls.hook.tsx
 msgid "Show all candidates"
 msgstr "Mostrar todos os candidatos"
 
@@ -2604,6 +2610,7 @@ msgid "Unable to start installation"
 msgstr "Não foi possível iniciar a instalação"
 
 #: src/game/component/undo-button.component.tsx
+#: src/game/hook/use-keyboard-controls.hook.tsx
 msgid "Undo"
 msgstr "Desfazer"
 

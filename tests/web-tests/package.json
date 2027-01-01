@@ -13,7 +13,7 @@
   },
   "devDependencies": {
     "@playwright/test": "1.66.1",
-    "@rnw-community/shared": "2.29.0",
+    "@rnw-community/shared": "3.5.9",
     "@suuudokuuu/generator": "workspace:*",
     "@suuudokuuu/mcp-app": "workspace:*",
     "@suuudokuuu/puzzle-forge": "workspace:*",

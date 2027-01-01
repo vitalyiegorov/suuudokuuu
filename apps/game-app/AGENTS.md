@@ -16,7 +16,7 @@ bunx --no-install turbo run export:web --filter=@suuudokuuu/game-app
 bun run build:vercel
 
 bun run i18n:sync
-bun run ts
+bun run typecheck
 ```
 
 The app hosts no unit tests. Logic that needs tests lives in `@suuudokuuu/progress` or another domain package and is tested there with `bun test`.
@@ -98,7 +98,7 @@ The app follows the standard layout, `src/<module>/<kind>/<name>.<kind>.ts(x)` (
 5. Keep the test ids of a screen or component in `enum/<name>-selectors.enum.ts` of its module, as `<Name>SelectorsEnum`. `src/selectors.ts` exports the ones the web tests use, by name.
 6. Never transform a theme color inside a unistyles `StyleSheet.create` (for example `applyColorAlpha(theme.colors.ink, 0.4)`). On web the theme values there are CSS variables, so the result is a malformed declaration that truncates every unistyles rule after it. Derive such colors in the component from `ThemeContext` instead.
 7. Board colours form one brightness ladder: empty, filled, highlighted row/column/box, same digit, selected. Each step must stay visible on a dimmed phone in a dark room, so compare the composited colours at low brightness, not only at full. The lines inside a 3x3 box are a translucent `ink`, so they stay visible on every highlight, and the box frame is a mix of `background` and `ink`, softer in dark mode. The accessibility presets (`hasErrorOutline`) use `surface.border` and full `ink` instead.
-8. A style that an element merges with another themed or `rt` style must not read `rt.screen` in `StyleSheet.create`. On web such an element stops following the window (jpudysz/react-native-unistyles#1430, seen in 3.8.1), so it can keep the size of the old layout after a rotation. Make the style a function and pass it the layout from `useAppLayout`. `30.late-window-resize.spec.ts` covers it.
+8. Apply `withUnistylesConfig` last in `metro.config.js`. It wraps the Worklets Bundle Mode resolver and tracks stylesheet dependencies at runtime across `src` and `@suuudokuuu/ui`. Use the styles returned by `useVariants`. Merged styles can read `rt.screen` directly. `30.late-window-resize.spec.ts` checks the tool buttons and score strip when the browser reports a resize late.
 
 ### Tab screen insets
 
@@ -151,7 +151,7 @@ Persisted state is SQLite owned by Effect v4 services in `@suuudokuuu/progress`.
 
 ### Undo and redo
 
-1. `@suuudokuuu/field-core` owns the history itself. `UndoButton`, `RedoButton` and the `Cmd/Ctrl+Z` shortcut (web `keydown`, the hidden native input's `onKeyDown` on desktop) all go through `gameGetHistoryControls` in `game/util/game-get-history-controls.util.ts`, which calls `engine.undo()` / `engine.redo()` and, only when the engine reports a step was taken, calls `CurrentRunService.undo` / `redo` with `gameGetFieldStatePayload(engine)`. That payload is the mirror update, so the persisted `sudokuString`, `candidates` and `eliminatedCandidates` are written by the same handler that moved the engine.
+1. `@suuudokuuu/field-core` owns the history itself. `UndoButton`, `RedoButton` and the `Cmd/Ctrl+Z` shortcut (web `keydown`, the `hardware-keyboard` module in the apps) all go through `gameGetHistoryControls` in `game/util/game-get-history-controls.util.ts`, which calls `engine.undo()` / `engine.redo()` and, only when the engine reports a step was taken, calls `CurrentRunService.undo` / `redo` with `gameGetFieldStatePayload(engine)`. That payload is the mirror update, so the persisted `sudokuString`, `candidates` and `eliminatedCandidates` are written by the same handler that moved the engine.
 2. The service derives what happened by comparing the payload grid to the persisted one. A different grid means a placement was taken back or replayed; an identical grid means it was a note edit, which is free and touches nothing but the mirror.
 3. A wrong value never reaches the board — it is counted as a mistake and discarded — so the engine never records it in history and undo can never erase a mistake. `mistakes` is what happened, not what is on the board, and undo leaves it alone.
 4. Every `save` writes the awarded points onto its `TimelineEventKindEnum.Cell` event as `score`, next to `technique`. Undoing a placement removes that event from the timeline, returns its `score`, and charges `SudokuScoring.calculateUndoPenalty`. Returning the award is what stops a place/undo/place loop from farming points; redo pops the event back with a fresh think-time delta and re-awards it. `techniqueUsageCounts` in `player_stats` follows the same event in the same transaction.
@@ -169,6 +169,12 @@ Persisted state is SQLite owned by Effect v4 services in `@suuudokuuu/progress`.
 5. A mark gives the whole cell one opaque tint (`getMarkTints` of `@suuudokuuu/theme`), a step nearer to the row highlight inside the highlighted area (`getHighlightedMarkTint`), and adds a small shape in its true color. Each color has its own shape, which carries the meaning without color, and an outline in the cell's text color keeps it visible on any background. `getReadableColor` lifts the notes of a tinted cell only when they need it, and the same-digit chip gets a thin ring on every tint in the themes with `hasErrorOutline`, and nowhere else.
 6. The shape is centered on the place of note 9: larger in an empty cell, and small enough beside a digit to clear all nine at the largest board digits. If note 9 is there, it takes the next free note place around the edge. When a cell has all nine notes, it sits between them, smaller and without an outline, which would eat its silhouette, and above the chip of a highlighted note; `getReadableColor` deepens or lightens its color as far as the tint needs. A selected, same-digit or wrong cell keeps its own background and shows only the shape: a frame in the mark's color would compete with the frame of a wrong cell. Beside such a frame the shape moves 1 point inwards.
 7. Every way to mark, clear or switch the mode goes through `gameToggleMarkMode`, `gameToggleCellMark` or the clear buttons, which tell the screen reader the result with `announce`, and choosing a color goes through `gameSelectMark`. Clearing (`useClearMarks`) reads the marks from the engine when the tap arrives, never from the last render, and asks first in Hardcore, which has no Undo button. A mark set or removed from the keyboard also says the cell. Names always say color and shape. On the web `gameLeaveMarkPad` moves the focus from the closing pad to the marks button. While marking, a tap beside the board keeps the selected cell, because a tap on a cell cannot select it again. Until the board has a mark, `GameMarkTip` takes the place of the technique badge and says what to tap; the badge row has a fixed height, so nothing moves.
+
+### Hardware keyboard
+
+1. `useKeyActions` decides what a key does, in the browser and in the apps. It reads key codes (`KeyH`, `Digit5`). In the apps a letter is the one printed on the key, and its position on layouts without Latin letters, so the names in the `Cmd` list match the keyboard.
+2. In the apps the local module `modules/hardware-keyboard` sends the keys, and nothing while `active` is false or another window covers the board. Don't use a text field for this: on iOS it keeps the dictation service busy (#491).
+3. `shortcuts` in `use-keyboard-controls.hook.tsx` is the list that iPad shows while `Cmd` is held; `KeyboardInput` adds the mark colors while marks are on, and keeps only Pause while a hint is open. Android takes letters only from this list, so add every new letter there.
 
 ### Daily challenge
 
@@ -376,8 +382,6 @@ After app changes, run from the root:
 ```bash
 bun run typecheck --filter=@suuudokuuu/game-app && bun run lint
 ```
-
-The type check script of this package is still called `ts`, because its scripts are part of the native fingerprint. The root `typecheck` runs it.
 
 Changes to the native projects belong in `native-project.config.js`, never in `app.config.js`: the native fingerprint hashes the files that `app.config.js` imports and the config it returns, but not its own code. A plugin written there would change the app without a new fingerprint, so CI would test it on an old build and an update over the air would reach apps without it.
 

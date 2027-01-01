@@ -66,15 +66,15 @@ export const GameInputToolsStyles = StyleSheet.create((theme, rt) => ({
     flexDirection: "row",
     gap: theme.spacing.sm,
   },
-  modeGroup: (isReversed: boolean) => ({
+  modeGroup: (isLeftHanded: boolean) => ({
     alignItems: "center",
-    flexDirection: isReversed ? "row-reverse" : "row",
+    flexDirection: isLeftHanded && !appLayoutScreenIsWide(rt.screen) ? "row-reverse" : "row",
     gap: theme.spacing.sm,
   }),
-  toolButton: (isWideLayout: boolean, screenWidth: number, toolCount: number) => {
-    const size = isWideLayout
+  toolButton: (toolCount: number) => {
+    const size = appLayoutScreenIsWide(rt.screen)
       ? getWideToolSize(toolCount)
-      : getNarrowToolSize(screenWidth, toolCount);
+      : getNarrowToolSize(rt.screen.width, toolCount);
 
     return {
       height: size,
@@ -82,10 +82,10 @@ export const GameInputToolsStyles = StyleSheet.create((theme, rt) => ({
       width: size,
     };
   },
-  primaryToolButton: (isWideLayout: boolean, screenWidth: number, toolCount: number) => {
-    const size = isWideLayout
+  primaryToolButton: (toolCount: number) => {
+    const size = appLayoutScreenIsWide(rt.screen)
       ? getWideToolSize(toolCount)
-      : getNarrowPrimarySize(screenWidth, toolCount);
+      : getNarrowPrimarySize(rt.screen.width, toolCount);
 
     return {
       height: size,

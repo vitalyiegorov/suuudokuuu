@@ -9,7 +9,7 @@
     "typecheck": "bun check --no-script -p scripts"
   },
   "dependencies": {
-    "@rnw-community/shared": "2.29.0",
+    "@rnw-community/shared": "3.5.9",
     "@suuudokuuu/encoder": "workspace:*",
     "@suuudokuuu/generator": "workspace:*",
     "@suuudokuuu/progress": "workspace:*",

@@ -293,6 +293,13 @@ export class Suuudokuuu {
     );
   }
 
+  async pressAndroidKeys(...keys: readonly string[]): Promise<void> {
+    await mustExec(this.api, await this.lease(), [
+      "shell",
+      `input ${keys.length > 1 ? "keycombination" : "keyevent"} ${keys.map((key) => `KEYCODE_${key}`).join(" ")}`,
+    ]);
+  }
+
   async importPhoto(file: URL): Promise<void> {
     const state = DEVICE_STATES[this.ctx.device.unstable_raw.platform];
     await state.addPhoto(this.api, await this.lease(), readFileSync(file));

@@ -641,6 +641,7 @@ msgid "Color cells to follow an idea"
 msgstr "给单元格上色，理清思路"
 
 #: src/game/component/mark-mode-button.component.tsx
+#: src/game/hook/use-keyboard-controls.hook.tsx
 #: src/setting/component/settings-guidance-section.component.tsx
 msgid "Color marks"
 msgstr "颜色标记"
@@ -1144,6 +1145,7 @@ msgid "Highlight pencil marks"
 msgstr "高亮笔记"
 
 #: src/game/component/hint-button.component.tsx
+#: src/game/hook/use-keyboard-controls.hook.tsx
 msgid "Hint"
 msgstr "提示"
 
@@ -1622,6 +1624,7 @@ msgid "Note {value}, {remaining, plural, one {# left to place} other {# left to 
 msgstr "{remaining, plural, other {标记 {value}，还剩 # 个}}"
 
 #: src/game/component/input-mode-button.component.tsx
+#: src/game/hook/use-keyboard-controls.hook.tsx
 msgid "Notes mode"
 msgstr "笔记模式"
 
@@ -1731,6 +1734,7 @@ msgstr "错误次数已用完"
 msgid "Paste"
 msgstr "粘贴"
 
+#: src/game/hook/use-keyboard-controls.hook.tsx
 #: src/play/component/game-actions.component.tsx
 msgid "Pause"
 msgstr "暂停"
@@ -1919,6 +1923,7 @@ msgid "Recording"
 msgstr "记录中"
 
 #: src/game/component/redo-button.component.tsx
+#: src/game/hook/use-keyboard-controls.hook.tsx
 msgid "Redo"
 msgstr "重做"
 
@@ -2158,6 +2163,7 @@ msgid "shareable"
 msgstr "可分享"
 
 #: src/game/component/auto-candidates-button.component.tsx
+#: src/game/hook/use-keyboard-controls.hook.tsx
 msgid "Show all candidates"
 msgstr "显示所有候选数字"
 
@@ -2604,6 +2610,7 @@ msgid "Unable to start installation"
 msgstr "无法开始安装"
 
 #: src/game/component/undo-button.component.tsx
+#: src/game/hook/use-keyboard-controls.hook.tsx
 msgid "Undo"
 msgstr "撤销"
 

@@ -16,7 +16,7 @@ import {
 import { FitText } from "../../fit-text/component/fit-text.component.tsx";
 import { SystemFontContext } from "../context/system-font.context.ts";
 import { useAppTextStyles } from "../hook/use-app-text-styles.hook.ts";
-import { AppTextStyles as styles } from "../style/app-text.style.ts";
+import { AppTextStyles } from "../style/app-text.style.ts";
 
 import type { TextVariantType } from "../type/text-variant.type.ts";
 
@@ -43,7 +43,7 @@ export const AppText = ({
   const hasSystemFont = use(SystemFontContext);
   const { fontScale } = useWindowDimensions();
 
-  styles.useVariants({ tone });
+  const styles = AppTextStyles.useVariants({ tone });
 
   const roomAroundLine = PixelRatio.roundToNearestPixel(
     TextStylesConstant[variant].fontSize *

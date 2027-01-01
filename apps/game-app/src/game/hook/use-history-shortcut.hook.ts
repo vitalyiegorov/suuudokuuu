@@ -4,11 +4,12 @@ import { useEffect } from "react";
 import { emptyFn } from "@rnw-community/shared";
 
 import { gameGetHistoryControls } from "../util/game-get-history-controls.util.ts";
-import { gameIsHistoryShortcut } from "../util/game-is-history-shortcut.util.ts";
 
 import { useCanUseHistory } from "./use-can-use-history.hook.ts";
 
 import type { FieldEngine } from "@suuudokuuu/field-core";
+
+const LATIN_LETTER_PATTERN = /^[a-z]$/iu;
 
 export const useHistoryShortcut = (engine: FieldEngine) => {
   const isFocused = useIsFocused();
@@ -22,7 +23,11 @@ export const useHistoryShortcut = (engine: FieldEngine) => {
     }
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (!gameIsHistoryShortcut(event)) {
+      const isUndoKey = LATIN_LETTER_PATTERN.test(event.key)
+        ? event.key.toLowerCase() === "z"
+        : event.code === "KeyZ";
+
+      if (!isUndoKey || !(event.metaKey || event.ctrlKey)) {
         return;
       }
 

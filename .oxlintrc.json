@@ -967,7 +967,7 @@
               "Tab",
               "Enter",
               "use client",
-              "^Arrow[A-Z]+",
+              "^Digit",
               "^Key[A-Z]+"
             ],
             "ignoreNames": [

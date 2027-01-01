@@ -15,8 +15,6 @@ import { GameScreenMetricsStyles as styles } from "../style/game-screen-metrics.
 
 import { GameScreenMistakesValue } from "./game-screen-mistakes-value.component.tsx";
 
-const NarrowPhoneMaxWidthConstant = 375;
-
 interface Props {
   readonly elapsedTime: number;
   readonly hasTimer: boolean;
@@ -36,30 +34,25 @@ export const GameScreenMetrics = ({
 }: Props) => {
   const { i18n, t } = useLingui();
   const isCalmMode = useSettings().calmMode;
-  const { sizeClass, width } = useAppLayout();
-  const isWideLayout = sizeClass === "wide";
-  const isNarrowPhone = !isWideLayout && width <= NarrowPhoneMaxWidthConstant;
-  const itemStyle = styles.item(isNarrowPhone);
-  const labelStyle = styles.label(isNarrowPhone);
-  const valueStyle = styles.value(isNarrowPhone);
+  const { width } = useAppLayout();
   const maxFontSizeMultiplier = width < Breakpoints.md ? 1 : DisplayMaxFontSizeMultiplierConstant;
   const elapsedTimeText = useTimerText(elapsedTime);
   const scoreText = new Intl.NumberFormat(i18n.locales).format(score);
 
   return (
-    <AppMetricStrip style={styles.container(isWideLayout)}>
+    <AppMetricStrip style={styles.container}>
       <AppMetricStripItem
         label={t`Mistakes`}
-        labelStyle={labelStyle}
+        labelStyle={styles.label}
         maxFontSizeMultiplier={maxFontSizeMultiplier}
-        style={itemStyle}
+        style={styles.item}
       >
         <GameScreenMistakesValue
           maxMistakes={maxMistakes}
           isLastMistakeLeft={isLastMistakeLeft}
           maxFontSizeMultiplier={maxFontSizeMultiplier}
           mistakes={mistakes}
-          valueStyle={valueStyle}
+          valueStyle={styles.value}
         />
       </AppMetricStripItem>
       {hasTimer && (
@@ -67,13 +60,13 @@ export const GameScreenMetrics = ({
           <AppMetricStripSeparator style={styles.separator} />
           <AppMetricStripItem
             label={t`Time`}
-            labelStyle={labelStyle}
+            labelStyle={styles.label}
             maxFontSizeMultiplier={maxFontSizeMultiplier}
-            style={itemStyle}
+            style={styles.item}
           >
             <AppMetricStripValue
               maxFontSizeMultiplier={maxFontSizeMultiplier}
-              style={valueStyle}
+              style={styles.value}
               testID={GameScreenSelectorsEnum.Time}
               value={elapsedTimeText}
             />
@@ -85,13 +78,13 @@ export const GameScreenMetrics = ({
           <AppMetricStripSeparator style={styles.separator} />
           <AppMetricStripItem
             label={t`Score`}
-            labelStyle={labelStyle}
+            labelStyle={styles.label}
             maxFontSizeMultiplier={maxFontSizeMultiplier}
-            style={itemStyle}
+            style={styles.item}
           >
             <AppMetricStripValue
               maxFontSizeMultiplier={maxFontSizeMultiplier}
-              style={valueStyle}
+              style={styles.value}
               testID={GameScreenSelectorsEnum.Score}
               value={scoreText}
             />

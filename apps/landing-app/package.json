@@ -32,7 +32,7 @@
   "dependencies": {
     "@lingui/core": "6.13.0",
     "@lingui/react": "6.13.0",
-    "@rnw-community/shared": "2.29.0",
+    "@rnw-community/shared": "3.5.9",
     "@suuudokuuu/encoder": "workspace:*",
     "@suuudokuuu/field-core": "workspace:*",
     "@suuudokuuu/field-dom": "workspace:*",

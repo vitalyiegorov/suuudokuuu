@@ -1,126 +1,61 @@
-import { getFieldCell } from "@suuudokuuu/generator";
+import { useLingui } from "@lingui/react/macro";
 import { useIsFocused } from "expo-router";
-import { use, useRef } from "react";
-
-import { isDefined } from "@rnw-community/shared";
+import { use } from "react";
 
 import { KeyboardInput } from "../component/keyboard-input.component.tsx";
 import { GameContext } from "../context/game.context.ts";
-import { gameFindMarkKeyAction } from "../util/game-find-mark-key-action.util.ts";
 import { gameGetHistoryControls } from "../util/game-get-history-controls.util.ts";
-import { gameIsHistoryShortcut } from "../util/game-is-history-shortcut.util.ts";
-import { gameToggleInputMode } from "../util/game-toggle-input-mode.util.ts";
 
 import { useCanMarkCells } from "./use-can-mark-cells.hook.ts";
+import { useCanUseHint } from "./use-can-use-hint.hook.ts";
 import { useCanUseHistory } from "./use-can-use-history.hook.ts";
-import { useCommandShortcuts } from "./use-command-shortcuts.hook.ts";
+import { useCurrentRunValue } from "./use-current-run-value.hook.ts";
+import { useKeyActions } from "./use-key-actions.hook.ts";
 
 import type { OnEventFn } from "@rnw-community/shared";
-import type { CellInterface, Sudoku } from "@suuudokuuu/generator";
-import type { KeyDownEvent, NativeSyntheticEvent } from "react-native";
-
-const ArrowKeysConstant = new Set(["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"]);
-
-const getNextCellForArrowKey = (
-  key: string,
-  sudoku: Sudoku,
-  selectedCell: CellInterface | undefined,
-): CellInterface | undefined => {
-  const currentCell = selectedCell ?? getFieldCell(sudoku.Field, { x: 0, y: 0 });
-  const lastIndex = sudoku.Config.fieldSize - 1;
-
-  const cellByArrowKey: Record<string, CellInterface | undefined> = {
-    ArrowUp:
-      currentCell.y > 0
-        ? sudoku.getCellUp(currentCell)
-        : getFieldCell(sudoku.Field, { x: currentCell.x, y: lastIndex }),
-    ArrowDown:
-      currentCell.y < lastIndex
-        ? sudoku.getCellDown(currentCell)
-        : getFieldCell(sudoku.Field, { x: currentCell.x, y: 0 }),
-    ArrowLeft:
-      currentCell.x > 0
-        ? sudoku.getCellLeft(currentCell)
-        : getFieldCell(sudoku.Field, { x: lastIndex, y: currentCell.y }),
-    ArrowRight:
-      currentCell.x < lastIndex
-        ? sudoku.getCellRight(currentCell)
-        : getFieldCell(sudoku.Field, { x: 0, y: currentCell.y }),
-  };
-
-  return cellByArrowKey[key];
-};
+import type { CellInterface } from "@suuudokuuu/generator";
+import type { KeyShortcutInterface } from "../interface/key-shortcut.interface.ts";
+import type { KeyStrokeInterface } from "../interface/key-stroke.interface.ts";
 
 export const useKeyboardControls = (
   onSelectCell: OnEventFn<CellInterface | undefined>,
   onSelectValue: OnEventFn<number>,
   onExit: OnEventFn<void>,
 ) => {
+  const { t } = useLingui();
   const { engine } = use(GameContext);
   const isFocused = useIsFocused();
   const canMarkCells = useCanMarkCells();
+  const canUseHint = useCanUseHint();
   const canUseHistory = useCanUseHistory();
-  const findCommandAction = useCommandShortcuts();
-  const isKeyRepeatRef = useRef(false);
-  const handleBoardKey = (key: string) => {
-    const { isWon, selectedCell, stepScript } = engine.getSnapshot();
+  const canPause = useCurrentRunValue(({ isChallengeRun }) => !isChallengeRun);
+  const canToggleAutoCandidates = useCurrentRunValue(({ maxMistakes }) => maxMistakes > 0);
+  const findKeyAction = useKeyActions(onSelectCell, onSelectValue, onExit);
 
-    if (isWon) {
-      return;
-    }
+  const shortcuts: readonly KeyShortcutInterface[] = [
+    ...(canUseHint ? [{ code: "KeyH", title: t`Hint` }] : []),
+    { code: "KeyN", title: t`Notes mode` },
+    ...(canToggleAutoCandidates ? [{ code: "KeyA", title: t`Show all candidates` }] : []),
+    ...(canMarkCells ? [{ code: "KeyC", title: t`Color marks` }] : []),
+    ...(canPause ? [{ code: "KeyP", title: t`Pause` }] : []),
+    ...(canUseHistory
+      ? [
+          { code: "KeyZ", metaKey: true, title: t`Undo` },
+          { code: "KeyZ", metaKey: true, shiftKey: true, title: t`Redo` },
+        ]
+      : []),
+  ];
 
-    if (isDefined(stepScript)) {
-      if (key === "Escape") {
-        engine.stopStepScript();
-      }
-
-      return;
-    }
-
-    const markKeyAction = canMarkCells ? gameFindMarkKeyAction(engine, key) : null;
-
-    if (isDefined(markKeyAction)) {
-      markKeyAction();
-    } else if (ArrowKeysConstant.has(key)) {
-      onSelectCell(getNextCellForArrowKey(key, engine.Sudoku, selectedCell));
-    } else if (key === "Escape") {
-      onExit();
-    } else if (isDefined(selectedCell) && key === " ") {
-      gameToggleInputMode(engine);
-    } else if (isDefined(selectedCell) && /^[1-9]$/u.test(key)) {
-      onSelectValue(Number(key));
-    }
-  };
-
-  const handleKeyPress = ({
-    nativeEvent: { key },
-  }: NativeSyntheticEvent<{ readonly key: string }>) => {
-    if (!isFocused) {
-      return;
-    }
-
-    const commandAction = engine.getSnapshot().isWon ? null : findCommandAction(key.toLowerCase());
-
-    if (!isDefined(commandAction)) {
-      handleBoardKey(key);
-    } else if (!isKeyRepeatRef.current) {
-      commandAction();
-    }
-  };
-  const handleKeyDown = ({ nativeEvent }: KeyDownEvent) => {
-    if (!isFocused) {
-      return;
-    }
-
-    isKeyRepeatRef.current = nativeEvent.repeat === true;
-
-    if (canUseHistory && gameIsHistoryShortcut(nativeEvent)) {
+  const handleKeyPress = (stroke: KeyStrokeInterface, isHistoryKey: boolean) => {
+    if (!isHistoryKey) {
+      findKeyAction(stroke)?.();
+    } else if (canUseHistory) {
       const { handleUndo, handleRedo } = gameGetHistoryControls(engine);
-      const applyHistoryStep = nativeEvent.shiftKey ? handleRedo : handleUndo;
+      const applyHistoryStep = stroke.shiftKey ? handleRedo : handleUndo;
 
       applyHistoryStep();
     }
   };
 
-  return <KeyboardInput onKeyDown={handleKeyDown} onKeyPress={handleKeyPress} />;
+  return <KeyboardInput active={isFocused} onKeyPress={handleKeyPress} shortcuts={shortcuts} />;
 };

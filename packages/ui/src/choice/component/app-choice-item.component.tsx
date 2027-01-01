@@ -4,7 +4,7 @@ import { isDefined } from "@rnw-community/shared";
 
 import { AppPressable } from "../../press/component/app-pressable.component.tsx";
 import { AppFitText } from "../../text/component/app-fit-text.component.tsx";
-import { AppChoiceItemStyles as styles } from "../style/app-choice-item.style.ts";
+import { AppChoiceItemStyles } from "../style/app-choice-item.style.ts";
 
 const MinimumTextScale = 0.8;
 const LargeTextMinimumScale = 0.5;
@@ -20,7 +20,7 @@ interface Props {
 export const AppChoiceItem = ({ detail, isSelected, onSelect, testID, text }: Props) => {
   const { fontScale } = useWindowDimensions();
 
-  styles.useVariants({ isSelected });
+  const styles = AppChoiceItemStyles.useVariants({ isSelected });
 
   const minimumFontScale = fontScale > 1 ? LargeTextMinimumScale : MinimumTextScale;
   const accessibilityLabel = isDefined(detail) ? `${text}, ${detail}` : text;

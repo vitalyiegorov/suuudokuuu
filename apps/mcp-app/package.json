@@ -17,7 +17,7 @@
   "dependencies": {
     "@modelcontextprotocol/ext-apps": "2.2.0",
     "@modelcontextprotocol/server": "2.6.0",
-    "@rnw-community/shared": "2.29.0",
+    "@rnw-community/shared": "3.5.9",
     "@suuudokuuu/encoder": "workspace:*",
     "@suuudokuuu/field-core": "workspace:*",
     "@suuudokuuu/field-dom": "workspace:*",

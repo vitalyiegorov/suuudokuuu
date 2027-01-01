@@ -643,6 +643,7 @@ msgid "Color cells to follow an idea"
 msgstr "Зафарбовуйте клітинки, щоб перевірити ідею"
 
 #: src/game/component/mark-mode-button.component.tsx
+#: src/game/hook/use-keyboard-controls.hook.tsx
 #: src/setting/component/settings-guidance-section.component.tsx
 msgid "Color marks"
 msgstr "Кольорові позначки"
@@ -1146,6 +1147,7 @@ msgid "Highlight pencil marks"
 msgstr "Підсвічувати нотатки"
 
 #: src/game/component/hint-button.component.tsx
+#: src/game/hook/use-keyboard-controls.hook.tsx
 msgid "Hint"
 msgstr "Підказка"
 
@@ -1624,6 +1626,7 @@ msgid "Note {value}, {remaining, plural, one {# left to place} other {# left to 
 msgstr "{remaining, plural, one {Позначити {value}, залишилася # клітинка} few {Позначити {value}, залишилося # клітинки} many {Позначити {value}, залишилося # клітинок} other {Позначити {value}, залишилося # клітинки}}"
 
 #: src/game/component/input-mode-button.component.tsx
+#: src/game/hook/use-keyboard-controls.hook.tsx
 msgid "Notes mode"
 msgstr "Режим нотаток"
 
@@ -1733,6 +1736,7 @@ msgstr "Вичерпано ліміт помилок"
 msgid "Paste"
 msgstr "Вставити"
 
+#: src/game/hook/use-keyboard-controls.hook.tsx
 #: src/play/component/game-actions.component.tsx
 msgid "Pause"
 msgstr "Пауза"
@@ -1921,6 +1925,7 @@ msgid "Recording"
 msgstr "Запис"
 
 #: src/game/component/redo-button.component.tsx
+#: src/game/hook/use-keyboard-controls.hook.tsx
 msgid "Redo"
 msgstr "Повторити"
 
@@ -2160,6 +2165,7 @@ msgid "shareable"
 msgstr "можна поділитися"
 
 #: src/game/component/auto-candidates-button.component.tsx
+#: src/game/hook/use-keyboard-controls.hook.tsx
 msgid "Show all candidates"
 msgstr "Показати всі варіанти"
 
@@ -2606,6 +2612,7 @@ msgid "Unable to start installation"
 msgstr "Не вдалося почати інсталяцію"
 
 #: src/game/component/undo-button.component.tsx
+#: src/game/hook/use-keyboard-controls.hook.tsx
 msgid "Undo"
 msgstr "Відмінити"
 

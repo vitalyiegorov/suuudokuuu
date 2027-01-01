@@ -1,6 +1,6 @@
 import { isDefined } from "@rnw-community/shared";
 
-import { AppIconButtonStyles as styles } from "../style/app-icon-button.style.ts";
+import { AppIconButtonStyles } from "../style/app-icon-button.style.ts";
 import { appButtonGetTextColor } from "../util/app-button-get-text-color.util.ts";
 
 import { AppButtonFrame } from "./app-button-frame.component.tsx";
@@ -26,7 +26,7 @@ export const AppIconButton = ({
   variant = "secondary",
   ...props
 }: Props) => {
-  styles.useVariants({ size });
+  const styles = AppIconButtonStyles.useVariants({ size });
 
   const buttonStyles = [styles.button, style];
   const getIconProps = (theme: UnistylesThemeInterface) => ({
