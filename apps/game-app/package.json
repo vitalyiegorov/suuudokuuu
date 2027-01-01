@@ -91,7 +91,7 @@
     "reanimated-color-picker": "5.3.0"
   },
   "devDependencies": {
-    "@anthropic-ai/sdk": "0.135.0",
+    "@anthropic-ai/sdk": "1.25.0",
     "@babel/core": "7.29.13",
     "@expo-google-fonts/inter": "0.4.3",
     "@lingui/babel-plugin-lingui-macro": "6.13.0",
