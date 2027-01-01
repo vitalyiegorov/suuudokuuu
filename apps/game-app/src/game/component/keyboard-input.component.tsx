@@ -1,6 +1,8 @@
 import { useLingui } from "@lingui/react/macro";
 import { requireNativeView } from "expo";
 
+import { isDefined } from "@rnw-community/shared";
+
 import { CellMarkLabelsConstant } from "../constant/cell-mark-labels.constant.ts";
 import { CellMarksConstant } from "../constant/cell-marks.constant.ts";
 import { useGameSnapshot } from "../hook/use-game-snapshot.hook.ts";
@@ -29,13 +31,16 @@ const NativeKeyboardInput = requireNativeView<
 
 export const KeyboardInput = ({ active, onKeyPress, shortcuts }: Props) => {
   const { i18n } = useLingui();
-  const { isMarkMode } = useGameSnapshot();
+  const { isMarkMode, stepScript } = useGameSnapshot();
   const markShortcuts = isMarkMode
     ? CellMarksConstant.map((mark, index) => ({
         code: `Digit${index + 1}`,
         title: i18n._(CellMarkLabelsConstant[mark]),
       }))
     : [];
+  const activeShortcuts = isDefined(stepScript)
+    ? shortcuts.filter(({ code }) => code === "KeyP")
+    : [...shortcuts, ...markShortcuts];
 
   const handleKeyPress = ({ nativeEvent: { code, metaKey, shiftKey } }: NativeKeyPressType) => {
     if (active) {
@@ -49,7 +54,7 @@ export const KeyboardInput = ({ active, onKeyPress, shortcuts }: Props) => {
       active={active}
       importantForAccessibility="no"
       onKeyPress={handleKeyPress}
-      shortcuts={[...shortcuts, ...markShortcuts]}
+      shortcuts={activeShortcuts}
       style={styles.hiddenInput}
     />
   );

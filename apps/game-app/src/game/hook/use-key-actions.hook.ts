@@ -11,8 +11,10 @@ import { gameToggleCellCandidate } from "../util/game-toggle-cell-candidate.util
 import { gameToggleInputMode } from "../util/game-toggle-input-mode.util.ts";
 
 import { useCanMarkCells } from "./use-can-mark-cells.hook.ts";
-import { useCommandShortcuts } from "./use-command-shortcuts.hook.ts";
+import { useCanUseHint } from "./use-can-use-hint.hook.ts";
 import { useCurrentRunValue } from "./use-current-run-value.hook.ts";
+import { useGamePause } from "./use-game-pause.hook.ts";
+import { useHintSearch } from "./use-hint-search.hook.ts";
 
 import type { OnEventFn } from "@rnw-community/shared";
 import type { FieldEngine } from "@suuudokuuu/field-core";
@@ -20,7 +22,6 @@ import type { CellInterface, Sudoku } from "@suuudokuuu/generator";
 import type { KeyStrokeInterface } from "../interface/key-stroke.interface.ts";
 
 const DIGIT_CODE_PATTERN = /^(?:Digit|Numpad)([1-9])$/u;
-const LETTER_CODE_PATTERN = /^Key([A-Z])$/u;
 
 const findMarkAction = (
   engine: FieldEngine,
@@ -85,14 +86,24 @@ export const useKeyActions = (
   const { engine } = use(GameContext);
   const canToggleAutoCandidates = useCurrentRunValue(({ maxMistakes }) => maxMistakes > 0);
   const canMarkCells = useCanMarkCells();
-  const findCommandAction = useCommandShortcuts();
+  const canUseHint = useCanUseHint();
+  const handlePause = useGamePause();
+  const { searchHint } = useHintSearch();
 
   const findBoardAction = (stroke: KeyStrokeInterface): OnEventFn<void> | null => {
     const { code, key } = stroke;
     const { isMarkMode, selectedCell, stepScript } = engine.getSnapshot();
 
+    if (code === "KeyP") {
+      return handlePause;
+    }
+
     if (isDefined(stepScript)) {
       return key === "Escape" ? () => engine.stopStepScript() : null;
+    }
+
+    if (code === "KeyH") {
+      return canUseHint ? () => searchHint() : emptyFn;
     }
 
     if (ARROW_KEYS.has(key)) {
@@ -121,10 +132,6 @@ export const useKeyActions = (
       return null;
     }
 
-    return (
-      (canMarkCells ? findMarkAction(engine, stroke) : null) ??
-      findCommandAction(LETTER_CODE_PATTERN.exec(stroke.code)?.[1]?.toLowerCase() ?? "") ??
-      findBoardAction(stroke)
-    );
+    return (canMarkCells ? findMarkAction(engine, stroke) : null) ?? findBoardAction(stroke);
   };
 };
