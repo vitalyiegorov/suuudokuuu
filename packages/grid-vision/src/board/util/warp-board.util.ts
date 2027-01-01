@@ -7,6 +7,7 @@ const { PIXEL_CENTER, WARPED_GRID_SIZE } = GRID_VISION;
 export const warpBoard = (
   { width, height, data: source }: GrayImageInterface,
   homography: Float64Array,
+  rowOffsets: Float32Array | null,
 ): GrayImageInterface => {
   const [h00 = 0, h01 = 0, h02 = 0, h10 = 0, h11 = 0, h12 = 0, h20 = 0, h21 = 0, h22 = 0] =
     homography;
@@ -16,17 +17,18 @@ export const warpBoard = (
   const lastRow = height - 1;
   const data = new Float32Array(size * size);
 
-  for (let index = 0, row = 0; row < size; row += 1) {
-    const y = row + center;
-    const rowX = h01 * y;
-    const rowY = h11 * y;
-    const rowDepth = h21 * y;
+  for (let column = 0; column < size; column += 1) {
+    const x = column + center;
+    const columnX = h00 * x;
+    const columnY = h10 * x;
+    const columnDepth = h20 * x;
+    const firstY = center + (rowOffsets?.[column] ?? 0);
 
-    for (let column = 0; column < size; column += 1, index += 1) {
-      const x = column + center;
-      const depth = h20 * x + rowDepth + h22;
-      let sourceX = (h00 * x + rowX + h02) / depth - center;
-      let sourceY = (h10 * x + rowY + h12) / depth - center;
+    for (let index = column, row = 0; row < size; row += 1, index += size) {
+      const y = row + firstY;
+      const depth = columnDepth + h21 * y + h22;
+      let sourceX = (columnX + h01 * y + h02) / depth - center;
+      let sourceY = (columnY + h11 * y + h12) / depth - center;
 
       if (sourceX <= 0) {
         sourceX = 0;

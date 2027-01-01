@@ -1,3 +1,4 @@
+import { CompactMaxFontSizeMultiplierConstant } from "@suuudokuuu/theme";
 import { AppText } from "@suuudokuuu/ui";
 import { View } from "react-native";
 
@@ -24,12 +25,20 @@ export const HintChainBlock = ({ candidate, operator = "=", style, children, onL
   return (
     <View onLayout={onLayout} style={styles.link}>
       <View style={blockStyles}>
-        <AppText style={styles.blockText} variant="captionStrong">
+        <AppText
+          maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
+          style={styles.blockText}
+          variant="captionStrong"
+        >
           {label}
         </AppText>
       </View>
       {hasSymbol ? (
-        <AppText tone="hint" variant="caption">
+        <AppText
+          maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
+          tone="hint"
+          variant="caption"
+        >
           {children}
         </AppText>
       ) : null}

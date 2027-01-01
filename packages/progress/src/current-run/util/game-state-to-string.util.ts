@@ -1,11 +1,14 @@
 import {
   GameStateSerializer,
   SharedPayloadKindEnum,
+  TIMELINE_EVENT_COUNT_LIMIT,
   TimelineEventKindEnum,
 } from "@suuudokuuu/encoder";
 import { DifficultyEnum, defaultSudokuConfig } from "@suuudokuuu/generator";
-import { isNotNull, isNotUndefined } from "effect/Predicate";
+import { isNotNull } from "effect/Predicate";
 import * as Result from "effect/Result";
+
+import { MAX_TIMELINE_TIMESTAMP } from "../constant/max-timeline-timestamp.constant.ts";
 
 import { getTimelineCellTechniques } from "./get-timeline-cell-techniques.util.ts";
 
@@ -26,30 +29,55 @@ const shareableEventKinds = new Set<TimelineEventKindEnum>([
   TimelineEventKindEnum.Hint,
 ]);
 
+const removableEventKinds = [
+  TimelineEventKindEnum.Hint,
+  TimelineEventKindEnum.Mistake,
+  TimelineEventKindEnum.Away,
+  TimelineEventKindEnum.Return,
+];
+
 const countEventsOfKind = (
   events: readonly TimelineEventType[],
   kind: TimelineEventKindEnum,
 ): number => events.filter((event) => event.kind === kind).length;
 
+const selectShareableEvents = (events: readonly TimelineEventType[]): Set<TimelineEventType> => {
+  const selectedEvents = events.filter((event) => shareableEventKinds.has(event.kind));
+
+  while (selectedEvents.length > TIMELINE_EVENT_COUNT_LIMIT) {
+    const counts = removableEventKinds.map((kind) => countEventsOfKind(selectedEvents, kind));
+    const mostFrequentKind = removableEventKinds[counts.indexOf(Math.max(...counts))];
+
+    selectedEvents.splice(
+      selectedEvents.findIndex((event) => event.kind === mostFrequentKind),
+      1,
+    );
+  }
+
+  return new Set(selectedEvents);
+};
+
 const toShareableTimelineEvents = (events: readonly TimelineEventType[]): TimelineEventType[] => {
+  const selectedEvents = selectShareableEvents(events);
   const shareableEvents: TimelineEventType[] = [];
   let carriedSeconds = 0;
 
   for (const event of events) {
-    if (shareableEventKinds.has(event.kind)) {
-      shareableEvents.push({ ...event, ts: event.ts + carriedSeconds });
-      carriedSeconds = 0;
-    } else {
-      carriedSeconds += event.ts;
+    carriedSeconds += event.ts;
+
+    if (selectedEvents.has(event)) {
+      const ts = Math.min(carriedSeconds, MAX_TIMELINE_TIMESTAMP);
+
+      shareableEvents.push({ ...event, ts });
+      carriedSeconds -= ts;
     }
   }
 
-  const lastShareableEvent = shareableEvents.at(-1);
-  if (carriedSeconds > 0 && isNotUndefined(lastShareableEvent)) {
-    shareableEvents[shareableEvents.length - 1] = {
-      ...lastShareableEvent,
-      ts: lastShareableEvent.ts + carriedSeconds,
-    };
+  for (const [index, event] of [...shareableEvents.entries()].toReversed()) {
+    const ts = Math.min(event.ts + carriedSeconds, MAX_TIMELINE_TIMESTAMP);
+
+    shareableEvents[index] = { ...event, ts };
+    carriedSeconds -= ts - event.ts;
   }
 
   return shareableEvents;

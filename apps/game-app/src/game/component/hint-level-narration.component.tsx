@@ -3,8 +3,8 @@ import { useLingui } from "@lingui/react/macro";
 import { HintLevelEnum, HintRegionKindEnum, StepScriptStepKindEnum } from "@suuudokuuu/field-core";
 import { SolutionTechniqueEnum } from "@suuudokuuu/techniques";
 import { AppText } from "@suuudokuuu/ui";
-import { useEffect, useRef } from "react";
-import { AccessibilityInfo, ScrollView, type ScrollViewInstance } from "react-native";
+import { useEffect } from "react";
+import { AccessibilityInfo } from "react-native";
 
 import { isDefined } from "@rnw-community/shared";
 
@@ -15,6 +15,7 @@ import { gameGetCellName } from "../util/game-get-cell-name.util.ts";
 import { gameGetStepNarration } from "../util/game-get-step-narration.util.ts";
 
 import { HintCost } from "./hint-cost.component.tsx";
+import { HintNarrationScroll } from "./hint-narration-scroll.component.tsx";
 
 import type { I18n, MessageDescriptor } from "@lingui/core";
 import type {
@@ -148,8 +149,6 @@ interface Props {
 
 export const HintLevelNarration = ({ hintLevel, hintRegion, stepScript }: Props) => {
   const { i18n, t } = useLingui();
-  const narrationScrollRef = useRef<ScrollViewInstance>(null);
-
   const regionNumber = hintRegion?.number;
   const regionCell = hintRegion?.cell;
 
@@ -190,18 +189,8 @@ export const HintLevelNarration = ({ hintLevel, hintRegion, stepScript }: Props)
     AccessibilityInfo.announceForAccessibility(narrationText);
   }, [narrationText]);
 
-  const handleNarrationContentSizeChange = () => {
-    narrationScrollRef.current?.flashScrollIndicators();
-  };
-
   return (
-    <ScrollView
-      onContentSizeChange={handleNarrationContentSizeChange}
-      persistentScrollbar
-      ref={narrationScrollRef}
-      style={styles.narrationScroll}
-      testID={HintStepNarrationSelectorsEnum.NARRATION_SCROLL}
-    >
+    <HintNarrationScroll>
       <AppText
         accessibilityLiveRegion="polite"
         style={styles.narration}
@@ -212,6 +201,6 @@ export const HintLevelNarration = ({ hintLevel, hintRegion, stepScript }: Props)
       </AppText>
 
       {hintLevel === HintLevelEnum.TECHNIQUE ? <HintCost /> : null}
-    </ScrollView>
+    </HintNarrationScroll>
   );
 };

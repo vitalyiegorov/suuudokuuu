@@ -1,6 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
 import { ForcingOutcomeKindEnum } from "@suuudokuuu/techniques";
-import { MaxFontSizeMultiplierConstant } from "@suuudokuuu/theme";
 import { AppFitText } from "@suuudokuuu/ui";
 import { View } from "react-native";
 
@@ -30,11 +29,7 @@ export const HintChainContradiction = ({ outcome }: Props) => {
 
   return (
     <View style={styles.contradiction} testID={HintStepNarrationSelectorsEnum.CONTRADICTION}>
-      <AppFitText
-        maximumScale={MaxFontSizeMultiplierConstant}
-        style={styles.contradictionText}
-        variant="captionStrong"
-      >
+      <AppFitText style={styles.contradictionText} variant="captionStrong">
         {text}
       </AppFitText>
     </View>

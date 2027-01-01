@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 
-import { createCanvas } from "@napi-rs/canvas";
+import { Path2D, createCanvas } from "@napi-rs/canvas";
 
 import {
   WHOLE_IMAGE_REGION,
@@ -52,10 +52,32 @@ const CHAIN_CELLS = [
   [4, 2],
   [5, 1],
 ] as const;
+const DENSE_CHAIN_CELLS = [
+  [5, 1],
+  [6, 5],
+  [5, 2],
+  [4, 1],
+  [1, 2],
+  [2, 3],
+  [0, 4],
+  [0, 1],
+] as const;
+const PENCIL_STROKES = [
+  "M-6 -5 L1 -11 L-1 10 M-7 10 L5 10",
+  "M-6 -10 L7 -10 Q0 0 -3 10",
+  "M4 -10 L-7 3 L7 3 M4 -10 L3 10",
+  "M-6 -5 C-5 -14 10 -12 6 -4 Q4 0 -7 10 L6 10",
+  "M6 -3 C5 -16 -8 -11 -6 -3 C-4 4 5 0 6 -4 Q6 10 -5 10",
+];
+const PENCIL_WIDTH = 2.3;
+const BEND = 24;
 const SHIFTED_ENTRIES = "17429";
 const ENTRY_ROW = 5;
 const ENTRY_COLUMN = 2;
 const ENTRY_SHIFT = 7;
+const FIRST_ENTRY = ENTRY_ROW * GRID_SIZE + ENTRY_COLUMN;
+const ENTRY_END = FIRST_ENTRY + SHIFTED_ENTRIES.length;
+const PUZZLE_WITH_ENTRIES = `${PUZZLE.slice(0, FIRST_ENTRY)}${SHIFTED_ENTRIES}${PUZZLE.slice(ENTRY_END)}`;
 const READS = [
   { isSmooth: true, quality: HIGH_QUALITY },
   { isSmooth: false, quality: 75 },
@@ -233,11 +255,15 @@ describe("recognizeGrid on styled and annotated boards", () => {
   });
 });
 
-const drawBoxedChain = (context: SKRSContext2D): void => {
-  const random = new SeededRandom(7);
+const drawBoxedChain = (
+  context: SKRSContext2D,
+  cells: readonly (readonly [number, number])[] = CHAIN_CELLS,
+  seed = 7,
+): void => {
+  const random = new SeededRandom(seed);
   const side = PENCIL_MARK_STEP;
   const inset = side / 2;
-  const nodes = CHAIN_CELLS.map(([column, row]) => {
+  const nodes = cells.map(([column, row]) => {
     const shift = random.pick([-side, 0, side]);
 
     return {
@@ -289,6 +315,63 @@ describe("recognizeGrid on a chain of boxed candidates", () => {
 });
 
 it.each(READS)(
+  "should ignore eight boxed candidates linked by arrows at %o",
+  ({ isSmooth, quality }) => {
+    const canvas = renderScene({
+      ...CHAIN_SCENE,
+      drawOverlay: (context) => drawBoxedChain(context, DENSE_CHAIN_CELLS, 3),
+    });
+
+    expect(
+      recognizeGrid(
+        readCanvasImage(drawCanvasRegion(canvas, WHOLE_IMAGE_REGION, isSmooth), quality),
+      ),
+    ).toMatchObject({ kind: GridRecognitionKindEnum.RECOGNIZED, puzzleString: PUZZLE });
+  },
+);
+
+it.each([BEND, -BEND])("should read pencil strokes on a page bent by %i pixels", (bend) => {
+  const flat = renderScene({
+    ...CHAIN_SCENE,
+    pencil: null,
+    drawOverlay: (context) => {
+      context.strokeStyle = "#868686";
+      context.lineWidth = PENCIL_WIDTH;
+      context.lineCap = "round";
+      context.lineJoin = "round";
+      PENCIL_STROKES.forEach((path, column) => {
+        context.save();
+        context.translate(
+          BOARD_X + (ENTRY_COLUMN + column + PIXEL_OFFSET) * CELL_SIZE,
+          BOARD_Y + (ENTRY_ROW + PIXEL_OFFSET) * CELL_SIZE,
+        );
+        context.stroke(new Path2D(path));
+        context.restore();
+      });
+    },
+  });
+  const page = createCanvas(PAGE_WIDTH, PAGE_HEIGHT);
+  const context = page.getContext("2d");
+
+  context.fillStyle = "#ffffff";
+  context.fillRect(0, 0, PAGE_WIDTH, PAGE_HEIGHT);
+  for (let x = 0; x < PAGE_WIDTH; x += 1) {
+    const fraction = Math.max(0, Math.min(1, (x - BOARD_X) / BOARD_SIZE));
+    const shift = Math.round(bend * (1 - fraction) ** 4);
+
+    context.drawImage(flat, x, 0, 1, PAGE_HEIGHT, x, shift, 1, PAGE_HEIGHT);
+  }
+
+  const resized = drawCanvasRegion(page, WHOLE_IMAGE_REGION, true);
+
+  expect(recognizeGrid(readCanvasImage(resized, HIGH_QUALITY))).toMatchObject({
+    kind: GridRecognitionKindEnum.RECOGNIZED,
+    puzzleString: PUZZLE_WITH_ENTRIES,
+    handwritten: Array.from(PUZZLE, (_, index) => index >= FIRST_ENTRY && index < ENTRY_END),
+  });
+});
+
+it.each(READS)(
   "should keep thin off-center entries beside bold clues and a chain at %o",
   ({ isSmooth, quality }) => {
     const canvas = renderScene({
@@ -308,7 +391,6 @@ it.each(READS)(
       },
       pencil: null,
     });
-    const first = ENTRY_ROW * GRID_SIZE + ENTRY_COLUMN;
 
     expect(
       recognizeGrid(
@@ -316,7 +398,7 @@ it.each(READS)(
       ),
     ).toMatchObject({
       kind: GridRecognitionKindEnum.RECOGNIZED,
-      puzzleString: `${PUZZLE.slice(0, first)}${SHIFTED_ENTRIES}${PUZZLE.slice(first + SHIFTED_ENTRIES.length)}`,
+      puzzleString: PUZZLE_WITH_ENTRIES,
     });
   },
 );

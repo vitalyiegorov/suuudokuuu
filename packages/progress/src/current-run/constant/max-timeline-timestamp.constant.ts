@@ -1,0 +1,1 @@
+export const MAX_TIMELINE_TIMESTAMP = 65_535;

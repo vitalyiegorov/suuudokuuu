@@ -138,6 +138,82 @@ describe("gameStateToString", () => {
     ]);
   });
 
+  it("should leave out the oldest mistakes of a run that has too many events for a link", () => {
+    expect.assertions(4);
+
+    const mistakes = Array.from({ length: 1024 }, (): TimelineEventType => ({
+      kind: TimelineEventKindEnum.Mistake,
+      cellIndex: 2,
+      value: 9,
+      ts: 1,
+    }));
+    const run = buildCurrentRunType([
+      { kind: TimelineEventKindEnum.Hint, ts: 1 },
+      ...mistakes,
+      ...buildCellEvents(3),
+    ]);
+    const { elapsedTime, timelineEvents } = serializer.decodeState(
+      gameStateToString(run, SharedPayloadKindEnum.Handoff),
+    );
+
+    expect(timelineEvents).toHaveLength(1023);
+    expect(timelineEvents[0]?.kind).toBe(TimelineEventKindEnum.Hint);
+    expect(timelineEvents.slice(-3)).toStrictEqual(buildCellEvents(3));
+    expect(elapsedTime).toBe(1055);
+  });
+
+  it("should keep the only mistake and the only exit of a run with too many hints", () => {
+    expect.assertions(2);
+
+    const rareEvents: TimelineEventType[] = [
+      { kind: TimelineEventKindEnum.Mistake, cellIndex: 2, value: 9, ts: 1 },
+      { kind: TimelineEventKindEnum.Away, ts: 1 },
+      { kind: TimelineEventKindEnum.Return, ts: 1 },
+    ];
+    const hints = Array.from({ length: 1100 }, (): TimelineEventType => ({
+      kind: TimelineEventKindEnum.Hint,
+      ts: 1,
+    }));
+    const { timelineEvents } = serializer.decodeState(
+      gameStateToString(
+        buildCurrentRunType([...rareEvents, ...hints, ...buildCellEvents(3)]),
+        SharedPayloadKindEnum.Handoff,
+      ),
+    );
+
+    expect(timelineEvents).toHaveLength(1023);
+    expect(timelineEvents.slice(0, 3)).toStrictEqual(rareEvents);
+  });
+
+  it("should keep the whole time of a run whose left out events took very long", () => {
+    expect.assertions(1);
+
+    const hints = Array.from({ length: 1123 }, (): TimelineEventType => ({
+      kind: TimelineEventKindEnum.Hint,
+      ts: 1000,
+    }));
+
+    expect(
+      serializer.decodeState(
+        gameStateToString(buildCurrentRunType(hints), SharedPayloadKindEnum.Handoff),
+      ).elapsedTime,
+    ).toBe(1_123_000);
+  });
+
+  it("should keep the time after the last shared event when that event has no room for it", () => {
+    expect.assertions(1);
+
+    const run = buildCurrentRunType([
+      { kind: TimelineEventKindEnum.Hint, ts: 10 },
+      { kind: TimelineEventKindEnum.Hint, ts: 65_000 },
+      { kind: TimelineEventKindEnum.Screenshot, ts: 1000 },
+    ]);
+
+    expect(
+      serializer.decodeState(gameStateToString(run, SharedPayloadKindEnum.Handoff)).elapsedTime,
+    ).toBe(66_010);
+  });
+
   it("should keep the auto candidates assist marker in the payload", () => {
     expect.assertions(1);
 

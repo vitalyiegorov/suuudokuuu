@@ -6,6 +6,7 @@ export type { EncodableGameStateInterface } from "./@generic/interface/encodable
 export { SharedPayloadKindEnum } from "./@generic/enum/shared-payload-kind.enum.ts";
 export { TimelineEventKindEnum } from "./@generic/enum/timeline-event-kind.enum.ts";
 
+export { TIMELINE_EVENT_COUNT_LIMIT } from "./binary-codec/constant/timeline-event-count-limit.constant.ts";
 export { applyCellEventsToField } from "./binary-codec/util/apply-cell-events-to-field.util.ts";
 export { removeCellEventsFromField } from "./binary-codec/util/remove-cell-events-from-field.util.ts";
 
