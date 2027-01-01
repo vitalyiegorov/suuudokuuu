@@ -1,7 +1,7 @@
+import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 
-import { $ } from "bun";
 import * as Schema from "effect/Schema";
 
 import { getErrorMessage } from "@rnw-community/shared";
@@ -62,10 +62,15 @@ const setLocalAppVersionSource = (): void => {
   );
 };
 
-const readResolvedExpoConfiguration = async () => {
-  const output = await $`bunx --no-install expo config --type public --json`
-    .cwd(appDirectory)
-    .text();
+const readResolvedExpoConfiguration = () => {
+  const output = execFileSync(
+    "bunx",
+    ["--no-install", "expo", "config", "--type", "public", "--json"],
+    {
+      cwd: appDirectory,
+      encoding: "utf8",
+    },
+  );
   const documentStartIndex = output.indexOf("{");
   const documentEndIndex = output.lastIndexOf("}");
 
@@ -78,12 +83,12 @@ const readResolvedExpoConfiguration = async () => {
   );
 };
 
-async function main(): Promise<void> {
+function main(): void {
   const buildNumber = readDevelopmentBuildNumber();
 
   setLocalAppVersionSource();
 
-  const resolvedBuildNumber = (await readResolvedExpoConfiguration()).ios?.buildNumber;
+  const resolvedBuildNumber = readResolvedExpoConfiguration().ios?.buildNumber;
 
   if (resolvedBuildNumber !== buildNumber) {
     throw new Error(
@@ -101,7 +106,7 @@ async function main(): Promise<void> {
 }
 
 try {
-  await main();
+  main();
 } catch (error: unknown) {
   console.error(getErrorMessage(error));
   process.exitCode = 1;
