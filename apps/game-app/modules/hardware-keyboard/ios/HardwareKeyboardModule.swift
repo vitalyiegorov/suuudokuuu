@@ -10,6 +10,10 @@ public final class HardwareKeyboardModule: Module {
       Prop("active") { (view: HardwareKeyboardView, active: Bool) in
         view.active = active
       }
+
+      Prop("shortcuts") { (view: HardwareKeyboardView, shortcuts: [KeyShortcut]) in
+        view.shortcuts = shortcuts
+      }
     }
   }
 }

@@ -4,7 +4,6 @@ import { useEffect } from "react";
 import { emptyFn } from "@rnw-community/shared";
 
 import { gameGetHistoryControls } from "../util/game-get-history-controls.util.ts";
-import { gameIsHistoryShortcut } from "../util/game-is-history-shortcut.util.ts";
 
 import { useCanUseHistory } from "./use-can-use-history.hook.ts";
 
@@ -22,7 +21,7 @@ export const useHistoryShortcut = (engine: FieldEngine) => {
     }
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (!gameIsHistoryShortcut(event)) {
+      if (event.code !== "KeyZ" || !(event.metaKey || event.ctrlKey)) {
         return;
       }
 

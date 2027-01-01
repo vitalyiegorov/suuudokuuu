@@ -1,41 +1,43 @@
-import { useEffect, useRef } from "react";
-import { TextInput } from "react-native";
+import { requireNativeView } from "expo";
 
 import { KeyboardInputStyles as styles } from "../style/keyboard-input.style.ts";
 
 import type { OnEventFn } from "@rnw-community/shared";
-import type { KeyDownEvent, NativeSyntheticEvent, TextInputInstance } from "react-native";
+import type { NativeSyntheticEvent, ViewProps } from "react-native";
+import type { KeyShortcutInterface } from "../interface/key-shortcut.interface.ts";
+import type { KeyStrokeInterface } from "../interface/key-stroke.interface.ts";
 
 interface Props {
-  readonly onKeyDown: OnEventFn<KeyDownEvent>;
-  readonly onKeyPress: OnEventFn<NativeSyntheticEvent<{ readonly key: string }>>;
+  readonly active: boolean;
+  readonly onKeyPress: (stroke: KeyStrokeInterface, isHistoryKey: boolean) => void;
+  readonly shortcuts: readonly KeyShortcutInterface[];
 }
 
-export const KeyboardInput = ({ onKeyDown, onKeyPress }: Props) => {
-  const hiddenInputRef = useRef<TextInputInstance>(null);
+type NativeKeyPressType = NativeSyntheticEvent<
+  Omit<KeyStrokeInterface, "key"> & Record<"metaKey", boolean>
+>;
 
-  useEffect(() => {
-    hiddenInputRef.current?.focus();
-  }, []);
+const NativeKeyboardInput = requireNativeView<
+  Pick<Props, "active" | "shortcuts"> &
+    ViewProps &
+    Record<"onKeyPress", OnEventFn<NativeKeyPressType>>
+>("hardware-keyboard");
 
-  const handleBlur = () => {
-    hiddenInputRef.current?.focus();
+export const KeyboardInput = ({ active, onKeyPress, shortcuts }: Props) => {
+  const handleKeyPress = ({ nativeEvent: { code, metaKey, shiftKey } }: NativeKeyPressType) => {
+    if (active) {
+      onKeyPress({ code, key: code === "Space" ? " " : code, shiftKey }, metaKey);
+    }
   };
 
   return (
-    <TextInput
-      autoFocus
-      autoCorrect={false}
-      caretHidden
-      disableKeyboardShortcuts
-      onBlur={handleBlur}
-      onKeyDown={onKeyDown}
-      onKeyPress={onKeyPress}
-      ref={hiddenInputRef}
-      showSoftInputOnFocus={false}
-      spellCheck={false}
+    <NativeKeyboardInput
+      accessible={false}
+      active={active}
+      importantForAccessibility="no"
+      onKeyPress={handleKeyPress}
+      shortcuts={shortcuts}
       style={styles.hiddenInput}
-      value=""
     />
   );
 };
