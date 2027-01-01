@@ -45,7 +45,7 @@ One module, `src/sudoku`:
 3. After generator changes, run:
 
 ```bash
-bunx --no-install turbo run test ts --filter=@suuudokuuu/generator
+bunx --no-install turbo run test typecheck --filter=@suuudokuuu/generator
 ```
 
 Run the root validation sequence before finishing.
