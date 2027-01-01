@@ -32,7 +32,9 @@ test("28 hardware keyboard", { platforms: ["android"] }, async ({ suuudokuuu }) 
     await core.expectIdText(ctx, "CellSelectors.Cell.0-3", PLACED);
   });
 
-  await core.phase("color marks", async () => {
+  await core.phase("color marks after Tab moved the focus", async () => {
+    await press("TAB");
+    await press("TAB");
     await press("C");
     await core.expectId(ctx, "GameMarkPadSelectors.Root");
     await press("ESCAPE");
