@@ -3,6 +3,19 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.60.0](https://github.com/vitalyiegorov/suuudokuuu/compare/v2.59.0...v2.60.0) (2027-01-01)
+
+
+### Features
+
+* **game-app:** play with a hardware keyboard on iPad and Android ([#1138](https://github.com/vitalyiegorov/suuudokuuu/issues/1138)) ([d91865f](https://github.com/vitalyiegorov/suuudokuuu/commit/d91865fbe14f07471c9292b993669981aed8395f))
+
+
+### Bug Fixes
+
+* **game-app:** enter the digit you tap at the edge of an import key ([#1141](https://github.com/vitalyiegorov/suuudokuuu/issues/1141)) ([d90fa12](https://github.com/vitalyiegorov/suuudokuuu/commit/d90fa1244ad9d71429f538a84a1a172540a24bb4))
+* show whole hints, share very long games and read curved pages ([#1135](https://github.com/vitalyiegorov/suuudokuuu/issues/1135)) ([451cec9](https://github.com/vitalyiegorov/suuudokuuu/commit/451cec9b56c684846aed02a72deb688c416b619b))
+
 ## [2.59.0](https://github.com/vitalyiegorov/suuudokuuu/compare/v2.58.1...v2.59.0) (2027-01-01)
 
 
