@@ -4,5 +4,5 @@ Sugerencias más claras y tableros más grandes.
 • Letra grande: las estadísticas indican el mejor tiempo y el promedio en cada fila.
 • Pantallas pequeñas: tableros más grandes en partidas, desafíos y repeticiones.
 • En el iPad, el sudoku que importas ocupa un tablero mucho mayor.
-• Al importar una foto, las notas a lápiz ya no se leen como números.
+• Al importar una foto, se confunden menos anotaciones a lápiz con números.
 • El número que pones aparece antes.

@@ -4,5 +4,5 @@ Dicas mais claras e tabuleiros maiores.
 • Texto grande: as estatísticas indicam o melhor tempo e a média em cada linha.
 • Telas pequenas: tabuleiros maiores em jogos, desafios e repetições.
 • No iPad, o sudoku importado ocupa um tabuleiro bem maior.
-• Ao importar uma foto, as anotações a lápis não são mais lidas como números.
+• Ao importar fotos, menos anotações a lápis são confundidas com números.
 • O número que você coloca aparece mais rápido.

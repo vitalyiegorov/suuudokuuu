@@ -4,5 +4,5 @@ Tydligare ledtrådar, bättre stor text och större bräden.
 • Stor text: statistiken anger bästa tid och snitt på varje rad.
 • Små skärmar: större bräden i spel, utmaningar och repriser.
 • På iPad fyller ett importerat pussel ett mycket större bräde.
-• Fotoimporten hoppar över anteckningar i stället för att läsa dem som siffror.
+• Fotoimporten tolkar färre anteckningar som siffror.
 • En siffra du sätter syns snabbare.

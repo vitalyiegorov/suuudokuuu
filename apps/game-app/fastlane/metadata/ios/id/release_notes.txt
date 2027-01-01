@@ -2,7 +2,7 @@ Petunjuk lebih jelas dan papan lebih besar.
 
 • Petunjuk rantai menampilkan kalimat utuh, dan tautan terbaru selalu terlihat.
 • Teks besar: Statistik menyebut waktu terbaik dan rata-rata di setiap baris.
-• Layar kecil: papan lebih besar saat bermain, tantangan, dan putar ulang.
+• Layar kecil: papan lebih besar saat bermain, menjawab tantangan, dan memutar ulang.
 • Di iPad, sudoku yang kamu impor tampil di papan yang jauh lebih besar.
-• Impor foto melewati catatan pensil, tidak lagi membacanya sebagai angka.
+• Saat mengimpor foto, catatan pensil lebih jarang terbaca sebagai angka.
 • Angka yang kamu isi muncul lebih cepat.

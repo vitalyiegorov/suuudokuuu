@@ -1,8 +1,8 @@
 Des indices plus clairs et des grilles plus grandes.
 
 • Les indices sur une chaîne montrent toute la phrase et les derniers liens.
-• Grand texte : les stats nomment le meilleur temps et la moyenne à chaque ligne.
+• Grand texte : les stats indiquent le meilleur temps et la moyenne sur chaque ligne.
 • Petits écrans : grilles plus grandes en partie, en défi et en relecture.
 • Sur iPad, la grille importée s’affiche en bien plus grand.
-• L’import photo ignore les notes au crayon au lieu de les lire comme des chiffres.
+• L’import photo confond moins souvent les notes au crayon avec des chiffres.
 • Le chiffre que vous placez s’affiche plus vite.

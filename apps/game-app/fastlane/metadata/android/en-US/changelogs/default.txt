@@ -1,8 +1,8 @@
 Clearer hints, better large text and bigger boards.
 
 • Hints on a chain show their whole sentence, and the newest links stay in view.
-• Large text: Statistics name the best and average time in every row.
+• Large text: each difficulty row in Statistics now labels your best and average times.
 • Small screens: bigger boards in games, challenges and replays.
 • On tablets, a puzzle you import fills a much larger board.
-• Photo import leaves pencil marks out instead of reading them as digits.
-• With a keyboard: H for a hint, P to pause, Ctrl+Z to undo.
+• Photo import mistakes fewer pencil marks for digits.
+• A digit you place appears sooner.

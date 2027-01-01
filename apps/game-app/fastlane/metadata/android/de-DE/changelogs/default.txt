@@ -1,8 +1,8 @@
-Klarere Tipps und größere Bretter.
+Klarere Hinweise und größere Bretter.
 
-• Tipps zu einer Kette zeigen den ganzen Satz, und die neuesten Verbindungen bleiben im Blick.
+• Hinweise zu einer Kette zeigen den ganzen Satz, und die neuesten Verbindungen bleiben im Blick.
 • Große Schrift: Die Statistik nennt Bestzeit und Schnitt in jeder Zeile.
 • Kleine Displays: größere Bretter in Spiel, Duell und Wiederholung.
 • Auf Tablets füllt ein importiertes Rätsel ein viel größeres Brett.
-• Der Foto-Import lässt Notizen weg, statt sie als Ziffern zu lesen.
-• Mit Tastatur: H für Tipp, P für Pause, Strg+Z macht rückgängig.
+• Beim Foto-Import werden Notizen seltener als Ziffern erkannt.
+• Eine gesetzte Ziffer erscheint schneller.
