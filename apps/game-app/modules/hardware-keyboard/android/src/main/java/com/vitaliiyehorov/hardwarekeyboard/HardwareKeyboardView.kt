@@ -46,6 +46,8 @@ class HardwareKeyboardView(context: Context, appContext: AppContext) : ExpoView(
       return false
     }
 
+    if (code.startsWith("Arrow")) requestFocus()
+
     if (event.repeatCount == 0 || isMetaKey || code.startsWith("Arrow")) {
       onKeyPress(mapOf("code" to code, "metaKey" to isMetaKey, "shiftKey" to event.isShiftPressed))
     }

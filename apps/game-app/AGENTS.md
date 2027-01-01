@@ -172,9 +172,9 @@ Persisted state is SQLite owned by Effect v4 services in `@suuudokuuu/progress`.
 
 ### Hardware keyboard
 
-1. `useKeyActions` decides what a key does, in the browser and in the apps. It reads physical key codes (`KeyH`, `Digit5`), so keys work on every keyboard layout.
+1. `useKeyActions` decides what a key does, in the browser and in the apps. It reads key codes (`KeyH`, `Digit5`). In the apps a letter is the one printed on the key, and its position on layouts without Latin letters, so the names in the `Cmd` list match the keyboard.
 2. In the apps the local module `modules/hardware-keyboard` sends the keys, and nothing while `active` is false or another window covers the board. Don't use a text field for this: on iOS it keeps the dictation service busy (#491).
-3. `shortcuts` in `use-keyboard-controls.hook.tsx` is the list that iPad shows while `Cmd` is held. Android takes letters only from this list, so add every new letter there.
+3. `shortcuts` in `use-keyboard-controls.hook.tsx` is the list that iPad shows while `Cmd` is held; `KeyboardInput` adds the mark colors while marks are on. Android takes letters only from this list, so add every new letter there.
 
 ### Daily challenge
 

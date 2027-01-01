@@ -5,6 +5,7 @@ import * as game from "../support/suuudokuuu/game.ts";
 import { test } from "../support/suuudokuuu/test.ts";
 
 const PLACED = /^Row 1, column 4, 5$/iu;
+const MARKED = /^Row 1, column 5, .+, blue circle$/iu;
 
 test("28 hardware keyboard", { platforms: ["android"] }, async ({ suuudokuuu }) => {
   const { ctx } = suuudokuuu;
@@ -35,7 +36,10 @@ test("28 hardware keyboard", { platforms: ["android"] }, async ({ suuudokuuu }) 
   await core.phase("color marks after Tab moved the focus", async () => {
     await press("TAB");
     await press("TAB");
+    await press("DPAD_RIGHT");
     await press("C");
+    await press("SPACE");
+    await core.expectIdText(ctx, "CellSelectors.Cell.0-4", MARKED);
     await core.expectId(ctx, "GameMarkPadSelectors.Root");
     await press("ESCAPE");
     await core.expectNoId(ctx, "GameMarkPadSelectors.Root");

@@ -1,5 +1,9 @@
+import { useLingui } from "@lingui/react/macro";
 import { requireNativeView } from "expo";
 
+import { CellMarkLabelsConstant } from "../constant/cell-mark-labels.constant.ts";
+import { CellMarksConstant } from "../constant/cell-marks.constant.ts";
+import { useGameSnapshot } from "../hook/use-game-snapshot.hook.ts";
 import { KeyboardInputStyles as styles } from "../style/keyboard-input.style.ts";
 
 import type { OnEventFn } from "@rnw-community/shared";
@@ -24,6 +28,15 @@ const NativeKeyboardInput = requireNativeView<
 >("hardware-keyboard");
 
 export const KeyboardInput = ({ active, onKeyPress, shortcuts }: Props) => {
+  const { i18n } = useLingui();
+  const { isMarkMode } = useGameSnapshot();
+  const markShortcuts = isMarkMode
+    ? CellMarksConstant.map((mark, index) => ({
+        code: `Digit${index + 1}`,
+        title: i18n._(CellMarkLabelsConstant[mark]),
+      }))
+    : [];
+
   const handleKeyPress = ({ nativeEvent: { code, metaKey, shiftKey } }: NativeKeyPressType) => {
     if (active) {
       onKeyPress({ code, key: code === "Space" ? " " : code, shiftKey }, metaKey);
@@ -36,7 +49,7 @@ export const KeyboardInput = ({ active, onKeyPress, shortcuts }: Props) => {
       active={active}
       importantForAccessibility="no"
       onKeyPress={handleKeyPress}
-      shortcuts={shortcuts}
+      shortcuts={[...shortcuts, ...markShortcuts]}
       style={styles.hiddenInput}
     />
   );

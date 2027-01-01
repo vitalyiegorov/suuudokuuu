@@ -6,9 +6,7 @@ final class HardwareKeyboardView: ExpoView {
     UIKeyCommand.inputUpArrow: "ArrowUp",
     UIKeyCommand.inputDownArrow: "ArrowDown",
     UIKeyCommand.inputLeftArrow: "ArrowLeft",
-    UIKeyCommand.inputRightArrow: "ArrowRight",
-    UIKeyCommand.inputEscape: "Escape",
-    " ": "Space"
+    UIKeyCommand.inputRightArrow: "ArrowRight"
   ]
 
   let onKeyPress = EventDispatcher()
@@ -57,7 +55,7 @@ final class HardwareKeyboardView: ExpoView {
       $0.modifierFlags.isDisjoint(with: [.command, .control, .alternate])
     }
     let strokes = keys.compactMap { key in
-      Self.code(of: key.keyCode).map { Self.stroke(code: $0, modifiers: key.modifierFlags) }
+      Self.code(of: key).map { Self.stroke(code: $0, modifiers: key.modifierFlags) }
     }
 
     guard active, isFrontmost, !strokes.isEmpty else {
@@ -77,11 +75,17 @@ final class HardwareKeyboardView: ExpoView {
     return isDescendant(of: frontmostView)
   }
 
-  private static func code(of usage: UIKeyboardHIDUsage) -> String? {
+  private static func code(of key: UIKey) -> String? {
+    let usage = key.keyCode
+    let printed = key.charactersIgnoringModifiers.uppercased()
+
     func offset(from first: UIKeyboardHIDUsage, to last: UIKeyboardHIDUsage) -> Int? {
       (first.rawValue...last.rawValue).contains(usage.rawValue) ? usage.rawValue - first.rawValue : nil
     }
 
+    if printed.count == 1, printed.allSatisfy({ $0.isASCII && $0.isLetter }) {
+      return "Key\(printed)"
+    }
     if let letter = offset(from: .keyboardA, to: .keyboardZ) {
       return "Key\(UnicodeScalar(UInt8(ascii: "A") + UInt8(letter)))"
     }
@@ -92,7 +96,12 @@ final class HardwareKeyboardView: ExpoView {
       return "Numpad\(digit + 1)"
     }
 
-    return [.keyboardDeleteOrBackspace: "Backspace", .keyboardDeleteForward: "Delete"][usage]
+    return [
+      .keyboardDeleteOrBackspace: "Backspace",
+      .keyboardDeleteForward: "Delete",
+      .keyboardEscape: "Escape",
+      .keyboardSpacebar: "Space"
+    ][usage]
   }
 
   private static func stroke(code: String, modifiers: UIKeyModifierFlags) -> [String: Any] {
