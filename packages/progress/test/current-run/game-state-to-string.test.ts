@@ -200,6 +200,20 @@ describe("gameStateToString", () => {
     ).toBe(1_123_000);
   });
 
+  it("should keep the time after the last shared event when that event has no room for it", () => {
+    expect.assertions(1);
+
+    const run = buildCurrentRunType([
+      { kind: TimelineEventKindEnum.Hint, ts: 10 },
+      { kind: TimelineEventKindEnum.Hint, ts: 65_000 },
+      { kind: TimelineEventKindEnum.Screenshot, ts: 1000 },
+    ]);
+
+    expect(
+      serializer.decodeState(gameStateToString(run, SharedPayloadKindEnum.Handoff)).elapsedTime,
+    ).toBe(66_010);
+  });
+
   it("should keep the auto candidates assist marker in the payload", () => {
     expect.assertions(1);
 

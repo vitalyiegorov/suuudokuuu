@@ -30,12 +30,11 @@ export class GameStateBinaryCodecV3 {
       throw new Error("Invalid sudoku field length");
     }
 
-    const events = state.kind === SharedPayloadKindEnum.Puzzle ? [] : state.timelineEvents;
-
-    if (events.length > TIMELINE_EVENT_COUNT_LIMIT) {
+    if (state.timelineEvents.length > TIMELINE_EVENT_COUNT_LIMIT) {
       throw new Error("Too many timeline events");
     }
 
+    const events = state.kind === SharedPayloadKindEnum.Puzzle ? [] : state.timelineEvents;
     const out = new BitOutputStream();
 
     headerCodec.write(out, state, timelineEventsCodec.hasNonCellEvents(events));

@@ -13,6 +13,7 @@ import { hasNineCells } from "./has-nine-cells.util.ts";
 import { refineGridCorners } from "./refine-grid-corners.util.ts";
 import { scoreBoard } from "./score-board.util.ts";
 import { solveHomography } from "./solve-homography.util.ts";
+import { straightenBoard } from "./straighten-board.util.ts";
 import { warpBoard } from "./warp-board.util.ts";
 
 import type { BinaryImageInterface } from "../../image/interface/binary-image.interface.ts";
@@ -119,9 +120,15 @@ const readFaintBoard = (luma: GrayImageInterface, corners: readonly PointInterfa
 
   const mask = adaptiveThreshold(board.gray, CELL_THRESHOLD_RADIUS, FAINT_THRESHOLD_SENSITIVITY);
 
-  const faint = scoreBoard({ ...board, mask }, null, INNER_LINES);
+  return scoreBoard(mask, INNER_LINES) === -Infinity ? null : { ...board, mask };
+};
 
-  return faint.score === -Infinity ? null : faint;
+const readOrdinaryBoard = (luma: GrayImageInterface, corners: readonly PointInterface[]) => {
+  const board = readBoard(luma, corners);
+
+  return board?.isDarkInk === true && scoreBoard(board.mask) === -Infinity
+    ? straightenBoard(luma, board)
+    : board;
 };
 
 const refitBoard = <Board extends WarpedBoardInterface>(
@@ -246,7 +253,7 @@ const findBestBoardMask = (
     )
     .map((corners) => readCandidate(luma, corners))
     .filter((board) => board !== null)
-    .map((board) => scoreBoard(board, readCandidate === readBoard ? luma : null))
+    .map((board) => ({ ...board, score: scoreBoard(board.mask) }))
     .filter((board) => board.score > -Infinity)
     .reduce<(WarpedBoardInterface & { readonly score: number }) | null>(
       (best, board) => (best === null || board.score > best.score ? board : best),
@@ -299,9 +306,9 @@ export const findGridBoard = (image: RgbaImageInterface, sourceScale: number) =>
   const luma = toLuma(image);
   const gray = downscaleLuma(luma, measureDownscale(luma));
   const darkCandidates = findGridCorners(gray, false);
-  const darkBoard = findBestBoardMask(luma, darkCandidates, readBoard);
+  const darkBoard = findBestBoardMask(luma, darkCandidates, readOrdinaryBoard);
   const lightCandidates = darkBoard === null ? findGridCorners(invertGray(gray), false) : [];
-  const plainBoard = darkBoard ?? findBestBoardMask(luma, lightCandidates, readBoard);
+  const plainBoard = darkBoard ?? findBestBoardMask(luma, lightCandidates, readOrdinaryBoard);
   const latticeBoard = plainBoard === null ? readLatticeBoard(luma, gray) : null;
   const fusedBoard =
     plainBoard === null && (latticeBoard === null || !latticeBoard.isConfident)

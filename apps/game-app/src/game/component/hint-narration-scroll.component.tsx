@@ -34,25 +34,26 @@ const getCardFade = ({ background, surface }: ThemeInterface["colors"]): string 
 export const HintNarrationScroll = ({ children }: Props) => {
   const { theme } = use(ThemeContext);
   const scrollRef = useRef<ScrollViewInstance>(null);
-  const [viewportHeight, setViewportHeight] = useState(0);
-  const [contentHeight, setContentHeight] = useState(0);
-  const [isEndReached, setIsEndReached] = useState(false);
+  const metricsRef = useRef({ contentHeight: 0, offset: 0, viewportHeight: 0 });
+  const [hasHiddenText, setHasHiddenText] = useState(false);
 
-  const hasHiddenText = !isEndReached && contentHeight - viewportHeight > SpacingConstant.sm;
+  const updateMetrics = (change: Partial<typeof metricsRef.current>) => {
+    const metrics = { ...metricsRef.current, ...change };
 
-  const handleLayout = (event: LayoutChangeEvent) => {
-    setViewportHeight(event.nativeEvent.layout.height);
+    metricsRef.current = metrics;
+    setHasHiddenText(
+      metrics.contentHeight - metrics.viewportHeight - metrics.offset > SpacingConstant.sm,
+    );
   };
-  const handleContentSizeChange = (_width: number, height: number) => {
-    setContentHeight(height);
+  const handleLayout = (event: LayoutChangeEvent) => {
+    updateMetrics({ viewportHeight: event.nativeEvent.layout.height });
+  };
+  const handleContentSizeChange = (_width: number, contentHeight: number) => {
+    updateMetrics({ contentHeight });
     scrollRef.current?.flashScrollIndicators();
   };
-  const handleScroll = ({
-    nativeEvent: { contentOffset, contentSize, layoutMeasurement },
-  }: NativeSyntheticEvent<NativeScrollEvent>) => {
-    setIsEndReached(
-      contentSize.height - layoutMeasurement.height - contentOffset.y <= SpacingConstant.sm,
-    );
+  const handleScroll = ({ nativeEvent }: NativeSyntheticEvent<NativeScrollEvent>) => {
+    updateMetrics({ offset: nativeEvent.contentOffset.y });
   };
 
   return (

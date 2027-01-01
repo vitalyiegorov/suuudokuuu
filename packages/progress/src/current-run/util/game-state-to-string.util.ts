@@ -5,7 +5,7 @@ import {
   TimelineEventKindEnum,
 } from "@suuudokuuu/encoder";
 import { DifficultyEnum, defaultSudokuConfig } from "@suuudokuuu/generator";
-import { isNotNull, isNotUndefined } from "effect/Predicate";
+import { isNotNull } from "effect/Predicate";
 import * as Result from "effect/Result";
 
 import { MAX_TIMELINE_TIMESTAMP } from "../constant/max-timeline-timestamp.constant.ts";
@@ -73,12 +73,11 @@ const toShareableTimelineEvents = (events: readonly TimelineEventType[]): Timeli
     }
   }
 
-  const lastShareableEvent = shareableEvents.at(-1);
-  if (carriedSeconds > 0 && isNotUndefined(lastShareableEvent)) {
-    shareableEvents[shareableEvents.length - 1] = {
-      ...lastShareableEvent,
-      ts: lastShareableEvent.ts + carriedSeconds,
-    };
+  for (const [index, event] of [...shareableEvents.entries()].reverse()) {
+    const ts = Math.min(event.ts + carriedSeconds, MAX_TIMELINE_TIMESTAMP);
+
+    shareableEvents[index] = { ...event, ts };
+    carriedSeconds -= ts - event.ts;
   }
 
   return shareableEvents;
