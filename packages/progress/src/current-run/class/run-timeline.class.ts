@@ -5,6 +5,7 @@ import { isNotUndefined, isUndefined } from "effect/Predicate";
 
 import { SudokuScoring } from "../../scoring/class/sudoku-scoring.class.ts";
 import { defaultScoringConfig } from "../../scoring/constant/default-scoring-config.constant.ts";
+import { MAX_TIMELINE_TIMESTAMP } from "../constant/max-timeline-timestamp.constant.ts";
 
 import type { PlayerStatsType } from "../../player-stats/type/player-stats.type.ts";
 import type { CurrentRunType } from "../type/current-run.type.ts";
@@ -21,8 +22,6 @@ type TimelineMarkerKindType = Exclude<
   TimelineEventType["kind"],
   TimelineEventKindEnum.Cell | TimelineEventKindEnum.Mistake | TimelineEventKindEnum.Pencil
 >;
-
-const MAX_TIMELINE_TIMESTAMP = 65_535;
 
 const scoring = new SudokuScoring(defaultScoringConfig);
 

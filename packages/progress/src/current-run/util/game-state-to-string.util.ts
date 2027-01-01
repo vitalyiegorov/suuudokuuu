@@ -8,6 +8,8 @@ import { DifficultyEnum, defaultSudokuConfig } from "@suuudokuuu/generator";
 import { isNotNull, isNotUndefined } from "effect/Predicate";
 import * as Result from "effect/Result";
 
+import { MAX_TIMELINE_TIMESTAMP } from "../constant/max-timeline-timestamp.constant.ts";
+
 import { getTimelineCellTechniques } from "./get-timeline-cell-techniques.util.ts";
 
 import type { CurrentRunType } from "../type/current-run.type.ts";
@@ -61,11 +63,13 @@ const toShareableTimelineEvents = (events: readonly TimelineEventType[]): Timeli
   let carriedSeconds = 0;
 
   for (const event of events) {
+    carriedSeconds += event.ts;
+
     if (selectedEvents.has(event)) {
-      shareableEvents.push({ ...event, ts: event.ts + carriedSeconds });
-      carriedSeconds = 0;
-    } else {
-      carriedSeconds += event.ts;
+      const ts = Math.min(carriedSeconds, MAX_TIMELINE_TIMESTAMP);
+
+      shareableEvents.push({ ...event, ts });
+      carriedSeconds -= ts;
     }
   }
 

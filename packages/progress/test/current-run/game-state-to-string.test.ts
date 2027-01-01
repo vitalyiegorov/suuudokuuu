@@ -185,6 +185,21 @@ describe("gameStateToString", () => {
     expect(timelineEvents.slice(0, 3)).toStrictEqual(rareEvents);
   });
 
+  it("should keep the whole time of a run whose left out events took very long", () => {
+    expect.assertions(1);
+
+    const hints = Array.from({ length: 1123 }, (): TimelineEventType => ({
+      kind: TimelineEventKindEnum.Hint,
+      ts: 1000,
+    }));
+
+    expect(
+      serializer.decodeState(
+        gameStateToString(buildCurrentRunType(hints), SharedPayloadKindEnum.Handoff),
+      ).elapsedTime,
+    ).toBe(1_123_000);
+  });
+
   it("should keep the auto candidates assist marker in the payload", () => {
     expect.assertions(1);
 
