@@ -1,7 +1,7 @@
 Sugerencias más claras y tableros más grandes.
 
 • Las sugerencias con cadenas muestran la frase entera y los últimos enlaces.
-• Letra grande: las estadísticas indican el mejor tiempo y el promedio en cada fila.
+• Letra grande: las estadísticas indican el mejor tiempo y el promedio de cada dificultad.
 • Pantallas pequeñas: tableros más grandes en partidas, desafíos y repeticiones.
 • En el iPad, el sudoku que importas ocupa un tablero mucho mayor.
 • Al importar una foto, se confunden menos anotaciones a lápiz con números.

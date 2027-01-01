@@ -1,7 +1,7 @@
 Tydligare ledtrådar, bättre stor text och större bräden.
 
-• Ledtrådar om en kedja visar hela meningen, och de nyaste länkarna syns alltid.
-• Stor text: statistiken anger bästa tid och snitt på varje rad.
+• Ledtrådar om en kedja visar hela meningen och de nyaste länkarna.
+• Stor text: statistiken anger bästa tid och snitt för varje svårighetsgrad.
 • Små skärmar: större bräden i spel, utmaningar och repriser.
 • På surfplattor fyller ett importerat pussel ett mycket större bräde.
 • Fotoimporten tolkar färre anteckningar som siffror.

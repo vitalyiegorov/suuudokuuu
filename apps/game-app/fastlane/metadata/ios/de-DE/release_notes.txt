@@ -1,7 +1,7 @@
 Klarere Hinweise und größere Bretter.
 
-• Hinweise zu einer Kette zeigen den ganzen Satz, und die neuesten Verbindungen bleiben im Blick.
-• Große Schrift: Die Statistik nennt Bestzeit und Schnitt in jeder Zeile.
+• Hinweise zu einer Kette zeigen den ganzen Satz und die neuesten Verbindungen.
+• Große Schrift: Die Statistik nennt Bestzeit und Schnitt bei jeder Schwierigkeit.
 • Kleine Displays: größere Bretter in Spiel, Duell und Wiederholung.
 • Auf dem iPad füllt ein importiertes Rätsel ein viel größeres Brett.
 • Beim Foto-Import werden Notizen seltener als Ziffern erkannt.

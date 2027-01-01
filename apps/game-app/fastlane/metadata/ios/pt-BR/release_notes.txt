@@ -1,7 +1,7 @@
 Dicas mais claras e tabuleiros maiores.
 
-• As dicas com cadeias mostram a frase inteira, e as ligações mais novas ficam à vista.
-• Texto grande: as estatísticas indicam o melhor tempo e a média em cada linha.
+• As dicas com cadeias mostram a frase inteira e as ligações mais novas.
+• Texto grande: as estatísticas indicam o melhor tempo e a média de cada dificuldade.
 • Telas pequenas: tabuleiros maiores em jogos, desafios e repetições.
 • No iPad, o sudoku importado ocupa um tabuleiro bem maior.
 • Ao importar fotos, menos anotações a lápis são confundidas com números.
