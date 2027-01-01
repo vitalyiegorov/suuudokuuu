@@ -1,6 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
-import { AppText, resolveUnistyleForAnimated } from "@suuudokuuu/ui";
+import { AppText, hasLargeText, resolveUnistyleForAnimated } from "@suuudokuuu/ui";
 import Zap from "lucide-react-native/icons/zap";
+import { useWindowDimensions } from "react-native";
 import Animated, { FadeIn, FadeOut } from "react-native-reanimated";
 import { useUnistyles } from "react-native-unistyles";
 
@@ -17,9 +18,11 @@ export const ChallengeConditionsRow = () => {
   const { theme } = useUnistyles();
 
   const isMotionReduced = useReduceMotion();
+  const { fontScale } = useWindowDimensions();
 
   const rowStyles = resolveUnistyleForAnimated(styles.row);
   const conditions = [t`no pause`, t`recorded`, t`shareable`].join(" · ");
+  const fitProps = !hasLargeText(fontScale) && { adjustsFontSizeToFit: true, numberOfLines: 1 };
   const transitionProps = isMotionReduced
     ? {}
     : { entering: FadeIn.duration(EnterDurationMs), exiting: FadeOut.duration(ExitDurationMs) };
@@ -37,7 +40,7 @@ export const ChallengeConditionsRow = () => {
         strokeWidth={2.4}
       />
 
-      <AppText numberOfLines={1} style={styles.text} variant="captionStrong">
+      <AppText {...fitProps} style={styles.text} variant="captionStrong">
         {conditions}
       </AppText>
     </Animated.View>

@@ -1,8 +1,8 @@
 import { useLingui } from "@lingui/react/macro";
 import { StepScriptStepKindEnum } from "@suuudokuuu/field-core";
-import { AppText } from "@suuudokuuu/ui";
+import { AppText, useAppLayout } from "@suuudokuuu/ui";
 import { useEffect, useRef } from "react";
-import { AccessibilityInfo, ScrollView, type ScrollViewInstance } from "react-native";
+import { AccessibilityInfo, ScrollView, type ScrollViewInstance, View } from "react-native";
 
 import { HintStepNarrationSelectorsEnum } from "../enum/hint-step-narration-selectors.enum.ts";
 import { useGameSnapshot } from "../hook/use-game-snapshot.hook.ts";
@@ -23,6 +23,7 @@ interface Props {
 export const HintStepNarration = ({ step, revealedImplicationCount }: Props) => {
   const { i18n } = useLingui();
   const snapshot = useGameSnapshot();
+  const { width } = useAppLayout();
   const narrationScrollRef = useRef<ScrollViewInstance>(null);
   const narrationText = i18n._(gameGetStepNarration(step, i18n, snapshot.stepScript?.steps));
   const isPlacementPage = snapshot.hintPageIndex === snapshot.hintPageCount - 1;
@@ -48,14 +49,18 @@ export const HintStepNarration = ({ step, revealedImplicationCount }: Props) => 
       testID={HintStepNarrationSelectorsEnum.NARRATION_SCROLL}
     >
       {isWitness ? (
-        <>
-          <HintChainBlocks revealedImplicationCount={revealedImplicationCount} step={step} />
+        <View style={styles.witness}>
+          <HintChainBlocks
+            key={width}
+            revealedImplicationCount={revealedImplicationCount}
+            step={step}
+          />
           <HintChainSentence
             narrationText={narrationText}
             revealedImplicationCount={revealedImplicationCount}
             step={step}
           />
-        </>
+        </View>
       ) : (
         <AppText
           accessibilityLiveRegion="polite"

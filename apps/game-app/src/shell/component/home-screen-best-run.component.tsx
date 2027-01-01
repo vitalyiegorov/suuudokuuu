@@ -1,5 +1,11 @@
 import { useLingui } from "@lingui/react/macro";
-import { AppMetricStrip, AppMetricStripValueItem, AppPressable, AppRow } from "@suuudokuuu/ui";
+import {
+  AppMetricStrip,
+  AppMetricStripValueItem,
+  AppPressable,
+  AppRow,
+  useAppLayout,
+} from "@suuudokuuu/ui";
 import { Link } from "expo-router";
 
 import { isPositiveNumber } from "@rnw-community/shared";
@@ -13,6 +19,7 @@ import { HomeScreenStyles as styles } from "../style/home-screen.style.ts";
 
 export const HomeScreenBestRun = () => {
   const { i18n, t } = useLingui();
+  const { width } = useAppLayout();
   const isGameStarted = useIsGameStarted();
   const { bestScore, bestTime } = useDifficultyStats().reduce(
     (best, stats) => (stats.bestScore > best.bestScore ? stats : best),
@@ -25,7 +32,7 @@ export const HomeScreenBestRun = () => {
 
   const metrics = (
     <>
-      <AppMetricStrip style={styles.bestRunMetrics}>
+      <AppMetricStrip style={styles.bestRunMetrics(width)}>
         <AppMetricStripValueItem label={t`Time`} size="md" value={bestTimeText} />
         <AppMetricStripValueItem
           label={t`Score`}

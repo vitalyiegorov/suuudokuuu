@@ -1,7 +1,8 @@
 import { useLingui } from "@lingui/react/macro";
 import { DifficultyEnum } from "@suuudokuuu/generator";
-import { AppMetricStripValueItem, AppPressable, AppRow } from "@suuudokuuu/ui";
+import { AppMetricStripValueItem, AppPressable, AppRow, hasLargeText } from "@suuudokuuu/ui";
 import { useRouter } from "expo-router";
+import { useWindowDimensions } from "react-native";
 
 import { useTimerText } from "../../@generic/hook/use-timer-text.hook.ts";
 import { getDifficultyMessage } from "../../@generic/util/get-difficulty-message.util.ts";
@@ -26,6 +27,7 @@ interface Props {
 export const HistoryDifficulty = ({ stats }: Props) => {
   const { t } = useLingui();
   const router = useRouter();
+  const isLargeText = hasLargeText(useWindowDimensions().fontScale);
   const {
     averageTime,
     bestRating,
@@ -60,8 +62,14 @@ export const HistoryDifficulty = ({ stats }: Props) => {
   const metrics = (
     <>
       <HistoryDifficultyMetrics>
-        <AppMetricStripValueItem value={bestTimeValueText} />
-        <AppMetricStripValueItem value={averageTimeValueText} />
+        <AppMetricStripValueItem
+          value={bestTimeValueText}
+          {...(isLargeText && { label: t`Best` })}
+        />
+        <AppMetricStripValueItem
+          value={averageTimeValueText}
+          {...(isLargeText && { label: t`Average` })}
+        />
       </HistoryDifficultyMetrics>
       <DisclosureChevron />
     </>

@@ -8,6 +8,7 @@ export { AppChoiceItem } from "./choice/component/app-choice-item.component.tsx"
 export { AppDivider } from "./row/component/app-divider.component.tsx";
 export { AppRow } from "./row/component/app-row.component.tsx";
 export { AppSection } from "./row/component/app-section.component.tsx";
+export { hasLargeText } from "./row/util/has-large-text.util.ts";
 export { AppPressable } from "./press/component/app-pressable.component.tsx";
 export { PressFeedbackContext } from "./press/context/press-feedback.context.ts";
 export { AppSheetHeader } from "./sheet/component/app-sheet-header.component.tsx";

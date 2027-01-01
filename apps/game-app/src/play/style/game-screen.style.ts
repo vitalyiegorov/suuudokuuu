@@ -1,16 +1,36 @@
+import {
+  MaxFontSizeMultiplierConstant,
+  SpacingConstant,
+  TextStylesConstant,
+} from "@suuudokuuu/theme";
 import { appLayoutScreenIsWide } from "@suuudokuuu/ui";
 import { StyleSheet } from "react-native-unistyles";
 
+import { CompactScreenHeightConstant } from "../../@generic/constant/compact-screen-height.constant.ts";
 import { GamePanelConstant } from "../../game/constant/game-panel.constant.ts";
-import { gameGetControlsSlackHeight } from "../../game/util/game-get-controls-slack-height.util.ts";
+import { gameGetChainRowHeight } from "../../game/util/game-get-chain-row-height.util.ts";
 import { gameGetNumpadHeight } from "../../game/util/game-get-numpad-height.util.ts";
+
+const getStackGap = (screenHeight: number): number =>
+  screenHeight < CompactScreenHeightConstant ? SpacingConstant.xs : SpacingConstant.sm;
+
+const spareNarrationLines = 2;
+
+const getHintSpareHeight = (fontScale: number): number =>
+  fontScale > 1
+    ? gameGetChainRowHeight(fontScale) +
+      SpacingConstant.xs +
+      TextStylesConstant.label.lineHeight *
+        spareNarrationLines *
+        Math.min(fontScale, MaxFontSizeMultiplierConstant)
+    : 0;
 
 export const GameScreenStyles = StyleSheet.create((theme, rt) => ({
   container: {
     alignItems: "stretch",
     flex: 1,
     flexDirection: "column",
-    gap: theme.spacing.sm,
+    gap: getStackGap(rt.screen.height),
     justifyContent: "flex-start",
     overflow: "hidden",
     paddingBottom: Math.max(rt.insets.bottom, theme.spacing.sm) + theme.spacing.xs,
@@ -26,7 +46,7 @@ export const GameScreenStyles = StyleSheet.create((theme, rt) => ({
       flexDirection: isWideLayout ? wideGameRowFlexDirection : "column",
       flexGrow: 1,
       flexShrink: 1,
-      gap: isWideLayout ? theme.spacing.lg : theme.spacing.sm,
+      gap: isWideLayout ? theme.spacing.lg : getStackGap(rt.screen.height),
       justifyContent: isWideLayout ? "center" : "flex-start",
       minHeight: 0,
     };
@@ -54,14 +74,15 @@ export const GameScreenStyles = StyleSheet.create((theme, rt) => ({
     flexGrow: 1,
     flexShrink: 1,
   },
-  toolsSlot: {
+  toolsSlot: (controlsHeight: number, canUseHint: boolean) => ({
     alignItems: "center",
     alignSelf: "stretch",
-    flexShrink: 0,
-    justifyContent: "center",
+    flexShrink: 1,
+    height: controlsHeight + (canUseHint ? getHintSpareHeight(rt.fontScale) : 0),
+    justifyContent: "flex-end",
+    minHeight: controlsHeight,
     paddingBottom: theme.spacing.sm,
-    paddingTop: gameGetControlsSlackHeight(rt.fontScale, rt.screen.width, rt.screen.height),
-  },
+  }),
   panelArea: (boardSize: number) => {
     const isWideLayout = appLayoutScreenIsWide(rt.screen);
     const widePanelAreaMaxHeight =

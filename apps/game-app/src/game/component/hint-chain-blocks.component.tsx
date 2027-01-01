@@ -1,7 +1,7 @@
-import { Trans } from "@lingui/react/macro";
 import { StepScriptStepKindEnum } from "@suuudokuuu/field-core";
 import { ChainLinkEnum } from "@suuudokuuu/techniques";
 import { AppText } from "@suuudokuuu/ui";
+import { useState } from "react";
 import { View } from "react-native";
 
 import { isDefined } from "@rnw-community/shared";
@@ -9,7 +9,8 @@ import { isDefined } from "@rnw-community/shared";
 import { HintVisibleLinkCountConstant } from "../constant/hint-visible-link-count.constant.ts";
 import { HintStepNarrationSelectorsEnum } from "../enum/hint-step-narration-selectors.enum.ts";
 import { HintChainBlocksStyles as styles } from "../style/hint-chain-blocks.style.ts";
-import { HintStepNarrationStyles as narrationStyles } from "../style/hint-step-narration.style.ts";
+import { gameGetHiddenProps } from "../util/game-get-hidden-props.util.ts";
+import { gameGetWitnessCandidates } from "../util/game-get-witness-candidates.util.ts";
 
 import { HintChainBlock } from "./hint-chain-block.component.tsx";
 import { HintChainOutcome } from "./hint-chain-outcome.component.tsx";
@@ -18,7 +19,7 @@ import type {
   StepScriptBranchStepInterface,
   StepScriptChainStepInterface,
 } from "@suuudokuuu/field-core";
-import type { ChainCandidateInterface } from "@suuudokuuu/techniques";
+import type { LayoutChangeEvent } from "react-native";
 
 const branchArrow = "→";
 const truncatedChainMarker = "…";
@@ -33,52 +34,54 @@ interface Props {
 }
 
 export const HintChainBlocks = ({ step, revealedImplicationCount }: Props) => {
-  const candidates: readonly ChainCandidateInterface[] =
-    step.kind === StepScriptStepKindEnum.SHOW_CHAIN
-      ? step.chain
-      : [step.branch.assumption, ...step.branch.implications];
+  const [isOldestLinkClipped, setIsOldestLinkClipped] = useState(false);
+  const candidates = gameGetWitnessCandidates(step);
   const linkCount = candidates.length - 1;
   const revealedLinkCount = Math.min(revealedImplicationCount, linkCount);
   const firstVisibleIndex = Math.max(revealedLinkCount - HintVisibleLinkCountConstant, 0);
-  const visibleCandidates = candidates.slice(firstVisibleIndex, revealedLinkCount + 1);
-  const isLinkProgressVisible = linkCount > 0;
+  const newestFirstCandidates = candidates
+    .slice(firstVisibleIndex, revealedLinkCount + 1)
+    .toReversed();
   const isOutcomeVisible =
     step.kind === StepScriptStepKindEnum.SHOW_BRANCH && revealedLinkCount === linkCount;
 
+  const isTruncated = firstVisibleIndex > 0 || isOldestLinkClipped;
+
+  const handleOldestLinkLayout = (event: LayoutChangeEvent) => {
+    setIsOldestLinkClipped(event.nativeEvent.layout.y > 0);
+  };
+
   return (
-    <View style={styles.container} testID={HintStepNarrationSelectorsEnum.CHAIN_BLOCKS}>
-      {isLinkProgressVisible ? (
-        <AppText
-          style={narrationStyles.linkProgress}
-          testID={HintStepNarrationSelectorsEnum.LINK_PROGRESS}
-          tone="hint"
-          variant="captionStrong"
-        >
-          <Trans>
-            Link {revealedLinkCount} of {linkCount}
-          </Trans>
+    <View
+      style={styles.chain}
+      testID={HintStepNarrationSelectorsEnum.CHAIN_BLOCKS}
+      {...gameGetHiddenProps(true)}
+    >
+      {isTruncated ? (
+        <AppText tone="hint" variant="captionStrong">
+          {truncatedChainMarker}
         </AppText>
       ) : null}
-      <View style={styles.chain}>
-        {visibleCandidates.map((candidate, index) => {
-          const candidateIndex = firstVisibleIndex + index;
-          const linkSymbol = isDefined(candidate.link)
-            ? chainLinkSymbols[candidate.link]
-            : branchArrow;
-          const firstLinkSymbol = candidateIndex === 0 ? null : truncatedChainMarker;
-          const blockStyle = candidateIndex === revealedLinkCount ? null : styles.earlierBlock;
+      <View style={styles.newestLinks}>
+        {isOutcomeVisible ? <HintChainOutcome outcome={step.branch.outcome} /> : null}
+        {newestFirstCandidates.map((candidate, index) => {
+          const candidateIndex = revealedLinkCount - index;
+          const nextLink = candidates[candidateIndex + 1]?.link;
+          const linkSymbol = isDefined(nextLink) ? chainLinkSymbols[nextLink] : branchArrow;
+          const isLastBlock = index === 0 && !isOutcomeVisible;
+          const blockStyle = index === 0 ? null : styles.earlierBlock;
 
           return (
             <HintChainBlock
               candidate={candidate}
               key={`${candidate.cell.y}-${candidate.cell.x}-${candidate.value}-${candidateIndex}`}
               style={blockStyle}
+              {...(candidateIndex === firstVisibleIndex && { onLayout: handleOldestLinkLayout })}
             >
-              {index === 0 ? firstLinkSymbol : linkSymbol}
+              {isLastBlock ? null : linkSymbol}
             </HintChainBlock>
           );
         })}
-        {isOutcomeVisible ? <HintChainOutcome outcome={step.branch.outcome} /> : null}
       </View>
     </View>
   );

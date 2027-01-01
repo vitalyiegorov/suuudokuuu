@@ -1,3 +1,5 @@
+import { useWindowDimensions } from "react-native";
+
 import { isDefined } from "@rnw-community/shared";
 
 import { AppPressable } from "../../press/component/app-pressable.component.tsx";
@@ -5,6 +7,7 @@ import { AppFitText } from "../../text/component/app-fit-text.component.tsx";
 import { AppChoiceItemStyles as styles } from "../style/app-choice-item.style.ts";
 
 const MinimumTextScale = 0.8;
+const LargeTextMinimumScale = 0.5;
 
 interface Props {
   readonly detail?: string;
@@ -15,11 +18,15 @@ interface Props {
 }
 
 export const AppChoiceItem = ({ detail, isSelected, onSelect, testID, text }: Props) => {
+  const { fontScale } = useWindowDimensions();
+
   styles.useVariants({ isSelected });
 
+  const minimumFontScale = fontScale > 1 ? LargeTextMinimumScale : MinimumTextScale;
   const accessibilityLabel = isDefined(detail) ? `${text}, ${detail}` : text;
   const accessibilityState = { selected: isSelected };
   const webStateProps = { "aria-pressed": isSelected };
+  const titleStyles = [styles.title, isDefined(detail) && styles.tileTitle];
   const itemStyles = [styles.item, isDefined(detail) && styles.tile];
 
   return (
@@ -32,12 +39,12 @@ export const AppChoiceItem = ({ detail, isSelected, onSelect, testID, text }: Pr
       testID={testID}
       {...webStateProps}
     >
-      <AppFitText minimumFontScale={MinimumTextScale} style={styles.title} variant="label">
+      <AppFitText minimumFontScale={minimumFontScale} style={titleStyles} variant="label">
         {text}
       </AppFitText>
       {isDefined(detail) && (
         <AppFitText
-          minimumFontScale={MinimumTextScale}
+          minimumFontScale={minimumFontScale}
           numberOfLines={2}
           style={styles.detail}
           variant="caption"

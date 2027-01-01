@@ -1,11 +1,10 @@
-import {
-  CompactMaxFontSizeMultiplierConstant,
-  MetricMinimumFontScaleConstant,
-} from "@suuudokuuu/theme";
+import { CompactMaxFontSizeMultiplierConstant } from "@suuudokuuu/theme";
 import { AppText, SystemFontContext } from "@suuudokuuu/ui";
 import { use } from "react";
 
 import { getBrand } from "../../@generic/util/get-brand.util.ts";
+
+const MinimumTextScale = 0.4;
 
 interface Props {
   readonly title: string;
@@ -22,7 +21,7 @@ export const ChromeTitle = ({ title, variant }: Props) => {
         accessibilityRole="header"
         adjustsFontSizeToFit
         maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
-        minimumFontScale={MetricMinimumFontScaleConstant}
+        minimumFontScale={MinimumTextScale}
         numberOfLines={1}
         variant={variant}
       >

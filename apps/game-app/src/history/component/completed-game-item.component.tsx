@@ -1,4 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
+import { CompactMaxFontSizeMultiplierConstant } from "@suuudokuuu/theme";
 import { AppButton, AppCard, AppText } from "@suuudokuuu/ui";
 import { Link } from "expo-router";
 import LucidePlay from "lucide-react-native/icons/play";
@@ -41,6 +42,7 @@ export const CompletedGameItem = ({ game }: Props) => {
         <View style={styles.titleGroup}>
           <AppText
             adjustsFontSizeToFit
+            maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
             numberOfLines={1}
             testID={CompletedGameItemSelectorsEnum.LevelValue}
             tone="hint"
@@ -48,7 +50,12 @@ export const CompletedGameItem = ({ game }: Props) => {
           >
             {levelText}
           </AppText>
-          <AppText adjustsFontSizeToFit numberOfLines={1} variant="heading">
+          <AppText
+            adjustsFontSizeToFit
+            maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
+            numberOfLines={1}
+            variant="heading"
+          >
             {completedDateText}
           </AppText>
         </View>

@@ -15,6 +15,7 @@ export const RatingExplainerStyles = StyleSheet.create((theme, rt) => ({
     gap: theme.spacing.sm,
     justifyContent: "space-between",
   },
+  hardestSolveTitle: { flexShrink: 1 },
   range: {
     fontVariant: ["tabular-nums"],
   },
