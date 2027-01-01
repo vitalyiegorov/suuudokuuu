@@ -643,6 +643,7 @@ msgid "Color cells to follow an idea"
 msgstr "Zellen einfärben, um einer Idee zu folgen"
 
 #: src/game/component/mark-mode-button.component.tsx
+#: src/game/hook/use-keyboard-controls.hook.tsx
 #: src/setting/component/settings-guidance-section.component.tsx
 msgid "Color marks"
 msgstr "Farbmarkierungen"
@@ -1146,6 +1147,7 @@ msgid "Highlight pencil marks"
 msgstr "Notizen hervorheben"
 
 #: src/game/component/hint-button.component.tsx
+#: src/game/hook/use-keyboard-controls.hook.tsx
 msgid "Hint"
 msgstr "Hinweis"
 
@@ -1624,6 +1626,7 @@ msgid "Note {value}, {remaining, plural, one {# left to place} other {# left to 
 msgstr "{remaining, plural, one {{value} notieren, noch # zu setzen} other {{value} notieren, noch # zu setzen}}"
 
 #: src/game/component/input-mode-button.component.tsx
+#: src/game/hook/use-keyboard-controls.hook.tsx
 msgid "Notes mode"
 msgstr "Notizmodus"
 
@@ -1733,6 +1736,7 @@ msgstr "Fehlerlimit erreicht"
 msgid "Paste"
 msgstr "Einfügen"
 
+#: src/game/hook/use-keyboard-controls.hook.tsx
 #: src/play/component/game-actions.component.tsx
 msgid "Pause"
 msgstr "Pause"
@@ -1921,6 +1925,7 @@ msgid "Recording"
 msgstr "Aufnahme"
 
 #: src/game/component/redo-button.component.tsx
+#: src/game/hook/use-keyboard-controls.hook.tsx
 msgid "Redo"
 msgstr "Wiederherstellen"
 
@@ -2160,6 +2165,7 @@ msgid "shareable"
 msgstr "teilbar"
 
 #: src/game/component/auto-candidates-button.component.tsx
+#: src/game/hook/use-keyboard-controls.hook.tsx
 msgid "Show all candidates"
 msgstr "Alle Kandidaten anzeigen"
 
@@ -2606,6 +2612,7 @@ msgid "Unable to start installation"
 msgstr "Installation kann nicht gestartet werden"
 
 #: src/game/component/undo-button.component.tsx
+#: src/game/hook/use-keyboard-controls.hook.tsx
 msgid "Undo"
 msgstr "Rückgängig"
 

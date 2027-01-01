@@ -641,6 +641,7 @@ msgid "Color cells to follow an idea"
 msgstr "Warnai sel untuk mengikuti sebuah ide"
 
 #: src/game/component/mark-mode-button.component.tsx
+#: src/game/hook/use-keyboard-controls.hook.tsx
 #: src/setting/component/settings-guidance-section.component.tsx
 msgid "Color marks"
 msgstr "Tanda warna"
@@ -1144,6 +1145,7 @@ msgid "Highlight pencil marks"
 msgstr "Sorot catatan pensil"
 
 #: src/game/component/hint-button.component.tsx
+#: src/game/hook/use-keyboard-controls.hook.tsx
 msgid "Hint"
 msgstr "Petunjuk"
 
@@ -1622,6 +1624,7 @@ msgid "Note {value}, {remaining, plural, one {# left to place} other {# left to 
 msgstr "{remaining, plural, one {Catat {value}, # tersisa} other {Catat {value}, # tersisa}}"
 
 #: src/game/component/input-mode-button.component.tsx
+#: src/game/hook/use-keyboard-controls.hook.tsx
 msgid "Notes mode"
 msgstr "Mode catatan"
 
@@ -1731,6 +1734,7 @@ msgstr "Kesalahan sudah habis"
 msgid "Paste"
 msgstr "Tempel"
 
+#: src/game/hook/use-keyboard-controls.hook.tsx
 #: src/play/component/game-actions.component.tsx
 msgid "Pause"
 msgstr "Jeda"
@@ -1919,6 +1923,7 @@ msgid "Recording"
 msgstr "Merekam"
 
 #: src/game/component/redo-button.component.tsx
+#: src/game/hook/use-keyboard-controls.hook.tsx
 msgid "Redo"
 msgstr "Ulangi"
 
@@ -2158,6 +2163,7 @@ msgid "shareable"
 msgstr "bisa dibagikan"
 
 #: src/game/component/auto-candidates-button.component.tsx
+#: src/game/hook/use-keyboard-controls.hook.tsx
 msgid "Show all candidates"
 msgstr "Tampilkan semua kandidat"
 
@@ -2604,6 +2610,7 @@ msgid "Unable to start installation"
 msgstr "Tidak dapat memulai penginstalan"
 
 #: src/game/component/undo-button.component.tsx
+#: src/game/hook/use-keyboard-controls.hook.tsx
 msgid "Undo"
 msgstr "Urungkan"
 
