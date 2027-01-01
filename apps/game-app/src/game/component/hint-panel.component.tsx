@@ -1,5 +1,5 @@
 import { HintLevelEnum, buildStepScriptState } from "@suuudokuuu/field-core";
-import { AppCard } from "@suuudokuuu/ui";
+import { AppCard, useAppLayout } from "@suuudokuuu/ui";
 import { Platform, View } from "react-native";
 import Animated, {
   Easing,
@@ -52,6 +52,8 @@ export const HintPanel = ({ controlsTop, availableHeight }: Props) => {
 
   const insets = useSafeAreaInsets();
 
+  const { height } = useAppLayout();
+
   const isMotionReduced = useReduceMotion();
 
   const {
@@ -84,7 +86,7 @@ export const HintPanel = ({ controlsTop, availableHeight }: Props) => {
         testID={HintPanelSelectorsEnum.Root}
         {...(!isMotionReduced && { layout: panelLayout })}
       >
-        <AppCard style={styles.card}>
+        <AppCard style={styles.card(height)}>
           <HintPanelHeader />
           <Animated.View entering={pageEntering} key={hintPageIndex} style={styles.page}>
             {hintLevel === HintLevelEnum.WALKTHROUGH ? (

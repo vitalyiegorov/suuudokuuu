@@ -45,14 +45,14 @@ export const HintPanelStyles = StyleSheet.create((theme, rt) => ({
       zIndex: 10,
     };
   },
-  card: {
+  card: (screenHeight: number) => ({
     flexGrow: 1,
     flexShrink: 1,
     gap: theme.spacing.xs,
     minHeight: 0,
     paddingHorizontal: theme.spacing.md,
-    paddingVertical: gameGetHintSpacing(rt.screen.height),
-  },
+    paddingVertical: gameGetHintSpacing(screenHeight),
+  }),
   container: {
     alignSelf: "center",
     flexGrow: appLayoutScreenIsWide(rt.screen) ? 0 : 1,
@@ -68,11 +68,15 @@ export const HintPanelStyles = StyleSheet.create((theme, rt) => ({
     columnGap: theme.spacing.xs,
     flexDirection: "row",
     flexWrap: "wrap",
-    overflow: "hidden",
     ...(isOneLine && {
       height:
         theme.text.captionStrong.lineHeight *
-        Math.min(rt.fontScale, CompactMaxFontSizeMultiplierConstant),
+          Math.min(rt.fontScale, CompactMaxFontSizeMultiplierConstant) +
+        theme.spacing.sm * 2,
+      marginVertical: -theme.spacing.sm,
+      overflow: "hidden",
+      paddingVertical: theme.spacing.sm,
+      rowGap: theme.spacing.sm,
     }),
   }),
   dismiss: { marginEnd: -theme.spacing.md },
@@ -83,7 +87,6 @@ export const HintPanelStyles = StyleSheet.create((theme, rt) => ({
     minHeight: appLayoutScreenIsWide(rt.screen) ? getWideNarrationMinHeight(rt.fontScale) : 0,
   },
   header: { alignItems: "center", flexDirection: "row", flexShrink: 0, gap: theme.spacing.sm },
-  linkProgress: { fontVariant: ["tabular-nums"] },
   progress: { fontVariant: ["tabular-nums"] },
   titles: { flex: 1 },
   actions: {

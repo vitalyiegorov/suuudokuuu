@@ -27,7 +27,7 @@ export const HintLinkProgress = ({ step, revealedImplicationCount }: Props) => {
   return (
     <AppText
       maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
-      style={styles.linkProgress}
+      style={styles.progress}
       testID={HintStepNarrationSelectorsEnum.LINK_PROGRESS}
       tone="hint"
       variant="caption"
