@@ -90,20 +90,32 @@ export const useKeyActions = (
   const handlePause = useGamePause();
   const { searchHint } = useHintSearch();
 
-  const findBoardAction = (stroke: KeyStrokeInterface): OnEventFn<void> | null => {
-    const { code, key } = stroke;
-    const { isMarkMode, selectedCell, stepScript } = engine.getSnapshot();
-
+  const findCommandAction = ({ code }: KeyStrokeInterface): OnEventFn<void> | null => {
     if (code === "KeyP") {
       return handlePause;
     }
 
-    if (isDefined(stepScript)) {
-      return key === "Escape" ? () => engine.stopStepScript() : null;
+    if (isDefined(engine.getSnapshot().stepScript)) {
+      return null;
     }
 
     if (code === "KeyH") {
       return canUseHint ? () => searchHint() : emptyFn;
+    }
+
+    if (code === "KeyA") {
+      return canToggleAutoCandidates ? () => gameToggleAutoCandidates(engine) : emptyFn;
+    }
+
+    return null;
+  };
+
+  const findBoardAction = (stroke: KeyStrokeInterface): OnEventFn<void> | null => {
+    const { code, key } = stroke;
+    const { isMarkMode, selectedCell, stepScript } = engine.getSnapshot();
+
+    if (isDefined(stepScript)) {
+      return key === "Escape" ? () => engine.stopStepScript() : null;
     }
 
     if (ArrowKeysConstant.has(key)) {
@@ -114,10 +126,6 @@ export const useKeyActions = (
 
     if (key === " " || code === "KeyN") {
       return isDefined(selectedCell) || isMarkMode ? () => gameToggleInputMode(engine) : emptyFn;
-    }
-
-    if (code === "KeyA") {
-      return canToggleAutoCandidates ? () => gameToggleAutoCandidates(engine) : emptyFn;
     }
 
     if (key === "Escape") {
@@ -132,6 +140,10 @@ export const useKeyActions = (
       return null;
     }
 
-    return (canMarkCells ? findMarkAction(engine, stroke) : null) ?? findBoardAction(stroke);
+    return (
+      (canMarkCells ? findMarkAction(engine, stroke) : null) ??
+      findCommandAction(stroke) ??
+      findBoardAction(stroke)
+    );
   };
 };
