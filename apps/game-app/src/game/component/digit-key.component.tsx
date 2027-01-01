@@ -51,6 +51,7 @@ export const DigitKey = ({
   const containerStyle = isDefined(size)
     ? DigitButtonStyles.sizedContainer(size)
     : DigitButtonStyles.container;
+  const hitSlop = isDefined(size) ? 0 : PanelControlConstant.hitSlop;
   const buttonStyles = [
     resolveUnistyleForAnimated(DigitButtonStyles.button),
     style,
@@ -64,7 +65,7 @@ export const DigitKey = ({
         {...props}
         accessibilityState={accessibilityState}
         {...(isDefined(accessibilityState) && getWebButtonStateProps(accessibilityState))}
-        hitSlop={PanelControlConstant.hitSlop}
+        hitSlop={hitSlop}
         style={buttonStyles}
       >
         {children}

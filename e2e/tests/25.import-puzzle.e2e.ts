@@ -37,7 +37,11 @@ test("25 import puzzle", async ({ suuudokuuu }) => {
   });
 
   await core.phase("type, conflict, clear, reset", async () => {
-    await core.tapId(ctx, "ImportScreenSelectors.PadValue.5");
+    const key = await byId(ctx.screen, "ImportScreenSelectors.PadValue.5").boundingBox();
+    if (key === null) {
+      throw new Error("ImportScreenSelectors.PadValue.5 has no bounds");
+    }
+    await ctx.screen.tapAt({ x: key.x + key.width / 2, y: key.y + key.height - 1 });
     await status(ctx, "1 clue · more than one solution");
     await core.tapId(ctx, "ImportScreenSelectors.PadValue.5");
     await status(ctx, "Two 5s in row 1");
