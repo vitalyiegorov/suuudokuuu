@@ -1,8 +1,9 @@
-Petunjuk lebih jelas dan papan lebih besar.
+Main dengan keyboard, petunjuk lebih jelas, dan papan lebih besar.
 
+• Keyboard fisik: petunjuk, jeda, catatan, tanda warna, urungkan, dan ulangi.
 • Petunjuk rantai menampilkan kalimat utuh dan tautan terbaru.
-• Teks besar: Statistik menyebut waktu terbaik dan rata-rata tiap tingkat kesulitan.
 • Layar kecil: papan lebih besar saat bermain, menjawab tantangan, dan memutar ulang.
 • Di iPad, sudoku yang kamu impor tampil di papan yang jauh lebih besar.
-• Saat mengimpor foto, catatan pensil lebih jarang terbaca sebagai angka.
-• Angka yang kamu isi muncul lebih cepat.
+• Impor foto membaca halaman melengkung lebih baik dan lebih jarang mengira catatan pensil sebagai angka.
+• Permainan yang sangat panjang kini bisa dibagikan lewat tautan.
+• Teks besar: Statistik menyebut waktu terbaik dan rata-rata tiap tingkat kesulitan.

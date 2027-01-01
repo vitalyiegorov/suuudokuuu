@@ -1,8 +1,7 @@
-Dicas mais claras e tabuleiros maiores.
+Jogue com teclado, dicas mais claras e tabuleiros maiores.
 
+• Teclado físico: dicas, pausa, anotações, marcas de cor, desfazer e refazer.
 • As dicas com cadeias mostram a frase inteira e as ligações mais novas.
-• Texto grande: as estatísticas indicam o melhor tempo e a média de cada dificuldade.
 • Telas pequenas: tabuleiros maiores em jogos, desafios e repetições.
 • Em tablets, o sudoku importado ocupa um tabuleiro bem maior.
-• Ao importar fotos, menos anotações a lápis são confundidas com números.
-• O número que você coloca aparece mais rápido.
+• A importação de fotos lê melhor páginas curvas e confunde menos anotações a lápis com números.
