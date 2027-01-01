@@ -1,9 +1,8 @@
-Marcas de cor, um design claro e um jogo mais calmo.
+Dicas mais claras e tabuleiros maiores.
 
-• Novo: marque células com quatro cores para seguir uma ideia.
-• Todas as telas têm agora um só design e são mais fáceis de ler.
-• As dicas mostram o custo em pontos e, no fim, o motivo.
-• Um número errado fica claro na hora, e toques rápidos não se perdem.
-• Um sudoku compartilhado pergunta antes de substituir seu jogo.
-• A importação lê mais fotos e textos.
-• Corrigido: tela branca após vencer e botão Voltar que fechava o app.
+• As dicas com cadeias mostram a frase inteira, e as ligações mais novas ficam à vista.
+• Texto grande: as estatísticas indicam o melhor tempo e a média em cada linha.
+• Telas pequenas: tabuleiros maiores em jogos, desafios e repetições.
+• Em tablets, o sudoku importado ocupa um tabuleiro bem maior.
+• Ao importar uma foto, as anotações a lápis não são mais lidas como números.
+• Com teclado: H para dica, P para pausar, Ctrl+Z para desfazer.

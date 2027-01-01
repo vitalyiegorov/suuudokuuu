@@ -1,9 +1,8 @@
-Färgmarkeringar, en tydlig design och ett lugnare spel.
+Tydligare ledtrådar, bättre stor text och större bräden.
 
-• Nytt: markera rutor med fyra färger för att följa en idé.
-• Alla skärmar har nu samma design och är lättare att läsa.
-• Ledtrådar visar först vad de kostar i poäng och slutar med förklaringen.
-• En felaktig siffra syns direkt, och snabba tryck går inte förlorade.
-• Ett delat pussel frågar innan det ersätter ditt spel.
-• Importen läser fler foton och texter.
-• Rättat: vit skärm efter en vinst och att Bakåt stängde appen.
+• Ledtrådar om en kedja visar hela meningen, och de nyaste länkarna syns alltid.
+• Stor text: statistiken anger bästa tid och snitt på varje rad.
+• Små skärmar: större bräden i spel, utmaningar och repriser.
+• På surfplattor fyller ett importerat pussel ett mycket större bräde.
+• Fotoimporten hoppar över anteckningar i stället för att läsa dem som siffror.
+• Med tangentbord: H för ledtråd, P för paus, Ctrl+Z för att ångra.

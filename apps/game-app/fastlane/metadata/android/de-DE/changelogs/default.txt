@@ -1,9 +1,8 @@
-Farbmarkierungen, ein klares Design und ein ruhigeres Spiel.
+Klarere Tipps und größere Bretter.
 
-• Neu: Markiere Felder mit vier Farben, um einer Idee zu folgen.
-• Alle Bildschirme haben jetzt ein Design und sind besser lesbar.
-• Tipps nennen zuerst ihre Punktkosten und am Ende den Grund.
-• Eine falsche Ziffer fällt sofort auf, schnelles Tippen zählt.
-• Ein geteiltes Rätsel fragt, bevor es dein Spiel ersetzt.
-• Der Import liest mehr Fotos und Texte.
-• Behoben: weißer Bildschirm nach Siegen, „Zurück“ schloss die App.
+• Tipps zu einer Kette zeigen den ganzen Satz, und die neuesten Verbindungen bleiben im Blick.
+• Große Schrift: Die Statistik nennt Bestzeit und Schnitt in jeder Zeile.
+• Kleine Displays: größere Bretter in Spiel, Duell und Wiederholung.
+• Auf Tablets füllt ein importiertes Rätsel ein viel größeres Brett.
+• Der Foto-Import lässt Notizen weg, statt sie als Ziffern zu lesen.
+• Mit Tastatur: H für Tipp, P für Pause, Strg+Z macht rückgängig.

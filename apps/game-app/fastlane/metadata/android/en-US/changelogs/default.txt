@@ -1,9 +1,8 @@
-Color marks, one clear design and a calmer game.
+Clearer hints, better large text and bigger boards.
 
-• New: mark cells with four colors to follow an idea.
-• All screens now share one design and are easier to read.
-• Hints show their cost in points first and end with the reason.
-• A wrong digit is easy to see, and quick taps are no longer lost.
-• A shared puzzle asks before it replaces your running game.
-• Import reads more photos and texts.
-• Fixed: a white screen after a win, and Back closing the app.
+• Hints on a chain show their whole sentence, and the newest links stay in view.
+• Large text: Statistics name the best and average time in every row.
+• Small screens: bigger boards in games, challenges and replays.
+• On tablets, a puzzle you import fills a much larger board.
+• Photo import leaves pencil marks out instead of reading them as digits.
+• With a keyboard: H for a hint, P to pause, Ctrl+Z to undo.
