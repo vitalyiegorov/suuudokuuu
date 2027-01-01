@@ -3,6 +3,19 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.59.0](https://github.com/vitalyiegorov/suuudokuuu/compare/v2.58.1...v2.59.0) (2027-01-01)
+
+
+### Features
+
+* **game-app:** play fully on a desktop with the keyboard and a small window ([#1128](https://github.com/vitalyiegorov/suuudokuuu/issues/1128)) ([763a519](https://github.com/vitalyiegorov/suuudokuuu/commit/763a5197cdd804b4c9a25ed3b5bccd02b70d125c))
+
+
+### Bug Fixes
+
+* enlarge photo import on tablets and leave pencil marks empty ([#1127](https://github.com/vitalyiegorov/suuudokuuu/issues/1127)) ([083dba1](https://github.com/vitalyiegorov/suuudokuuu/commit/083dba12c12fde78aec487526db20661c6f5bd06))
+* **game-app:** show whole hint sentences and label times at large text ([#1130](https://github.com/vitalyiegorov/suuudokuuu/issues/1130)) ([da9cfd6](https://github.com/vitalyiegorov/suuudokuuu/commit/da9cfd601d8dd9e00e3856271243b02c0f9e289a))
+
 ## [2.58.1](https://github.com/vitalyiegorov/suuudokuuu/compare/v2.58.0...v2.58.1) (2026-12-31)
 
 
