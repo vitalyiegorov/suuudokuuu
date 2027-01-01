@@ -1,6 +1,6 @@
 {
   "name": "@suuudokuuu/mcp-app",
-  "version": "2.58.1",
+  "version": "2.59.0",
   "private": true,
   "type": "module",
   "sideEffects": false,
