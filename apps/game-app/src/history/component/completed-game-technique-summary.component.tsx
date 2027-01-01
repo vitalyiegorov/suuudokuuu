@@ -14,7 +14,7 @@ import { getRunTechniqueEvents } from "../../challenge/util/get-run-technique-ev
 import { decodeSharedGameState } from "../../game/util/decode-shared-game-state.util.ts";
 import { appRuntime } from "../../storage/runtime/app.runtime.ts";
 import { CompletedGameTechniqueSummarySelectorsEnum } from "../enum/completed-game-technique-summary-selectors.enum.ts";
-import { CompletedGameTechniqueSummaryStyles as styles } from "../style/completed-game-technique-summary.style.ts";
+import { CompletedGameTechniqueSummaryStyles } from "../style/completed-game-technique-summary.style.ts";
 import { getReplayTimeline } from "../util/get-replay-timeline.util.ts";
 import { historyGetTechniqueUsageList } from "../util/history-get-technique-usage-list.util.ts";
 
@@ -61,7 +61,7 @@ const emptySummary: CompletedGameSummaryInterface = {
 };
 
 export const CompletedGameTechniqueSummary = ({ encodedState, variant = "list" }: Props) => {
-  styles.useVariants({ variant });
+  const styles = CompletedGameTechniqueSummaryStyles.useVariants({ variant });
   const { t } = useLingui();
   const [summary, setSummary] = useState<readonly [string, CompletedGameSummaryInterface]>([
     "",

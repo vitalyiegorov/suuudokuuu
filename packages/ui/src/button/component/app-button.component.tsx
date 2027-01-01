@@ -4,7 +4,7 @@ import { View } from "react-native";
 import { isDefined } from "@rnw-community/shared";
 
 import { AppText } from "../../text/component/app-text.component.tsx";
-import { AppButtonStyles as styles } from "../style/app-button.style.ts";
+import { AppButtonStyles } from "../style/app-button.style.ts";
 import { appButtonGetTextColor } from "../util/app-button-get-text-color.util.ts";
 
 import { AppButtonFrame } from "./app-button-frame.component.tsx";
@@ -32,7 +32,7 @@ export const AppButton = ({
   variant = "primary",
   ...props
 }: Props) => {
-  styles.useVariants({ size, variant });
+  const styles = AppButtonStyles.useVariants({ size, variant });
 
   const buttonStyles = [styles.button, style];
   const titleLineCount = isDefined(detail) ? 1 : 2;

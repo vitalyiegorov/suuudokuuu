@@ -3,6 +3,8 @@ const { existsSync } = require("node:fs");
 const path = require("node:path");
 
 const { getDefaultConfig } = require("expo/metro-config");
+const { withUnistylesConfig } = require("react-native-unistyles/metro");
+const { getBundleModeMetroConfig } = require("react-native-worklets/bundleMode");
 
 process.env.EXPO_METRO_CACHE_OUTPUT_DIR ??= path.resolve(__dirname, "node_modules/.cache/metro");
 
@@ -71,4 +73,4 @@ config.resolver.resolveRequest = (context, moduleName, platform) => {
   return existsSync(webFilePath) ? { ...resolution, filePath: webFilePath } : resolution;
 };
 
-module.exports = require("react-native-worklets/bundleMode").getBundleModeMetroConfig(config);
+module.exports = withUnistylesConfig(getBundleModeMetroConfig(config));

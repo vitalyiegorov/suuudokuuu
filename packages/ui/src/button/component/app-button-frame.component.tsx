@@ -1,7 +1,7 @@
 import { View } from "react-native";
 
 import { AppPressable } from "../../press/component/app-pressable.component.tsx";
-import { AppButtonFrameStyles as styles } from "../style/app-button-frame.style.ts";
+import { AppButtonFrameStyles } from "../style/app-button-frame.style.ts";
 import { appButtonGetTextColor } from "../util/app-button-get-text-color.util.ts";
 
 import { AppButtonLoader } from "./app-button-loader.component.ts";
@@ -30,7 +30,7 @@ export const AppButtonFrame = ({
   variant = "primary",
   ...props
 }: Props) => {
-  styles.useVariants({ size, variant });
+  const styles = AppButtonFrameStyles.useVariants({ size, variant });
 
   const isDisabled = isLoading || disabled === true;
   const buttonState = {
