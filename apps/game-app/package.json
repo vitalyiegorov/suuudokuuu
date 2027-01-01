@@ -29,7 +29,7 @@
     "@effect/sql-sqlite-wasm": "4.2.1",
     "@effect/wa-sqlite": "0.2.1",
     "@expo/fingerprint": "~0.21.9",
-    "@formatjs/intl-pluralrules": "6.4.0",
+    "@formatjs/intl-pluralrules": "8.0.1",
     "@lingui/core": "6.13.0",
     "@lingui/react": "6.13.0",
     "@op-engineering/op-sqlite": "18.2.5",
