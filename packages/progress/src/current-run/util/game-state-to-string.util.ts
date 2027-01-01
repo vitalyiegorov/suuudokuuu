@@ -73,7 +73,7 @@ const toShareableTimelineEvents = (events: readonly TimelineEventType[]): Timeli
     }
   }
 
-  for (const [index, event] of [...shareableEvents.entries()].reverse()) {
+  for (const [index, event] of [...shareableEvents.entries()].toReversed()) {
     const ts = Math.min(event.ts + carriedSeconds, MAX_TIMELINE_TIMESTAMP);
 
     shareableEvents[index] = { ...event, ts };

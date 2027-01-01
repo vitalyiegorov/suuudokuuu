@@ -16,7 +16,6 @@ import { solveHomography } from "./solve-homography.util.ts";
 import { straightenBoard } from "./straighten-board.util.ts";
 import { warpBoard } from "./warp-board.util.ts";
 
-import type { BinaryImageInterface } from "../../image/interface/binary-image.interface.ts";
 import type { GrayImageInterface } from "../../image/interface/gray-image.interface.ts";
 import type { RgbaImageInterface } from "../../image/interface/rgba-image.interface.ts";
 import type { PointInterface } from "../interface/point.interface.ts";
@@ -134,7 +133,7 @@ const readOrdinaryBoard = (luma: GrayImageInterface, corners: readonly PointInte
 const refitBoard = <Board extends WarpedBoardInterface>(
   luma: GrayImageInterface,
   board: Board | null,
-  fitCorners: (mask: BinaryImageInterface) => PointInterface[] | null,
+  fitCorners: (mask: WarpedBoardInterface["mask"]) => PointInterface[] | null,
 ) => {
   if (board === null || board.rowOffsets !== null) {
     return board;
