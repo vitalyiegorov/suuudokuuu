@@ -3,7 +3,7 @@ import { use, useEffect } from "react";
 
 import { emptyFn, isDefined } from "@rnw-community/shared";
 
-import { ARROW_KEYS } from "../constant/arrow-keys.constant.ts";
+import { ArrowKeysConstant } from "../constant/arrow-keys.constant.ts";
 import { GameContext } from "../context/game.context.ts";
 
 import { useHistoryShortcut } from "./use-history-shortcut.hook.ts";
@@ -75,7 +75,7 @@ export const useKeyboardControls = (
         return;
       }
 
-      const isArrowKey = ARROW_KEYS.has(event.key);
+      const isArrowKey = ArrowKeysConstant.has(event.key);
 
       event.preventDefault();
 

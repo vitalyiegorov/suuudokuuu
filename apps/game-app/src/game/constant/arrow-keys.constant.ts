@@ -1,1 +1,1 @@
-export const ARROW_KEYS = new Set(["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"]);
+export const ArrowKeysConstant = new Set(["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"]);

@@ -3,7 +3,7 @@ import { use } from "react";
 
 import { emptyFn, isDefined } from "@rnw-community/shared";
 
-import { ARROW_KEYS } from "../constant/arrow-keys.constant.ts";
+import { ArrowKeysConstant } from "../constant/arrow-keys.constant.ts";
 import { GameContext } from "../context/game.context.ts";
 import { gameFindMarkKeyAction } from "../util/game-find-mark-key-action.util.ts";
 import { gameToggleAutoCandidates } from "../util/game-toggle-auto-candidates.util.ts";
@@ -106,7 +106,7 @@ export const useKeyActions = (
       return canUseHint ? () => searchHint() : emptyFn;
     }
 
-    if (ARROW_KEYS.has(key)) {
+    if (ArrowKeysConstant.has(key)) {
       const currentCell = selectedCell ?? getFieldCell(engine.Sudoku.Field, { x: 0, y: 0 });
 
       return () => onSelectCell(gameGetArrowTargetCell(engine.Sudoku, currentCell, key));
