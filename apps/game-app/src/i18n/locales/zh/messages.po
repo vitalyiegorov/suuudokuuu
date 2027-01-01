@@ -366,6 +366,7 @@ msgid "Be wise, be smart, be quick..."
 msgstr "想得巧，落得快..."
 
 #: src/history/component/history-difficulties.component.tsx
+#: src/history/component/history-difficulty.component.tsx
 msgid "Best"
 msgstr "最佳"
 
@@ -1362,7 +1363,7 @@ msgstr "浅色叠加层"
 msgid "Light warm-up"
 msgstr "轻度热身"
 
-#: src/game/component/hint-chain-blocks.component.tsx
+#: src/game/component/hint-link-progress.component.tsx
 msgid "Link {revealedLinkCount} of {linkCount}"
 msgstr "第 {revealedLinkCount} 环，共 {linkCount} 环"
 

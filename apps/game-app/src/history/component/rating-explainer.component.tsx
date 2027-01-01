@@ -75,7 +75,7 @@ export const RatingExplainer = ({ rating, isCeiling, bestRating }: Props) => {
       </View>
 
       <View style={styles.hardestSolveRow}>
-        <AppText accessibilityRole="header" variant="label">
+        <AppText accessibilityRole="header" style={styles.hardestSolveTitle} variant="label">
           <Trans>Your hardest solve</Trans>
         </AppText>
         {hasBestRating && (

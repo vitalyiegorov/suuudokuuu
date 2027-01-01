@@ -9,17 +9,18 @@ import { LoserScreenSelectorsEnum } from "../enum/loser-screen-selectors.enum.ts
 import { LoserScreenActionsStyles as styles } from "../style/loser-screen-actions.style.ts";
 
 import { NewPuzzleButton } from "./new-puzzle-button.component.tsx";
-import { RetryPuzzleButton } from "./retry-puzzle-button.component.tsx";
 
 import type { GameSetupInterface } from "../../game/interface/game-setup.interface.ts";
 import type { CurrentRunType } from "@suuudokuuu/progress";
+import type { ReactNode } from "react";
 
 interface Props {
+  readonly children: ReactNode;
   readonly gameState: CurrentRunType;
   readonly retrySetup: GameSetupInterface;
 }
 
-export const LoserScreenActions = ({ gameState, retrySetup }: Props) => {
+export const LoserScreenActions = ({ children, gameState, retrySetup }: Props) => {
   const { t } = useLingui();
 
   const homeAction = (
@@ -29,16 +30,13 @@ export const LoserScreenActions = ({ gameState, retrySetup }: Props) => {
     />
   );
 
-  const canReplay = isPuzzleShareable(gameState);
-  const shareAction = canReplay ? (
+  const shareAction = isPuzzleShareable(gameState) ? (
     <PuzzleShareButton gameState={gameState} testID={LoserScreenSelectorsEnum.ShareButton} />
   ) : null;
 
   return (
     <View style={styles.container}>
-      {canReplay ? (
-        <RetryPuzzleButton gameState={gameState} testID={LoserScreenSelectorsEnum.RetryButton} />
-      ) : null}
+      {children}
 
       <AppActionBar left={shareAction} right={homeAction}>
         <NewPuzzleButton

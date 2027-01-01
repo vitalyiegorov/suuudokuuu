@@ -366,6 +366,7 @@ msgid "Be wise, be smart, be quick..."
 msgstr "समझदारी से सोचें, तेज़ चलें..."
 
 #: src/history/component/history-difficulties.component.tsx
+#: src/history/component/history-difficulty.component.tsx
 msgid "Best"
 msgstr "बेस्ट"
 
@@ -1362,7 +1363,7 @@ msgstr "हल्का ओवरले"
 msgid "Light warm-up"
 msgstr "हल्का वार्म-अप"
 
-#: src/game/component/hint-chain-blocks.component.tsx
+#: src/game/component/hint-link-progress.component.tsx
 msgid "Link {revealedLinkCount} of {linkCount}"
 msgstr "कुल {linkCount} में से कड़ी {revealedLinkCount}"
 

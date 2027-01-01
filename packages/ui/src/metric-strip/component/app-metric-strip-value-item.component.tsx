@@ -7,7 +7,7 @@ interface Props extends Pick<
   ComponentProps<typeof AppMetricStripValue>,
   "size" | "testID" | "value"
 > {
-  readonly label?: string;
+  readonly label?: string | undefined;
 }
 
 export const AppMetricStripValueItem = ({ label, ...props }: Props) => (

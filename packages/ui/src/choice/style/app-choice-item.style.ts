@@ -1,6 +1,8 @@
 import { StyleSheet } from "react-native-unistyles";
 
-export const AppChoiceItemStyles = StyleSheet.create((theme) => ({
+const LargeTextTitleWidth = "85%";
+
+export const AppChoiceItemStyles = StyleSheet.create((theme, rt) => ({
   detail: {
     textAlign: "center",
     variants: {
@@ -35,6 +37,7 @@ export const AppChoiceItemStyles = StyleSheet.create((theme) => ({
     minHeight: theme.control.lg,
     paddingHorizontal: theme.spacing.xs,
   },
+  tileTitle: { maxWidth: rt.fontScale > 1 ? LargeTextTitleWidth : "100%" },
   title: {
     textAlign: "center",
     variants: {

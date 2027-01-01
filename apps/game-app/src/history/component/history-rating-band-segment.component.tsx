@@ -39,7 +39,7 @@ export const HistoryRatingBandSegment = ({ band, count, maxCount, testID }: Prop
     <View style={styles.segment} testID={testID}>
       <View style={styles.barBlock}>
         {hasCount ? (
-          <AppText allowFontScaling={false} style={styles.count} variant="overline">
+          <AppText style={styles.count} variant="overline">
             {count}
           </AppText>
         ) : null}

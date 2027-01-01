@@ -1,6 +1,7 @@
 import { StyleSheet } from "react-native-unistyles";
 
 export const ImportSourcesStyles = StyleSheet.create((theme) => ({
+  scan: { gap: theme.spacing.xs },
   sources: {
     alignSelf: "center",
     gap: theme.spacing.lg,
@@ -9,10 +10,10 @@ export const ImportSourcesStyles = StyleSheet.create((theme) => ({
   },
   text: { textAlign: "center" },
   rows: { marginHorizontal: -theme.spacing.inset },
-  footerSlot: {
+  footerSlot: (hasNote: boolean) => ({
     alignItems: "center",
     gap: theme.spacing.xs,
     justifyContent: "center",
-    minHeight: 64,
-  },
+    minHeight: hasNote ? theme.control.lg : theme.control.sm,
+  }),
 }));

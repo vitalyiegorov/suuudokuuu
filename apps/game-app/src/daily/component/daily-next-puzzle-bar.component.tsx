@@ -1,6 +1,7 @@
 import { plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
 import { findDailyDifficulty } from "@suuudokuuu/puzzle-forge";
+import { CompactMaxFontSizeMultiplierConstant } from "@suuudokuuu/theme";
 import { AppText } from "@suuudokuuu/ui";
 import LucideClock from "lucide-react-native/icons/clock";
 import { use } from "react";
@@ -53,12 +54,15 @@ export const DailyNextPuzzleBar = ({ children, nowMs, todayDayNumber }: Props) =
 
       <View style={styles.texts}>
         <AppText
-          numberOfLines={2}
+          maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
           style={styles.countdown}
           testID={DailyNextPuzzleBarSelectorsEnum.Countdown}
           variant="label"
         >
-          {t`New puzzle in ${hoursText} ${minutesText}`}
+          {t`New puzzle in ${hoursText} ${minutesText}`.replace(
+            ` ${minutesText}`,
+            `${NoBreakSpace}${minutesText}`,
+          )}
         </AppText>
 
         <View style={styles.tomorrow}>

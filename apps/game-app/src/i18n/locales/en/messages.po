@@ -368,6 +368,7 @@ msgid "Be wise, be smart, be quick..."
 msgstr "Be wise, be smart, be quick..."
 
 #: src/history/component/history-difficulties.component.tsx
+#: src/history/component/history-difficulty.component.tsx
 msgid "Best"
 msgstr "Best"
 
@@ -1364,7 +1365,7 @@ msgstr "Light overlay"
 msgid "Light warm-up"
 msgstr "Light warm-up"
 
-#: src/game/component/hint-chain-blocks.component.tsx
+#: src/game/component/hint-link-progress.component.tsx
 msgid "Link {revealedLinkCount} of {linkCount}"
 msgstr "Link {revealedLinkCount} of {linkCount}"
 

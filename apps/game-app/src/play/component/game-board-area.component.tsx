@@ -2,6 +2,8 @@ import { useAppLayout } from "@suuudokuuu/ui";
 import { View } from "react-native";
 
 import { Field } from "../../game/component/field.component.tsx";
+import { useCanUseHint } from "../../game/hook/use-can-use-hint.hook.ts";
+import { useControlsHeight } from "../hook/use-controls-height.hook.ts";
 import { GameScreenStyles as styles } from "../style/game-screen.style.ts";
 
 import { GameInputTools } from "./game-input-tools.component.tsx";
@@ -30,6 +32,7 @@ export const GameBoardArea = ({
   ref,
 }: Props) => {
   const isWideLayout = useAppLayout().sizeClass === "wide";
+  const toolsSlotStyle = styles.toolsSlot(useControlsHeight(), useCanUseHint());
 
   return (
     <View onLayout={onLayout} style={styles.boardArea}>
@@ -38,7 +41,7 @@ export const GameBoardArea = ({
       <Field cellMargin={cellMargin} cellSize={cellSize} onPressCell={onPressCell} ref={ref} />
 
       {isWideLayout ? null : (
-        <View onLayout={onControlsLayout} style={styles.toolsSlot}>
+        <View onLayout={onControlsLayout} style={toolsSlotStyle}>
           <GameInputTools />
         </View>
       )}

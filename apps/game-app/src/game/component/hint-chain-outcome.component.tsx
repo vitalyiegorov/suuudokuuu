@@ -1,7 +1,4 @@
 import { ForcingOutcomeKindEnum } from "@suuudokuuu/techniques";
-import { View } from "react-native";
-
-import { HintChainBlocksStyles as styles } from "../style/hint-chain-blocks.style.ts";
 
 import { HintChainBlock } from "./hint-chain-block.component.tsx";
 import { HintChainContradiction } from "./hint-chain-contradiction.component.tsx";
@@ -13,26 +10,20 @@ interface Props {
 }
 
 export const HintChainOutcome = ({ outcome }: Props) => {
-  const arrow = "→";
-
   if (outcome.kind === ForcingOutcomeKindEnum.COMMON_PLACEMENT) {
-    return <HintChainBlock candidate={outcome}>{arrow}</HintChainBlock>;
+    return <HintChainBlock candidate={outcome} />;
   }
 
   if (outcome.kind === ForcingOutcomeKindEnum.COMMON_ELIMINATIONS) {
-    return (
-      <View style={styles.chain}>
-        {outcome.eliminations.map((candidate) => (
-          <HintChainBlock
-            candidate={candidate}
-            key={`${candidate.cell.y}-${candidate.cell.x}-${candidate.value}`}
-            operator="≠"
-          >
-            {arrow}
-          </HintChainBlock>
-        ))}
-      </View>
-    );
+    return outcome.eliminations
+      .toReversed()
+      .map((candidate) => (
+        <HintChainBlock
+          candidate={candidate}
+          key={`${candidate.cell.y}-${candidate.cell.x}-${candidate.value}`}
+          operator="≠"
+        />
+      ));
   }
 
   return <HintChainContradiction outcome={outcome} />;

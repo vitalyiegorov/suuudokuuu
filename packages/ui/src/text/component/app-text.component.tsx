@@ -57,7 +57,18 @@ export const AppText = ({
       paddingVertical: roomAroundLine,
       top: -roomAroundLine,
     };
-  const textStyles = [styles.text, variantStyles, uncutStyle, style];
+  const isShrunkTitle =
+    Platform.OS === "ios" &&
+    fontScale > 1 &&
+    variant === "title" &&
+    props.adjustsFontSizeToFit === true;
+  const textStyles = [
+    styles.text,
+    variantStyles,
+    uncutStyle,
+    isShrunkTitle && { lineHeight: void 0 },
+    style,
+  ];
 
   return <FitText {...props} maxFontSizeMultiplier={maxFontSizeMultiplier} style={textStyles} />;
 };

@@ -1,5 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { AppButton, AppDivider, AppText } from "@suuudokuuu/ui";
+import { Breakpoints } from "@suuudokuuu/theme";
+import { AppButton, AppDivider, AppText, useAppLayout } from "@suuudokuuu/ui";
 import LucideClipboardPaste from "lucide-react-native/icons/clipboard-paste";
 import LucideImage from "lucide-react-native/icons/image";
 import LucidePencil from "lucide-react-native/icons/pencil";
@@ -23,17 +24,27 @@ interface Props {
 
 export const ImportSources = ({ children, onScan, onPhotos, onPaste, onType }: Props) => {
   const { t } = useLingui();
+  const isNoteUnderScan = useAppLayout().width >= Breakpoints.md;
+
+  const note = (
+    <AppText style={styles.text} tone="hint" variant="caption">
+      <Trans>Recognized on your device</Trans>
+    </AppText>
+  );
 
   return (
     <View style={styles.sources} testID={ImportScreenSelectorsEnum.Sources}>
-      <AppButton
-        accessibilityLabel={t`Scan a puzzle`}
-        detail={t`Newspaper, book or screen`}
-        icon={LucideScanLine}
-        onPress={onScan}
-        testID={ImportScreenSelectorsEnum.ScanButton}
-        text={t`Scan a puzzle`}
-      />
+      <View style={styles.scan}>
+        <AppButton
+          accessibilityLabel={t`Scan a puzzle`}
+          detail={t`Newspaper, book or screen`}
+          icon={LucideScanLine}
+          onPress={onScan}
+          testID={ImportScreenSelectorsEnum.ScanButton}
+          text={t`Scan a puzzle`}
+        />
+        {isNoteUnderScan ? note : null}
+      </View>
       <View style={styles.rows}>
         <ImportSourceRow
           icon={LucideImage}
@@ -56,12 +67,8 @@ export const ImportSources = ({ children, onScan, onPhotos, onPaste, onType }: P
           title={t`Type it in`}
         />
       </View>
-      <View style={styles.footerSlot}>
-        {children ?? (
-          <AppText style={styles.text} tone="hint" variant="caption">
-            <Trans>Recognized on your device</Trans>
-          </AppText>
-        )}
+      <View style={styles.footerSlot(!isNoteUnderScan)}>
+        {children ?? (isNoteUnderScan ? null : note)}
       </View>
     </View>
   );

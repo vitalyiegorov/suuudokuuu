@@ -1,5 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
-import { HintLevelEnum } from "@suuudokuuu/field-core";
+import { HintLevelEnum, StepScriptStepKindEnum } from "@suuudokuuu/field-core";
 import { SolutionTechniqueEnum } from "@suuudokuuu/techniques";
 import { CompactMaxFontSizeMultiplierConstant } from "@suuudokuuu/theme";
 import { AppIconButton, AppText } from "@suuudokuuu/ui";
@@ -7,10 +7,9 @@ import LucideX from "lucide-react-native/icons/x";
 import { use, useEffect, useRef } from "react";
 import { View } from "react-native";
 
-import { isDefined, isNotEmptyString } from "@rnw-community/shared";
+import { isDefined } from "@rnw-community/shared";
 
 import { techniqueLabelsConstant } from "../../@generic/constant/technique-labels.constant.ts";
-import { i18nIsRightToLeftLocale } from "../../@generic/util/i18n-is-right-to-left-locale.util.ts";
 import { HintPanelEnterDurationMillisecondsConstant } from "../constant/hint-panel-enter-duration-milliseconds.constant.ts";
 import { GameContext } from "../context/game.context.ts";
 import { HintPanelSelectorsEnum } from "../enum/hint-panel-selectors.enum.ts";
@@ -18,6 +17,8 @@ import { HintStepNarrationSelectorsEnum } from "../enum/hint-step-narration-sele
 import { useGameSnapshot } from "../hook/use-game-snapshot.hook.ts";
 import { HintPanelStyles as styles } from "../style/hint-panel.style.ts";
 
+import { HintFollowingTechniques } from "./hint-following-techniques.component.tsx";
+import { HintLinkProgress } from "./hint-link-progress.component.tsx";
 import { HintPanelProgress } from "./hint-panel-progress.component.tsx";
 
 import type { HostInstance } from "react-native";
@@ -29,14 +30,8 @@ export const HintPanelHeader = () => {
   const headerRef = useRef<HostInstance>(null);
 
   const { hintLevel, stepIndex, stepScript } = snapshot;
-  const technique =
-    hintLevel === HintLevelEnum.WALKTHROUGH
-      ? stepScript?.steps.at(stepIndex)?.narration.technique
-      : stepScript?.technique;
-  const remainingSteps = stepScript?.steps.slice(
-    hintLevel === HintLevelEnum.WALKTHROUGH ? stepIndex : 0,
-  );
-  const remainingTechniques = [...new Set(remainingSteps?.map((step) => step.narration.technique))];
+  const step = hintLevel === HintLevelEnum.WALKTHROUGH ? stepScript?.steps.at(stepIndex) : null;
+  const technique = step?.narration.technique ?? stepScript?.technique;
 
   useEffect(() => {
     const focusTimeout = setTimeout(
@@ -53,16 +48,14 @@ export const HintPanelHeader = () => {
     return null;
   }
 
-  const getTechniqueName = (stepTechnique: SolutionTechniqueEnum): string =>
-    stepTechnique === SolutionTechniqueEnum.Guess
+  const techniqueName =
+    technique === SolutionTechniqueEnum.Guess
       ? t`Reveal`
-      : i18n._(techniqueLabelsConstant[stepTechnique]);
-  const techniqueName = getTechniqueName(technique);
-  const chainArrow = i18nIsRightToLeftLocale(i18n.locale) ? "←" : "→";
-  const followingTechniques = remainingTechniques
-    .filter((remainingTechnique) => remainingTechnique !== technique)
-    .map((followingTechnique) => `${chainArrow} ${getTechniqueName(followingTechnique)}`)
-    .join(" ");
+      : i18n._(techniqueLabelsConstant[technique]);
+  const isWitness =
+    step?.kind === StepScriptStepKindEnum.SHOW_CHAIN ||
+    step?.kind === StepScriptStepKindEnum.SHOW_BRANCH;
+
   const handleDismiss = () => {
     engine.stopStepScript();
   };
@@ -80,19 +73,18 @@ export const HintPanelHeader = () => {
         >
           {techniqueName}
         </AppText>
-        {isNotEmptyString(followingTechniques) ? (
-          <AppText
-            maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
-            numberOfLines={2}
-            testID={HintStepNarrationSelectorsEnum.TECHNIQUE_CHAIN}
-            tone="hint"
-            variant="caption"
-          >
-            {followingTechniques}
-          </AppText>
-        ) : null}
+        <View style={styles.counters(isWitness)}>
+          {snapshot.hintPageCount > 1 ? <HintPanelProgress /> : null}
+          {isWitness ? (
+            <HintLinkProgress
+              revealedImplicationCount={snapshot.revealedImplicationCount}
+              step={step}
+            />
+          ) : (
+            <HintFollowingTechniques technique={technique} />
+          )}
+        </View>
       </View>
-      {snapshot.hintPageCount > 1 ? <HintPanelProgress /> : null}
       <AppIconButton
         accessibilityLabel={t`Close hint`}
         icon={LucideX}

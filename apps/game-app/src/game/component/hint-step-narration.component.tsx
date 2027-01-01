@@ -2,7 +2,7 @@ import { useLingui } from "@lingui/react/macro";
 import { StepScriptStepKindEnum } from "@suuudokuuu/field-core";
 import { AppText } from "@suuudokuuu/ui";
 import { useEffect, useRef } from "react";
-import { AccessibilityInfo, ScrollView, type ScrollViewInstance } from "react-native";
+import { AccessibilityInfo, ScrollView, type ScrollViewInstance, View } from "react-native";
 
 import { HintStepNarrationSelectorsEnum } from "../enum/hint-step-narration-selectors.enum.ts";
 import { useGameSnapshot } from "../hook/use-game-snapshot.hook.ts";
@@ -48,14 +48,14 @@ export const HintStepNarration = ({ step, revealedImplicationCount }: Props) => 
       testID={HintStepNarrationSelectorsEnum.NARRATION_SCROLL}
     >
       {isWitness ? (
-        <>
+        <View style={styles.witness}>
           <HintChainBlocks revealedImplicationCount={revealedImplicationCount} step={step} />
           <HintChainSentence
             narrationText={narrationText}
             revealedImplicationCount={revealedImplicationCount}
             step={step}
           />
-        </>
+        </View>
       ) : (
         <AppText
           accessibilityLiveRegion="polite"

@@ -1,8 +1,9 @@
+import { CompactMaxFontSizeMultiplierConstant } from "@suuudokuuu/theme";
 import { StyleSheet } from "react-native-unistyles";
 
-const BarBlockHeight = 64;
+const BarBlockHeight = 50;
 
-export const HistoryRatingBandSegmentStyles = StyleSheet.create((theme) => ({
+export const HistoryRatingBandSegmentStyles = StyleSheet.create((theme, rt) => ({
   bar: {
     borderRadius: theme.spacing.xs,
     width: 22,
@@ -11,7 +12,10 @@ export const HistoryRatingBandSegmentStyles = StyleSheet.create((theme) => ({
     alignItems: "center",
     flexDirection: "column",
     gap: theme.spacing.xs / 2,
-    height: BarBlockHeight,
+    height:
+      BarBlockHeight +
+      theme.text.overline.lineHeight *
+        Math.min(Math.max(rt.fontScale, 1), CompactMaxFontSizeMultiplierConstant),
     justifyContent: "flex-end",
     width: "100%",
   },

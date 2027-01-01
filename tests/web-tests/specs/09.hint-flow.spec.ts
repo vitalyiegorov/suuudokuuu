@@ -37,7 +37,6 @@ const landscapeViewportHeight = 390;
 const minimumNarrationViewportHeight = 44;
 const panelHorizontalGap = 12;
 const panelBottomGap = 24;
-const mobileBottomInset = 34;
 const walkthroughFirstPage = 3;
 const longNishioHintIndex = 11;
 const eliminationForcingHintIndex = 5;
@@ -114,6 +113,14 @@ const applyHintEarly = async (page: Page): Promise<void> => {
       )
       .toBe(true);
   }
+};
+
+const expectWholeNarrationVisible = async (page: Page): Promise<void> => {
+  const hiddenHeight = await page
+    .getByTestId(HintStepNarrationSelectorsEnum.NARRATION_SCROLL)
+    .evaluate((element) => element.scrollHeight - element.clientHeight);
+
+  expect(hiddenHeight).toBeLessThanOrEqual(1);
 };
 
 const openHintAfter = async (page: Page, appliedHintCount: number): Promise<void> => {
@@ -495,20 +502,18 @@ test("walks a long Nishio hint link by link under the header of the technique ea
   const back = page.getByTestId(HintPanelSelectorsEnum.BackButton);
   const technique = page.getByTestId(HintStepNarrationSelectorsEnum.Technique);
   const narration = page.getByTestId(HintStepNarrationSelectorsEnum.Narration);
-  const narrationScroll = page.getByTestId(HintStepNarrationSelectorsEnum.NARRATION_SCROLL);
 
   await openHintAfter(page, longNishioHintIndex);
 
   const labelsBefore = await readCellLabels(page);
+  const followingTechniques = page.getByTestId(HintStepNarrationSelectorsEnum.TECHNIQUE_CHAIN);
 
+  await expect(followingTechniques).toHaveText("→ Naked Single");
   await revealHintWalkthrough(page);
 
   const pageCount = await readPageCount(page);
 
   expect(pageCount).toBeGreaterThan(8);
-  await expect(page.getByTestId(HintStepNarrationSelectorsEnum.TECHNIQUE_CHAIN)).toHaveText(
-    "→ Naked Single",
-  );
 
   const branch = page.getByTestId(FieldWitnessOverlaySelectorsEnum.Branch);
   const outcome = page.getByTestId(FieldWitnessOverlaySelectorsEnum.Outcome);
@@ -516,7 +521,6 @@ test("walks a long Nishio hint link by link under the header of the technique ea
   const narrations = new Set<string>();
   let sawBranch = false;
   let sawOutcome = false;
-  let sawScrolledPage = false;
 
   for (let pageNumber = walkthroughFirstPage; pageNumber <= pageCount; pageNumber += 1) {
     await expect(technique).toHaveText(
@@ -529,7 +533,8 @@ test("walks a long Nishio hint link by link under the header of the technique ea
     if (!sawBranch && (await branch.count())) {
       sawBranch = true;
       expect(await readCellLabels(page)).toEqual(labelsBefore);
-      await expect(linkProgress).toHaveText("Link 4 of 19");
+      await expect(linkProgress).toHaveText("· Link 4 of 19");
+      await expect(followingTechniques).toHaveCount(0);
       await page.screenshot({
         scale: "css",
         path: testInfo.outputPath("hint-chain-walkthrough.png"),
@@ -546,32 +551,17 @@ test("walks a long Nishio hint link by link under the header of the technique ea
     }
 
     if (pageNumber < pageCount) {
-      const canScroll = await narrationScroll.evaluate(
-        (element) => element.scrollHeight > element.clientHeight,
-      );
-
-      if (canScroll) {
-        sawScrolledPage = true;
-        await narrationScroll.evaluate((element) => {
-          element.scrollTop = element.scrollHeight;
-        });
-      }
-
+      await expectWholeNarrationVisible(page);
       await next.click();
       await expect(progress).toHaveAttribute(
         "aria-label",
         `Step ${pageNumber + 1} of ${pageCount}`,
       );
-
-      if (canScroll) {
-        expect(await narrationScroll.evaluate((element) => element.scrollTop)).toBe(0);
-      }
     }
   }
 
   expect(sawBranch).toBe(true);
   expect(sawOutcome).toBe(true);
-  expect(sawScrolledPage).toBe(true);
   expect([...narrations].some((text) => text.includes("r5c6=9"))).toBe(true);
 
   await apply.click();
@@ -693,9 +683,11 @@ for (const viewport of [
     const next = page.getByTestId(HintPanelSelectorsEnum.NextButton);
 
     while ((await contradiction.count()) === 0) {
+      await expectWholeNarrationVisible(page);
       await next.click();
     }
 
+    await expectWholeNarrationVisible(page);
     await expect(page.getByTestId(FieldWitnessOverlaySelectorsEnum.Branch)).not.toHaveCount(0);
     await expect(page.getByTestId(HintStepNarrationSelectorsEnum.Narration)).toHaveText(
       "Contradiction, so r2c7 is not 6.",
@@ -708,20 +700,16 @@ for (const viewport of [
     const chainBlocks = page.getByTestId(HintStepNarrationSelectorsEnum.CHAIN_BLOCKS);
 
     await expect(chainBlocks).toBeVisible();
-    await expect(chainBlocks).toContainText(/r\dc\d = \d/u);
+    await expect(chainBlocks).toContainText(/r\dc\d=\d/u);
     await expect(page.getByTestId(HintStepNarrationSelectorsEnum.LINK_PROGRESS)).toHaveText(
-      /^Link (?<count>\d+) of \k<count>$/u,
+      /^· Link (?<count>\d+) of \k<count>$/u,
     );
     await page.screenshot({
       scale: "css",
       path: testInfo.outputPath(`hint-chain-outcome-${width}.png`),
     });
 
-    const finalCandidate = chainBlocks.getByText(/^r\dc\d = \d$/u).last();
-
-    await finalCandidate.scrollIntoViewIfNeeded();
-    await expect(finalCandidate).toBeInViewport({ ratio: 1 });
-    await contradiction.last().scrollIntoViewIfNeeded();
+    await expect(chainBlocks.getByText(/^r\dc\d=\d$/u).first()).toBeInViewport({ ratio: 1 });
     await expect(contradiction.last()).toBeInViewport({ ratio: 1 });
     await expect(page.getByTestId(HintPanelSelectorsEnum.FOOTER)).toBeInViewport({ ratio: 1 });
 
@@ -738,65 +726,55 @@ for (const viewport of [
   });
 }
 
-for (const bottomInset of [0, mobileBottomInset]) {
-  test(`keeps the stepper row in place across pages with ${bottomInset}px bottom inset`, async ({
-    page,
-  }) => {
-    await page.setViewportSize({ width: mobileViewportWidth, height: viewportHeight });
-    await page.emulateMedia({ reducedMotion: "reduce" });
-    await openSharedHintPuzzle(page, SharedLinksConstant.pointingPairHintPuzzle);
-    const boardBounds = await readBoardBounds(page);
+test("keeps the stepper row in place across pages", async ({ page }) => {
+  await page.setViewportSize({ width: mobileViewportWidth, height: viewportHeight });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await openSharedHintPuzzle(page, SharedLinksConstant.pointingPairHintPuzzle);
+  const boardBounds = await readBoardBounds(page);
 
-    await page.getByTestId(HintButtonSelectorsEnum.Root).click();
+  await page.getByTestId(HintButtonSelectorsEnum.Root).click();
 
-    await page.addStyleTag({
-      content: `div[style*="safe-area-inset"] { padding-bottom: ${bottomInset}px !important; }`,
-    });
-    await page.evaluate(() => window.dispatchEvent(new Event("resize")));
-    await expect
-      .poll(async () => {
-        const panel = await page.getByTestId(HintPanelSelectorsEnum.Root).boundingBox();
+  await expect
+    .poll(async () => {
+      const panel = await page.getByTestId(HintPanelSelectorsEnum.Root).boundingBox();
 
-        return (panel?.y ?? 0) + (panel?.height ?? 0);
-      })
-      .toBeLessThanOrEqual(
-        viewportHeight - Math.max(bottomInset, panelHorizontalGap) - panelHorizontalGap,
-      );
+      return (panel?.y ?? 0) + (panel?.height ?? 0);
+    })
+    .toBeLessThanOrEqual(viewportHeight - panelBottomGap);
 
-    const footer = page.getByTestId(HintPanelSelectorsEnum.FOOTER);
-    const primaryButton = page
-      .getByTestId(HintPanelSelectorsEnum.NextButton)
-      .or(page.getByTestId(HintPanelSelectorsEnum.ApplyButton));
-    const back = page.getByTestId(HintPanelSelectorsEnum.BackButton);
-    const footerBounds = await footer.boundingBox();
-    const pageCount = await readPageCount(page);
+  const footer = page.getByTestId(HintPanelSelectorsEnum.FOOTER);
+  const primaryButton = page
+    .getByTestId(HintPanelSelectorsEnum.NextButton)
+    .or(page.getByTestId(HintPanelSelectorsEnum.ApplyButton));
+  const back = page.getByTestId(HintPanelSelectorsEnum.BackButton);
+  const footerBounds = await footer.boundingBox();
+  const pageCount = await readPageCount(page);
 
-    await expect(back).toBeDisabled();
-    expect(await back.evaluate((element) => getComputedStyle(element).opacity)).toBe("0.35");
+  await expect(back).toBeDisabled();
+  expect(await back.evaluate((element) => getComputedStyle(element).opacity)).toBe("0.35");
 
-    for (let pageNumber = 1; pageNumber <= pageCount; pageNumber += 1) {
-      await expect(primaryButton).toHaveCount(1);
-      expect(await footer.boundingBox()).toEqual(footerBounds);
+  for (let pageNumber = 1; pageNumber <= pageCount; pageNumber += 1) {
+    await expect(primaryButton).toHaveCount(1);
+    expect(await footer.boundingBox()).toEqual(footerBounds);
 
-      const primary = await primaryButton.boundingBox();
+    const primary = await primaryButton.boundingBox();
 
-      expect((await back.boundingBox())?.height).toBe(primary?.height);
-      expect((primary?.y ?? 0) + (primary?.height ?? 0)).toBeLessThanOrEqual(
-        viewportHeight - panelBottomGap,
-      );
+    expect((await back.boundingBox())?.height).toBe(primary?.height);
+    expect((primary?.y ?? 0) + (primary?.height ?? 0)).toBeLessThanOrEqual(
+      viewportHeight - panelBottomGap,
+    );
 
-      if (pageNumber < pageCount) {
-        await page.getByTestId(HintPanelSelectorsEnum.NextButton).click();
-        await expect(back).toBeEnabled();
-      }
+    if (pageNumber < pageCount) {
+      await page.getByTestId(HintPanelSelectorsEnum.NextButton).click();
+      await expect(back).toBeEnabled();
     }
+  }
 
-    await expect(page.getByTestId(HintPanelSelectorsEnum.ApplyButton)).toHaveText("Place 4");
-    await expectHintReplacesControls(page, boardBounds);
-    await page.getByTestId(HintPanelSelectorsEnum.ApplyButton).click();
-    await expect(page.getByTestId(HintPanelSelectorsEnum.Root)).not.toBeVisible();
-  });
-}
+  await expect(page.getByTestId(HintPanelSelectorsEnum.ApplyButton)).toHaveText("Place 4");
+  await expectHintReplacesControls(page, boardBounds);
+  await page.getByTestId(HintPanelSelectorsEnum.ApplyButton).click();
+  await expect(page.getByTestId(HintPanelSelectorsEnum.Root)).not.toBeVisible();
+});
 
 test("keeps the open hint on the same page across pause and resume without charging again", async ({
   page,

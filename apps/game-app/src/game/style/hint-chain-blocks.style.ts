@@ -1,14 +1,22 @@
 import { StyleSheet } from "react-native-unistyles";
 
-export const HintChainBlocksStyles = StyleSheet.create((theme) => ({
-  container: {
-    gap: theme.spacing.xs,
-  },
+import { gameGetChainRowHeight } from "../util/game-get-chain-row-height.util.ts";
+
+export const HintChainBlocksStyles = StyleSheet.create((theme, rt) => ({
   chain: {
+    alignItems: "center",
     direction: "ltr",
     flexDirection: "row",
+    gap: theme.spacing.xs,
+  },
+  newestLinks: {
+    flex: 1,
+    flexDirection: "row-reverse",
     flexWrap: "wrap",
     gap: theme.spacing.xs,
+    height: gameGetChainRowHeight(rt.fontScale),
+    justifyContent: "flex-end",
+    overflow: "hidden",
   },
   link: {
     maxWidth: "100%",
