@@ -36,7 +36,7 @@
     "@react-native-masked-view/masked-view": "0.3.2",
     "@rnw-community/react-native-collapsible-header": "3.5.7",
     "@rnw-community/react-native-screen-chrome": "3.5.3",
-    "@rnw-community/shared": "2.29.0",
+    "@rnw-community/shared": "3.5.9",
     "@suuudokuuu/encoder": "workspace:*",
     "@suuudokuuu/field-core": "workspace:*",
     "@suuudokuuu/generator": "workspace:*",

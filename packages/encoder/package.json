@@ -13,7 +13,7 @@
     "typecheck": "bun check --no-script -p . && bun check --no-script -p tsconfig.test.json"
   },
   "dependencies": {
-    "@rnw-community/shared": "2.29.0",
+    "@rnw-community/shared": "3.5.9",
     "@thi.ng/bitstream": "2.4.57",
     "lz-string": "1.5.0"
   }

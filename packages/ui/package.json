@@ -12,7 +12,7 @@
     "typecheck": "bun check --no-script -p . && bun check --no-script -p tsconfig.test.json"
   },
   "dependencies": {
-    "@rnw-community/shared": "2.29.0",
+    "@rnw-community/shared": "3.5.9",
     "@suuudokuuu/theme": "workspace:*"
   },
   "devDependencies": {
