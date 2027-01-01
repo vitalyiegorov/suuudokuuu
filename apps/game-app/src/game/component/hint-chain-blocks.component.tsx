@@ -1,5 +1,6 @@
 import { StepScriptStepKindEnum } from "@suuudokuuu/field-core";
 import { ChainLinkEnum } from "@suuudokuuu/techniques";
+import { CompactMaxFontSizeMultiplierConstant } from "@suuudokuuu/theme";
 import { AppText } from "@suuudokuuu/ui";
 import { useState } from "react";
 import { View } from "react-native";
@@ -58,7 +59,11 @@ export const HintChainBlocks = ({ step, revealedImplicationCount }: Props) => {
       {...gameGetHiddenProps(true)}
     >
       {isTruncated ? (
-        <AppText tone="hint" variant="captionStrong">
+        <AppText
+          maxFontSizeMultiplier={CompactMaxFontSizeMultiplierConstant}
+          tone="hint"
+          variant="captionStrong"
+        >
           {truncatedChainMarker}
         </AppText>
       ) : null}
